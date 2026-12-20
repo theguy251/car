@@ -1,0 +1,16 @@
+user_id,car_id,rating
+alex,c1,5
+alex,c2,4
+alex,c4,2
+sam,c1,4
+sam,c2,5
+sam,c4,1
+sam,c5,2
+jordan,c1,5
+jordan,c3,4
+jordan,c4,2
+jordan,c5,1
+taylor,c2,4
+taylor,c3,5
+taylor,c4,2
+taylor,c5,1
