@@ -34,12 +34,6 @@ RISK_FILES = {
     "Car theft": "area_risk_vehicle_thefts.csv",
 }
 
-HIJACK_LEVELS = {
-    "targeted more": "named on a published list of the models hijackers go for",
-    "fewer signs": "sells a lot but isn't on the published lists. That doesn't make it safe",
-    "not enough info": "not on the published lists, but it may just be too rare to show up",
-}
-
 
 def lower_is_better(column):
     """Mark from 0 to 1: the lowest value gets 1, the highest gets 0."""
@@ -70,8 +64,7 @@ def score_car(df, answers, weights):
 
     # Keep only the cars that are possible for this buyer
     cars = df.loc[not_ruled_out(df, answers) & (seats >= answers["seats"])].copy()
-    known = ["crash_stars", "hijack_target"]
-    cars[known] = clean_cars(df).loc[cars.index, known]
+    cars["crash_stars"] = clean_cars(df).loc[cars.index, "crash_stars"]
     cars["safety_ok"] = cars["crash_stars"].notna() | (answers["min_safety"] == 0)
 
     # Mark each feature from 0 to 1, where 1 is best
@@ -124,24 +117,16 @@ def show_area_risk(answers):
     print("\nVehicle crime where you live, compared with the rest of South Africa:")
     for crime, band in bands.items():
         print(f"- {crime}: {band}")
-    print("Low is less than half the average, high is above average. Based on police reports\n"
-          "per resident up to September 2025, so low does not mean no risk.")
+    print("(low = less than half the average, high = above average, from police reports "
+          "up to September 2025)")
     if "high" in bands.values():
         print("Budget for a tracker and safe overnight parking, and get an insurance quote "
               "before you buy.")
 
 
 def show_top(cars):
-    top = cars[["Make", "Model", "Fuel type", PRICE, "crash_stars", "hijack_target",
-                "score", "note"]].head(5)
+    top = cars[["Make", "Model", "Fuel type", PRICE, "crash_stars", "score", "note"]].head(5)
     print(top.to_string(index=False, na_rep="none"))
-
-
-def explain_hijack_levels(shown):
-    print("\nWhat hijack_target means (about the model, not your area):")
-    for level, meaning in HIJACK_LEVELS.items():
-        if level in shown["hijack_target"].values:
-            print(f"- {level}: {meaning}")
 
 
 def ask_number(text, highest=float("inf")):
@@ -215,8 +200,6 @@ def main():
         show_top(unrated)
 
     shown = pd.concat([confirmed.head(5), unrated.head(5)])
-    if not shown.empty:
-        explain_hijack_levels(shown)
     if shown["Body type"].str.contains("Bakkie").any():
         print("\nBakkies are hijacked about 1.6 times as often as cars and SUVs in South Africa.")
 
