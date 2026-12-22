@@ -1,0 +1,44 @@
+car_id,field,value,source_type,source,note
+chery-tiggo-4-tiggo-cross-petrol,clearance,180,search summary,https://www.cars.co.za/motoring-news/chery-tiggo-4-pro-vs-tiggo-cross-whats-the-difference/312049/,"model figure, not grade specific"
+toyota-corolla-cross-petrol,airbags,5,maker,https://cms.motuscorp.co.za/api/assets/toyota/8eec7166-14aa-4f96-934c-b846b4e6d968,"1.8 Xi: side, driver, passenger, driver knee"
+ford-ranger-petrol,fuel,9.3,listing,https://topauto.co.za/car-prices/Ford/Ranger/2.3T-SuperCab-Sport/4185,
+toyota-fortuner-diesel-mild-hybrid,fuel,7.3,listing,https://topauto.co.za/car-prices/Toyota/Fortuner/2.8GD-6-48V/3249,
+mahindra-pik-up-diesel,fuel,7.9,maker,https://www.mahindra.co.za/models/pikup-dc/brochure.pdf,manual; TopAuto says 7.7
+mahindra-pik-up-diesel,clearance,210,maker,https://www.mahindra.co.za/models/pikup-dc/brochure.pdf,
+renault-triber-petrol,fuel,5.5,article,https://topauto.co.za/new-models/136769/new-renault-triber-goes-on-sale-in-south-africa-pricing-and-features/,
+toyota-hiace-petrol,fuel,14.3,listing,https://topauto.co.za/car-prices/Toyota/Hiace/2.7-Ses-fikile-16-seater/1479,
+toyota-hiace-diesel,fuel,9.9,listing,https://topauto.co.za/car-prices/Toyota/Hiace/2.5D-4D-Ses-fikile-16-seater/1478,
+tata-tiago-petrol,clearance,170,search summary,https://www.cars.co.za/motoring-news/tata-tiago-2025-price-specs/312849/,
+mahindra-xuv-3xo-petrol,fuel,5.3,listing,https://topauto.co.za/car-prices/Mahindra/XUV-3XO/1.2T-MX2-manual/3554,
+mahindra-xuv-3xo-petrol,airbags,6,maker,https://www.mahindra.co.za/models/xuv-3xo/brochure.pdf,
+mahindra-xuv-3xo-petrol,clearance,201,article,https://www.timeslive.co.za/motoring/new-models/2024-09-19-new-mahindra-xuv-3xo-ready-to-tame-sa-pricing-and-specs/,
+mahindra-xuv-3xo-petrol,boot,364,maker,https://www.mahindra.co.za/models/xuv-3xo/brochure.pdf,
+gwm-p-series-diesel,clearance,232,maker,https://www.gwm.co.za/content/dam/gwm/pages/za/en/models/p300-24-ltd/P300%20RANGE%20BRO_July2025%20EDITS.pdf,LT 4WD column
+gwm-p-series-diesel,airbags,6,article,https://topauto.co.za/news/125965/new-gwm-p300-south-african-pricing-and-specifications/,LT grade
+kia-pegas-petrol,fuel,5.7,listing,https://topauto.co.za/car-prices/Kia/Pegas/1.4-LX/1855,
+kia-pegas-petrol,airbags,2,article,https://www.globalncap.org/africaresults,tested car had 2; launch coverage says dual front
+kia-pegas-petrol,clearance,150,search summary,https://www.kia.co.za/vehicles/pegas,
+hyundai-i20-petrol,fuel,5.9,listing,https://topauto.co.za/car-prices/Hyundai/i20/1.2-Premium/3433,
+jetour-t2-petrol,fuel,7.9,listing,https://topauto.co.za/car-prices/Jetour/T2/1.5T-Aspire/4030,
+jetour-t2-plug-in-hybrid,airbags,6,article,https://www.autotrader.co.za/cars/reviews/jetour/t2/jetour-t2-1.5t-i-dm-phev-(2026)-review/17150,
+jetour-t2-plug-in-hybrid,clearance,190,article,https://www.autotrader.co.za/cars/reviews/jetour/t2/jetour-t2-1.5t-i-dm-phev-(2026)-review/17150,
+jetour-t2-plug-in-hybrid,boot,580,search summary,https://www.cars.co.za/motoring-news/jetour-t2-phev-2026-review/352745/,
+omoda-c5-hybrid,fuel,4.9,article,https://www.timeslive.co.za/motoring/2026-04-08-new-omoda-c5-shs-hits-sa-with-hybrid-tech-strong-spec-and-keen-pricing/,WLTP
+omoda-c5-hybrid,boot,372,article,https://www.timeslive.co.za/motoring/2026-04-08-new-omoda-c5-shs-hits-sa-with-hybrid-tech-strong-spec-and-keen-pricing/,
+ford-territory-petrol,airbags,6,article,https://www.citizen.co.za/motoring/ford-territory-spec-for-spec-breakdown/,
+volkswagen-amarok-petrol,fuel,9.6,article,https://www.timeslive.co.za/motoring/2026-04-02-review-why-the-volkswagen-amarok-23-tsi-is-a-viable-alternative-to-diesel-rivals/,"2.3 TSI review, grade may differ"
+renault-kwid-petrol,fuel,4.9,article,https://www.timeslive.co.za/motoring/2025-10-17-renault-kwid-receives-mild-refresh-and-price-update/,manual
+renault-kwid-petrol,boot,279,maker,https://renault.co.za/cars/NewKwidPh2/MY22-overview.html,
+renault-kiger-petrol,fuel,5.3,listing,https://topauto.co.za/car-prices/compare/4069,
+hyundai-staria-diesel,fuel,8.7,listing,https://topauto.co.za/car-prices/Hyundai/Staria/2.2D-Executive-9-seater/2083,Citizen quotes 8.0
+jetour-x70-plus-petrol,fuel,6.9,article,https://www.citizen.co.za/motoring/facelift-jetour-x70-plus-south-africa-price/,
+jetour-x70-plus-petrol,airbags,6,article,https://www.citizen.co.za/motoring/facelift-jetour-x70-plus-south-africa-price/,
+jetour-x70-plus-petrol,clearance,144,article,https://www.citizen.co.za/motoring/facelift-jetour-x70-plus-south-africa-price/,
+jetour-x70-plus-petrol,boot,89,article,https://www.citizen.co.za/motoring/facelift-jetour-x70-plus-south-africa-price/,all three rows up
+toyota-land-cruiser-70-series-petrol,fuel,14.4,listing,https://topauto.co.za/car-prices/Toyota/Land-Cruiser-79/4.0-V6-single-cab/2607,
+toyota-land-cruiser-70-series-diesel,fuel,7.6,listing,https://topauto.co.za/car-prices/Toyota/Land-Cruiser-79/2.8GD-6-double-cab-manual/4144,
+gwm-ora-5-petrol,fuel,7.15,article,https://www.carmag.co.za/news/new-models/gwm-ora-5-price-and-specs/,
+gwm-ora-5-hybrid,fuel,5.1,search summary,https://www.cars.co.za/motoring-news/gwm-ora-5-2026-price-specs/350937/,
+gwm-ora-5-hybrid,airbags,6,maker,https://www.gwm.co.za/news/2026/GWM-South-Africa-Launches-All-New-ORA-5-SUV,six standard across range
+gwm-ora-5-electric,airbags,6,maker,https://www.gwm.co.za/news/2026/GWM-South-Africa-Launches-All-New-ORA-5-SUV,six standard across range
+volkswagen-polo-sedan-petrol,crash,"2 stars adult / 4 child, Global NCAP Africa (Dec 2026, 2-airbag car)",maker,https://www.globalncap.org/news/omoda-responds-with-six-airbags-as-popular-models-fall-short-on-adult-safety,"Global NCAP announcement; VW says the 2-airbag version is out of production"

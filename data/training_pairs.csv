@@ -1,0 +1,35 @@
+picker,buyer_id,car_a,car_b,price_diff,fuel_diff,airbags_diff,crash_stars_diff,clearance_diff,boot_diff,warranty_diff,service_plan_diff,hijack_list_diff,budget,seats,province,area,use,who_for,km_month,carjackings_per_100k,crime_x_hijack_list_diff,family_x_airbags_diff,gravel_x_clearance_diff,a_won
+CJ,b12,toyota-rumion-petrol,volkswagen-polo-petrol,0.0952,-0.0792,0.0,,0.1893,,0.0,0.15,-1,450000,5,Mpumalanga,Highway,Commuting,Business,4000,7.3037,-0.2711,0.0,0.0,0
+CJ,b12,suzuki-swift-petrol,renault-kiger-petrol,0.0373,0.0891,0.0,,-0.355,-0.2273,0.0,0.3,0,450000,5,Mpumalanga,Highway,Commuting,Business,4000,7.3037,0.0,0.0,0.0,1
+CJ,b03,kia-sonet-petrol,suzuki-swift-petrol,-0.1575,-0.2178,0.0,,0.2663,0.1948,0.0,-0.15,0,400000,5,Western Cape,City,Family,Family,1000,14.9052,0.0,0.0,0.0,0
+CJ,b02,kia-pegas-petrol,hyundai-i20-petrol,0.0396,0.0198,0.0,,,,,,0,350000,5,Gauteng,Highway,Commuting,Self,2200,26.9402,0.0,0.0,0.0,0
+CJ,b09,hyundai-i20-petrol,volkswagen-polo-vivo-petrol,-0.0368,0.0,0.0,,,,0.5,0.6,-1,650000,5,Free State,Gravel/farm,Adventure,Family,1800,2.0582,-0.0764,0.0,,0
+CJ,b02,volkswagen-polo-vivo-petrol,renault-triber-petrol,-0.1262,-0.0396,-0.8,,-0.2308,,-0.5,-0.3,1,350000,5,Gauteng,Highway,Commuting,Self,2200,26.9402,1.0,0.0,0.0,0
+CJ,b02,kia-pegas-petrol,volkswagen-polo-vivo-petrol,0.0028,0.0198,0.0,0.0,0.0414,0.3166,,,-1,350000,5,Gauteng,Highway,Commuting,Self,2200,26.9402,-1.0,0.0,0.0,1
+CJ,b01,toyota-vitz-petrol,tata-tiago-petrol,-0.0109,0.0594,0.8,,0.0,0.086,-0.5,0.3,0,220000,4,Gauteng,City,Commuting,Student,800,26.9402,0.0,0.0,0.0,1
+CJ,b07,renault-kwid-petrol,toyota-urban-cruiser-petrol,0.3844,0.1188,-0.8,,-0.1775,-0.1201,0.5,-0.3,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,0
+CJ,b07,suzuki-celerio-petrol,renault-triber-petrol,0.057,0.1089,0.0,,-0.071,,0.0,0.3,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,1
+CJ,b02,suzuki-ertiga-petrol,mahindra-xuv-3xo-petrol,-0.163,-0.0693,0.0,,-0.1243,-0.3425,0.0,0.05,1,350000,5,Gauteng,Highway,Commuting,Self,2200,26.9402,1.0,0.0,0.0,0
+CJ,b01,toyota-vitz-petrol,suzuki-celerio-petrol,-0.0083,0.0,0.0,,0.0,0.0,-0.5,0.0,0,220000,4,Gauteng,City,Commuting,Student,800,26.9402,0.0,0.0,0.0,0
+CJ,b06,mahindra-xuv-3xo-petrol,tata-tiago-petrol,-0.1175,-0.0297,0.8,,0.1834,0.1981,0.0,0.25,0,280000,5,Gauteng,City,E-hailing,Self,4500,26.9402,0.0,0.0,0.0,1
+CJ,b06,renault-triber-petrol,renault-kwid-petrol,-0.1477,-0.0594,0.8,,0.0118,,0.0,0.0,0,280000,5,Gauteng,City,E-hailing,Self,4500,26.9402,0.0,0.0,0.0,1
+CJ,b07,omoda-c5-petrol,mahindra-xuv-3xo-petrol,-0.2009,-0.1584,0.0,,-0.3314,0.0227,0.0,-0.3,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,0
+CJ,b04,toyota-rumion-petrol,jetour-x70-plus-petrol,0.1258,0.0693,0.0,,0.213,,-0.5,0.0,0,450000,7,KZN,City,Family,Family,1300,7.9623,0.0,0.0,0.0,1
+CJ,b05,ford-territory-petrol,gwm-ora-5-petrol,-0.259,-0.0248,0.0,,,0.1396,-0.75,0.15,0,700000,5,Eastern Cape,Gravel/farm,Work/towing,Self,2500,6.713,0.0,0.0,,1
+CJ,b07,mahindra-xuv-3xo-petrol,suzuki-baleno-petrol,0.0266,0.0099,0.0,,0.3018,0.0812,0.0,-0.05,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,0
+CJ,b12,tata-tiago-petrol,gwm-ora-5-petrol,0.3035,0.2129,-0.8,,,-0.1948,-0.5,-0.45,0,450000,5,Mpumalanga,Highway,Commuting,Business,4000,7.3037,0.0,0.0,0.0,0
+CJ,b07,hyundai-grand-i10-petrol,suzuki-ertiga-petrol,0.2164,0.0495,0.0,,,,0.0,-0.45,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,1
+CJ,b06,toyota-vitz-petrol,hyundai-grand-i10-petrol,0.0532,0.1089,0.0,,,,-0.5,0.45,-1,280000,5,Gauteng,City,E-hailing,Self,4500,26.9402,-1.0,0.0,0.0,1
+CJ,b04,jetour-x70-plus-petrol,toyota-rumion-petrol,-0.1258,-0.0693,0.0,,-0.213,,0.5,0.0,0,450000,7,KZN,City,Family,Family,1300,7.9623,0.0,0.0,0.0,0
+CJ,b08,volkswagen-polo-sedan-petrol,volkswagen-polo-petrol,0.0054,-0.0792,-0.8,,0.1834,0.276,0.0,0.0,-1,600000,5,Limpopo,Gravel/farm,Work/towing,Business,2000,1.5098,-0.056,0.0,0.1834,1
+CJ,b06,renault-kwid-petrol,tata-tiago-petrol,0.088,0.0099,0.0,-0.4,0.0592,0.0601,0.0,0.0,0,280000,5,Gauteng,City,E-hailing,Self,4500,26.9402,0.0,0.0,0.0,0
+CJ,b07,toyota-vitz-petrol,tata-tiago-petrol,-0.0109,0.0594,0.8,,0.0,0.086,-0.5,0.3,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,1
+CJ,b10,renault-kiger-petrol,toyota-vitz-petrol,-0.074,-0.0891,0.0,,0.2071,0.1786,0.5,-0.3,0,260000,5,KZN,City,Commuting,Child,600,7.9623,0.0,0.0,0.0,0
+CJ,b02,kia-sonet-petrol,mahindra-xuv-3xo-petrol,-0.0876,-0.1287,0.0,,-0.0651,0.0341,0.0,-0.1,0,350000,5,Gauteng,Highway,Commuting,Self,2200,26.9402,0.0,0.0,0.0,0
+CJ,b08,chery-tiggo-4-tiggo-cross-petrol,gwm-haval-jolion-petrol,0.0471,0.1287,0.0,,,,-0.5,-0.15,0,600000,5,Limpopo,Gravel/farm,Work/towing,Business,2000,1.5098,0.0,0.0,,0
+CJ,b12,chery-tiggo-4-tiggo-cross-petrol,jetour-dashing-petrol,0.0976,0.0,-0.4,,0.1183,,0.0,-0.15,0,450000,5,Mpumalanga,Highway,Commuting,Business,4000,7.3037,0.0,0.0,0.0,1
+CJ,b07,suzuki-dzire-petrol,suzuki-celerio-petrol,-0.1062,0.0099,0.0,0.4,-0.1479,0.1347,0.0,0.0,0,380000,5,Western Cape,City,Commuting,Self,500,14.9052,0.0,0.0,0.0,1
+CJ,b08,gwm-ora-5-petrol,renault-triber-petrol,-0.2439,-0.1634,0.0,,,,0.5,0.45,0,600000,5,Limpopo,Gravel/farm,Work/towing,Business,2000,1.5098,0.0,0.0,,1
+CJ,b05,toyota-hiace-petrol,mahindra-xuv-3xo-petrol,-0.4105,-0.8911,-0.8,,-0.0947,,-0.5,0.05,0,700000,5,Eastern Cape,Gravel/farm,Work/towing,Self,2500,6.713,0.0,0.0,-0.0947,0
+CJ,b05,ford-territory-petrol,toyota-starlet-petrol,-0.387,-0.2376,0.0,,,,0.25,0.3,0,700000,5,Eastern Cape,Gravel/farm,Work/towing,Self,2500,6.713,0.0,0.0,,1
+CJ,b12,hyundai-grand-i10-petrol,kia-seltos-petrol,0.2759,0.0693,0.0,,,,0.0,-0.3,1,450000,5,Mpumalanga,Highway,Commuting,Business,4000,7.3037,0.2711,0.0,0.0,0
