@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large raw downloads (GitHub rejects files over 100 MB)
+data/raw/

@@ -1,96 +1,162 @@
-time,picker,buyer_id,car_a,car_b,winner
-2026-12-22T12:15:50,EJ,b03,suzuki-fronx-petrol,gwm-ora-5-petrol,A
-2026-12-22T12:16:24,EJ,b11,mahindra-pik-up-diesel,tata-tiago-petrol,A
-2026-12-22T12:16:50,EJ,b03,toyota-starlet-cross-petrol,mahindra-xuv-3xo-petrol,B
-2026-12-22T12:17:04,EJ,b08,toyota-vitz-petrol,ford-territory-petrol,B
-2026-12-22T12:17:53,EJ,b04,toyota-rumion-petrol,renault-triber-petrol,A
-2026-12-22T12:18:29,EJ,b11,toyota-urban-cruiser-petrol,suzuki-baleno-petrol,A
-2026-12-22T12:18:54,EJ,b02,mahindra-xuv-3xo-petrol,suzuki-dzire-petrol,B
-2026-12-22T12:19:11,EJ,b08,gwm-haval-jolion-hybrid,volkswagen-polo-vivo-petrol,A
-2026-12-22T12:19:41,EJ,b01,renault-kwid-petrol,suzuki-celerio-petrol,B
-2026-12-22T12:20:20,EJ,b10,renault-kwid-petrol,tata-tiago-petrol,B
-2026-12-22T12:21:02,EJ,b03,suzuki-dzire-petrol,hyundai-i20-petrol,A
-2026-12-22T12:21:34,EJ,b02,renault-kiger-petrol,hyundai-i20-petrol,B
-2026-12-22T12:22:00,EJ,b03,toyota-starlet-petrol,volkswagen-polo-vivo-petrol,A
-2026-12-22T12:22:10,EJ,b01,toyota-vitz-petrol,suzuki-celerio-petrol,B
-2026-12-22T12:22:52,EJ,b08,kia-sonet-petrol,chery-tiggo-4-tiggo-cross-petrol,A
-2026-12-22T12:23:26,EJ,b11,nissan-magnite-petrol,renault-kiger-petrol,A
-2026-12-22T12:24:09,EJ,b09,toyota-hiace-diesel,kia-seltos-petrol,B
-2026-12-22T12:24:28,EJ,b03,toyota-vitz-petrol,nissan-magnite-petrol,B
-2026-12-22T12:25:42,EJ,b08,suzuki-baleno-petrol,jetour-x70-plus-petrol,B
-2026-12-22T12:25:59,EJ,b05,toyota-corolla-cross-petrol,renault-kwid-petrol,A
-2026-12-22T12:26:29,EJ,b02,suzuki-dzire-petrol,kia-pegas-petrol,A
-2026-12-22T12:26:50,EJ,b03,suzuki-swift-petrol,suzuki-fronx-petrol,B
-2026-12-22T12:30:05,EJ,b11,kia-seltos-petrol,suzuki-ertiga-petrol,A
-2026-12-22T12:30:15,EJ,b11,kia-pegas-petrol,suzuki-celerio-petrol,B
-2026-12-22T12:30:41,EJ,b09,toyota-starlet-cross-petrol,suzuki-dzire-petrol,A
-2026-12-22T12:31:11,EJ,b09,renault-triber-petrol,toyota-corolla-cross-hybrid,B
-2026-12-22T12:31:22,EJ,b09,toyota-hiace-petrol,jetour-t2-petrol,B
-2026-12-22T12:34:57,EJ,b11,renault-kiger-petrol,toyota-rumion-petrol,A
-2026-12-22T12:35:24,EJ,b11,renault-kwid-petrol,volkswagen-polo-sedan-petrol,A
-2026-12-22T12:35:36,EJ,b01,tata-tiago-petrol,toyota-vitz-petrol,B
-2026-12-22T12:35:51,EJ,b03,gwm-haval-jolion-petrol,hyundai-grand-i10-petrol,A
-2026-12-22T12:36:31,EJ,b11,kia-seltos-petrol,toyota-starlet-petrol,A
-2026-12-22T12:37:29,EJ,b03,renault-triber-petrol,gwm-ora-5-petrol,B
-2026-12-22T12:37:38,EJ,b05,renault-triber-petrol,toyota-vitz-petrol,A
-2026-12-22T12:39:35,EJ,b11,mahindra-xuv-3xo-petrol,volkswagen-polo-vivo-petrol,A
-2026-12-22T12:40:00,EJ,b08,mahindra-pik-up-diesel,tata-tiago-petrol,A
-2026-12-22T12:41:17,EJ,b01,renault-kwid-petrol,toyota-vitz-petrol,B
-2026-12-22T12:41:41,EJ,b11,gwm-ora-5-petrol,kia-sonet-petrol,A
-2026-12-22T12:43:01,EJ,b03,kia-pegas-petrol,suzuki-celerio-petrol,B
-2026-12-22T12:43:13,EJ,b04,renault-triber-petrol,suzuki-ertiga-petrol,A
-2026-12-22T12:45:09,EJ,b07,suzuki-fronx-petrol,renault-kiger-petrol,A
-2026-12-22T12:46:08,EJ,b08,suzuki-dzire-petrol,jaecoo-j5-hybrid,B
-2026-12-22T12:46:25,EJ,b04,jetour-x70-plus-petrol,renault-triber-petrol,A
-2026-12-22T12:46:38,EJ,b11,gwm-ora-5-petrol,renault-triber-petrol,A
-2026-12-22T12:46:57,EJ,b03,toyota-starlet-petrol,suzuki-dzire-petrol,A
-2026-12-22T12:47:16,EJ,b03,renault-kiger-petrol,tata-tiago-petrol,A
-2026-12-22T12:47:28,EJ,b08,chery-tiggo-4-tiggo-cross-hybrid,suzuki-dzire-petrol,A
-2026-12-22T12:47:46,EJ,b03,suzuki-swift-petrol,gwm-haval-jolion-petrol,A
-2026-12-22T12:50:19,EJ,b04,jetour-x70-plus-petrol,toyota-rumion-petrol,B
-2026-12-22T12:50:41,EJ,b01,suzuki-celerio-petrol,tata-tiago-petrol,A
-2026-12-22T12:55:28,EJ,b09,toyota-urban-cruiser-petrol,chery-tiggo-4-tiggo-cross-hybrid,A
-2026-12-22T12:55:50,EJ,b11,volkswagen-polo-vivo-petrol,mahindra-pik-up-diesel,B
-2026-12-22T12:59:35,EJ,b11,mahindra-pik-up-diesel,suzuki-fronx-petrol,B
-2026-12-22T13:07:54,EJ,b01,renault-kwid-petrol,suzuki-celerio-petrol,B
-2026-12-22T13:09:42,EJ,b11,kia-seltos-petrol,jaecoo-j5-petrol,A
-2026-12-22T13:10:46,EJ,b07,jaecoo-j5-petrol,hyundai-grand-i10-petrol,A
-2026-12-22T13:11:03,EJ,b09,suzuki-baleno-petrol,jetour-dashing-petrol,B
-2026-12-22T13:13:09,EJ,b10,renault-kiger-petrol,mahindra-xuv-3xo-petrol,A
-2026-12-22T13:15:08,EJ,b11,nissan-magnite-petrol,kia-seltos-petrol,A
-2026-12-22T13:16:04,EJ,b11,gwm-ora-5-petrol,volkswagen-polo-vivo-petrol,A
-2026-12-22T13:16:27,EJ,b09,toyota-starlet-cross-petrol,suzuki-dzire-petrol,A
-2026-12-22T13:16:39,EJ,b09,volkswagen-polo-petrol,suzuki-ertiga-petrol,B
-2026-12-22T13:16:59,EJ,b05,toyota-corolla-cross-hybrid,ford-territory-petrol,B
-2026-12-22T13:18:49,EJ,b08,toyota-hiace-diesel,mahindra-xuv-3xo-petrol,B
-2026-12-22T13:20:44,EJ,b11,renault-kwid-petrol,renault-kiger-petrol,B
-2026-12-22T13:20:59,EJ,b06,renault-kwid-petrol,tata-tiago-petrol,B
-2026-12-22T13:21:21,EJ,b12,suzuki-celerio-petrol,toyota-rumion-petrol,B
-2026-12-22T13:23:14,EJ,b08,suzuki-ertiga-petrol,omoda-c5-hybrid,B
-2026-12-22T13:23:39,EJ,b08,toyota-vitz-petrol,toyota-hiace-petrol,B
-2026-12-22T13:23:47,EJ,b09,volkswagen-polo-petrol,suzuki-fronx-petrol,B
-2026-12-22T13:23:57,EJ,b05,gwm-ora-5-electric,gwm-ora-5-hybrid,B
-2026-12-22T13:24:29,EJ,b03,toyota-urban-cruiser-petrol,kia-pegas-petrol,A
-2026-12-22T13:24:39,EJ,b08,chery-tiggo-4-tiggo-cross-petrol,omoda-c5-petrol,A
-2026-12-22T13:25:19,EJ,b08,suzuki-baleno-petrol,toyota-hiace-diesel,B
-2026-12-22T13:25:34,EJ,b09,jetour-x70-plus-petrol,gwm-ora-5-hybrid,B
-2026-12-22T13:36:44,EJ,b09,gwm-ora-5-electric,volkswagen-t-cross-petrol,A
-2026-12-22T13:37:00,EJ,b04,toyota-rumion-petrol,renault-triber-petrol,A
-2026-12-22T13:37:07,EJ,b03,tata-tiago-petrol,gwm-ora-5-petrol,B
-2026-12-22T13:38:12,EJ,b05,mahindra-pik-up-diesel,gwm-ora-5-petrol,A
-2026-12-22T13:38:20,EJ,b03,suzuki-ertiga-petrol,kia-pegas-petrol,B
-2026-12-22T13:38:25,EJ,b04,toyota-rumion-petrol,suzuki-ertiga-petrol,A
-2026-12-22T13:38:37,EJ,b02,kia-sonet-petrol,nissan-magnite-petrol,B
-2026-12-22T13:40:05,EJ,b11,toyota-starlet-petrol,toyota-urban-cruiser-petrol,B
-2026-12-22T13:40:23,EJ,b08,jetour-x70-plus-petrol,omoda-c5-petrol,A
-2026-12-22T13:40:49,EJ,b09,chery-tiggo-4-tiggo-cross-hybrid,toyota-corolla-cross-petrol,B
-2026-12-22T13:42:48,EJ,b11,suzuki-ertiga-petrol,gwm-haval-jolion-petrol,B
-2026-12-22T13:42:57,EJ,b01,toyota-vitz-petrol,renault-kwid-petrol,A
-2026-12-22T13:43:02,EJ,b11,jaecoo-j5-petrol,mahindra-xuv-3xo-petrol,B
-2026-12-22T13:43:27,EJ,b07,hyundai-i20-petrol,toyota-starlet-petrol,A
-2026-12-22T13:46:57,EJ,b11,kia-seltos-petrol,toyota-urban-cruiser-petrol,B
-2026-12-22T13:47:11,EJ,b09,gwm-ora-5-petrol,toyota-hiace-petrol,A
-2026-12-22T13:47:20,EJ,b08,toyota-urban-cruiser-petrol,suzuki-ertiga-petrol,A
-2026-12-22T13:49:10,EJ,b08,toyota-starlet-cross-petrol,chery-tiggo-4-tiggo-cross-petrol,A
-2026-12-22T13:49:27,EJ,b05,mahindra-pik-up-diesel,gwm-haval-jolion-petrol,A
-2026-12-22T13:49:40,EJ,b06,suzuki-dzire-petrol,suzuki-celerio-petrol,A
+time,picker,buyer_id,car_a,car_b,winner,screen
+2026-12-22T12:15:50,EJ,b03,suzuki-fronx-petrol,gwm-ora-5-petrol,A,hijack list
+2026-12-22T12:16:24,EJ,b11,mahindra-pik-up-diesel,tata-tiago-petrol,A,hijack list
+2026-12-22T12:16:50,EJ,b03,toyota-starlet-cross-petrol,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T12:17:04,EJ,b08,toyota-vitz-petrol,ford-territory-petrol,B,hijack list
+2026-12-22T12:17:53,EJ,b04,toyota-rumion-petrol,renault-triber-petrol,A,hijack list
+2026-12-22T12:18:29,EJ,b11,toyota-urban-cruiser-petrol,suzuki-baleno-petrol,A,hijack list
+2026-12-22T12:18:54,EJ,b02,mahindra-xuv-3xo-petrol,suzuki-dzire-petrol,B,hijack list
+2026-12-22T12:19:11,EJ,b08,gwm-haval-jolion-hybrid,volkswagen-polo-vivo-petrol,A,hijack list
+2026-12-22T12:19:41,EJ,b01,renault-kwid-petrol,suzuki-celerio-petrol,B,hijack list
+2026-12-22T12:20:20,EJ,b10,renault-kwid-petrol,tata-tiago-petrol,B,hijack list
+2026-12-22T12:21:02,EJ,b03,suzuki-dzire-petrol,hyundai-i20-petrol,A,hijack list
+2026-12-22T12:21:34,EJ,b02,renault-kiger-petrol,hyundai-i20-petrol,B,hijack list
+2026-12-22T12:22:00,EJ,b03,toyota-starlet-petrol,volkswagen-polo-vivo-petrol,A,hijack list
+2026-12-22T12:22:10,EJ,b01,toyota-vitz-petrol,suzuki-celerio-petrol,B,hijack list
+2026-12-22T12:22:52,EJ,b08,kia-sonet-petrol,chery-tiggo-4-tiggo-cross-petrol,A,hijack list
+2026-12-22T12:23:26,EJ,b11,nissan-magnite-petrol,renault-kiger-petrol,A,hijack list
+2026-12-22T12:24:09,EJ,b09,toyota-hiace-diesel,kia-seltos-petrol,B,hijack list
+2026-12-22T12:24:28,EJ,b03,toyota-vitz-petrol,nissan-magnite-petrol,B,hijack list
+2026-12-22T12:25:42,EJ,b08,suzuki-baleno-petrol,jetour-x70-plus-petrol,B,hijack list
+2026-12-22T12:25:59,EJ,b05,toyota-corolla-cross-petrol,renault-kwid-petrol,A,hijack list
+2026-12-22T12:26:29,EJ,b02,suzuki-dzire-petrol,kia-pegas-petrol,A,hijack list
+2026-12-22T12:26:50,EJ,b03,suzuki-swift-petrol,suzuki-fronx-petrol,B,hijack list
+2026-12-22T12:30:05,EJ,b11,kia-seltos-petrol,suzuki-ertiga-petrol,A,hijack list
+2026-12-22T12:30:15,EJ,b11,kia-pegas-petrol,suzuki-celerio-petrol,B,hijack list
+2026-12-22T12:30:41,EJ,b09,toyota-starlet-cross-petrol,suzuki-dzire-petrol,A,hijack list
+2026-12-22T12:31:11,EJ,b09,renault-triber-petrol,toyota-corolla-cross-hybrid,B,hijack list
+2026-12-22T12:31:22,EJ,b09,toyota-hiace-petrol,jetour-t2-petrol,B,hijack list
+2026-12-22T12:34:57,EJ,b11,renault-kiger-petrol,toyota-rumion-petrol,A,hijack list
+2026-12-22T12:35:24,EJ,b11,renault-kwid-petrol,volkswagen-polo-sedan-petrol,A,hijack list
+2026-12-22T12:35:36,EJ,b01,tata-tiago-petrol,toyota-vitz-petrol,B,hijack list
+2026-12-22T12:35:51,EJ,b03,gwm-haval-jolion-petrol,hyundai-grand-i10-petrol,A,hijack list
+2026-12-22T12:36:31,EJ,b11,kia-seltos-petrol,toyota-starlet-petrol,A,hijack list
+2026-12-22T12:37:29,EJ,b03,renault-triber-petrol,gwm-ora-5-petrol,B,hijack list
+2026-12-22T12:37:38,EJ,b05,renault-triber-petrol,toyota-vitz-petrol,A,hijack list
+2026-12-22T12:39:35,EJ,b11,mahindra-xuv-3xo-petrol,volkswagen-polo-vivo-petrol,A,hijack list
+2026-12-22T12:40:00,EJ,b08,mahindra-pik-up-diesel,tata-tiago-petrol,A,hijack list
+2026-12-22T12:41:17,EJ,b01,renault-kwid-petrol,toyota-vitz-petrol,B,hijack list
+2026-12-22T12:41:41,EJ,b11,gwm-ora-5-petrol,kia-sonet-petrol,A,hijack list
+2026-12-22T12:43:01,EJ,b03,kia-pegas-petrol,suzuki-celerio-petrol,B,hijack list
+2026-12-22T12:43:13,EJ,b04,renault-triber-petrol,suzuki-ertiga-petrol,A,hijack list
+2026-12-22T12:45:09,EJ,b07,suzuki-fronx-petrol,renault-kiger-petrol,A,hijack list
+2026-12-22T12:46:08,EJ,b08,suzuki-dzire-petrol,jaecoo-j5-hybrid,B,hijack list
+2026-12-22T12:46:25,EJ,b04,jetour-x70-plus-petrol,renault-triber-petrol,A,hijack list
+2026-12-22T12:46:38,EJ,b11,gwm-ora-5-petrol,renault-triber-petrol,A,hijack list
+2026-12-22T12:46:57,EJ,b03,toyota-starlet-petrol,suzuki-dzire-petrol,A,hijack list
+2026-12-22T12:47:16,EJ,b03,renault-kiger-petrol,tata-tiago-petrol,A,hijack list
+2026-12-22T12:47:28,EJ,b08,chery-tiggo-4-tiggo-cross-hybrid,suzuki-dzire-petrol,A,hijack list
+2026-12-22T12:47:46,EJ,b03,suzuki-swift-petrol,gwm-haval-jolion-petrol,A,hijack list
+2026-12-22T12:50:19,EJ,b04,jetour-x70-plus-petrol,toyota-rumion-petrol,B,hijack list
+2026-12-22T12:50:41,EJ,b01,suzuki-celerio-petrol,tata-tiago-petrol,A,hijack list
+2026-12-22T12:55:28,EJ,b09,toyota-urban-cruiser-petrol,chery-tiggo-4-tiggo-cross-hybrid,A,hijack list
+2026-12-22T12:55:50,EJ,b11,volkswagen-polo-vivo-petrol,mahindra-pik-up-diesel,B,hijack list
+2026-12-22T12:59:35,EJ,b11,mahindra-pik-up-diesel,suzuki-fronx-petrol,B,hijack list
+2026-12-22T13:07:54,EJ,b01,renault-kwid-petrol,suzuki-celerio-petrol,B,hijack list
+2026-12-22T13:09:42,EJ,b11,kia-seltos-petrol,jaecoo-j5-petrol,A,hijack list
+2026-12-22T13:10:46,EJ,b07,jaecoo-j5-petrol,hyundai-grand-i10-petrol,A,hijack list
+2026-12-22T13:11:03,EJ,b09,suzuki-baleno-petrol,jetour-dashing-petrol,B,hijack list
+2026-12-22T13:13:09,EJ,b10,renault-kiger-petrol,mahindra-xuv-3xo-petrol,A,hijack list
+2026-12-22T13:15:08,EJ,b11,nissan-magnite-petrol,kia-seltos-petrol,A,hijack list
+2026-12-22T13:16:04,EJ,b11,gwm-ora-5-petrol,volkswagen-polo-vivo-petrol,A,hijack list
+2026-12-22T13:16:27,EJ,b09,toyota-starlet-cross-petrol,suzuki-dzire-petrol,A,hijack list
+2026-12-22T13:16:39,EJ,b09,volkswagen-polo-petrol,suzuki-ertiga-petrol,B,hijack list
+2026-12-22T13:16:59,EJ,b05,toyota-corolla-cross-hybrid,ford-territory-petrol,B,hijack list
+2026-12-22T13:18:49,EJ,b08,toyota-hiace-diesel,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T13:20:44,EJ,b11,renault-kwid-petrol,renault-kiger-petrol,B,hijack list
+2026-12-22T13:20:59,EJ,b06,renault-kwid-petrol,tata-tiago-petrol,B,hijack list
+2026-12-22T13:21:21,EJ,b12,suzuki-celerio-petrol,toyota-rumion-petrol,B,hijack list
+2026-12-22T13:23:14,EJ,b08,suzuki-ertiga-petrol,omoda-c5-hybrid,B,hijack list
+2026-12-22T13:23:39,EJ,b08,toyota-vitz-petrol,toyota-hiace-petrol,B,hijack list
+2026-12-22T13:23:47,EJ,b09,volkswagen-polo-petrol,suzuki-fronx-petrol,B,hijack list
+2026-12-22T13:23:57,EJ,b05,gwm-ora-5-electric,gwm-ora-5-hybrid,B,hijack list
+2026-12-22T13:24:29,EJ,b03,toyota-urban-cruiser-petrol,kia-pegas-petrol,A,hijack list
+2026-12-22T13:24:39,EJ,b08,chery-tiggo-4-tiggo-cross-petrol,omoda-c5-petrol,A,hijack list
+2026-12-22T13:25:19,EJ,b08,suzuki-baleno-petrol,toyota-hiace-diesel,B,hijack list
+2026-12-22T13:25:34,EJ,b09,jetour-x70-plus-petrol,gwm-ora-5-hybrid,B,hijack list
+2026-12-22T13:36:44,EJ,b09,gwm-ora-5-electric,volkswagen-t-cross-petrol,A,hijack list
+2026-12-22T13:37:00,EJ,b04,toyota-rumion-petrol,renault-triber-petrol,A,hijack list
+2026-12-22T13:37:07,EJ,b03,tata-tiago-petrol,gwm-ora-5-petrol,B,hijack list
+2026-12-22T13:38:12,EJ,b05,mahindra-pik-up-diesel,gwm-ora-5-petrol,A,hijack list
+2026-12-22T13:38:20,EJ,b03,suzuki-ertiga-petrol,kia-pegas-petrol,B,hijack list
+2026-12-22T13:38:25,EJ,b04,toyota-rumion-petrol,suzuki-ertiga-petrol,A,hijack list
+2026-12-22T13:38:37,EJ,b02,kia-sonet-petrol,nissan-magnite-petrol,B,hijack list
+2026-12-22T13:40:05,EJ,b11,toyota-starlet-petrol,toyota-urban-cruiser-petrol,B,hijack list
+2026-12-22T13:40:23,EJ,b08,jetour-x70-plus-petrol,omoda-c5-petrol,A,hijack list
+2026-12-22T13:40:49,EJ,b09,chery-tiggo-4-tiggo-cross-hybrid,toyota-corolla-cross-petrol,B,hijack list
+2026-12-22T13:42:48,EJ,b11,suzuki-ertiga-petrol,gwm-haval-jolion-petrol,B,hijack list
+2026-12-22T13:42:57,EJ,b01,toyota-vitz-petrol,renault-kwid-petrol,A,hijack list
+2026-12-22T13:43:02,EJ,b11,jaecoo-j5-petrol,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T13:43:27,EJ,b07,hyundai-i20-petrol,toyota-starlet-petrol,A,hijack list
+2026-12-22T13:46:57,EJ,b11,kia-seltos-petrol,toyota-urban-cruiser-petrol,B,hijack list
+2026-12-22T13:47:11,EJ,b09,gwm-ora-5-petrol,toyota-hiace-petrol,A,hijack list
+2026-12-22T13:47:20,EJ,b08,toyota-urban-cruiser-petrol,suzuki-ertiga-petrol,A,hijack list
+2026-12-22T13:49:10,EJ,b08,toyota-starlet-cross-petrol,chery-tiggo-4-tiggo-cross-petrol,A,hijack list
+2026-12-22T13:49:27,EJ,b05,mahindra-pik-up-diesel,gwm-haval-jolion-petrol,A,hijack list
+2026-12-22T13:49:40,EJ,b06,suzuki-dzire-petrol,suzuki-celerio-petrol,A,hijack list
+2026-12-22T10:37:23,CJ-trial,b12,toyota-rumion-petrol,volkswagen-polo-petrol,B,hijack list
+2026-12-22T10:37:59,CJ-trial,b12,suzuki-swift-petrol,renault-kiger-petrol,A,hijack list
+2026-12-22T10:38:55,CJ-trial,b03,kia-sonet-petrol,suzuki-swift-petrol,B,hijack list
+2026-12-22T10:39:38,CJ-trial,b02,kia-pegas-petrol,hyundai-i20-petrol,B,hijack list
+2026-12-22T10:41:13,CJ-trial,b09,hyundai-i20-petrol,volkswagen-polo-vivo-petrol,B,hijack list
+2026-12-22T10:41:44,CJ-trial,b02,volkswagen-polo-vivo-petrol,renault-triber-petrol,B,hijack list
+2026-12-22T10:42:05,CJ-trial,b02,kia-pegas-petrol,volkswagen-polo-vivo-petrol,A,hijack list
+2026-12-22T10:42:35,CJ-trial,b01,toyota-vitz-petrol,tata-tiago-petrol,A,hijack list
+2026-12-22T10:43:21,CJ-trial,b07,renault-kwid-petrol,toyota-urban-cruiser-petrol,B,hijack list
+2026-12-22T10:44:12,CJ-trial,b07,suzuki-celerio-petrol,renault-triber-petrol,A,hijack list
+2026-12-22T10:44:38,CJ-trial,b02,suzuki-ertiga-petrol,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T10:45:13,CJ-trial,b01,toyota-vitz-petrol,suzuki-celerio-petrol,B,hijack list
+2026-12-22T10:46:01,CJ-trial,b06,mahindra-xuv-3xo-petrol,tata-tiago-petrol,A,hijack list
+2026-12-22T10:48:07,CJ-trial,b06,renault-triber-petrol,renault-kwid-petrol,A,hijack list
+2026-12-22T10:49:54,CJ-trial,b07,omoda-c5-petrol,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T10:51:16,CJ-trial,b04,toyota-rumion-petrol,jetour-x70-plus-petrol,A,hijack list
+2026-12-22T10:52:02,CJ-trial,b05,ford-territory-petrol,gwm-ora-5-petrol,A,hijack list
+2026-12-22T10:52:30,CJ-trial,b07,mahindra-xuv-3xo-petrol,suzuki-baleno-petrol,B,hijack list
+2026-12-22T10:53:01,CJ-trial,b12,tata-tiago-petrol,gwm-ora-5-petrol,B,hijack list
+2026-12-22T10:53:24,CJ-trial,b07,hyundai-grand-i10-petrol,suzuki-ertiga-petrol,A,hijack list
+2026-12-22T10:53:48,CJ-trial,b06,toyota-vitz-petrol,hyundai-grand-i10-petrol,A,hijack list
+2026-12-22T10:54:08,CJ-trial,b04,jetour-x70-plus-petrol,toyota-rumion-petrol,B,hijack list
+2026-12-22T10:54:52,CJ-trial,b08,volkswagen-polo-sedan-petrol,volkswagen-polo-petrol,A,hijack list
+2026-12-22T10:55:34,CJ-trial,b06,renault-kwid-petrol,tata-tiago-petrol,B,hijack list
+2026-12-22T10:56:05,CJ-trial,b07,toyota-vitz-petrol,tata-tiago-petrol,A,hijack list
+2026-12-22T10:56:38,CJ-trial,b10,renault-kiger-petrol,toyota-vitz-petrol,B,hijack list
+2026-12-22T10:57:33,CJ-trial,b02,kia-sonet-petrol,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T10:58:44,CJ-trial,b08,chery-tiggo-4-tiggo-cross-petrol,gwm-haval-jolion-petrol,B,hijack list
+2026-12-22T11:00:09,CJ-trial,b12,chery-tiggo-4-tiggo-cross-petrol,jetour-dashing-petrol,A,hijack list
+2026-12-22T11:01:02,CJ-trial,b07,suzuki-dzire-petrol,suzuki-celerio-petrol,A,hijack list
+2026-12-22T11:01:04,CJ-trial,b08,gwm-ora-5-petrol,renault-triber-petrol,A,hijack list
+2026-12-22T11:01:53,CJ-trial,b05,toyota-hiace-petrol,mahindra-xuv-3xo-petrol,B,hijack list
+2026-12-22T11:01:57,CJ-trial,b05,ford-territory-petrol,toyota-starlet-petrol,A,hijack list
+2026-12-22T11:03:12,CJ-trial,b12,hyundai-grand-i10-petrol,kia-seltos-petrol,B,hijack list
+2026-12-22T17:19:46,CJ,b03,toyota-rumion-petrol,suzuki-baleno-petrol,B,risk
+2026-12-22T17:20:23,CJ,b07,kia-pegas-petrol,suzuki-ertiga-petrol,A,risk
+2026-12-22T17:20:49,CJ,b02,mahindra-xuv-3xo-petrol,suzuki-ertiga-petrol,A,risk
+2026-12-22T17:21:28,CJ,b07,renault-kwid-petrol,nissan-magnite-petrol,A,risk
+2026-12-22T17:24:15,CJ,b08,omoda-c5-hybrid,toyota-starlet-cross-petrol,B,risk
+2026-12-22T17:24:30,CJ,b04,renault-triber-petrol,toyota-rumion-petrol,A,risk
+2026-12-22T17:24:41,CJ,b01,toyota-vitz-petrol,suzuki-celerio-petrol,B,risk
+2026-12-22T17:25:08,CJ,b05,mahindra-xuv-3xo-petrol,gwm-p-series-diesel,B,risk
+2026-12-22T17:25:43,CJ,b08,gwm-ora-5-electric,suzuki-fronx-petrol,B,risk
+2026-12-22T17:26:02,CJ,b11,gwm-ora-5-petrol,toyota-urban-cruiser-petrol,B,risk
+2026-12-22T17:26:24,CJ,b15,toyota-corolla-cross-hybrid,toyota-vitz-petrol,B,risk
+2026-12-22T17:26:44,CJ,b12,gwm-ora-5-hybrid,jetour-x70-plus-petrol,A,risk
+2026-12-22T17:27:47,CJ,b11,gwm-haval-jolion-petrol,suzuki-swift-petrol,A,risk
+2026-12-22T17:28:42,CJ,b13,isuzu-d-max-diesel,suzuki-dzire-petrol,A,risk
+2026-12-22T17:28:56,CJ,b02,suzuki-swift-petrol,toyota-starlet-petrol,A,risk
+2026-12-22T17:29:28,CJ,b13,toyota-fortuner-diesel,isuzu-d-max-diesel,B,risk
+2026-12-22T17:29:49,CJ,b08,jaecoo-j5-hybrid,jaecoo-j5-electric,A,risk
+2026-12-22T17:30:38,CJ,b14,kia-pegas-petrol,hyundai-i20-petrol,A,risk
+2026-12-22T17:31:05,CJ,b13,gwm-haval-jolion-hybrid,mahindra-pik-up-diesel,B,risk
+2026-12-22T17:59:09,CJ,b05,suzuki-swift-petrol,gwm-p-series-diesel,B,risk
+2026-12-22T17:59:39,CJ,b11,suzuki-celerio-petrol,gwm-haval-jolion-petrol,A,risk
+2026-12-22T17:59:58,CJ,b15,gwm-haval-jolion-petrol,kia-seltos-petrol,B,risk
+2026-12-22T18:01:02,CJ,b14,jaecoo-j5-electric,mahindra-pik-up-diesel,A,risk
+2026-12-22T18:01:12,CJ,b03,toyota-vitz-petrol,toyota-starlet-petrol,A,risk
+2026-12-22T18:01:27,CJ,b14,volkswagen-polo-sedan-petrol,chery-tiggo-4-tiggo-cross-petrol,B,risk
+2026-12-22T18:01:38,CJ,b15,gwm-p-series-diesel,gwm-haval-jolion-hybrid,B,risk
+2026-12-22T18:02:11,CJ,b15,volkswagen-polo-vivo-petrol,renault-kwid-petrol,B,risk
+2026-12-22T18:02:25,CJ,b12,suzuki-dzire-petrol,chery-tiggo-4-tiggo-cross-petrol,A,risk
+2026-12-22T18:02:51,CJ,b15,gwm-ora-5-electric,gwm-p-series-diesel,A,risk
+2026-12-22T18:02:56,CJ,b05,suzuki-dzire-petrol,mahindra-pik-up-diesel,B,risk
+2026-12-22T18:03:33,CJ,b08,volkswagen-polo-sedan-petrol,suzuki-baleno-petrol,A,risk
+2026-12-22T18:03:47,CJ,b11,mahindra-pik-up-diesel,toyota-urban-cruiser-petrol,B,risk

@@ -7,26 +7,58 @@ Then run prepare_data.py to turn the picks into training_pairs.csv.
 import csv
 import random
 from datetime import datetime
-from pathlib import Path
 
 import pandas as pd
 
-from prepare_data import load_provinces
+from risk import DATA, area_risk, body_risk, risk_band
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner"]
+# screen says what the picker could see about crime: "hijack list" (first 129 picks),
+# "risk" (area risk, and bakkies against other cars) or "levels" (the same plus hijack_target)
+COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
+
+# How often a pair is one bakkie and one other car, if the buyer can afford both
+MIXED_PAIRS = 0.5
 
 SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Price (R)", "price"), ("L/100 km", "fuel_l_100km"), ("Seats", "seats"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
         ("Crash stars", "crash_stars"), ("Warranty (years)", "warranty_years"),
-        ("Service plan (km)", "service_plan_km"), ("On a hijack list", "hijack_list")]
+        ("Service plan (km)", "service_plan_km"), ("Hijack target", "hijack_target")]
+
+KEY = """
+Hijack target is about the model, for hijackings and not crashes:
+- targeted more: on a published list of the models hijackers go for
+- fewer signs: sells a lot but isn't on those lists
+- not enough info: isn't on the lists, but may be too rare to show up. It doesn't mean safe
+It matters most when "Where they live" says hijacking HIGH."""
 
 
 def possible_cars(cars, buyer):
     """Within budget and with enough seats: the model only ranks cars that pass."""
     return cars[(cars["price"] <= buyer["budget"]) & (cars["seats"] >= buyer["seats"])]
+
+
+def choose_pair(choices):
+    """Two different cars. Bakkies are hijacked more, so bakkie against car comes up more often."""
+    bakkies = choices[choices["bakkie"]]
+    others = choices[~choices["bakkie"]]
+    if len(bakkies) and len(others) and random.random() < MIXED_PAIRS:
+        pair = [bakkies.iloc[random.randrange(len(bakkies))],
+                others.iloc[random.randrange(len(others))]]
+        random.shuffle(pair)        # so the bakkie isn't always car A
+        return pair
+    i, j = random.sample(range(len(choices)), 2)
+    return choices.iloc[i], choices.iloc[j]
+
+
+def bakkie_text(a, b):
+    """What to show under each car if one is a bakkie and the other a car or SUV, else None."""
+    risk_a, risk_b = body_risk(a["body_type"]), body_risk(b["body_type"])
+    if pd.isna(risk_a) or pd.isna(risk_b) or risk_a == risk_b:
+        return None
+    higher = f"hijacked about {max(risk_a, risk_b) / min(risk_a, risk_b):.1f}x as often"
+    return (higher, "less often") if risk_a > risk_b else ("less often", higher)
 
 
 def show(value):
@@ -40,40 +72,47 @@ def show(value):
 def main():
     cars = pd.read_csv(DATA / "cars_clean.csv")
     buyers = pd.read_csv(DATA / "buyers.csv")
-    # "not listed", not "no": a car that isn't on a list isn't proven safe
-    cars["hijack_list"] = cars["on_hijack_list"].map({True: "YES", False: "not listed"})
-    provinces = load_provinces()
-    rates = provinces.set_index("province")["carjackings_per_100k"]
-    average = (provinces["carjackings_apr_sep_2026"].sum()
-               / provinces["population_2026"].sum() * 100_000)
+    cars["bakkie"] = cars["body_type"].str.contains("Bakkie")
+    risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
+
+    # These buyers come up twice as often, so their interactions get enough picks:
+    # families, gravel drivers, and people in high-risk areas who can afford a bakkie
+    tempted = pd.Series([risks[buyer["buyer_id"]]["Hijacking"] > 1
+                         and possible_cars(cars, buyer)["bakkie"].any()
+                         for _, buyer in buyers.iterrows()])
+    often = (buyers["who_for"] == "Family") | (buyers["area"] == "Gravel/farm") | tempted
     picker = input("Your initials: ").strip().upper()
+    print(KEY)
 
     picks_file = DATA / "picks.csv"
     is_new = not picks_file.exists()
+    if not is_new:
+        old = pd.read_csv(picks_file)
+        if "screen" not in old:         # made before this column existed
+            old.assign(screen="hijack list").to_csv(picks_file, index=False)
     with open(picks_file, "a", newline="") as f:
         writer = csv.writer(f)
         if is_new:
             writer.writerow(COLUMNS)
         done = 0
         while True:
-            # Families and gravel drivers come up twice as often, so their
-            # interactions get enough picks to learn from
-            often = (buyers["who_for"] == "Family") | (buyers["area"] == "Gravel/farm")
             buyer = buyers.iloc[random.choices(range(len(buyers)), weights=1 + often)[0]]
             choices = possible_cars(cars, buyer)
             if len(choices) < 2:
                 continue
-            i, j = random.sample(range(len(choices)), 2)
-            a, b = choices.iloc[i], choices.iloc[j]
+            a, b = choose_pair(choices)
 
             print(f"\n=== {buyer['description']} ===")
             print(f"Budget R{buyer['budget']:,}, {buyer['seats']} seats, {buyer['area']}, "
                   f"{buyer['use']}, {buyer['km_month']:,} km a month")
-            print(f"{buyer['province']}: {rates[buyer['province']]:.1f} carjackings per 100,000 "
-                  f"people in 6 months (South Africa: {average:.1f})\n")
+            print("Where they live: " + ", ".join(f"{crime.lower()} {risk_band(risk).upper()}"
+                  for crime, risk in risks[buyer["buyer_id"]].items()) + "\n")
             print(f"{'':18}{'A: ' + a['make'] + ' ' + a['model']:38}B: {b['make']} {b['model']}")
             for label, column in SHOW:
                 print(f"{label:18}{show(a[column])[:36]:38}{show(b[column])[:36]}")
+            if bakkie_text(a, b):
+                risk_a, risk_b = bakkie_text(a, b)
+                print(f"{'Bakkie or car':18}{risk_a:38}{risk_b}")
 
             answer = ""
             while answer not in ("a", "b", "s", "q"):
@@ -83,7 +122,7 @@ def main():
             if answer == "s":
                 continue
             writer.writerow([datetime.now().isoformat(timespec="seconds"), picker,
-                             buyer["buyer_id"], a["car_id"], b["car_id"], answer.upper()])
+                             buyer["buyer_id"], a["car_id"], b["car_id"], answer.upper(), "levels"])
             f.flush()
             done += 1
     print(f"Saved {done} picks to {picks_file}")

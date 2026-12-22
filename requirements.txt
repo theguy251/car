@@ -3,3 +3,6 @@ numpy
 openpyxl
 scikit-learn
 jupyter
+matplotlib
+statsmodels
+lightgbm

@@ -8,11 +8,14 @@ Writes to data/:
   marks.csv           the same cars, each feature scaled 0 to 1 (1 is best)
   practice_pairs.csv  made-up picks with known weights, to test your model
   training_pairs.csv  your real picks, once make_picks.py has saved some
+  similar_cars.csv    the cars with no blanks, for clustering and nearest neighbours
 """
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from risk import area_risk, body_risk
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -31,6 +34,14 @@ HIJACK_LIST = {
     ("Ford", "Ranger"), ("Toyota", "Corolla Cross"), ("Isuzu", "D-Max"),
     ("Volkswagen", "Polo"), ("Hyundai", "Grand i10"), ("Suzuki", "Ertiga"),
 }
+
+# The HiAce Ses'fikile is the older Toyota Quantum, which is on the 2026 list. It is not in
+# HIJACK_LIST, because the first 129 picks were made with a screen that didn't show it as listed.
+LISTED_UNDER_OTHER_NAME = {("Toyota", "HiAce")}
+
+# Selling at least this many a month without being on a list is a (weak) good sign.
+# Our own cut-off: below it, a car may just be too rare to show up.
+SELLS_WELL = 1250
 
 # Crash tests done on an older version of the car than the one in the table
 OLD_SPEC_TESTS = r"earlier 2-airbag car|earlier spec"
@@ -151,7 +162,11 @@ def clean_cars(raw):
     cars["service_plan_km"] = number(service, r"([\d,]+) km")
     cars.loc[service.str.contains("^None standard|^Optional"), "service_plan_km"] = 0
 
-    cars["on_hijack_list"] = [pair in HIJACK_LIST for pair in zip(raw["Make"], raw["Model"])]
+    names = list(zip(raw["Make"], raw["Model"]))
+    cars["on_hijack_list"] = [name in HIJACK_LIST for name in names]
+    targeted = [name in HIJACK_LIST | LISTED_UNDER_OTHER_NAME for name in names]
+    cars["hijack_target"] = np.select([targeted, cars["units_sold_model"] >= SELLS_WELL],
+                                      ["targeted more", "fewer signs"], default="not enough info")
     cars["date_checked"] = raw["Date checked"]
     cars["notes"] = raw["Notes / caveats"]
     return cars
@@ -175,6 +190,35 @@ def make_marks(cars):
     marks["warranty"] = scale(cars["warranty_years"])
     marks["service_plan"] = scale(cars["service_plan_km"])
     return marks
+
+
+BODY_GROUPS = {"Hatchback": "small car", "Sedan": "small car",
+               "Bakkie": "bakkie", "Bakkie / SUV": "bakkie",
+               "MPV (7-seat)": "people carrier", "Large MPV / van": "people carrier",
+               "Minibus": "people carrier"}                     # everything else is an SUV
+
+
+def make_similar_cars(cars):
+    """Features for comparing cars with each other, in real units and with no blanks.
+
+    A blank becomes the median of its body group, or of all cars if the whole group
+    is blank (boot space of bakkies). The filled column names every figure that was
+    filled in: use those for distances only, never show them to a customer."""
+    features = ["price", "fuel_l_100km", "seats", "boot_litres", "clearance_mm",
+                "airbags", "warranty_years", "service_plan_km"]
+    table = cars[["car_id", "make", "model", "fuel_type"]].copy()
+    table["body_group"] = cars["body_type"].map(BODY_GROUPS).fillna("SUV")
+    values = cars[features].astype(float)
+    blank = values.isna()
+    values = values.fillna(values.groupby(table["body_group"]).transform("median"))
+    values = values.fillna(cars[features].median())
+    # log: R50,000 is a bigger gap between cheap cars than between expensive ones
+    table["log_price"] = np.log(values.pop("price"))
+    table = pd.concat([table, values], axis=1)
+    table["is_bakkie"] = (table["body_group"] == "bakkie").astype(int)
+    table["plugs_in"] = cars["fuel_type"].isin(["Electric", "Plug-in hybrid"]).astype(int)
+    table["filled"] = [", ".join(blank.columns[row]) for row in blank.to_numpy()]
+    return table
 
 
 def make_practice_pairs(marks, n=2000, seed=42):
@@ -217,7 +261,7 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     names = [c for c in marks.columns if c != "car_id"]
     lookup = marks.set_index("car_id")[names]
     diff = (lookup.loc[picks["car_a"]].to_numpy() - lookup.loc[picks["car_b"]].to_numpy())
-    pairs = picks[["picker", "buyer_id", "car_a", "car_b"]].reset_index(drop=True)
+    pairs = picks[["picker", "screen", "buyer_id", "car_a", "car_b"]].reset_index(drop=True)
     pairs = pd.concat([pairs, pd.DataFrame(diff, columns=[n + "_diff" for n in names])], axis=1)
     listed = cars.set_index("car_id")["on_hijack_list"].astype(int)
     pairs["hijack_list_diff"] = (listed.loc[picks["car_a"]].to_numpy()
@@ -226,6 +270,19 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     pairs = pairs.merge(provinces[["province", "carjackings_per_100k"]], on="province",
                         validate="many_to_one")
     pairs = add_interactions(pairs, provinces)
+
+    # Area risk is the same for both cars, so it only counts multiplied by the car's risk
+    body = cars.set_index("car_id")["body_type"]
+    bakkie = body.str.contains("Bakkie").astype(int)
+    pairs["bakkie_diff"] = bakkie.loc[picks["car_a"]].to_numpy() - bakkie.loc[picks["car_b"]].to_numpy()
+    car_risk = body.map(body_risk)
+    area = {b.buyer_id: area_risk(b.province, b.metro)["Hijacking"] for b in buyers.itertuples()}
+    pairs["hijack_risk_diff"] = pairs["buyer_id"].map(area) * (
+        car_risk.loc[picks["car_a"]].to_numpy() - car_risk.loc[picks["car_b"]].to_numpy())
+    targeted = (cars.set_index("car_id")["hijack_target"] == "targeted more").astype(int)
+    pairs["targeted_diff"] = (targeted.loc[picks["car_a"]].to_numpy()
+                              - targeted.loc[picks["car_b"]].to_numpy())
+    pairs["area_x_targeted_diff"] = pairs["buyer_id"].map(area) * pairs["targeted_diff"]
     pairs["a_won"] = (picks["winner"] == "A").astype(int).to_numpy()
     return pairs
 
@@ -243,6 +300,7 @@ def main():
     marks = make_marks(cars)
     cars.to_csv(DATA / "cars_clean.csv", index=False)
     marks.round(4).to_csv(DATA / "marks.csv", index=False)
+    make_similar_cars(cars).round(4).to_csv(DATA / "similar_cars.csv", index=False)
     make_practice_pairs(marks).round(4).to_csv(DATA / "practice_pairs.csv", index=False)
 
     picks_file = DATA / "picks.csv"
