@@ -1,0 +1,130 @@
+make,model,variant_pattern,stars,programme,year,detail,source
+Audi,A1,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Audi A1 sportback",https://www.euroncap.com/assessments/audi/a1/0772/
+Audi,A3,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: A3 35 TFSI",https://www.euroncap.com/assessments/audi/a3/1149/
+Audi,A5,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024)",https://www.euroncap.com/assessments/audi/a5/1094/
+Audi,Q3,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Audi Q3 SUV TFSI 110 kW",https://www.euroncap.com/assessments/audi/q3/1138/
+Audi,Q5,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Audi Q5 R4 2.0 TDI MHEV, 4x4",https://www.euroncap.com/assessments/audi/q5/1106/
+Audi,Q7,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Audi Q7 50 TDI quattro S line",https://www.euroncap.com/assessments/audi/q7/0788/
+Audi,Q8,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Audi Q8 50 TDI quattro",https://www.euroncap.com/assessments/audi/q8/0789/
+BMW,1-Series,,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: BMW 1-Series 1.5 M Sport",https://www.euroncap.com/assessments/bmw/1+series/1125/
+BMW,3-Series,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: BMW 320d",https://www.euroncap.com/assessments/bmw/3+series/0774/
+BMW,5-Series,,5,Euro NCAP,2023,"5 stars, Euro NCAP (2023)",https://www.euroncap.com/assessments/bmw/5+series/1032/
+BMW,X1,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: BMW X1 2.0 diesel X-Line",https://www.euroncap.com/assessments/bmw/x1/0997/
+BMW,X2,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022)",https://www.euroncap.com/assessments/bmw/x2/1065/
+BMW,X3,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: BMW X3 20 xDrive (M Sport)",https://www.euroncap.com/assessments/bmw/x3/1126/
+BMW,X5,,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: X5 40d xDrive",https://www.euroncap.com/assessments/bmw/x5/1268/
+BMW,i4,,4,Euro NCAP,2022,"4 stars, Euro NCAP (2022), tested: BMW i4",https://www.euroncap.com/assessments/bmw/i4/0958/
+BMW,iX,,5,Euro NCAP,2021,"5 stars, Euro NCAP (2021), tested: BMW iX xDrive40 4x4",https://www.euroncap.com/assessments/bmw/ix/0883/
+BMW,iX3,,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: BMW iX3 50 xDrive",https://www.euroncap.com/assessments/bmw/ix3/1232/
+BYD,Atto-2,DM-i,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: BYD ATTO 2 DM-i 'Boost'",https://www.euroncap.com/assessments/byd/atto+2+dm-i/1266/
+BYD,Atto-3,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022)",https://www.euroncap.com/assessments/byd/atto+3/0992/
+BYD,Dolphin,,5,Euro NCAP,2023,"5 stars, Euro NCAP (2023), tested: BYD DOLPHIN",https://www.euroncap.com/assessments/byd/dolphin/1040/
+BYD,Dolphin-Surf,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: BYD DOLPHIN SURF",https://www.euroncap.com/assessments/byd/dolphin+surf/1209/
+BYD,Seal,,5,Euro NCAP,2023,"5 stars, Euro NCAP (2023), tested: BYD SEAL 'Design' 4x2",https://www.euroncap.com/assessments/byd/seal/1044/
+BYD,Sealion-7,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: BYD SEALION 7 'Comfort'",https://www.euroncap.com/assessments/byd/sealion+7/1117/
+BYD,Sealion-5,,3,ANCAP,2026,"3 stars, ANCAP (2026), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/f2d5c3
+BYD,Sealion-6,,5,ANCAP,2023,"5 stars, ANCAP (2023), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/304014
+BYD,Shark-6,,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/75d7d4
+Changan,Deepal-S07,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/850805
+Chery,Tiggo-8,CSH,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: CHERY TIGGO 7 PHEV",https://www.euroncap.com/assessments/chery/tiggo+8/1190/
+Chery,Tiggo-7,CSH,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: CHERY TIGGO 7",https://www.euroncap.com/assessments/chery/tiggo+7/1172/
+Dongfeng,Box,,3,Euro NCAP,2025,"3 stars, Euro NCAP (2025), tested: Dongfeng BOX",https://www.euroncap.com/assessments/dongfeng/box/1175/
+Ford,Everest,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/f18eb7
+Ford,Tourneo-Custom,,3,Euro NCAP,2024,"3 stars, Euro NCAP (2024), tested: Ford Tourneo Custom 2.0 Ecoblue 'Titanium'",https://www.euroncap.com/assessments/ford/tourneo+custom/1019/
+Foton,Tunland-V9,,0,ANCAP,2026,"0 stars, ANCAP (2026), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/60c05a
+GAC,GS3-Emzoom,,0,ANCAP,2026,"0 stars, ANCAP (2026), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/453bb6
+GWM,Ora-5,EV,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: GWM ORA 5 BEV",https://www.euroncap.com/assessments/gwm/ora+5/1245/
+GWM,Tank-300,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/9cd3ff
+GWM,P500,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/799bde
+Haval,H6,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/b7830d
+Haval,Jolion,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/016ae7
+Haval,Jolion-Pro,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/016ae7
+Haval,H7,HEV|PHEV,5,ANCAP,2026,"5 stars, ANCAP (2026), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c247ed
+Geely,E2,,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: Geely E2 Ultra",https://www.euroncap.com/assessments/geely/e2/1246/
+Geely,E5,E5 A,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/ac1053
+Geely,E5,EM-i,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/84fe06
+Honda,CR-V,,4,Euro NCAP,2024,"4 stars, Euro NCAP (2024), tested: Honda CR-V 2.0 Hybrid 'Elegance/Executive'",https://www.euroncap.com/assessments/honda/cr-v/1050/
+Honda,HR-V,,4,Euro NCAP,2022,"4 stars, Euro NCAP (2022), tested: Honda HR-V 1.5 hybrid 'Advance'",https://www.euroncap.com/assessments/honda/hr-v/0909/
+Hyundai,Santa-Fe,,4,Euro NCAP,2024,"4 stars, Euro NCAP (2024), tested: Hyundai Santa Fe HEV AWD",https://www.euroncap.com/assessments/hyundai/santa+fe/1078/
+Hyundai,Tucson,,5,Euro NCAP,2021,"5 stars, Euro NCAP (2021), tested: Hyundai TUCSON 1.6 T-GDI HEV GLS",https://www.euroncap.com/assessments/hyundai/tucson/0895/
+Hyundai,Staria,,5,ANCAP,2021,"5 stars, ANCAP (2021), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c9abae
+Isuzu,D-Max,double cab,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022)",https://www.euroncap.com/assessments/isuzu/d-max+crew+cab/0933/
+JAC,T9,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/63e138
+Jaecoo,J7,PHEV,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/bb352d
+Jeep,Wrangler,,1,Euro NCAP,2018,"1 stars, Euro NCAP (2018), tested: Jeep Wrangler Sahara 4-Door Unlimited",https://www.euroncap.com/assessments/jeep/wrangler/0744/
+Kia,Carnival,,5,ANCAP,2021,"5 stars, ANCAP (2021), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/65409e
+Kia,Seltos,,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: Kia Seltos 1.6T 6DCT 2WD",https://www.euroncap.com/assessments/kia/seltos/1255/
+Kia,Sorento,2.2,5,ANCAP,2020,"5 stars, ANCAP (2020), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/ef7126
+Kia,Sportage,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Kia Sportage 1.6 T-GDI HEV",https://www.euroncap.com/assessments/kia/sportage/0951/
+Kia,Tasman,(LX|SX),5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/d35132
+LDV,Terron-9,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c00537
+Land-Rover,Defender,Defender 110 (D|P),5,ANCAP,2020,"5 stars, ANCAP (2020), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/03a63c
+Land-Rover,Discovery-Sport,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Discovery Sport",https://www.euroncap.com/assessments/land+rover/discovery+sport/0959/
+Land-Rover,Range-Rover-Evoque,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019)",https://www.euroncap.com/assessments/land+rover/range+rover+evoque/0760/
+Land-Rover,Range-Rover-Sport,^(?!.*EV550),5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Range Rover Sport 3.0 Petrol PHEV 'SE'",https://www.euroncap.com/assessments/land+rover/range+rover+sport/0960/
+Land-Rover,Range-Rover,^(?!.*EV550),5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Range Rover D300 SE",https://www.euroncap.com/assessments/land+rover/range+rover/0898/
+Lexus,ES,,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: Lexus ES 300e 'Core' 4x2",https://www.euroncap.com/assessments/lexus/es/1259/
+Lexus,NX,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Lexus NX 350h",https://www.euroncap.com/assessments/lexus/nx/0908/
+Lexus,RX,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Lexus RX 2.5 PHEV 'Executive'",https://www.euroncap.com/assessments/lexus/rx/0995/
+Lexus,RZ,,5,Euro NCAP,2023,"5 stars, Euro NCAP (2023), tested: Lexus RZ, 71kWh electric 'Executive'",https://www.euroncap.com/assessments/lexus/rz/1043/
+Lexus,UX,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Lexus UX 250h",https://www.euroncap.com/assessments/lexus/ux/0761/
+MG,HS,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: MG HS 1.5T",https://www.euroncap.com/assessments/mg/hs/1061/
+MG,MG3,,4,ANCAP,2025,"4 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/fa1e86
+MG,ZS-Pro,,4,Euro NCAP,2024,"4 stars, Euro NCAP (2024)",https://www.euroncap.com/assessments/mg/zs+hybrid/1062/
+MINI,Aceman,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: MINI Aceman SE 'Classic'",https://www.euroncap.com/assessments/mini/aceman/1127/
+MINI,Cooper,^(?!.*(Electric|SE|Convertible)),5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: MINI Cooper C",https://www.euroncap.com/assessments/mini/cooper/1124/
+MINI,Cooper,(SE$|Electric),5,Euro NCAP,2025,"5 stars, Euro NCAP (2025)",https://www.euroncap.com/assessments/mini/cooper+e/1066/
+MINI,Countryman,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: MINI Countryman SE 'Classic'",https://www.euroncap.com/assessments/mini/countryman/1069/
+Mahindra,Scorpio-N,,0,ANCAP,2023,"0 stars, ANCAP (2023), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/470321
+Maxus,eTerron-9,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: MAXUS eTERRON 9",https://www.euroncap.com/assessments/maxus/eterron+9/1071/
+Mazda,CX-30,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: MAZDA CX-30 2.0 petrol",https://www.euroncap.com/assessments/mazda/cx-30/0812/
+Mazda,CX-5,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: MAZDA CX-5 2.5L MHEV 'CORE PLUS'",https://www.euroncap.com/assessments/mazda/cx-5/1204/
+Mazda,CX-60,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Mazda CX-60 2.5 PHEV 'Core+'",https://www.euroncap.com/assessments/mazda/cx-60/0940/
+Mercedes-AMG,A-Class,,5,Euro NCAP,2018,"5 stars, Euro NCAP (2018), tested: Mercedes-Benz A 180 d",https://www.euroncap.com/assessments/mercedes-benz/a-class/0739/
+Mercedes-Benz,A-Class,,5,Euro NCAP,2018,"5 stars, Euro NCAP (2018), tested: Mercedes-Benz A 180 d",https://www.euroncap.com/assessments/mercedes-benz/a-class/0739/
+Mercedes-Benz,C-Class,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Mercedes-Benz C 180 AMG Line",https://www.euroncap.com/assessments/mercedes-benz/c-class/0920/
+Mercedes-Benz,CLA,250,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Mercedes-Benz CLA 250+ AMG Line",https://www.euroncap.com/assessments/mercedes-benz/cla/1108/
+Mercedes-Benz,CLA,200,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/8206eb
+Mercedes-Benz,CLE,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Mercedes-Benz CLE 220 d - Coupé",https://www.euroncap.com/assessments/mercedes-benz/cle/1192/
+Mercedes-AMG,CLE,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Mercedes-Benz CLE 220 d - Coupé",https://www.euroncap.com/assessments/mercedes-benz/cle/1192/
+Mercedes-Benz,E-Class,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: Mercedes-Benz E 300 de",https://www.euroncap.com/assessments/mercedes-benz/e-class/1064/
+Mercedes-Benz,G-Class,450d,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Mercedes-Benz G350d",https://www.euroncap.com/assessments/mercedes-benz/g-class/0749/
+Mercedes-Benz,GLC,^(?!.*(coupe|EQ|electric)),5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Mercedes-Benz GLC 220d 4MATIC AMG-Line",https://www.euroncap.com/assessments/mercedes-benz/glc/0937/
+Mercedes-Benz,GLE,^(?!.*coupe),5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Mercedes-Benz GLE 350d 4MATIC - AMG Line",https://www.euroncap.com/assessments/mercedes-benz/gle/0755/
+Mitsubishi,Triton,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/08109a
+Nissan,Navara,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/fd8942
+Nissan,X-Trail,,5,ANCAP,2021,"5 stars, ANCAP (2021), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/7b8e49
+Omoda,C5,1.5T 230T,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/632e46
+Omoda,C9,PHEV,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/96e271
+Opel,Corsa,,4,Euro NCAP,2019,"4 stars, Euro NCAP (2019), tested: Opel Corsa 1.2 'Edition'",https://www.euroncap.com/assessments/opel/corsa/0784/
+Opel,Mokka,,4,Euro NCAP,2021,"4 stars, Euro NCAP (2021), tested: Opel/Vauxhall Mokka, 1.2 petrol 'Elegance'",https://www.euroncap.com/assessments/opel/mokka/0859/
+Opel,Grandland,,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: Peugeot e3008, 73kWh",https://www.euroncap.com/assessments/opel/grandland/1196/
+Peugeot,2008,,4,Euro NCAP,2019,"4 stars, Euro NCAP (2019), tested: Peugeot 2008 Allure 1.2 Puretech 130",https://www.euroncap.com/assessments/peugeot/2008/0799/
+Porsche,Cayenne,,5,Euro NCAP,2017,"5 stars, Euro NCAP (2017), tested: Porsche Cayenne 3.0 diesel",https://www.euroncap.com/assessments/porsche/cayenne/0706/
+Porsche,Taycan,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Porsche Taycan 4S Performance Battery",https://www.euroncap.com/assessments/porsche/taycan/0800/
+Renault,Captur,,4,Euro NCAP,2024,"4 stars, Euro NCAP (2024)",https://www.euroncap.com/assessments/renault/captur/1082/
+Subaru,Crosstrek,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/3926f1
+Subaru,Forester,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: Subaru Forester 2.0i-L",https://www.euroncap.com/assessments/subaru/forester/1059/
+Subaru,Outback,,5,ANCAP,2026,"5 stars, ANCAP (2026), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/6161d8
+Suzuki,Fronx,,1,ANCAP,2025,"1 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/cb710f
+Suzuki,Jimny,3-door,3,Euro NCAP,2018,"3 stars, Euro NCAP (2018), tested: Jimny 1.5L GLX",https://www.euroncap.com/assessments/suzuki/jimny/0730/
+Suzuki,Swift,,3,Euro NCAP,2024,"3 stars, Euro NCAP (2024), tested: Suzuki Swift 1.2L GL+",https://www.euroncap.com/assessments/suzuki/swift/1036/
+Toyota,Corolla,hatch,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Toyota Corolla Hatchback 1.8",https://www.euroncap.com/assessments/toyota/corolla/0762/
+Toyota,Corolla-Cross,^(?!.*GR-Sport),5,Euro NCAP,2022,"5 stars, Euro NCAP (2022)",https://www.euroncap.com/assessments/toyota/corolla+cross/0994/
+Toyota,Hilux,2.8GD-6 double cab,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/232736
+Toyota,RAV4,,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: Toyota RAV4 HEV 'High' 4x2",https://www.euroncap.com/assessments/toyota/rav4/1260/
+Toyota,bZ4X,,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/96c641
+Volkswagen,Caddy,,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: Volkswagen Caddy 2.0 diesel 75kW",https://www.euroncap.com/assessments/volkswagen/caddy/1185/
+Volkswagen,Caravelle,,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025)",https://www.euroncap.com/assessments/volkswagen/caravelle/1208/
+Volkswagen,Golf,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: VW Golf 'Life', 1.5 petrol",https://www.euroncap.com/assessments/volkswagen/golf/1115/
+Volkswagen,Polo,^(?!.*sedan),5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: VW Polo, 1.0 TSI 'Life'",https://www.euroncap.com/assessments/volkswagen/polo/0890/
+Volkswagen,T-Roc,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: VW T-Roc 1.5 TSI 'Life'",https://www.euroncap.com/assessments/volkswagen/t-roc/1114/
+Volkswagen,Taigo,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: VW Polo, 1.0 TSI 'Life'",https://www.euroncap.com/assessments/volkswagen/taigo/0878/
+Volkswagen,Tayron,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: VW Tayron 2.0 TDI 4motion R-Line",https://www.euroncap.com/assessments/volkswagen/tayron/1113/
+Volkswagen,Tiguan,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: VW Tiguan 2.0 TDI 'Life'",https://www.euroncap.com/assessments/volkswagen/tiguan/1033/
+Volvo,EX30,,5,Euro NCAP,2024,"5 stars, Euro NCAP (2024), tested: Volvo EX30 Plus, Single Motor Extended Range",https://www.euroncap.com/assessments/volvo/ex30/1098/
+Volvo,EX90,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Volvo EX90 Plus",https://www.euroncap.com/assessments/volvo/ex90/1180/
+Volvo,XC40,,5,Euro NCAP,2018,"5 stars, Euro NCAP (2018), tested: Volvo XC40 D4 AWD Momentum",https://www.euroncap.com/assessments/volvo/xc40/0725/
+Toyota,Land-Cruiser-Prado,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/cb1f0f
+Toyota,Land-Cruiser-300,^(?!.*GR),5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c95f28
+Volkswagen,Amarok,double cab,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/262acd

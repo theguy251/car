@@ -1,6 +1,6 @@
 # Data files
 
-Everything here except the hand-kept files is rebuilt by `python3 src/prepare_data.py`. A blank always means "not known", never zero.
+Everything here except the hand-kept files and the `market_` files is rebuilt by `python3 src/prepare_data.py`. The `market_` files have [their own section](#the-whole-new-car-market). A blank always means "not known", never zero.
 
 | File | What it is | Edited by hand? |
 |---|---|---|
@@ -78,3 +78,66 @@ Looked up on 22 December 2026. They only fill cells the Excel table leaves blank
 - Carjackings, April to September 2026: SAPS figures as listed by [SafeSuburb](https://safesuburb.co.za/hijacking/). The nine provinces add up to the national 7,788. April to June was also checked against [The Mercury](https://themercury.co.za/news/crime-and-courts/2026-08-28-crime-stats-these-are-the-provinces-with-highest-murder-rape-and-carjacking-in-sa/).
 - Population: [Stats SA mid-year estimates 2026](https://www.statssa.gov.za/publications/P0302/P03022026.pdf), Appendix 1.
 - This is carjacking only. Vehicle theft by province is still missing.
+
+## The whole new-car market
+
+The files above cover 70 cars from the top 50. These cover every new car listed for sale in South Africa on 22 December 2026: 1,440 variants from 59 makes.
+
+| File | What it is | Rebuilt by |
+|---|---|---|
+| market_variants_raw.csv | Every variant on TopAuto's new-car price list, as the site shows it | `src/scrape_topauto.py` |
+| market_spec_sheets.csv | 1,565 figures from makers, ANCAP and motoring articles, each with its source | Edited by hand |
+| market_overseas_crash.csv | 129 Euro NCAP and ANCAP star ratings, each with its source | Edited by hand |
+| market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv (except hijack_target) and some extra | `src/prepare_market.py` |
+| market_marks.csv | The same cars scaled 0 to 1, using the same rules as marks.csv | `src/prepare_market.py` |
+
+`src/explore_market.ipynb` does the steps of `explore.ipynb` on the whole market. `prepare_market.py` only reads cars_clean.csv, so the 70 cars and the saved picks are not affected.
+
+A mark is relative to the cars in its own file. The same car has a different mark in marks.csv and market_marks.csv, so don't mix them.
+
+### Extra columns
+
+| Column | Meaning |
+|---|---|
+| body_detail | Body shape as TopAuto lists it, such as "Pick-up - Double Cab" |
+| kwh_100km | Energy use of electric cars |
+| fuel_as_listed | The original fuel or energy text, including plug-in hybrids |
+| engine, power_kw, torque_nm, doors, date_introduced | From TopAuto |
+| plan_type | Service or maintenance plan, as TopAuto lists it |
+| top50_car_id | The car_id in cars_clean.csv, where it is the same variant at the same price |
+| from_top50_table | Which cells were filled from cars_clean.csv |
+| from_other_sources | Which cells did not come from the South African maker or cars_clean.csv, and the kind of source |
+| overseas_stars, overseas_programme, overseas_year, overseas_detail | Euro NCAP or ANCAP rating. Not used in the marks (see below) |
+| source | The TopAuto page for the variant |
+
+### Decisions
+
+- **Which figure wins:** the South African maker's, always. Cells still blank are filled from cars_clean.csv, then from the kinds of source below, in that order. Seats, boot, warranty and service plan are shared between grades of a model with the same fuel type (not for bakkies, vans and minibuses). Airbags, clearance and electric range are only copied to the very same variant.
+- **market_spec_sheets.csv** is read from top to bottom, and a later line beats an earlier one. `variant_pattern` is a regular expression searched for in the car's title; blank means every variant. A blank `value` clears the cell on purpose. This is for `maker` lines. For the other kinds, the first line that fits a blank cell counts, and they never change a figure that is already there.
+- **source_type** in market_spec_sheets.csv says who the figure is from:
+
+  | source_type | Figures | What it is used for |
+  |---|---|---|
+  | maker | 804 | The maker's South African site or brochure |
+  | maker overseas | 304 | The maker's documents for other countries: seats, boot and clearance only. Airbags, warranty and plans can differ here, so those are never taken from abroad |
+  | crash test | 48 | ANCAP's seat count, where it lists only one for the model |
+  | article | 409 | The Citizen and TopAuto, reporting what is sold in South Africa |
+
+- **Overseas crash ratings** are in their own columns and give no marks, because cars sold here can be built differently. The Haval Jolion Pro has 5 stars from ANCAP and 2 from Global NCAP Africa, and the Corolla Cross has 5 from Euro NCAP and 2 from Global NCAP Africa. `crash_stars` still means what it means in cars_clean.csv.
+- **Boot of a sports car:** Porsche 911 figures are the front boot. For the Taycan and RS e-tron GT they are the rear boot only.
+- **Plug-in hybrids:** TopAuto calls every hybrid "Petrol-electric Hybrid". The plug-ins were picked out by name (`PLUG_IN` in prepare_market.py) and checked by eye. A new model needs checking.
+- **Service plan:** 0 km means no plan is included in the price. It is blank if TopAuto and the maker disagree on whether one is.
+- **Crash stars** come only from cars_clean.csv. Where a rating depends on the airbags, only grades with that many airbags have it.
+- **body_type** is broader than in cars_clean.csv ("SUV", not "Compact SUV" or "Midsize SUV"), because TopAuto does not give sizes.
+- **units_sold_model** is for the whole model, so don't add it up over the variants.
+- Five cars that TopAuto lists twice, with nothing different but the web address, are kept once.
+
+### What is missing
+
+- **How much is known**, out of 1,440 variants: warranty 80%, service plan 79%, seats 57%, clearance 55%, boot 49% (64% without bakkies and panel vans), airbags 48%, African/Latin/Indian crash stars 9%, Euro NCAP/ANCAP stars 38%. 128 variants have none of airbags, boot, clearance or warranty.
+- **Airbags** are the weakest for Land Rover, BMW, Porsche, Mercedes-Benz, Ford, Audi and Kia. No South African source with a clear total was found for most of their models.
+- **Nothing or almost nothing found:** Ashok Leyland, DFSK, Dongfeng Vigo, Changan Star, Fiat Doblo, Maxus eDeliver, Jeep Wrangler, Bentley, and most Ferrari and Lamborghini models.
+- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za and one Toyota file server bar AI crawlers, so nothing from them is in the table.
+- **Sources that disagree:** The Citizen gives the Santa Fe and the MG ZS Pro 1.5T a 7-year warranty, but the makers' pages say 5, so 5 is used. One article gives the Mercedes-Benz G450d a 5-year warranty, but others say all Mercedes-Benz cars have 2 years, so 2 is used (except the GLS, quoted with 5).
+- **Prices** are TopAuto's list prices. Against the makers' own lists, all 20 Mazda prices and 69 of 76 Volkswagen prices were the same. Kia's site had a different price for some cars, by up to R100,000 for the Tasman (its site was lower).
+- **Before publishing:** TopAuto credits its data to duoporta, a company that sells car data. Get permission or a licence before putting this table on a public or commercial site. Euro NCAP also asks for permission before commercial use of its ratings. cars.co.za, AutoTrader and CAR Magazine were not used, because they block scripts or their terms don't allow it.
