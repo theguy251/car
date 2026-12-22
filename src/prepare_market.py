@@ -5,14 +5,14 @@ Reads data/market_variants_raw.csv (from scrape_topauto.py), data/market_spec_sh
 data/market_overseas_crash.csv and data/cars_clean.csv. Changes none of them.
 Writes to data/:
   market_cars_clean.csv   one row per variant, real units, blank = not known
-  market_marks.csv        the same cars, each feature scaled 0 to 1 (1 is best)
+  market_marks.csv        the same cars, on the same scale as marks.csv
 """
 import re
 
 import numpy as np
 import pandas as pd
 
-from prepare_data import DATA, HIJACK_LIST, make_marks
+from prepare_data import DATA, HIJACK_LIST, hijack_target, make_marks
 
 BODY_TYPES = {"Hatch": "Hatchback", "Cross-over": "Crossover", "Cabriolet": "Convertible",
               "Minibus Taxi": "Minibus"}
@@ -233,6 +233,7 @@ def clean_market(raw, sheets, table, tests):
     cars["plan_type"] = raw["Service Plan"]
     cars["on_hijack_list"] = [pair in HIJACK_LIST or pair == ("Volkswagen", "Polo Sedan")
                               for pair in zip(cars["make"], cars["model"])]
+    cars["hijack_target"] = ""                  # needs units_sold_model, so filled in below
     cars["date_introduced"] = raw["Date Introduced"]
     cars["date_checked"] = raw["date_fetched"]
     cars["top50_car_id"] = ""
@@ -246,6 +247,7 @@ def clean_market(raw, sheets, table, tests):
     cars = add_table_figures(cars, table)
     cars = fill_blanks(cars, sheets)
     cars = add_overseas_crash(cars, tests)
+    cars["hijack_target"] = hijack_target(cars)
 
     # The service plan: TopAuto says per variant whether one is included. 0 km = none included.
     plan = cars["plan_type"].fillna("")
@@ -266,7 +268,7 @@ def main():
     tests = pd.read_csv(DATA / "market_overseas_crash.csv", keep_default_na=False)
     table = pd.read_csv(DATA / "cars_clean.csv")
     cars = clean_market(raw, sheets, table, tests)
-    marks = make_marks(cars)
+    marks = make_marks(cars, table)
     cars.to_csv(DATA / "market_cars_clean.csv", index=False)
     marks.round(4).to_csv(DATA / "market_marks.csv", index=False)
     print(f"{len(cars)} variants of {cars.groupby(['make', 'model']).ngroups} models "

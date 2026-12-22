@@ -16,6 +16,12 @@ from risk import DATA, area_risk, body_risk, risk_band
 # "risk" (area risk, and bakkies against other cars) or "levels" (the same plus hijack_target)
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
+# Not cars that a private buyer looks for
+NOT_PRIVATE = ["Panel van", "Minibus"]
+
+# A pick only teaches the model something if the picker could see these
+MUST_KNOW = ["seats", "airbags", "clearance_mm", "warranty_years", "service_plan_km"]
+
 # How often a pair is one bakkie and one other car, if the buyer can afford both
 MIXED_PAIRS = 0.5
 
@@ -34,22 +40,29 @@ Hijack target is about the model, for hijackings and not crashes:
 It matters most when "Where they live" says hijacking HIGH."""
 
 
+def good_for_picks(cars):
+    """Private cars with their main figures known. Crash stars and boot may still be blank."""
+    known = cars[MUST_KNOW].notna().all(axis=1) & (cars["fuel_status"] != "not verified")
+    return cars[known & ~cars["body_type"].isin(NOT_PRIVATE)]
+
+
 def possible_cars(cars, buyer):
     """Within budget and with enough seats: the model only ranks cars that pass."""
     return cars[(cars["price"] <= buyer["budget"]) & (cars["seats"] >= buyer["seats"])]
 
 
 def choose_pair(choices):
-    """Two different cars. Bakkies are hijacked more, so bakkie against car comes up more often."""
-    bakkies = choices[choices["bakkie"]]
-    others = choices[~choices["bakkie"]]
-    if len(bakkies) and len(others) and random.random() < MIXED_PAIRS:
-        pair = [bakkies.iloc[random.randrange(len(bakkies))],
-                others.iloc[random.randrange(len(others))]]
+    """Two different models, then one variant of each, so a model with 30 variants doesn't
+    come up more. Bakkies are hijacked more, so bakkie against car comes up more often."""
+    bakkies = list(choices.loc[choices["bakkie"], "name"].unique())
+    others = list(choices.loc[~choices["bakkie"], "name"].unique())
+    if bakkies and others and random.random() < MIXED_PAIRS:
+        pair = [random.choice(bakkies), random.choice(others)]
         random.shuffle(pair)        # so the bakkie isn't always car A
-        return pair
-    i, j = random.sample(range(len(choices)), 2)
-    return choices.iloc[i], choices.iloc[j]
+    else:
+        pair = random.sample(bakkies + others, 2)
+    variants = [choices[choices["name"] == name] for name in pair]
+    return [group.iloc[random.randrange(len(group))] for group in variants]
 
 
 def bakkie_text(a, b):
@@ -70,7 +83,8 @@ def show(value):
 
 
 def main():
-    cars = pd.read_csv(DATA / "cars_clean.csv")
+    cars = good_for_picks(pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)).copy()
+    cars["name"] = cars["make"] + " " + cars["model"]
     buyers = pd.read_csv(DATA / "buyers.csv")
     cars["bakkie"] = cars["body_type"].str.contains("Bakkie")
     risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
@@ -98,7 +112,7 @@ def main():
         while True:
             buyer = buyers.iloc[random.choices(range(len(buyers)), weights=1 + often)[0]]
             choices = possible_cars(cars, buyer)
-            if len(choices) < 2:
+            if choices["name"].nunique() < 2:
                 continue
             a, b = choose_pair(choices)
 
@@ -107,7 +121,7 @@ def main():
                   f"{buyer['use']}, {buyer['km_month']:,} km a month")
             print("Where they live: " + ", ".join(f"{crime.lower()} {risk_band(risk).upper()}"
                   for crime, risk in risks[buyer["buyer_id"]].items()) + "\n")
-            print(f"{'':18}{'A: ' + a['make'] + ' ' + a['model']:38}B: {b['make']} {b['model']}")
+            print(f"{'':18}{'A: ' + a['name']:38}B: {b['name']}")
             for label, column in SHOW:
                 print(f"{label:18}{show(a[column])[:36]:38}{show(b[column])[:36]}")
             if bakkie_text(a, b):

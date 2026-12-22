@@ -2,11 +2,11 @@ import numpy as np
 import pandas as pd
 import sqlite3
 
-from prepare_data import DATA, clean_cars, load_raw
+from prepare_data import DATA
 #Questions for users -simple
 
-PRICE = "Price of that variant (R)"
-FUEL = "Fuel use (L/100km, claimed) or EV battery/range"
+# Not cars that a private buyer looks for
+NOT_PRIVATE = ["Panel van", "Minibus"]
 
 # How much each mark counts
 WEIGHTS = {"price_score": 0.6, "fuel_score": 0.4}
@@ -34,6 +34,18 @@ RISK_FILES = {
     "Car theft": "area_risk_vehicle_thefts.csv",
 }
 
+HIJACK_LEVELS = {
+    "targeted more": "named on a published list of the models hijackers go for",
+    "fewer signs": "sells a lot but isn't on the published lists. That doesn't make it safe",
+    "not enough info": "not on the published lists, but it may just be too rare to show up",
+}
+
+
+def load_cars():
+    """Every new car on sale that a private buyer might want, one row per variant."""
+    cars = pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)
+    return cars[~cars["body_type"].isin(NOT_PRIVATE)]
+
 
 def lower_is_better(column):
     """Mark from 0 to 1: the lowest value gets 1, the highest gets 0."""
@@ -46,12 +58,11 @@ def lower_is_better(column):
 
 def not_ruled_out(df, answers):
     """True for cars that pass budget, fuel type and safety, as far as we know."""
-    ok = df[PRICE] <= answers["budget"]
+    ok = df["price"] <= answers["budget"]
     if answers["fuel"] != "No preference":
-        ok &= df["Fuel type"].isin(FUEL_TYPES[answers["fuel"]])
+        ok &= df["fuel_type"].isin(FUEL_TYPES[answers["fuel"]])
     # Only a rating we know can rule a car out. A blank is not zero stars.
-    stars = clean_cars(df)["crash_stars"]
-    return ok & ~(stars < answers["min_safety"])
+    return ok & ~(df["crash_stars"] < answers["min_safety"])
 
 
 def score_car(df, answers, weights):
@@ -59,18 +70,13 @@ def score_car(df, answers, weights):
 
     safety_ok is False for cars with no usable crash rating, if the buyer set a minimum.
     """
-    # Turn text into numbers ("Not verified" becomes blank)
-    seats = pd.to_numeric(df["Seats"], errors="coerce")
-
     # Keep only the cars that are possible for this buyer
-    cars = df.loc[not_ruled_out(df, answers) & (seats >= answers["seats"])].copy()
-    cars["crash_stars"] = clean_cars(df).loc[cars.index, "crash_stars"]
+    cars = df.loc[not_ruled_out(df, answers) & (df["seats"] >= answers["seats"])].copy()
     cars["safety_ok"] = cars["crash_stars"].notna() | (answers["min_safety"] == 0)
 
     # Mark each feature from 0 to 1, where 1 is best
-    fuel = pd.to_numeric(cars[FUEL], errors="coerce")
-    cars["price_score"] = lower_is_better(cars[PRICE])
-    cars["fuel_score"] = lower_is_better(fuel)
+    cars["price_score"] = lower_is_better(cars["price"])
+    cars["fuel_score"] = lower_is_better(cars["fuel_l_100km"])
 
     # Weighted score, using only the marks each car has
     weights = pd.Series(weights)
@@ -81,16 +87,25 @@ def score_car(df, answers, weights):
 
     # Be honest about what we could not score
     cars["note"] = ""
-    cars.loc[fuel.isna(), "note"] = "fuel use can't be compared (electric or plug-in)"
-    cars.loc[cars[FUEL] == "Not verified", "note"] = "fuel use not verified"
+    cars.loc[cars["fuel_status"] == "electric or plug-in", "note"] = "fuel can't be compared (plugs in)"
+    cars.loc[cars["fuel_status"] == "not verified", "note"] = "fuel use not verified"
 
     return cars.sort_values("score", ascending=False)
 
 
-def unknown_seats(df, answers):
-    """Cars that score_car leaves out only because their seats aren't verified."""
-    seats = pd.to_numeric(df["Seats"], errors="coerce")
-    return df.loc[not_ruled_out(df, answers) & seats.isna()]
+def one_per_model(cars):
+    """The first variant of each model, so the list isn't five versions of the same car."""
+    return cars.drop_duplicates(["make", "model"])
+
+
+def unknown_seats(df, answers, already_shown):
+    """Models left out only because we don't know their seats, cheapest variant first."""
+    fits = not_ruled_out(df, answers) & df["seats"].isna()
+    if answers["seats"] > 3:        # a single-cab bakkie has 2 or 3
+        fits &= ~df["body_detail"].str.contains("Single Cab")
+    cars = df.loc[fits].sort_values("price")
+    known = already_shown["make"] + " " + already_shown["model"]
+    return one_per_model(cars[~(cars["make"] + " " + cars["model"]).isin(known)])
 
 
 def area_risk(province, metro):
@@ -117,16 +132,28 @@ def show_area_risk(answers):
     print("\nVehicle crime where you live, compared with the rest of South Africa:")
     for crime, band in bands.items():
         print(f"- {crime}: {band}")
-    print("(low = less than half the average, high = above average, from police reports "
-          "up to September 2025)")
+    print("Low is less than half the average, high is above average. Based on police reports\n"
+          "per resident up to September 2025, so low does not mean no risk.")
     if "high" in bands.values():
         print("Budget for a tracker and safe overnight parking, and get an insurance quote "
               "before you buy.")
 
 
 def show_top(cars):
-    top = cars[["Make", "Model", "Fuel type", PRICE, "crash_stars", "score", "note"]].head(5)
-    print(top.to_string(index=False, na_rep="none"))
+    top = cars.head(5)
+    table = pd.DataFrame({
+        "Car": top["make"] + " " + top["model"], "Variant": top["variant"].str[:28],
+        "Fuel": top["fuel_type"], "Price (R)": top["price"].map("{:,}".format),
+        "Crash stars": top["crash_stars"], "Hijack target": top["hijack_target"],
+        "Score": top["score"].round(2), "Note": top["note"]})
+    print(table.to_string(index=False, na_rep="none"))
+
+
+def explain_hijack_levels(shown):
+    print("\nWhat Hijack target means (about the model, not your area):")
+    for level, meaning in HIJACK_LEVELS.items():
+        if level in shown["hijack_target"].values:
+            print(f"- {level}: {meaning}")
 
 
 def ask_number(text, highest=float("inf")):
@@ -152,7 +179,7 @@ def ask_choice(text, options):
 
 
 def main():
-    df = load_raw()
+    df = load_cars()
 
     QUESTIONS = [
         {"id": "budget", "text": "What's your max budget (R)?", "type": "number"},
@@ -188,26 +215,29 @@ def main():
     show_area_risk(answers)
 
     cars = score_car(df, answers, WEIGHTS)
-    confirmed = cars[cars["safety_ok"]]
-    unrated = cars[~cars["safety_ok"]]
+    confirmed = one_per_model(cars[cars["safety_ok"]])
+    unrated = one_per_model(cars[~cars["safety_ok"]])
     if confirmed.empty:
         print("\nNo car in the table is confirmed to fit all of those answers.")
     else:
         print("\nYour best matches:")
         show_top(confirmed)
     if not unrated.empty:
-        print(f"\nCars that otherwise fit, but have no crash rating we can use ({len(unrated)} found):")
+        print(f"\nCars that otherwise fit, but have no crash rating we can use ({len(unrated)} models):")
         show_top(unrated)
 
     shown = pd.concat([confirmed.head(5), unrated.head(5)])
-    if shown["Body type"].str.contains("Bakkie").any():
+    if not shown.empty:
+        explain_hijack_levels(shown)
+    if shown["body_type"].eq("Bakkie").any():
         print("\nBakkies are hijacked about 1.6 times as often as cars and SUVs in South Africa.")
 
-    unknown = unknown_seats(df, answers)
+    unknown = unknown_seats(df, answers, cars)
     if not unknown.empty:
-        print("\nThese might fit too, but we couldn't verify how many seats they have:")
-        for _, car in unknown.iterrows():
-            print(f"- {car['Make']} {car['Model']} ({car['Fuel type']}), R{car[PRICE]:,}")
+        print(f"\n{len(unknown)} more models might fit, but we don't know how many seats they have. "
+              "The cheapest:")
+        for _, car in unknown.head(5).iterrows():
+            print(f"- {car['make']} {car['model']} ({car['fuel_type']}), from R{car['price']:,}")
 
 
 if __name__ == "__main__":

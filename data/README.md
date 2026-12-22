@@ -33,7 +33,7 @@ Every `_diff` column is car A minus car B. Buyer details are the same for both c
 | gravel_x_clearance_diff | clearance_diff if the buyer drives on gravel or farm roads, otherwise 0 |
 | bakkie_diff | 1 if only A is a bakkie, -1 if only B is, otherwise 0 |
 | hijack_risk_diff | Hijacking risk where the buyer lives × (A's body type risk - B's). Above 0 means A is riskier |
-| targeted_diff | 1 if only A has the `hijack_target` level `targeted more`, -1 if only B has, otherwise 0. Like hijack_list_diff, but also counts the HiAce |
+| targeted_diff | 1 if only A has the `hijack_target` level `targeted more`, -1 if only B has, otherwise 0. Like hijack_list_diff, but also counts the HiAce and the Polo Sedan |
 | area_x_targeted_diff | Hijacking risk where the buyer lives × targeted_diff |
 
 An interaction is blank only when it applies to the buyer and the car's figure is not known.
@@ -71,7 +71,7 @@ Looked up on 22 December 2026. They only fill cells the Excel table leaves blank
 - **Boot** is with every seat in use, so it is blank for the Rumion and Triber.
 - **stability_control** and **gearbox** are blank when the table doesn't say. Blank does not mean "no".
 - **on_hijack_list** follows published lists of targeted models, which mostly reflect what sells most. False does not mean safe.
-- **hijack_target** is a clue about the model, not a measured risk. `targeted more`: on a published list, including the HiAce Ses'fikile, which is the older Quantum. `fewer signs`: sells 1,250 or more a month but is on neither list. `not enough info`: everything else. The 1,250 is our own cut-off. Sales are for one month, so they don't show how many older cars are on the road.
+- **hijack_target** is a clue about the model, not a measured risk. `targeted more`: on a published list, including the HiAce Ses'fikile (the older Quantum) and the Polo Sedan (the lists only say "Polo"). `fewer signs`: sells 1,250 or more a month but is on neither list. `not enough info`: everything else. The 1,250 is our own cut-off. Sales are for one month, so they don't show how many older cars are on the road.
 
 ## Sources for provinces.csv
 
@@ -88,12 +88,16 @@ The files above cover 70 cars from the top 50. These cover every new car listed 
 | market_variants_raw.csv | Every variant on TopAuto's new-car price list, as the site shows it | `src/scrape_topauto.py` |
 | market_spec_sheets.csv | 1,565 figures from makers, ANCAP and motoring articles, each with its source | Edited by hand |
 | market_overseas_crash.csv | 129 Euro NCAP and ANCAP star ratings, each with its source | Edited by hand |
-| market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv (except hijack_target) and some extra | `src/prepare_market.py` |
-| market_marks.csv | The same cars scaled 0 to 1, using the same rules as marks.csv | `src/prepare_market.py` |
+| market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv and some extra | `src/prepare_market.py` |
+| market_marks.csv | The same cars, on the same scale as marks.csv | `src/prepare_market.py` |
 
 `src/explore_market.ipynb` does the steps of `explore.ipynb` on the whole market. `prepare_market.py` only reads cars_clean.csv, so the 70 cars and the saved picks are not affected.
 
-A mark is relative to the cars in its own file. The same car has a different mark in marks.csv and market_marks.csv, so don't mix them.
+`p1.py` and `make_picks.py` use market_cars_clean.csv, without panel vans and minibuses. The pick screen only shows cars whose seats, airbags, clearance, warranty, service plan and fuel use are known. The first 161 picks were made with the 70 cars and use the car_ids of cars_clean.csv, so keep that file.
+
+Order to rebuild: `prepare_data.py`, `prepare_market.py`, then `prepare_data.py` again if there are new picks.
+
+Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best. So old and new picks can be used together. Cars outside that range get marks below 0 or above 1, for example a price mark of -1.4 for the most expensive car.
 
 ### Extra columns
 

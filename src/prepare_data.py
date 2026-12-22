@@ -2,7 +2,7 @@
 
 Run from anywhere:  python3 src/prepare_data.py
 Reads the Excel table (never changes it), data/spec_fills.csv, data/provinces.csv
-and data/picks.csv.
+data/picks.csv and data/market_cars_clean.csv (made by prepare_market.py).
 Writes to data/:
   cars_clean.csv      one row per car, real units, blank = not known
   marks.csv           the same cars, each feature scaled 0 to 1 (1 is best)
@@ -33,11 +33,17 @@ HIJACK_LIST = {
     ("Toyota", "Hilux"), ("Volkswagen", "Polo Vivo"), ("Toyota", "Fortuner"),
     ("Ford", "Ranger"), ("Toyota", "Corolla Cross"), ("Isuzu", "D-Max"),
     ("Volkswagen", "Polo"), ("Hyundai", "Grand i10"), ("Suzuki", "Ertiga"),
+    # Only in the whole-market table, spelled as it does
+    ("Hyundai", "H-100"), ("Kia", "Picanto"), ("BMW", "3-Series"), ("Nissan", "NP200"),
+    ("Nissan", "Almera"), ("Toyota", "Quantum"), ("Hyundai", "Venue"),
 }
 
-# The HiAce Ses'fikile is the older Toyota Quantum, which is on the 2026 list. It is not in
-# HIJACK_LIST, because the first 129 picks were made with a screen that didn't show it as listed.
-LISTED_UNDER_OTHER_NAME = {("Toyota", "HiAce")}
+# Cars the lists count under another name: the HiAce Ses'fikile is the older Quantum. They are not
+# in HIJACK_LIST, because the first 129 picks were made with a screen that didn't show them as listed.
+LISTED_UNDER_OTHER_NAME = {
+    ("Toyota", "HiAce"), ("Toyota", "Hiace"), ("Volkswagen", "Polo Sedan"),
+    ("Isuzu", "D-Max Gen 6"),
+}
 
 # Selling at least this many a month without being on a list is a (weak) good sign.
 # Our own cut-off: below it, a car may just be too rare to show up.
@@ -106,6 +112,14 @@ def gearbox(variant, fuel_type):
     return ""
 
 
+def hijack_target(cars):
+    """How much we know about hijackers going for this model. A clue, not a measured risk."""
+    listed = HIJACK_LIST | LISTED_UNDER_OTHER_NAME
+    targeted = [name in listed for name in zip(cars["make"], cars["model"])]
+    return np.select([targeted, cars["units_sold_model"] >= SELLS_WELL],
+                     ["targeted more", "fewer signs"], default="not enough info")
+
+
 def clean_cars(raw):
     text = raw.astype(str)
     cars = pd.DataFrame()
@@ -162,33 +176,33 @@ def clean_cars(raw):
     cars["service_plan_km"] = number(service, r"([\d,]+) km")
     cars.loc[service.str.contains("^None standard|^Optional"), "service_plan_km"] = 0
 
-    names = list(zip(raw["Make"], raw["Model"]))
-    cars["on_hijack_list"] = [name in HIJACK_LIST for name in names]
-    targeted = [name in HIJACK_LIST | LISTED_UNDER_OTHER_NAME for name in names]
-    cars["hijack_target"] = np.select([targeted, cars["units_sold_model"] >= SELLS_WELL],
-                                      ["targeted more", "fewer signs"], default="not enough info")
+    cars["on_hijack_list"] = [pair in HIJACK_LIST for pair in zip(raw["Make"], raw["Model"])]
+    cars["hijack_target"] = hijack_target(cars)
     cars["date_checked"] = raw["Date checked"]
     cars["notes"] = raw["Notes / caveats"]
     return cars
 
 
-def scale(column, higher_is_better=True):
-    mark = (column - column.min()) / (column.max() - column.min())
+def scale(column, measured_by, higher_is_better=True):
+    mark = (column - measured_by.min()) / (measured_by.max() - measured_by.min())
     return mark if higher_is_better else 1 - mark
 
 
-def make_marks(cars):
-    """Scale over ALL cars, so a car's marks do not change from buyer to buyer."""
+def make_marks(cars, top50=None):
+    """0 is the worst of the top-50 table and 1 is the best, so a mark means the same in every
+    file. Leave top50 out when cars IS that table. Other cars can fall outside 0 to 1: a
+    R2 million car is worse on price than anything in the table."""
+    top50 = cars if top50 is None else top50
     marks = cars[["car_id"]].copy()
     # log: R50,000 matters more between cheap cars than between expensive ones
-    marks["price"] = scale(np.log(cars["price"]), higher_is_better=False)
-    marks["fuel"] = scale(cars["fuel_l_100km"], higher_is_better=False)
-    marks["airbags"] = scale(cars["airbags"])
+    marks["price"] = scale(np.log(cars["price"]), np.log(top50["price"]), higher_is_better=False)
+    marks["fuel"] = scale(cars["fuel_l_100km"], top50["fuel_l_100km"], higher_is_better=False)
+    marks["airbags"] = scale(cars["airbags"], top50["airbags"])
     marks["crash_stars"] = cars["crash_stars"] / 5
-    marks["clearance"] = scale(cars["clearance_mm"])
-    marks["boot"] = scale(cars["boot_litres"])
-    marks["warranty"] = scale(cars["warranty_years"])
-    marks["service_plan"] = scale(cars["service_plan_km"])
+    marks["clearance"] = scale(cars["clearance_mm"], top50["clearance_mm"])
+    marks["boot"] = scale(cars["boot_litres"], top50["boot_litres"])
+    marks["warranty"] = scale(cars["warranty_years"], top50["warranty_years"])
+    marks["service_plan"] = scale(cars["service_plan_km"], top50["service_plan_km"])
     return marks
 
 
@@ -305,7 +319,15 @@ def main():
 
     picks_file = DATA / "picks.csv"
     if picks_file.exists():
-        pairs = make_training_pairs(pd.read_csv(picks_file), cars, marks,
+        # The first 161 picks use the car_ids of the top-50 table, later ones the whole market's
+        all_cars, all_marks = cars, marks
+        market_file = DATA / "market_cars_clean.csv"
+        if market_file.exists():
+            market = pd.read_csv(market_file, low_memory=False)
+            all_cars = pd.concat([cars, market], ignore_index=True)
+            all_marks = pd.concat([marks, make_marks(market, cars)], ignore_index=True)
+            assert all_cars["car_id"].is_unique, "a car_id is in both car tables"
+        pairs = make_training_pairs(pd.read_csv(picks_file), all_cars, all_marks,
                                     pd.read_csv(DATA / "buyers.csv"), load_provinces())
         pairs.round(4).to_csv(DATA / "training_pairs.csv", index=False)
         print(f"{len(pairs)} real picks -> training_pairs.csv")
