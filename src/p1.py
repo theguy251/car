@@ -1,22 +1,13 @@
 import numpy as np
 import pandas as pd
 import sqlite3
-
-from prepare_data import clean_cars, load_raw
+from pathlib import Path
 #Questions for users -simple
 
 PRICE = "Price of that variant (R)"
 FUEL = "Fuel use (L/100km, claimed) or EV battery/range"
 
-# How much each mark counts
 WEIGHTS = {"price_score": 0.6, "fuel_score": 0.4}
-
-# Which fuel types in the table count for each answer
-FUEL_TYPES = {
-    "Petrol": ["Petrol"],
-    "Diesel": ["Diesel", "Diesel mild hybrid"],
-    "Hybrid": ["Hybrid", "Plug-in hybrid"],
-}
 
 
 def lower_is_better(column):
@@ -28,28 +19,12 @@ def lower_is_better(column):
     return 1 - (column - column.min()) / spread
 
 
-def not_ruled_out(df, answers):
-    """True for cars that pass budget, fuel type and safety, as far as we know."""
-    ok = df[PRICE] <= answers["budget"]
-    if answers["fuel"] != "No preference":
-        ok &= df["Fuel type"].isin(FUEL_TYPES[answers["fuel"]])
-    # Only a rating we know can rule a car out. A blank is not zero stars.
-    stars = clean_cars(df)["crash_stars"]
-    return ok & ~(stars < answers["min_safety"])
-
-
 def score_car(df, answers, weights):
-    """Return the cars that fit the buyer, best first. Does not change df.
-
-    safety_ok is False for cars with no usable crash rating, if the buyer set a minimum.
-    """
+    """Return the cars that fit the buyer, best first. Does not change df."""
     # Turn text into numbers ("Not verified" becomes blank)
     seats = pd.to_numeric(df["Seats"], errors="coerce")
 
-    # Keep only the cars that are possible for this buyer
-    cars = df.loc[not_ruled_out(df, answers) & (seats >= answers["seats"])].copy()
-    cars["crash_stars"] = clean_cars(df).loc[cars.index, "crash_stars"]
-    cars["safety_ok"] = cars["crash_stars"].notna() | (answers["min_safety"] == 0)
+    cars = df.loc[(df[PRICE] <= answers["budget"]) & (seats >= answers["seats"])].copy()
 
     # Mark each feature from 0 to 1, where 1 is best
     fuel = pd.to_numeric(cars[FUEL], errors="coerce")
@@ -71,41 +46,8 @@ def score_car(df, answers, weights):
     return cars.sort_values("score", ascending=False)
 
 
-def unknown_seats(df, answers):
-    """Cars that score_car leaves out only because their seats aren't verified."""
-    seats = pd.to_numeric(df["Seats"], errors="coerce")
-    return df.loc[not_ruled_out(df, answers) & seats.isna()]
-
-
-def show_top(cars):
-    top = cars[["Make", "Model", "Fuel type", PRICE, "crash_stars", "score", "note"]].head(5)
-    print(top.to_string(index=False, na_rep="none"))
-
-
-def ask_number(text, highest=float("inf")):
-    """Keep asking until we get a number. Accepts 300000, 300 000, 300,000 and R300 000."""
-    while True:
-        reply = input(text + " ").upper().replace("R", "").replace(",", "")
-        reply = "".join(reply.split())   # removes every kind of space
-        if reply.replace(".", "", 1).isdecimal() and float(reply) <= highest:
-            return float(reply)
-        print("Please type a number, for example 300000." if highest == float("inf")
-              else f"Please type a number from 0 to {highest}.")
-
-
-def ask_choice(text, options):
-    """Keep asking until we get one of the option numbers."""
-    for i, option in enumerate(options, 1):
-        print(f"{i}. {option}")
-    while True:
-        reply = input(text + " ").strip()
-        if reply.isdecimal() and 1 <= int(reply) <= len(options):
-            return options[int(reply) - 1]
-        print(f"Please type a number from 1 to {len(options)}.")
-
-
 def main():
-    df = load_raw()
+    df = pd.read_excel(Path(__file__).parent / "SA-top-50-car-spec-table-v2-fuel-types.xlsx")
 
     QUESTIONS = [
         {"id": "budget", "text": "What's your max budget (R)?", "type": "number"},
@@ -119,8 +61,7 @@ def main():
         {"id": "fuel", "text": "Fuel preference?", "type": "choice",
         "options": ["Petrol", "Diesel", "Hybrid", "No preference"]},
         {"id": "auto", "text": "Need an automatic?", "type": "choice", "options": ["Yes", "No"]},
-        {"id": "min_safety", "text": "Minimum safety stars (0-5)?", "type": "number",
-        "highest": 5},
+        {"id": "min_safety", "text": "Minimum safety stars (0-5)?", "type": "number"},
         {"id": "province", "text": "Province?", "type": "choice",
         "options": ["Gauteng", "Western Cape", "KZN", "Eastern Cape", "Other"]},
     ]
@@ -128,29 +69,20 @@ def main():
     answers = {}
     for q in QUESTIONS:
         if q["type"] == "choice":
-            answers[q["id"]] = ask_choice(q["text"], q["options"])
+            for i, opt in enumerate(q["options"], 1):
+                print(f"{i}. {opt}")
+            answers[q["id"]] = q["options"][int(input(q["text"] + " ")) - 1]
         else:
-            answers[q["id"]] = ask_number(q["text"], q.get("highest", float("inf")))
+            answers[q["id"]] = float(input(q["text"] + " "))
 
     print(answers)
 
     cars = score_car(df, answers, WEIGHTS)
-    confirmed = cars[cars["safety_ok"]]
-    unrated = cars[~cars["safety_ok"]]
-    if confirmed.empty:
-        print("\nNo car in the table is confirmed to fit all of those answers.")
+    if cars.empty:
+        print("No car in the table fits that budget and number of seats.")
     else:
-        print("\nYour best matches:")
-        show_top(confirmed)
-    if not unrated.empty:
-        print(f"\nCars that otherwise fit, but have no crash rating we can use ({len(unrated)} found):")
-        show_top(unrated)
-
-    unknown = unknown_seats(df, answers)
-    if not unknown.empty:
-        print("\nThese might fit too, but we couldn't verify how many seats they have:")
-        for _, car in unknown.iterrows():
-            print(f"- {car['Make']} {car['Model']} ({car['Fuel type']}), R{car[PRICE]:,}")
+        top = cars[["Make", "Model", "Fuel type", PRICE, "score", "note"]].head(5)
+        print(top.to_string(index=False))
 
 
 if __name__ == "__main__":
