@@ -1,0 +1,7 @@
+car_id,make,model,year,price,body_type,fuel_economy_mpg
+c1,Toyota,RAV4,2023,30000,SUV,30
+c2,Honda,CR-V,2022,28500,SUV,29
+c3,Ford,Escape,2023,27000,SUV,28
+c4,Toyota,Camry,2022,26000,Sedan,32
+c5,Honda,Civic,2023,24000,Sedan,36
+c6,Subaru,Outback,2022,32000,Wagon,29
