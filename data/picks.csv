@@ -160,7 +160,6 @@ time,picker,buyer_id,car_a,car_b,winner,screen
 2026-12-22T18:02:56,CJ,b05,suzuki-dzire-petrol,mahindra-pik-up-diesel,B,risk
 2026-12-22T18:03:33,CJ,b08,volkswagen-polo-sedan-petrol,suzuki-baleno-petrol,A,risk
 2026-12-22T18:03:47,CJ,b11,mahindra-pik-up-diesel,toyota-urban-cruiser-petrol,B,risk
-<<<<<<< HEAD
 2026-12-22T19:34:38,EJ,b09,volkswagen-caddy-1-6,gwm-p300-2-4t-double-cab-lt-4x4,B,levels
 2026-12-22T19:35:23,EJ,b13,gwm-p300-2-4t-double-cab-lt-4x4,nissan-x-trail-2-5-visia,A,levels
 2026-12-22T19:35:39,EJ,b01,tata-tiago-1-2-xt-manual,renault-triber-1-0-evolution,A,levels
@@ -216,7 +215,6 @@ time,picker,buyer_id,car_a,car_b,winner,screen
 2026-12-22T20:16:42,EJ,b04,toyota-rumion-1-5-sx-auto,mitsubishi-xpander-1-5-manual,B,levels
 2026-12-22T20:17:31,EJ,b09,gwm-p300-2-4t-double-cab-lt-4x4,suzuki-dzire-1-2-ga,A,levels
 2026-12-22T20:17:36,EJ,b07,suzuki-fronx-1-5-gl-auto,omoda-c5-1-5t-230t-street-plus,A,levels
-=======
 2026-12-22T19:37:43,CJ,b08,toyota-urban-cruiser-1-5-xr-manual,suzuki-xl6-1-5-gl-manual,A,levels
 2026-12-22T19:38:02,CJ,b03,suzuki-swift-1-2-gl,volkswagen-polo-hatch-1-0tsi,A,levels
 2026-12-22T19:38:27,CJ,b12,volkswagen-polo-hatch-1-0tsi-life-manual,jetour-dashing-1-5t-core,B,levels
@@ -277,4 +275,3 @@ time,picker,buyer_id,car_a,car_b,winner,screen
 2026-12-22T20:20:04,CJ,b05,honda-fit-1-5-elegance,mahindra-pik-up-2-2crde-double-cab-s6-manual,B,levels
 2026-12-22T20:20:07,CJ,b08,mahindra-pik-up-2-2crde-double-cab-s6-manual,toyota-starlet-cross-1-5-xs-manual,A,levels
 2026-12-22T20:20:22,CJ,b12,chery-tiggo-7-1-5t-prime,volkswagen-t-cross-1-0tsi-auto,B,levels
->>>>>>> 2e87ba9 (nig)
