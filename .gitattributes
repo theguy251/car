@@ -1,0 +1,2 @@
+# Picks are only ever added at the end, so when two people add some, keep the new rows of both
+data/picks.csv merge=union
