@@ -55,7 +55,8 @@ OLD_SPEC_TESTS = r"earlier 2-airbag car|earlier spec"
 
 # Field names used in spec_fills.csv
 FILL_COLUMNS = {"fuel": FUEL, "airbags": "Airbags", "clearance": "Ground clearance (mm)",
-                "boot": "Boot (litres)", "crash": "Crash-test rating (model)"}
+                "boot": "Boot (litres)", "crash": "Crash-test rating (model)",
+                "seats": "Seats", "warranty": "Warranty", "service_plan": "Service plan"}
 
 
 def car_ids(raw):
@@ -68,6 +69,9 @@ def load_raw():
     """The Excel table, with its blank cells filled from data/spec_fills.csv."""
     raw = pd.read_excel(EXCEL)
     ids = car_ids(raw)
+    # The table gives these two with the third row folded or removed. Boot means the
+    # space with every seat in use, so theirs come from spec_fills.csv instead.
+    raw.loc[raw["Model"].isin(["Rumion", "Triber"]), "Boot (litres)"] = "Not verified"
     fills = pd.read_csv(DATA / "spec_fills.csv", dtype={"value": str})
     for fill in fills.itertuples():
         row = raw.index[ids == fill.car_id]
@@ -141,11 +145,9 @@ def clean_cars(raw):
         np.where(text[FUEL] == "Not verified", "not verified", "electric or plug-in"))
     cars["electric_range_km"] = number(text[FUEL], r"(\d+) km")
 
-    # Boot: space with every seat in use. Rumion and Triber only publish a
-    # figure with the third row folded or removed, so theirs stay blank.
+    # Boot: space with every seat in use
     cars["load_bin"] = text["Boot (litres)"].str.contains("Load bin")
     cars["boot_litres"] = number(text["Boot (litres)"], r"^(\d+)")
-    cars.loc[raw["Model"].isin(["Rumion", "Triber"]), "boot_litres"] = np.nan
 
     cars["clearance_mm"] = pd.to_numeric(raw["Ground clearance (mm)"], errors="coerce")
     cars["driven_wheels"] = np.select(

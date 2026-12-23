@@ -92,7 +92,7 @@ Mercedes-Benz,G-Class,450d,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: 
 Mercedes-Benz,GLC,^(?!.*(coupe|EQ|electric)),5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: Mercedes-Benz GLC 220d 4MATIC AMG-Line",https://www.euroncap.com/assessments/mercedes-benz/glc/0937/
 Mercedes-Benz,GLE,^(?!.*coupe),5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Mercedes-Benz GLE 350d 4MATIC - AMG Line",https://www.euroncap.com/assessments/mercedes-benz/gle/0755/
 Mitsubishi,Triton,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/08109a
-Nissan,Navara,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/fd8942
+Nissan,Navara,double cab,5,ANCAP,2015,"5 stars, ANCAP (2015), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/52372f
 Nissan,X-Trail,,5,ANCAP,2021,"5 stars, ANCAP (2021), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/7b8e49
 Omoda,C5,1.5T 230T,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/632e46
 Omoda,C9,PHEV,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/96e271
@@ -128,3 +128,65 @@ Volvo,XC40,,5,Euro NCAP,2018,"5 stars, Euro NCAP (2018), tested: Volvo XC40 D4 A
 Toyota,Land-Cruiser-Prado,,5,ANCAP,2024,"5 stars, ANCAP (2024), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/cb1f0f
 Toyota,Land-Cruiser-300,^(?!.*GR),5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c95f28
 Volkswagen,Amarok,double cab,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/262acd
+BMW,2-Series,218 Gran Coupe,4,ANCAP,2025,"4 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/dc558f
+BMW,iX1,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/ad425e
+Chery,Tiggo-7,1\.6T,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/7f567d
+Chery,Tiggo-8,1\.6T,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/60ce71
+Chery,Tiggo-Cross,LiT|1\.5T,5,ANCAP,2023,"5 stars, ANCAP (2023), for the Australian and New Zealand car, sold there as the Tiggo 4 Pro",https://www.ancap.com.au/safety-ratings/1fb84e
+GWM,P300,2\.\dT double cab,5,ANCAP,2021,"5 stars, ANCAP (2021), for the Australian and New Zealand car, sold there as the Cannon",https://www.ancap.com.au/safety-ratings/69b07e
+Isuzu,mu-X,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/2f75e8
+Isuzu,D-Max,Extended|single,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/d9fa82
+Mitsubishi,Outlander,,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/a62ab7
+Toyota,Hilux,2\.8GD-6 (Xtra|single),5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/232736
+Alfa-Romeo,Giulia,2\.0T,5,ANCAP,2016,"5 stars, ANCAP (2016), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/480b01
+Alfa-Romeo,Stelvio,2\.0T,5,ANCAP,2017,"5 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/afd75d
+Audi,Q2,,5,ANCAP,2016,"5 stars, ANCAP (2016), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c21c82
+BMW,4-Series,420. coupe,5,ANCAP,2019,"5 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/cf8597
+BMW,4-Series,420i convertible,5,ANCAP,2019,"5 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/ba855b
+Jeep,Gladiator,,3,ANCAP,2019,"3 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/b32167
+Kia,Picanto,,4,ANCAP,2017,"4 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/8923c6
+LDV,D90,,5,ANCAP,2017,"5 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/015f74
+LDV,T60,double cab,5,ANCAP,2017,"5 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/d8ae5d
+Land-Rover,Discovery,,5,ANCAP,2017,"5 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/4c9865
+Land-Rover,Range-Rover-Velar,,5,ANCAP,2017,"5 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/204a90
+Mazda,Mazda2,,5,ANCAP,2015,"5 stars, ANCAP (2015), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/7e3c35
+Mazda,Mazda3,,5,ANCAP,2019,"5 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/8fa82b
+Mazda,CX-3,,5,ANCAP,2015,"5 stars, ANCAP (2015), for the Australian and New Zealand car. Mazda South Africa quotes 4 stars from Euro NCAP",https://www.ancap.com.au/safety-ratings/623de9
+Mercedes-Benz,GLA,,5,ANCAP,2019,"5 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/7d8a6c
+Mercedes-Benz,V-Class,,5,ANCAP,2014,"5 stars, ANCAP (2014), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/e8c151
+Mitsubishi,Pajero-Sport,,5,ANCAP,2015,"5 stars, ANCAP (2015), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/cb7a26
+MG,ZS,,4,ANCAP,2017,"4 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/2cd523
+Toyota,Fortuner,,5,ANCAP,2019,"5 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/aebf3a
+Toyota,Corolla,,5,ANCAP,2018,"5 stars, ANCAP (2018), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/8ad73a
+Toyota,Quantum,crew cab,5,ANCAP,2019,"5 stars, ANCAP (2019), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/852c74
+Volvo,XC60,B5,5,ANCAP,2017,"5 stars, ANCAP (2017), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/c8e954
+BMW,2-Series,(220.|M240i xDrive) coupe,4,Euro NCAP,2022,"4 stars, Euro NCAP (2022), tested: 2 Series Coupe 2.0 diesel",https://www.euroncap.com/assessments/bmw/2+series+coupe/0904/
+Mercedes-Benz,GLE,coupe,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: GLE 450 d 4MATIC, rating covers the coupe",https://www.euroncap.com/assessments/mercedes-benz/gle/1251/
+Chery,Tiggo-Cross,Hybrid,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: Ebro s400 HEV, rating covers the Tiggo 4 hybrid",https://www.euroncap.com/assessments/chery/tiggo+4/1224/
+Jaecoo,J5,EV,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: Jaecoo 5 BEV 58.9 kWh",https://www.euroncap.com/assessments/jaecoo/5/1279/
+Omoda,C7,PHEV,5,Euro NCAP,2026,"5 stars, Euro NCAP (2026), tested: Omoda 7 PHEV Premium+",https://www.euroncap.com/assessments/omoda/7/1278/
+Volvo,XC60,T8,5,Euro NCAP,2017,"5 stars, Euro NCAP (2017), tested: Volvo XC60 D4 AWD Momentum",https://www.euroncap.com/assessments/volvo/xc60/0699/
+Volvo,EC40,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: C40 Recharge, the same car before it was renamed",https://www.euroncap.com/assessments/volvo/c40+recharge/0957/
+Jetour,T1,,5,ASEAN NCAP,2025,"5 stars, ASEAN NCAP (2025), for the Southeast Asian car",https://www.aseancap.org/x/result.php?slug=jetour-t1
+Jetour,T2,,5,ASEAN NCAP,2025,"5 stars, ASEAN NCAP (2025), for the Southeast Asian car",https://www.aseancap.org/x/result.php?slug=jetour-t2
+iCaur,V23,,5,ASEAN NCAP,2025,"5 stars, ASEAN NCAP (2025), for the Southeast Asian car",https://www.aseancap.org/x/result.php?slug=chery-icaur-v23
+Mitsubishi,Destinator,,5,ASEAN NCAP,2025,"5 stars, ASEAN NCAP (2025), for the Southeast Asian car",https://www.aseancap.org/x/result.php?slug=mitsubishi-destinator
+GAC,Emkoo,,5,ASEAN NCAP,2025,"5 stars, ASEAN NCAP (2025), for the Southeast Asian car",https://www.aseancap.org/x/result.php?slug=gac-emkoo
+Mitsubishi,Outlander-Sport,,5,ASEAN NCAP,2024,"5 stars, ASEAN NCAP (2024), for the Southeast Asian car, sold there as the XForce",https://www.aseancap.org/x/result.php?slug=mitsubishi-xforce
+Suzuki,Ertiga,,4,ASEAN NCAP,2019,"4 stars, ASEAN NCAP (2019), for the Southeast Asian car, tested with 2 airbags",https://www.aseancap.org/x/result.php?slug=suzuki-ertiga-2
+Mitsubishi,Xpander,,4,ASEAN NCAP,2018,"4 stars, ASEAN NCAP (2018), for the Southeast Asian car",https://www.aseancap.org/x/result.php?slug=mitsubishi-xpander
+Toyota,Quantum,VX Premium,5,ASEAN NCAP,2019,"5 stars, ASEAN NCAP (2019), for the Southeast Asian car, sold there as the Majesty or Granvia",https://www.aseancap.org/x/result.php?slug=toyota-majestygranvia
+Nissan,Tekton,,5,Bharat NCAP,2026,"5 stars adult / 5 child, Bharat NCAP (2026), for the Indian car",https://www.bncap.in/vehicle/nissan-tekton/
+Renault,Duster,,5,Bharat NCAP,2026,"5 stars adult / 5 child, Bharat NCAP (2026), for the Indian car",https://www.bncap.in/vehicle/renault-duster/
+Hyundai,Venue,,5,Bharat NCAP,2026,"5 stars adult / 5 child, Bharat NCAP (2026), for the Indian car",https://www.bncap.in/vehicle/hyundai-venue/
+Tata,Punch,,5,Bharat NCAP,2026,"5 stars adult / 5 child, Bharat NCAP (2026), for the Indian car",https://www.bncap.in/vehicle/tata-punch/
+Citroen,Aircross,Plus|Max$,5,Bharat NCAP,2025,"5 stars adult / 4 child, Bharat NCAP (2025), for the Indian car, five-seat car",https://www.bncap.in/vehicle/citroen-c3-aircross-5-seater/
+Honda,Amaze,,5,Bharat NCAP,2025,"5 stars adult / 4 child, Bharat NCAP (2025), for the Indian car",https://www.bncap.in/vehicle/honda-amaze-3rd-gen/
+Suzuki,Across,,5,Bharat NCAP,2025,"5 stars adult / 5 child, Bharat NCAP (2025), for the Indian car, sold there as the Maruti Suzuki Victoris",https://www.bncap.in/vehicle/maruti-suzuki-victoris/
+Suzuki,Baleno,,4,Bharat NCAP,2025,"4 stars adult / 3 child, Bharat NCAP (2025), for the Indian car, six-airbag car",https://www.bncap.in/vehicle/maruti-baleno-gasoline-6-airbags/
+Mahindra,XUV-3XO,,5,Bharat NCAP,2024,"5 stars adult / 5 child, Bharat NCAP (2024), for the Indian car",https://www.bncap.in/vehicle/mahindra-xuv-3xo/
+Tata,Curvv,,5,Bharat NCAP,2024,"5 stars adult / 5 child, Bharat NCAP (2024), for the Indian car",https://www.bncap.in/vehicle/tata-curvv/
+Tata,Harrier,,5,Bharat NCAP,2023,"5 stars adult / 5 child, Bharat NCAP (2023), for the Indian car",https://www.bncap.in/vehicle/tata-safari-harrier/
+Citroen,Basalt,,4,Bharat NCAP,2024,"4 stars adult / 4 child, Bharat NCAP (2024), for the Indian car",https://www.bncap.in/vehicle/citroen-basalt/
+Kia,Carens,,3,Global NCAP India,2024,"3 stars adult / 5 child, Global NCAP India (2024), for the Indian car built after 11 December 2023; the earlier car scored 0",https://www.autocarindia.com/car-news/kia-carens-receives-3-star-global-ncap-rating-in-fresh-tests-431352
+Mahindra,XUV700,,5,Global NCAP India,2021,"5 stars adult / 4 child, Global NCAP India (2021), for the Indian car, tested with 2 airbags",https://www.autocarindia.com/car-news/mahindra-xuv700-scores-5-stars-in-global-ncap-crash-test-422593

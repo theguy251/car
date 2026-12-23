@@ -1,71 +1,71 @@
 car_id,make,model,fuel_type,body_group,log_price,fuel_l_100km,seats,boot_litres,clearance_mm,airbags,warranty_years,service_plan_km,is_bakkie,plugs_in,filled
-toyota-hilux-petrol,Toyota,Hilux,Petrol,bakkie,12.8471,7.6,5.0,375.0,235.0,6.0,3.0,90000.0,1,0,"fuel_l_100km, seats, boot_litres, clearance_mm, airbags, service_plan_km"
-toyota-hilux-diesel,Toyota,Hilux,Diesel,bakkie,13.7022,7.6,5.0,375.0,312.0,7.0,3.0,90000.0,1,0,boot_litres
-toyota-hilux-diesel-mild-hybrid,Toyota,Hilux,Diesel mild hybrid,bakkie,13.7616,7.5,5.0,375.0,312.0,7.0,3.0,90000.0,1,0,boot_litres
-ford-ranger-petrol,Ford,Ranger,Petrol,bakkie,13.5076,9.3,5.0,375.0,235.0,6.0,4.0,90000.0,1,0,"seats, boot_litres, clearance_mm, airbags"
-ford-ranger-diesel,Ford,Ranger,Diesel,bakkie,13.4645,7.1,5.0,375.0,237.0,6.0,4.0,90000.0,1,0,"boot_litres, airbags"
-isuzu-d-max-diesel,Isuzu,D-Max,Diesel,bakkie,13.3587,7.3,5.0,375.0,227.0,7.0,5.0,90000.0,1,0,boot_litres
+toyota-hilux-petrol,Toyota,Hilux,Petrol,bakkie,12.8471,7.6,5.0,357.5,235.0,3.0,3.0,90000.0,1,0,"fuel_l_100km, seats, boot_litres, clearance_mm"
+toyota-hilux-diesel,Toyota,Hilux,Diesel,bakkie,13.7022,7.6,5.0,357.5,312.0,7.0,3.0,90000.0,1,0,boot_litres
+toyota-hilux-diesel-mild-hybrid,Toyota,Hilux,Diesel mild hybrid,bakkie,13.7616,7.5,5.0,357.5,312.0,7.0,3.0,90000.0,1,0,boot_litres
+ford-ranger-petrol,Ford,Ranger,Petrol,bakkie,13.5076,9.3,5.0,357.5,235.0,6.0,4.0,90000.0,1,0,"seats, boot_litres, clearance_mm, airbags"
+ford-ranger-diesel,Ford,Ranger,Diesel,bakkie,13.4645,7.1,5.0,357.5,237.0,6.0,4.0,90000.0,1,0,boot_litres
+isuzu-d-max-diesel,Isuzu,D-Max,Diesel,bakkie,13.3587,7.3,5.0,357.5,227.0,7.0,5.0,90000.0,1,0,boot_litres
 suzuki-swift-petrol,Suzuki,Swift,Petrol,small car,12.341,4.4,5.0,265.0,145.0,6.0,5.0,60000.0,0,0,
 volkswagen-polo-vivo-petrol,Volkswagen,Polo Vivo,Petrol,small car,12.593,5.9,5.0,280.0,143.0,2.0,3.0,0.0,0,0,
-chery-tiggo-4-tiggo-cross-petrol,Chery,Tiggo 4 / Tiggo Cross,Petrol,SUV,12.7936,6.8,5.0,395.0,180.0,4.0,5.0,60000.0,0,0,boot_litres
-chery-tiggo-4-tiggo-cross-hybrid,Chery,Tiggo 4 / Tiggo Cross,Hybrid,SUV,12.9943,5.4,5.0,395.0,190.0,6.0,5.0,60000.0,0,0,"boot_litres, clearance_mm"
+chery-tiggo-4-tiggo-cross-petrol,Chery,Tiggo 4 / Tiggo Cross,Petrol,SUV,12.7936,6.8,5.0,340.0,180.0,4.0,5.0,60000.0,0,0,
+chery-tiggo-4-tiggo-cross-hybrid,Chery,Tiggo 4 / Tiggo Cross,Hybrid,SUV,12.9943,5.4,5.0,350.0,185.0,6.0,5.0,60000.0,0,0,
 toyota-corolla-cross-petrol,Toyota,Corolla Cross,Petrol,SUV,12.9497,6.8,5.0,440.0,161.0,5.0,3.0,90000.0,0,0,
 toyota-corolla-cross-hybrid,Toyota,Corolla Cross,Hybrid,SUV,13.1246,4.3,5.0,440.0,161.0,5.0,3.0,90000.0,0,0,
 toyota-starlet-cross-petrol,Toyota,Starlet Cross,Petrol,SUV,12.8115,5.6,5.0,304.0,170.0,6.0,3.0,60000.0,0,0,
-hyundai-grand-i10-petrol,Hyundai,Grand i10,Petrol,small car,12.3712,5.5,5.0,295.0,160.0,6.0,5.0,15000.0,0,0,"boot_litres, clearance_mm"
+hyundai-grand-i10-petrol,Hyundai,Grand i10,Petrol,small car,12.3712,5.5,5.0,295.0,157.0,6.0,5.0,15000.0,0,0,boot_litres
 suzuki-fronx-petrol,Suzuki,Fronx,Petrol,SUV,12.6245,5.5,5.0,304.0,170.0,6.0,5.0,60000.0,0,0,
 suzuki-ertiga-petrol,Suzuki,Ertiga,Petrol,people carrier,12.7654,6.0,7.0,153.0,180.0,6.0,5.0,60000.0,0,0,
 toyota-urban-cruiser-petrol,Toyota,Urban Cruiser,Petrol,SUV,12.7944,6.1,5.0,353.0,210.0,6.0,3.0,60000.0,0,0,
 kia-sonet-petrol,Kia,Sonet,Petrol,SUV,12.6281,6.6,5.0,385.0,190.0,6.0,5.0,45000.0,0,0,
-gwm-haval-jolion-petrol,GWM,Haval Jolion,Petrol,SUV,12.8794,8.1,5.0,395.0,190.0,4.0,7.0,75000.0,0,0,"boot_litres, clearance_mm"
-gwm-haval-jolion-hybrid,GWM,Haval Jolion,Hybrid,SUV,13.1644,5.1,5.0,395.0,190.0,6.0,7.0,75000.0,0,0,"boot_litres, clearance_mm"
+gwm-haval-jolion-petrol,GWM,Haval Jolion,Petrol,SUV,12.8794,8.1,5.0,291.0,186.5,4.0,7.0,75000.0,0,0,clearance_mm
+gwm-haval-jolion-hybrid,GWM,Haval Jolion,Hybrid,SUV,13.1644,5.1,5.0,255.0,186.5,6.0,7.0,75000.0,0,0,clearance_mm
 toyota-vitz-petrol,Toyota,Vitz,Petrol,small car,12.2742,4.4,5.0,295.0,170.0,6.0,3.0,60000.0,0,0,
-toyota-starlet-petrol,Toyota,Starlet,Petrol,small car,12.5742,5.0,5.0,295.0,160.0,6.0,3.0,60000.0,0,0,"boot_litres, clearance_mm"
+toyota-starlet-petrol,Toyota,Starlet,Petrol,small car,12.5742,5.0,5.0,295.0,150.0,6.0,3.0,60000.0,0,0,boot_litres
 volkswagen-polo-petrol,Volkswagen,Polo,Petrol,small car,12.9499,5.4,5.0,351.0,148.0,6.0,3.0,45000.0,0,0,
 jetour-dashing-petrol,Jetour,Dashing,Petrol,SUV,12.9713,6.8,5.0,486.0,160.0,6.0,5.0,75000.0,0,0,
-toyota-rumion-petrol,Toyota,Rumion,Petrol,people carrier,12.7765,6.2,7.0,153.0,180.0,6.0,3.0,60000.0,0,0,boot_litres
-chery-q-ev-electric,Chery,Q (EV),Electric,SUV,12.8736,6.2,5.0,375.0,190.0,6.0,5.0,100000.0,0,1,"fuel_l_100km, seats, clearance_mm"
-toyota-fortuner-diesel,Toyota,Fortuner,Diesel,SUV,13.4485,6.8,7.0,395.0,279.0,7.0,3.0,90000.0,0,0,boot_litres
-toyota-fortuner-diesel-mild-hybrid,Toyota,Fortuner,Diesel mild hybrid,SUV,13.6548,7.3,7.0,395.0,190.0,7.0,3.0,90000.0,0,0,"boot_litres, clearance_mm"
-mahindra-pik-up-diesel,Mahindra,Pik Up,Diesel,bakkie,12.9333,7.9,5.0,375.0,210.0,2.0,4.0,90000.0,1,0,boot_litres
-renault-triber-petrol,Renault,Triber,Petrol,people carrier,12.3631,5.5,7.0,153.0,182.0,6.0,5.0,30000.0,0,0,boot_litres
+toyota-rumion-petrol,Toyota,Rumion,Petrol,people carrier,12.7765,6.2,7.0,153.0,180.0,6.0,3.0,60000.0,0,0,
+chery-q-ev-electric,Chery,Q (EV),Electric,SUV,12.8736,6.2,5.0,375.0,162.0,6.0,5.0,100000.0,0,1,fuel_l_100km
+toyota-fortuner-diesel,Toyota,Fortuner,Diesel,SUV,13.4485,6.8,7.0,200.0,279.0,7.0,3.0,90000.0,0,0,
+toyota-fortuner-diesel-mild-hybrid,Toyota,Fortuner,Diesel mild hybrid,SUV,13.6548,7.3,7.0,200.0,279.0,7.0,3.0,90000.0,0,0,
+mahindra-pik-up-diesel,Mahindra,Pik Up,Diesel,bakkie,12.9333,7.9,5.0,357.5,210.0,2.0,4.0,90000.0,1,0,boot_litres
+renault-triber-petrol,Renault,Triber,Petrol,people carrier,12.3631,5.5,7.0,84.0,182.0,6.0,5.0,30000.0,0,0,
 toyota-hiace-petrol,Toyota,HiAce,Petrol,people carrier,13.2164,14.3,16.0,153.0,185.0,2.0,3.0,60000.0,0,0,boot_litres
 toyota-hiace-diesel,Toyota,HiAce,Diesel,people carrier,13.277,9.9,16.0,153.0,185.0,2.0,3.0,60000.0,0,0,boot_litres
 tata-tiago-petrol,Tata,Tiago,Petrol,small car,12.2544,5.0,5.0,242.0,170.0,2.0,5.0,30000.0,0,0,
 suzuki-dzire-petrol,Suzuki,Dzire,Petrol,small car,12.4525,4.3,5.0,378.0,145.0,6.0,5.0,60000.0,0,0,
 mahindra-xuv-3xo-petrol,Mahindra,XUV 3XO,Petrol,SUV,12.4684,5.3,5.0,364.0,201.0,6.0,5.0,55000.0,0,0,
 volkswagen-t-cross-petrol,Volkswagen,T-Cross,Petrol,SUV,13.0635,5.6,5.0,385.0,188.0,6.0,3.0,45000.0,0,0,
-gwm-p-series-diesel,GWM,P-Series,Diesel,bakkie,13.3846,8.0,5.0,375.0,232.0,6.0,7.0,75000.0,1,0,boot_litres
-gwm-p-series-plug-in-hybrid,GWM,P-Series,Plug-in hybrid,bakkie,13.7266,7.6,5.0,375.0,200.0,6.0,7.0,75000.0,1,1,"fuel_l_100km, boot_litres"
-kia-pegas-petrol,Kia,Pegas,Petrol,small car,12.5879,5.7,5.0,475.0,150.0,2.0,5.0,52500.0,0,0,"warranty_years, service_plan_km"
-hyundai-i20-petrol,Hyundai,i20,Petrol,small car,12.66,5.9,5.0,295.0,160.0,2.0,5.0,60000.0,0,0,"boot_litres, clearance_mm"
+gwm-p-series-diesel,GWM,P-Series,Diesel,bakkie,13.3846,8.0,5.0,357.5,232.0,6.0,7.0,75000.0,1,0,boot_litres
+gwm-p-series-plug-in-hybrid,GWM,P-Series,Plug-in hybrid,bakkie,13.7266,7.6,5.0,357.5,200.0,6.0,7.0,75000.0,1,1,"fuel_l_100km, boot_litres"
+kia-pegas-petrol,Kia,Pegas,Petrol,small car,12.5879,5.7,5.0,475.0,150.0,2.0,5.0,60000.0,0,0,
+hyundai-i20-petrol,Hyundai,i20,Petrol,small car,12.66,5.9,5.0,311.0,170.0,2.0,5.0,60000.0,0,0,
 nissan-magnite-petrol,Nissan,Magnite,Petrol,SUV,12.438,5.9,5.0,336.0,205.0,6.0,6.0,30000.0,0,0,
 jetour-t2-petrol,Jetour,T2,Petrol,SUV,13.252,7.9,5.0,580.0,200.0,6.0,5.0,60000.0,0,0,
-jetour-t2-plug-in-hybrid,Jetour,T2,Plug-in hybrid,SUV,13.5669,6.2,5.0,580.0,190.0,6.0,5.0,75000.0,0,1,"fuel_l_100km, warranty_years, service_plan_km"
+jetour-t2-plug-in-hybrid,Jetour,T2,Plug-in hybrid,SUV,13.5669,6.2,5.0,580.0,190.0,6.0,7.0,75000.0,0,1,fuel_l_100km
 kia-seltos-petrol,Kia,Seltos,Petrol,SUV,12.8739,6.2,5.0,447.0,200.0,6.0,5.0,45000.0,0,0,
 kia-seltos-diesel,Kia,Seltos,Diesel,SUV,13.2085,5.3,5.0,447.0,200.0,6.0,5.0,45000.0,0,0,
 suzuki-baleno-petrol,Suzuki,Baleno,Petrol,small car,12.5169,5.4,5.0,314.0,150.0,6.0,5.0,60000.0,0,0,
 omoda-c5-petrol,Omoda,C5,Petrol,SUV,12.8344,6.9,5.0,378.0,145.0,6.0,5.0,25000.0,0,0,
-omoda-c5-hybrid,Omoda,C5,Hybrid,SUV,13.0813,4.9,5.0,372.0,190.0,6.0,5.0,75000.0,0,0,"clearance_mm, service_plan_km"
+omoda-c5-hybrid,Omoda,C5,Hybrid,SUV,13.0813,4.9,5.0,372.0,145.0,6.0,5.0,75000.0,0,0,
 ford-territory-petrol,Ford,Territory,Petrol,SUV,13.2792,7.4,5.0,448.0,190.0,6.0,4.0,90000.0,0,0,
-volkswagen-amarok-petrol,Volkswagen,Amarok,Petrol,bakkie,13.9159,9.6,5.0,375.0,235.0,6.0,4.0,90000.0,1,0,"boot_litres, clearance_mm, airbags, service_plan_km"
-volkswagen-amarok-diesel,Volkswagen,Amarok,Diesel,bakkie,13.5996,7.1,5.0,375.0,237.0,7.0,4.0,100000.0,1,0,boot_litres
+volkswagen-amarok-petrol,Volkswagen,Amarok,Petrol,bakkie,13.9159,9.6,5.0,357.5,237.0,7.0,4.0,100000.0,1,0,boot_litres
+volkswagen-amarok-diesel,Volkswagen,Amarok,Diesel,bakkie,13.5996,7.1,5.0,357.5,237.0,7.0,4.0,100000.0,1,0,boot_litres
 volkswagen-polo-sedan-petrol,Volkswagen,Polo Sedan,Petrol,small car,12.9401,6.2,5.0,521.0,179.0,2.0,3.0,45000.0,0,0,
 renault-kwid-petrol,Renault,Kwid,Petrol,small car,12.094,4.9,5.0,279.0,180.0,2.0,5.0,30000.0,0,0,
 renault-kiger-petrol,Renault,Kiger,Petrol,SUV,12.409,5.3,5.0,405.0,205.0,6.0,5.0,30000.0,0,0,
-hyundai-staria-diesel,Hyundai,Staria,Diesel,people carrier,13.7746,8.7,9.0,153.0,182.0,6.0,7.0,90000.0,0,0,"boot_litres, clearance_mm, airbags"
+hyundai-staria-diesel,Hyundai,Staria,Diesel,people carrier,13.7746,8.7,9.0,831.0,186.0,6.0,7.0,90000.0,0,0,
 jetour-x70-plus-petrol,Jetour,X70 Plus,Petrol,SUV,13.0056,6.9,7.0,89.0,144.0,6.0,5.0,60000.0,0,0,
 suzuki-s-presso-petrol,Suzuki,S-Presso,Petrol,small car,12.0946,4.5,5.0,239.0,181.0,2.0,5.0,30000.0,0,0,seats
-toyota-land-cruiser-70-series-petrol,Toyota,Land Cruiser 70 Series,Petrol,bakkie,13.6522,14.4,5.0,375.0,235.0,2.0,3.0,0.0,1,0,"seats, boot_litres"
-toyota-land-cruiser-70-series-diesel,Toyota,Land Cruiser 70 Series,Diesel,bakkie,13.9006,7.6,5.0,375.0,235.0,2.0,3.0,0.0,1,0,boot_litres
+toyota-land-cruiser-70-series-petrol,Toyota,Land Cruiser 70 Series,Petrol,bakkie,13.6522,14.4,5.0,357.5,235.0,2.0,3.0,0.0,1,0,"seats, boot_litres"
+toyota-land-cruiser-70-series-diesel,Toyota,Land Cruiser 70 Series,Diesel,bakkie,13.9006,7.6,5.0,357.5,235.0,2.0,3.0,0.0,1,0,boot_litres
 jaecoo-j5-petrol,Jaecoo,J5,Petrol,SUV,12.8477,7.5,5.0,480.0,174.0,4.0,5.0,75000.0,0,0,
-jaecoo-j5-hybrid,Jaecoo,J5,Hybrid,SUV,13.0388,5.3,5.0,410.0,190.0,6.0,5.0,75000.0,0,0,clearance_mm
-jaecoo-j5-electric,Jaecoo,J5,Electric,SUV,13.2175,6.2,5.0,480.0,190.0,6.0,5.0,75000.0,0,1,"fuel_l_100km, clearance_mm"
+jaecoo-j5-hybrid,Jaecoo,J5,Hybrid,SUV,13.0388,5.3,5.0,410.0,176.0,6.0,5.0,75000.0,0,0,
+jaecoo-j5-electric,Jaecoo,J5,Electric,SUV,13.2175,6.2,5.0,480.0,184.0,6.0,5.0,75000.0,0,1,fuel_l_100km
 toyota-rav4-petrol,Toyota,RAV4,Petrol,SUV,13.5922,6.3,5.0,688.0,201.0,7.0,3.0,90000.0,0,0,
 toyota-rav4-hybrid,Toyota,RAV4,Hybrid,SUV,13.5548,4.5,5.0,705.0,201.0,7.0,3.0,90000.0,0,0,
-toyota-rav4-plug-in-hybrid,Toyota,RAV4,Plug-in hybrid,SUV,13.8585,6.2,5.0,395.0,190.0,6.0,5.0,75000.0,0,1,"fuel_l_100km, boot_litres, clearance_mm, airbags, warranty_years, service_plan_km"
-gwm-ora-5-petrol,GWM,Ora 5,Petrol,SUV,12.8074,7.15,5.0,362.0,190.0,6.0,7.0,75000.0,0,0,clearance_mm
-gwm-ora-5-hybrid,GWM,Ora 5,Hybrid,SUV,12.9596,5.1,5.0,272.0,190.0,6.0,7.0,75000.0,0,0,clearance_mm
-gwm-ora-5-electric,GWM,Ora 5,Electric,SUV,13.2175,6.2,5.0,395.0,190.0,6.0,7.0,75000.0,0,1,"fuel_l_100km, boot_litres, clearance_mm"
+toyota-rav4-plug-in-hybrid,Toyota,RAV4,Plug-in hybrid,SUV,13.8585,6.2,5.0,375.0,201.0,7.0,3.0,90000.0,0,1,"fuel_l_100km, boot_litres"
+gwm-ora-5-petrol,GWM,Ora 5,Petrol,SUV,12.8074,7.15,5.0,362.0,175.0,6.0,7.0,75000.0,0,0,
+gwm-ora-5-hybrid,GWM,Ora 5,Hybrid,SUV,12.9596,5.1,5.0,272.0,175.0,6.0,7.0,75000.0,0,0,
+gwm-ora-5-electric,GWM,Ora 5,Electric,SUV,13.2175,6.2,5.0,362.0,175.0,6.0,7.0,75000.0,0,1,fuel_l_100km
 ford-everest-diesel,Ford,Everest,Diesel,SUV,13.682,7.9,7.0,259.0,220.0,6.0,4.0,90000.0,0,0,
 suzuki-celerio-petrol,Suzuki,Celerio,Petrol,small car,12.2591,4.4,5.0,295.0,170.0,6.0,5.0,60000.0,0,0,

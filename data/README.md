@@ -52,13 +52,14 @@ The **screen** column says what the picker could see about crime. The first 129 
 
 ## Figures in spec_fills.csv
 
-Looked up on 22 December 2026. They only fill cells the Excel table leaves blank ("Not verified", or "No ... found" for crash tests). `source_type` says how much to trust each one:
+Looked up on 22 and 23 December 2026. They only fill cells the Excel table leaves blank ("Not verified", or "No ... found" for crash tests). `source_type` says how much to trust each one:
 
 | source_type | Meaning |
 |---|---|
 | maker | Manufacturer brochure or website (for crash ratings, the testing body) |
 | article | Motoring article that was opened and read |
 | listing | TopAuto price-list page for the variant |
+| spec site | sportutilityvehicles.co.za, a South African site that lists specs per variant |
 | search summary | Seen only in a search summary, not on the page itself. Check these first |
 
 ## Decisions made while cleaning
@@ -68,7 +69,7 @@ Looked up on 22 December 2026. They only fill cells the Excel table leaves blank
 - **Airbags** given as a list are added up: front 2, side 2, curtain 2, knee 1.
 - **Crash stars** are blank if the test was on an older version (Ertiga, Triber) or on a twin model (Vitz, Rumion). The Polo Vivo has 2 stars, because its 4-star result needs side airbags that this variant doesn't have.
 - **Crash programmes differ.** Latin NCAP, Global NCAP Africa and Global NCAP India stars, and stars from different years, are not strictly the same scale. See `crash_programme` and `crash_year`.
-- **Boot** is with every seat in use, so it is blank for the Rumion and Triber.
+- **Boot** is with every seat in use, so the 153 litres of the Rumion and 84 of the Triber are with the third row up. The Excel table gives them folded, and that figure is ignored.
 - **stability_control** and **gearbox** are blank when the table doesn't say. Blank does not mean "no".
 - **on_hijack_list** follows published lists of targeted models, which mostly reflect what sells most. False does not mean safe.
 - **hijack_target** is a clue about the model, not a measured risk. `targeted more`: on a published list, including the HiAce Ses'fikile (the older Quantum) and the Polo Sedan (the lists only say "Polo"). `fewer signs`: sells 1,250 or more a month but is on neither list. `not enough info`: everything else. The 1,250 is our own cut-off. Sales are for one month, so they don't show how many older cars are on the road.
@@ -86,8 +87,9 @@ The files above cover 70 cars from the top 50. These cover every new car listed 
 | File | What it is | Rebuilt by |
 |---|---|---|
 | market_variants_raw.csv | Every variant on TopAuto's new-car price list, as the site shows it | `src/scrape_topauto.py` |
-| market_spec_sheets.csv | 1,565 figures from makers, ANCAP and motoring articles, each with its source | Edited by hand |
-| market_overseas_crash.csv | 129 Euro NCAP and ANCAP star ratings, each with its source | Edited by hand |
+| market_spec_sheets.csv | 2,194 figures from makers, ANCAP, motoring articles and spec sites, each with its source | Edited by hand |
+| market_african_crash.csv | Global NCAP Africa results that are not in the 70-car table. These do count in the marks | Edited by hand |
+| market_overseas_crash.csv | 191 star ratings from Euro NCAP, ANCAP, ASEAN NCAP, Bharat NCAP and Global NCAP India, each with its source | Edited by hand |
 | market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv and some extra | `src/prepare_market.py` |
 | market_marks.csv | The same cars, on the same scale as marks.csv | `src/prepare_market.py` |
 
@@ -111,7 +113,7 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 | top50_car_id | The car_id in cars_clean.csv, where it is the same variant at the same price |
 | from_top50_table | Which cells were filled from cars_clean.csv |
 | from_other_sources | Which cells did not come from the South African maker or cars_clean.csv, and the kind of source |
-| overseas_stars, overseas_programme, overseas_year, overseas_detail | Euro NCAP or ANCAP rating. Not used in the marks (see below) |
+| overseas_stars, overseas_programme, overseas_year, overseas_detail | Rating from a test programme abroad. Not used in the marks (see below) |
 | source | The TopAuto page for the variant |
 
 ### Decisions
@@ -125,22 +127,26 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
   | maker | 804 | The maker's South African site or brochure |
   | maker overseas | 304 | The maker's documents for other countries: seats, boot and clearance only. Airbags, warranty and plans can differ here, so those are never taken from abroad |
   | crash test | 48 | ANCAP's seat count, where it lists only one for the model |
-  | article | 409 | The Citizen and TopAuto, reporting what is sold in South Africa |
+  | article | 593 | The Citizen and TopAuto, reporting what is sold in South Africa |
+  | spec site | 445 | Used last. sportutilityvehicles.co.za (South African specs per variant), and the car catalogue of the German motoring club ADAC for boot, clearance, seats and electric range only. Airbags are never taken from ADAC, because German cars can have more |
 
-- **Overseas crash ratings** are in their own columns and give no marks, because cars sold here can be built differently. The Haval Jolion Pro has 5 stars from ANCAP and 2 from Global NCAP Africa, and the Corolla Cross has 5 from Euro NCAP and 2 from Global NCAP Africa. `crash_stars` still means what it means in cars_clean.csv.
+- **Overseas crash ratings** are in their own columns and give no marks, because cars sold here can be built differently. This includes tests of Indian and ASEAN cars, even where the car sold here comes from the same factory. The Haval Jolion Pro has 5 stars from ANCAP and 2 from Global NCAP Africa, and the Corolla Cross has 5 from Euro NCAP and 2 from Global NCAP Africa. `crash_stars` still means what it means in cars_clean.csv.
 - **Boot of a sports car:** Porsche 911 figures are the front boot. For the Taycan and RS e-tron GT they are the rear boot only.
 - **Plug-in hybrids:** TopAuto calls every hybrid "Petrol-electric Hybrid". The plug-ins were picked out by name (`PLUG_IN` in prepare_market.py) and checked by eye. A new model needs checking.
-- **Service plan:** 0 km means no plan is included in the price. It is blank if TopAuto and the maker disagree on whether one is.
-- **Crash stars** come only from cars_clean.csv. Where a rating depends on the airbags, only grades with that many airbags have it.
+- **Service plan:** 0 km means no plan is included in the price. That is also used where TopAuto lists the plan with an option to leave it out and the maker says it costs extra (Ford). It is blank if TopAuto and the maker disagree in any other way.
+- **Airbags marked "not confirmed"** in the note are a count the spec site itself could not confirm, mostly Audi, BMW and Range Rover. Check these first.
+- **Mercedes-Benz clearance** is blank for the A-Class, C-Class, CLA, CLE, E-Class and GLA. ADAC gives 85 to 143 mm, which looks like a loaded car and can't be compared with the others.
+- **Crash stars** come only from cars_clean.csv and market_african_crash.csv. Where a rating depends on the airbags, only grades with that many airbags have it.
 - **body_type** is broader than in cars_clean.csv ("SUV", not "Compact SUV" or "Midsize SUV"), because TopAuto does not give sizes.
 - **units_sold_model** is for the whole model, so don't add it up over the variants.
 - Five cars that TopAuto lists twice, with nothing different but the web address, are kept once.
 
 ### What is missing
 
-- **How much is known**, out of 1,440 variants: warranty 80%, service plan 79%, seats 57%, clearance 55%, boot 49% (64% without bakkies and panel vans), airbags 48%, African/Latin/Indian crash stars 9%, Euro NCAP/ANCAP stars 38%. 128 variants have none of airbags, boot, clearance or warranty.
-- **Airbags** are the weakest for Land Rover, BMW, Porsche, Mercedes-Benz, Ford, Audi and Kia. No South African source with a clear total was found for most of their models.
-- **Nothing or almost nothing found:** Ashok Leyland, DFSK, Dongfeng Vigo, Changan Star, Fiat Doblo, Maxus eDeliver, Jeep Wrangler, Bentley, and most Ferrari and Lamborghini models.
+- **How much is known**, out of 1,440 variants: warranty 93%, service plan 92%, seats 84%, clearance 71%, airbags 70%, boot 66% (86% without bakkies and panel vans), African/Latin/Indian crash stars 9%, crash stars from abroad 53%. 40 variants have none of airbags, boot, clearance or warranty.
+- **Airbags** are still the weakest for Porsche, Mercedes-Benz, Bentley, Lexus, Volvo and some Ford Rangers and BMWs. No South African source with a clear total was found, or the sources disagree (BMW X7, Discovery, Sorento, Lexus NX).
+- **Seats** of many single and extended cab bakkies are blank, because some have two seats and others a bench for three.
+- **Nothing or almost nothing found:** Ashok Leyland, DFSK, Dongfeng Vigo and 007, Changan Star, Foton Truckmate, Fiat Doblo and Maxus eDeliver.
 - **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za and one Toyota file server bar AI crawlers, so nothing from them is in the table.
 - **Sources that disagree:** The Citizen gives the Santa Fe and the MG ZS Pro 1.5T a 7-year warranty, but the makers' pages say 5, so 5 is used. One article gives the Mercedes-Benz G450d a 5-year warranty, but others say all Mercedes-Benz cars have 2 years, so 2 is used (except the GLS, quoted with 5).
 - **Prices** are TopAuto's list prices. Against the makers' own lists, all 20 Mazda prices and 69 of 76 Volkswagen prices were the same. Kia's site had a different price for some cars, by up to R100,000 for the Tasman (its site was lower).

@@ -1564,3 +1564,632 @@ Volvo,EX90,Performance,electric_range_km,720,article,https://www.citizen.co.za/m
 Volvo,EX90,Single,electric_range_km,705,article,https://www.citizen.co.za/motoring/volvo-ex90-south-africa-price/,
 iCaur,03T,REEV,electric_range_km,190,article,https://www.citizen.co.za/motoring/icaur-03t-reev-south-africa-price/,
 iCaur,V23,iWD,electric_range_km,430,article,https://www.citizen.co.za/motoring/icaur-v23-electric-suv-more-fun-than-expected/,
+Arcfox,T1,Pro$,airbags,4,article,https://topauto.co.za/new-models/167854/new-arcfox-t1-launched-in-south-africa-pricing-and-features/,
+Arcfox,T1,Max$,airbags,6,article,https://topauto.co.za/new-models/167854/new-arcfox-t1-launched-in-south-africa-pricing-and-features/,
+Arcfox,T1,Pro$,electric_range_km,310,article,https://topauto.co.za/new-models/167854/new-arcfox-t1-launched-in-south-africa-pricing-and-features/,Range as quoted by the maker
+BMW,1-Series,118,airbags,6,article,https://topauto.co.za/features/121530/cheapest-audi-vs-bmw-vs-mercedes-benz-in-south-africa/,
+BMW,X3,,airbags,7,article,https://topauto.co.za/new-models/137482/cheaper-bmw-x3-launched-in-south-africa-pricing-and-features/,
+BMW,X2,,airbags,7,article,https://topauto.co.za/features/98825/new-bmw-x2-crossover-coupe-what-you-get-for-r1-2-million/,
+Mercedes-Benz,C-Class,,airbags,7,article,https://topauto.co.za/news/138240/mercedes-benz-slashes-prices-by-r122000-in-south-africa/,
+Mercedes-Benz,GLA,,airbags,7,article,https://topauto.co.za/features/96202/mercedes-benzs-most-affordable-suv-what-you-get-for-r900000/,
+Changan,Alsvin,,airbags,2,article,https://topauto.co.za/new-models/137045/new-changan-alsvin-in-south-africa-pricing-revealed/,The article lists no more airbags for the CE
+Changan,CS75-Pro,,airbags,4,article,https://topauto.co.za/new-models/137315/new-changan-cs75-pro-launched-in-south-africa-pricing-and-features/,The article lists no more airbags for the CE
+Changan,Hunter,2\.0TD.* CE,airbags,6,article,https://topauto.co.za/features/137657/the-salary-you-need-to-afford-the-new-changan-hunter-bakkie-in-south-africa/,
+Changan,Hunter,2\.0TD,warranty_years,5,article,https://topauto.co.za/features/137657/the-salary-you-need-to-afford-the-new-changan-hunter-bakkie-in-south-africa/,
+Changan,Hunter,REEV,warranty_years,5,article,https://topauto.co.za/new-models/137392/new-1000km-changan-hunter-reev-bakkie-launched-in-south-africa-pricing-and-features/,
+Changan,Hunter,REEV,service_plan_km,90000,article,https://topauto.co.za/new-models/137392/new-1000km-changan-hunter-reev-bakkie-launched-in-south-africa-pricing-and-features/,
+Changan,Hunter,REEV,clearance_mm,226,article,https://topauto.co.za/new-models/137392/new-1000km-changan-hunter-reev-bakkie-launched-in-south-africa-pricing-and-features/,
+Changan,Hunter,REEV,electric_range_km,145,article,https://topauto.co.za/new-models/137392/new-1000km-changan-hunter-reev-bakkie-launched-in-south-africa-pricing-and-features/,Battery-only range
+Citroen,C3,Max,airbags,6,article,https://topauto.co.za/news/120693/affordable-citroen-c3-updated-for-south-africa-new-engine-gearbox-and-price/,
+Ford,Ranger, XL ?(4x4|auto|manual|$),airbags,6,article,https://topauto.co.za/car-finance/159419/the-salary-you-need-to-afford-a-ford-ranger-in-south-africa-in-2026/,
+Ford,Ranger,double cab XLT,airbags,7,article,https://topauto.co.za/new-models/140836/new-limited-edition-ford-ranger-for-south-africa-pricing-and-features/,
+Ford,Territory,,airbags,6,article,https://topauto.co.za/news/104049/new-ford-territory-officially-goes-on-sale-in-south-africa-whats-available/,
+Ford,Transit-Custom,panel van,airbags,6,article,https://topauto.co.za/news/102412/ford-launches-new-transit-custom-in-south-africa-pricing-and-specifications/,
+Ford,Mustang,Dark Horse,airbags,7,article,https://topauto.co.za/news/120441/new-ford-mustang-dark-horse-officially-goes-on-sale-in-south-africa-pricing-and-specifications/,
+Ford,Mustang,,service_plan_km,0,article,https://topauto.co.za/new-models/165448/new-limited-edition-ford-mustang-goes-on-sale-in-south-africa-pricing-and-features/,Service plan is optional
+Ford,Mustang,Dark Horse,boot_litres,381,article,https://topauto.co.za/features/120748/the-new-dark-horse-is-the-most-powerful-ford-mustang-yet-heres-what-its-like-to-drive/,
+Ford,Tourneo-Custom,,service_plan_km,0,article,https://topauto.co.za/new-models/134424/new-ford-tourneo-custom-goes-on-sale-in-south-africa-pricing-and-features/,Service plan is optional
+Ford,Transit-Custom,,warranty_years,4,article,https://topauto.co.za/news/117652/new-ford-transit-custom-sport-launched-in-south-africa-pricing-and-features/,Service plan is optional
+Ford,Transit-Custom,,service_plan_km,0,article,https://topauto.co.za/news/117652/new-ford-transit-custom-sport-launched-in-south-africa-pricing-and-features/,Service plan is optional
+Foton,Tunland-G7,single cab,airbags,2,article,https://topauto.co.za/news/108842/affordable-new-foton-bakkie-goes-on-sale-in-south-africa-pricing-and-specifications/,
+Foton,Tunland-G7,double cab TL ,airbags,2,article,https://topauto.co.za/news/108842/affordable-new-foton-bakkie-goes-on-sale-in-south-africa-pricing-and-specifications/,
+Foton,Tunland-G7,double cab (TLX|Limited),airbags,6,article,https://topauto.co.za/news/108842/affordable-new-foton-bakkie-goes-on-sale-in-south-africa-pricing-and-specifications/,
+GWM,P300,2\.4T double cab LT ?(4x4|$),airbags,6,article,https://topauto.co.za/news/125965/new-gwm-p300-south-african-pricing-and-specifications/,
+GWM,P300,LTD,airbags,7,article,https://topauto.co.za/news/125965/new-gwm-p300-south-african-pricing-and-specifications/,
+GWM,Tank-300,,airbags,7,article,https://topauto.co.za/features/97151/new-gwm-tank-300-launching-in-south-africa-soon-what-you-can-expect-to-pay/,
+GWM,Tank-300,,boot_litres,400,article,https://topauto.co.za/news/98484/new-gwm-tank-300-launched-in-south-africa-pricing-and-specifications/,
+Haval,H7,2\.0T,airbags,6,article,https://topauto.co.za/news/122742/new-haval-h7-launched-in-south-africa-pricing-and-specifications/,
+Honda,CR-V,1\.5T Exclusive,airbags,8,article,https://topauto.co.za/features/98569/the-salary-you-need-to-earn-to-afford-the-new-r1-million-honda-cr-v-in-south-africa/,Boot with all seven seats in use
+Honda,CR-V,1\.5T Exclusive,boot_litres,150,article,https://topauto.co.za/features/98569/the-salary-you-need-to-earn-to-afford-the-new-r1-million-honda-cr-v-in-south-africa/,Boot with all seven seats in use
+Hyundai,Exter,Cargo,airbags,6,article,https://topauto.co.za/new-models/163799/new-hyundai-exter-launched-in-south-africa-pricing-and-features/,
+Hyundai,i20,Executive,airbags,2,article,https://topauto.co.za/news/109714/new-hyundai-i20-officially-goes-on-sale-in-south-africa-pricing-and-features/,
+Hyundai,i20,,boot_litres,311,article,https://topauto.co.za/news/109714/new-hyundai-i20-officially-goes-on-sale-in-south-africa-pricing-and-features/,
+Hyundai,Exter,^(?!.*(Cargo|panel)),boot_litres,290,article,https://topauto.co.za/features/115909/driving-the-new-hyundai-exter-in-south-africa-this-is-going-to-sell-like-hotcakes/,
+Hyundai,Grand-i10,sedan,boot_litres,402,article,https://topauto.co.za/news/83163/new-hyundai-grand-i10-goes-on-sale-in-south-africa-pricing-and-features/,
+JMC,Grand-Avenue,,airbags,4,article,https://topauto.co.za/new-models/163324/new-jmc-grand-avenue-bakkie-launched-in-south-africa-pricing-and-features/,
+Jaecoo,J7,PHEV,electric_range_km,90,article,https://topauto.co.za/features/133925/new-jaecoo-j7-plug-in-hybrid-what-you-get-for-r690000/,Battery-only range
+Jaecoo,J7,PHEV,airbags,8,article,https://topauto.co.za/features/133925/new-jaecoo-j7-plug-in-hybrid-what-you-get-for-r690000/,
+Kia,Picanto,panel van,airbags,2,article,https://topauto.co.za/news/116527/new-kia-picanto-workhorse-in-south-africa-pricing-and-specifications/,
+Kia,Picanto,,airbags,2,article,https://topauto.co.za/news/133218/more-affordable-kia-picanto-launched-in-south-africa-pricing-and-features/,
+Kia,Picanto,,service_plan_km,30000,article,https://topauto.co.za/news/133218/more-affordable-kia-picanto-launched-in-south-africa-pricing-and-features/,
+Kia,Sportage,,airbags,6,article,https://topauto.co.za/news/91047/kia-sportage-updated-for-south-africa-new-pricing-and-features/,
+Kia,Sportage,,service_plan_km,90000,article,https://topauto.co.za/features/92273/new-entry-level-kia-sportage-in-south-africa-what-you-get-for-r638000/,
+Kia,Sportage,,boot_litres,571,article,https://topauto.co.za/features/92273/new-entry-level-kia-sportage-in-south-africa-what-you-get-for-r638000/,
+LDV,T60,Elite,airbags,4,article,https://topauto.co.za/news/104424/ldv-t60-launched-in-south-africa-pricing-and-specifications/,
+LDV,T60,Max (Pro|Luxe),airbags,6,article,https://topauto.co.za/news/104424/ldv-t60-launched-in-south-africa-pricing-and-specifications/,
+LDV,T60,,clearance_mm,215,article,https://topauto.co.za/news/104424/ldv-t60-launched-in-south-africa-pricing-and-specifications/,
+MINI,Cooper, [CS] [35]-door,airbags,6,article,https://topauto.co.za/news/116035/new-mini-cooper-in-south-africa-pricing-revealed/,
+MINI,Countryman,,airbags,6,article,https://topauto.co.za/news/106748/new-mini-countryman-on-sale-in-south-africa-pricing-and-specifications/,
+MINI,Cooper,,warranty_years,2,article,https://topauto.co.za/news/116035/new-mini-cooper-in-south-africa-pricing-revealed/,
+Mahindra,Pik-Up,single cab.*Karoo,airbags,2,article,https://topauto.co.za/news/90450/new-mahindra-pik-up-karoo-single-cab-for-south-africa-pricing-and-specifications/,
+Mitsubishi,Triton,2\.4DI-D double cab (Athlete|Xtreme|Edition),airbags,7,article,https://topauto.co.za/features/104802/new-mitsubishi-triton-shogun-what-you-get-for-r810000/,
+Peugeot,Landtrek,Professional,airbags,2,article,https://topauto.co.za/news/120819/more-affordable-peugeot-landtrek-launched-in-south-africa-pricing-and-specifications/,
+Peugeot,Landtrek,Active,airbags,4,article,https://topauto.co.za/news/120819/more-affordable-peugeot-landtrek-launched-in-south-africa-pricing-and-specifications/,
+Peugeot,Landtrek,,warranty_years,5,article,https://topauto.co.za/new-models/165894/more-powerful-peugeot-landtrek-bakkie-launched-in-south-africa-pricing-and-features/,
+Peugeot,Landtrek,,service_plan_km,100000,article,https://topauto.co.za/new-models/165894/more-powerful-peugeot-landtrek-bakkie-launched-in-south-africa-pricing-and-features/,
+Renault,Kwid,Climber,airbags,6,article,https://topauto.co.za/new-models/136908/renault-launches-the-new-kwid-the-cheapest-car-in-south-africa/,
+Subaru,Crosstrek,,airbags,7,article,https://topauto.co.za/news/77396/new-subaru-crosstrek-south-african-pricing-and-specifications/,
+Subaru,Crosstrek,,clearance_mm,220,article,https://topauto.co.za/features/78129/what-you-need-to-earn-to-afford-the-new-subaru-crosstrek/,
+Subaru,Crosstrek,,warranty_years,5,article,https://topauto.co.za/features/78129/what-you-need-to-earn-to-afford-the-new-subaru-crosstrek/,
+Subaru,Crosstrek,,service_plan_km,75000,article,https://topauto.co.za/features/78129/what-you-need-to-earn-to-afford-the-new-subaru-crosstrek/,
+Subaru,WRX,,airbags,8,article,https://topauto.co.za/news/50680/new-subaru-wrx-launches-in-south-africa-pricing-and-specifications/,
+Subaru,Outback,2\.4T,airbags,8,article,https://topauto.co.za/features/78760/subaru-launches-turbocharged-outback-the-most-expensive-subaru-in-south-africa/,
+Subaru,Outback,,airbags,8,article,https://topauto.co.za/news/77632/turbocharged-subaru-outback-flagship-launched-in-south-africa-specifications/,
+Subaru,WRX,,service_plan_km,120000,article,https://topauto.co.za/news/80433/subaru-launches-new-finance-product-in-south-africa-and-extends-maintenance-plan-for-wrx/,
+Tata,Tiago,,airbags,2,article,https://topauto.co.za/new-models/135787/new-tata-tiago-launched-in-south-africa-pricing-and-features/,
+Toyota,Hilux,2\.8GD-6 single cab SRX,airbags,7,article,https://topauto.co.za/new-models/157141/new-toyota-hilux-officially-goes-on-sale-in-south-africa-pricing-and-features/,
+iCaur,03T,,boot_litres,450,article,https://topauto.co.za/new-models/154403/new-icaur-03t-in-south-africa-pricing-revealed/,
+iCaur,03T,,warranty_years,8,article,https://topauto.co.za/new-models/154403/new-icaur-03t-in-south-africa-pricing-revealed/,
+iCaur,03T,,service_plan_km,100000,article,https://topauto.co.za/new-models/154403/new-icaur-03t-in-south-africa-pricing-revealed/,
+iCaur,03T,2WD|iWD,airbags,6,article,https://topauto.co.za/new-models/154403/new-icaur-03t-in-south-africa-pricing-revealed/,
+iCaur,03T,2WD,electric_range_km,431,article,https://topauto.co.za/new-models/154403/new-icaur-03t-in-south-africa-pricing-revealed/,NEDC range
+iCaur,V23,,airbags,6,article,https://topauto.co.za/new-models/144274/new-icaur-v23-coming-to-south-africa-very-soon/,Announced before launch
+iCaur,V27,,electric_range_km,128,article,https://topauto.co.za/new-models/168948/new-icaur-v27-adventure-suv-launched-in-south-africa-pricing-and-features/,WLTP battery-only range
+Jeep,Wrangler,,airbags,6,article,https://topauto.co.za/news/120625/new-jeep-wrangler-launched-in-south-africa-pricing-and-features/,"Counted from the list: 2 front, 2 side, 2 curtain"
+Jeep,Wrangler,,warranty_years,5,article,https://topauto.co.za/news/120625/new-jeep-wrangler-launched-in-south-africa-pricing-and-features/,
+Jeep,Wrangler,,service_plan_km,100000,article,https://topauto.co.za/news/120625/new-jeep-wrangler-launched-in-south-africa-pricing-and-features/,
+Audi,A1,,warranty_years,1,article,https://topauto.co.za/news/115349/surprise-new-audi-a1-for-south-africa-pricing-and-specifications/,
+Audi,A3,,warranty_years,1,article,https://topauto.co.za/news/126281/new-audi-a3-in-south-africa-pricing-revealed/,
+Audi,Q3,,warranty_years,1,article,https://topauto.co.za/news/104954/new-audi-q3-urban-edition-launched-in-south-africa-pricing-and-features/,
+Audi,Q8,,warranty_years,1,article,https://topauto.co.za/news/117300/new-audi-q8-for-south-africa-pricing-and-features/,
+Audi,S3,,warranty_years,1,article,https://topauto.co.za/news/126393/new-high-performance-audi-rs3-in-south-africa-pricing-revealed/,
+BAIC,Beijing-X55,,warranty_years,5,article,https://topauto.co.za/news/114276/updated-baic-beijing-x55-launched-in-south-africa-pricing/,
+BAIC,Beijing-X55,,service_plan_km,60000,article,https://topauto.co.za/news/114276/updated-baic-beijing-x55-launched-in-south-africa-pricing/,
+BYD,Sealion-5,,service_plan_km,60000,article,https://topauto.co.za/new-models/138477/byd-launches-the-new-sealion-5-the-cheapest-plug-in-hybrid-in-south-africa/,
+BYD,Atto-3,,service_plan_km,100000,article,https://topauto.co.za/news/80213/chinese-electric-car-maker-byd-launches-atto-3-in-south-africa-pricing-and-features/,
+BYD,Sealion-5,,electric_range_km,52,article,https://topauto.co.za/new-models/138477/byd-launches-the-new-sealion-5-the-cheapest-plug-in-hybrid-in-south-africa/,WLTP battery-only range
+Chery,Tiggo-7,CSH,warranty_years,5,article,https://topauto.co.za/new-models/161699/cheaper-chery-tiggo-7-launched-in-south-africa-pricing-and-features/,
+Chery,Tiggo-7,CSH,service_plan_km,75000,article,https://topauto.co.za/new-models/161699/cheaper-chery-tiggo-7-launched-in-south-africa-pricing-and-features/,
+Chery,Tiggo-8,CSH,warranty_years,7,article,https://topauto.co.za/new-models/164056/new-chery-tiggo-8-launched-in-south-africa-and-its-r160000-cheaper/,
+Chery,Tiggo-8,CSH,service_plan_km,75000,article,https://topauto.co.za/new-models/164056/new-chery-tiggo-8-launched-in-south-africa-and-its-r160000-cheaper/,
+Chery,Tiggo-8-Pro,,warranty_years,5,article,https://topauto.co.za/new-models/159751/new-chery-tiggo-8-pro-for-south-africa-pricing-and-features/,
+Chery,Tiggo-8-Pro,,service_plan_km,75000,article,https://topauto.co.za/new-models/159751/new-chery-tiggo-8-pro-for-south-africa-pricing-and-features/,
+Chery,Tiggo-8-Pro,,boot_litres,117,article,https://topauto.co.za/new-models/159751/new-chery-tiggo-8-pro-for-south-africa-pricing-and-features/,Boot with all seven seats in use
+Citroen,Aircross,,warranty_years,5,article,https://topauto.co.za/news/121029/new-citroen-c3-aircross-launched-in-south-africa-and-its-r85000-cheaper-than-before/,
+Citroen,Aircross,,service_plan_km,60000,article,https://topauto.co.za/news/121029/new-citroen-c3-aircross-launched-in-south-africa-and-its-r85000-cheaper-than-before/,
+Citroen,Aircross,,clearance_mm,200,article,https://topauto.co.za/news/121029/new-citroen-c3-aircross-launched-in-south-africa-and-its-r85000-cheaper-than-before/,
+Citroen,Aircross,^(?!.*7-seater),boot_litres,444,article,https://topauto.co.za/news/110433/new-citroen-c3-aircross-launched-in-south-africa-and-its-r105000-cheaper-than-before/,
+GAC,GS3-Emzoom,,warranty_years,5,article,https://topauto.co.za/news/112845/new-gac-gs3-emzoom-launched-in-south-africa-pricing-and-features/,
+Geely,E5,^(?!.*EM-i),warranty_years,6,article,https://topauto.co.za/new-models/153207/new-flagship-geely-e5-launched-in-south-africa-pricing-and-features/,
+Geely,E5,^(?!.*EM-i),service_plan_km,120000,article,https://topauto.co.za/new-models/153207/new-flagship-geely-e5-launched-in-south-africa-pricing-and-features/,
+Geely,E5,^(?!.*EM-i).*Aspire,electric_range_km,430,article,https://topauto.co.za/new-models/137911/new-geely-e5-launched-in-south-africa-pricing-and-features/,
+Geely,E5,^(?!.*EM-i).*Apex$,electric_range_km,410,article,https://topauto.co.za/new-models/137911/new-geely-e5-launched-in-south-africa-pricing-and-features/,
+Geely,E5,Apex Plus,electric_range_km,450,article,https://topauto.co.za/new-models/153207/new-flagship-geely-e5-launched-in-south-africa-pricing-and-features/,WLTP range
+Hyundai,Exter,,service_plan_km,45000,article,https://topauto.co.za/features/117077/the-salary-you-need-to-afford-the-new-hyundai-exter-in-south-africa/,
+Ineos,Grenadier,,warranty_years,5,article,https://topauto.co.za/new-models/134115/2-ineos-grenadier-suvs-launched-in-south-africa-pricing/,
+Ineos,Grenadier,station wagon|commercial,clearance_mm,264,article,https://topauto.co.za/news/127153/r500000-price-cut-for-the-ineos-grenadier-in-south-africa/,
+Isuzu,D-Max,,service_plan_km,90000,article,https://topauto.co.za/new-models/154741/new-isuzu-d-max-launched-in-south-africa-pricing-and-features/,
+JAC,T8,,service_plan_km,100000,article,https://topauto.co.za/news/103732/more-affordable-jac-t8-double-cab-launched-in-south-africa-pricing-and-features/,
+JMC,Vigus,,service_plan_km,65000,article,https://topauto.co.za/car-finance/152467/the-salary-you-need-to-afford-the-new-jmc-vigus-bakkie-in-south-africa/,
+Kia,Sonet,,service_plan_km,45000,article,https://topauto.co.za/news/117375/more-affordable-kia-sonet-launched-in-south-africa-pricing-and-specifications/,
+Land-Rover,Defender,,warranty_years,5,article,https://topauto.co.za/new-models/134156/new-limited-edition-land-rover-defender-for-south-africa-pricing/,
+Lexus,GX,,warranty_years,7,article,https://topauto.co.za/news/128765/new-prado-based-lexus-gx-officially-goes-on-sale-in-south-africa-pricing/,
+Lexus,GX,,clearance_mm,220,article,https://topauto.co.za/news/128765/new-prado-based-lexus-gx-officially-goes-on-sale-in-south-africa-pricing/,
+Lexus,LX,,warranty_years,7,article,https://topauto.co.za/new-models/138415/new-lexus-lx-700h-urban-launched-in-south-africa-pricing-and-features/,
+Lexus,RX,,warranty_years,7,article,https://topauto.co.za/news/102905/new-lexus-rx-450h-in-south-africa-pricing-and-specifications/,
+Lexus,RX,,service_plan_km,105000,article,https://topauto.co.za/news/102905/new-lexus-rx-450h-in-south-africa-pricing-and-specifications/,
+MG,ZS,,service_plan_km,60000,article,https://topauto.co.za/car-finance/135924/the-salary-you-need-to-afford-the-new-mg-zs-pro-in-south-africa/,
+Nissan,Magnite,,warranty_years,6,article,https://topauto.co.za/new-models/135531/nissan-magnite-price-slashed-by-up-to-r40000-in-south-africa/,
+Omoda,C9,,warranty_years,7,article,https://topauto.co.za/features/118757/the-salary-you-need-to-earn-to-afford-the-new-omoda-c9-in-south-africa/,
+Omoda,C9,,service_plan_km,100000,article,https://topauto.co.za/features/118757/the-salary-you-need-to-earn-to-afford-the-new-omoda-c9-in-south-africa/,
+Omoda,C7,PHEV,electric_range_km,105,article,https://topauto.co.za/new-models/137602/new-omoda-c7-launched-in-south-africa-pricing-and-features/,Battery-only range
+Porsche,911,^(?!.*GT3),warranty_years,2,article,https://topauto.co.za/news/134067/new-porsche-911-4s-for-south-africa-pricing-revealed/,
+Porsche,911,^(?!.*GT3),service_plan_km,100000,article,https://topauto.co.za/news/134067/new-porsche-911-4s-for-south-africa-pricing-revealed/,
+Renault,Triber,,service_plan_km,30000,article,https://topauto.co.za/new-models/148891/new-renault-triber-express-panel-van-launched-in-south-africa-pricing-and-features/,
+Volkswagen,Transporter,panel van|crew bus,warranty_years,2,article,https://topauto.co.za/new-models/136973/new-vw-transporter-models-in-south-africa-pricing-revealed/,
+Volkswagen,Transporter,panel van|crew bus,service_plan_km,60000,article,https://topauto.co.za/new-models/136973/new-vw-transporter-models-in-south-africa-pricing-revealed/,
+Suzuki,Grand-Vitara,,warranty_years,5,article,https://topauto.co.za/features/74306/new-suzuki-grand-vitara-vs-toyota-urban-cruiser-the-crossovers-weve-all-been-waiting-for/,
+Suzuki,Grand-Vitara,,service_plan_km,90000,article,https://topauto.co.za/features/74306/new-suzuki-grand-vitara-vs-toyota-urban-cruiser-the-crossovers-weve-all-been-waiting-for/,
+Lamborghini,Urus,,warranty_years,3,article,https://topauto.co.za/news/118964/lamborghinis-cheapest-supercar-arrives-in-south-africa-pricing-and-features/,
+Lamborghini,Urus,,service_plan_km,100000,article,https://topauto.co.za/news/118964/lamborghinis-cheapest-supercar-arrives-in-south-africa-pricing-and-features/,
+GWM,P500,,clearance_mm,224,article,https://topauto.co.za/news/112569/new-gwm-p500-bakkie-officially-goes-on-sale-in-south-africa-pricing-and-features/,
+Ford,Everest,^(?!.*Tremor),clearance_mm,229,article,https://topauto.co.za/new-models/169525/new-ford-everest-tremor-goes-on-sale-in-south-africa-pricing-and-features/,"The Tremor is said to be 26 mm higher, at 255"
+Ford,Territory,,clearance_mm,190,article,https://topauto.co.za/features/91471/new-ford-territory-suv-coming-to-south-africa-what-to-expect/,
+Ford,Territory,,boot_litres,448,article,https://topauto.co.za/features/91471/new-ford-territory-suv-coming-to-south-africa-what-to-expect/,
+Mercedes-Benz,G-Class,G580,clearance_mm,250,article,https://topauto.co.za/news/129018/first-electric-mercedes-g-wagen-officially-launched-in-south-africa-pricing/,
+Toyota,RAV4,PHEV|plug,clearance_mm,201,article,https://topauto.co.za/new-models/154283/new-toyota-rav4-goes-on-sale-in-south-africa-pricing-and-features/,
+Volvo,EX30,Cross Country,clearance_mm,190,article,https://topauto.co.za/new-models/135381/new-volvo-ex30-cross-country-launched-in-south-africa-pricing-and-features/,
+Volvo,EX30,Cross Country,electric_range_km,427,article,https://topauto.co.za/new-models/135381/new-volvo-ex30-cross-country-launched-in-south-africa-pricing-and-features/,
+Volvo,EX30,^(?!.*Cross),clearance_mm,177,article,https://topauto.co.za/new-models/135381/new-volvo-ex30-cross-country-launched-in-south-africa-pricing-and-features/,
+BMW,iX3,,boot_litres,520,article,https://topauto.co.za/new-models/136018/new-bmw-ix3-coming-to-south-africa-what-to-expect/,
+BMW,iX3,50,electric_range_km,805,article,https://topauto.co.za/new-models/136018/new-bmw-ix3-coming-to-south-africa-what-to-expect/,WLTP range
+Mercedes-Benz,CLE,cabriolet,boot_litres,385,article,https://topauto.co.za/news/114299/new-mercedes-benz-cle-cabriolet-for-south-africa-pricing-and-features/,
+Mercedes-Benz,E-Class,,boot_litres,540,article,https://topauto.co.za/news/108205/new-mercedes-benz-e-class-launched-in-south-africa-pricing-and-specifications/,
+Mercedes-Benz,GLC,^(?!.*coupe),boot_litres,620,article,https://topauto.co.za/industry-news/134975/refined-power-and-superior-comfort-a-week-in-the-drivers-seat-of-the-mercedes-benz-glc-suv/,
+Mitsubishi,Outlander,,boot_litres,205,article,https://topauto.co.za/news/96449/more-affordable-mitsubishi-outlander-launched-in-south-africa-pricing-and-features/,Boot with all seven seats in use
+Toyota,Rumion,,boot_litres,153,article,https://topauto.co.za/news/81042/new-toyota-rumion-in-south-africa-pricing-and-features/,Boot with all seven seats in use
+Lepas,L6,,boot_litres,435,article,https://topauto.co.za/new-models/160984/new-lepas-l6-launched-in-south-africa-pricing-and-features/,
+MINI,Countryman,,boot_litres,440,article,https://topauto.co.za/news/103673/new-mini-countryman-south-african-pricing-and-line-up/,
+Nissan,X-Trail,Visia|Acenta( [^P]|$),boot_litres,585,article,https://topauto.co.za/new-models/136137/nissan-x-trail-price-slashed-by-r100000-for-a-limited-time/,
+Audi,RS-e-tron-GT,,electric_range_km,533,article,https://topauto.co.za/new-models/158541/new-audi-rs-e-tron-gt-performance-launched-in-south-africa-pricing-and-features/,Lower end of the range quoted
+BMW,7-Series,M760e,electric_range_km,80,article,https://topauto.co.za/new-models/168498/new-bmw-7-series-in-south-africa-pricing-revealed/,WLTP battery-only range
+BYD,Atto-2,EV,electric_range_km,345,article,https://topauto.co.za/new-models/164755/new-byd-atto-2-ev-in-south-africa-pricing-revealed/,WLTP range
+BYD,Atto-2,Dynamic EV,airbags,6,article,https://topauto.co.za/new-models/164755/new-byd-atto-2-ev-in-south-africa-pricing-revealed/,
+BYD,Atto-8,Premium,electric_range_km,75,article,https://topauto.co.za/new-models/149533/new-byd-atto-8-launched-in-south-africa-pricing-and-features/,Battery-only range
+BYD,Atto-8,Performance,electric_range_km,130,article,https://topauto.co.za/new-models/149533/new-byd-atto-8-launched-in-south-africa-pricing-and-features/,Battery-only range
+BYD,Shark-6,,electric_range_km,80,article,https://topauto.co.za/new-models/158877/new-byd-shark-6-launched-in-south-africa-pricing-and-features/,Battery-only range
+Changan,Deepal-S07,,electric_range_km,500,article,https://topauto.co.za/new-models/137272/new-deepal-s07-goes-on-sale-in-south-africa-pricing-and-features/,WLTP range
+Haval,H6,PHEV,electric_range_km,106,article,https://topauto.co.za/new-models/146235/new-haval-h6-plug-in-hybrid-launched-in-south-africa-pricing-and-features/,NEDC battery-only range
+Haval,H7,PHEV.*Hi4,electric_range_km,115,article,https://topauto.co.za/new-models/167021/new-haval-h7-suv-launched-in-south-africa-pricing-and-features/,NEDC battery-only range
+Haval,H7,PHEV,electric_range_km,130,article,https://topauto.co.za/new-models/167021/new-haval-h7-suv-launched-in-south-africa-pricing-and-features/,NEDC battery-only range
+Haval,Jolion-Max,PHEV,electric_range_km,115,article,https://topauto.co.za/new-models/168749/new-haval-jolion-max-launched-in-south-africa-pricing-and-features/,NEDC battery-only range
+Jetour,T1,PHEV,electric_range_km,100,article,https://topauto.co.za/new-models/149286/new-jetour-t1-plug-in-hybrid-launched-in-south-africa-pricing-and-features/,Battery-only range
+Land-Rover,Range-Rover-Sport,EV550,electric_range_km,609,article,https://topauto.co.za/new-models/164876/first-of-its-kind-range-rover-sport-goes-on-sale-in-south-africa-pricing/,WLTP range
+Volkswagen,Caravelle,,electric_range_km,95,article,https://topauto.co.za/new-models/159480/new-vw-caravelle-launched-in-south-africa-pricing-and-features/,Battery-only range
+Volvo,XC60,T8,electric_range_km,81,article,https://topauto.co.za/new-models/137761/new-volvo-xc60-launched-in-south-africa-pricing-and-features/,Battery-only range
+Volvo,XC90,T8,electric_range_km,70,article,https://topauto.co.za/new-models/136694/new-volvo-xc90-goes-on-sale-in-south-africa-pricing-and-features/,Battery-only range
+Alfa-Romeo,Giulia,2\.0T,boot_litres,480,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alfa-romeo/giulia/952-facelift/327029/,ADAC data sheet for the Alfa Romeo Giulia 2.0 Turbo 16V Veloce Q4 AT8
+Alfa-Romeo,Giulia,2\.0T,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alfa-romeo/giulia/952-facelift/327029/,ADAC data sheet for the Alfa Romeo Giulia 2.0 Turbo 16V Veloce Q4 AT8
+Alfa-Romeo,Stelvio,2\.0T,boot_litres,525,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alfa-romeo/stelvio/949-facelift/327033/,ADAC data sheet for the Alfa Romeo Stelvio 2.0 Turbo 16V Veloce Q4 AT8
+Alfa-Romeo,Stelvio,2\.0T,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alfa-romeo/stelvio/949-facelift/327033/,ADAC data sheet for the Alfa Romeo Stelvio 2.0 Turbo 16V Veloce Q4 AT8
+Audi,A1,,boot_litres,335,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a1/gb/314814/,ADAC data sheet for the Audi A1 Sportback 30 TFSI S line
+Audi,A1,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a1/gb/314814/,ADAC data sheet for the Audi A1 Sportback 30 TFSI S line
+Audi,Q2,,boot_litres,405,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q2/ga-facelift/314895/,ADAC data sheet for the Audi Q2 35 TFSI S line S tronic
+Audi,Q2,,clearance_mm,145,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q2/ga-facelift/314895/,ADAC data sheet for the Audi Q2 35 TFSI S line S tronic
+Audi,Q2,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q2/ga-facelift/314895/,ADAC data sheet for the Audi Q2 35 TFSI S line S tronic
+BMW,1-Series,118 Pure|118$,clearance_mm,156,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/1er-reihe/f70/337045/,ADAC data sheet for the BMW 116 Steptronic (DKG); same body as the 118
+BMW,1-Series,118 M Sport,clearance_mm,156,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/1er-reihe/f70/337047/,ADAC data sheet for the BMW 116 M Sportpaket Steptronic (DKG); same body as the 118
+BMW,2-Series,218 Gran Coupe M Sport,clearance_mm,145,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/2er-reihe-gran-coupe/f74/338544/,ADAC data sheet for the BMW 216 Gran Coupé M Sportpaket Steptronic (DKG); same body as the 218
+BMW,2-Series,218 Gran Coupe$,clearance_mm,145,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/2er-reihe-gran-coupe/f74/338542/,ADAC data sheet for the BMW 216 Gran Coupé Steptronic (DKG); same body as the 218
+BMW,3-Series,330i M Sport,clearance_mm,141,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/3er-reihe/g20-g21-g80-g81-facelift-2/335532/,ADAC data sheet for the BMW 320i M Sportpaket Steptronic; same body as the 330i
+BMW,4-Series,420i coupe,clearance_mm,127,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340905/,ADAC data sheet for the BMW 420i Coupé M Sportpaket Steptronic
+BMW,4-Series,420d coupe,clearance_mm,127,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/332337/,ADAC data sheet for the BMW 420d Coupé M Sportpaket Steptronic
+BMW,5-Series,520d,boot_litres,520,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/5er-reihe/g60-g61-g90-g99/328698/,ADAC data sheet for the BMW 520d M Sportpaket Steptronic
+BMW,5-Series,520d,clearance_mm,154,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/5er-reihe/g60-g61-g90-g99/328698/,ADAC data sheet for the BMW 520d M Sportpaket Steptronic
+BMW,5-Series,530i,boot_litres,520,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/5er-reihe/g60-g61-g90-g99/340727/,ADAC data sheet for the BMW 520i M Sportpaket Steptronic; same body as the 530i
+BMW,5-Series,530i,clearance_mm,154,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/5er-reihe/g60-g61-g90-g99/340727/,ADAC data sheet for the BMW 520i M Sportpaket Steptronic; same body as the 530i
+BMW,X1,xDrive30e xLine,boot_litres,490,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345274/,ADAC data sheet for the BMW X1 xDrive30e xLine Steptronic (DKG)
+BMW,X1,xDrive30e xLine,clearance_mm,205,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345274/,ADAC data sheet for the BMW X1 xDrive30e xLine Steptronic (DKG)
+BMW,X1,xDrive30e xLine,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345274/,ADAC data sheet for the BMW X1 xDrive30e xLine Steptronic (DKG)
+BMW,X1,xDrive30e xLine,electric_range_km,81,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345274/,ADAC data sheet for the BMW X1 xDrive30e xLine Steptronic (DKG) (WLTP)
+BMW,X1,xDrive30e M Sport,boot_litres,490,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345275/,ADAC data sheet for the BMW X1 xDrive30e M Sportpaket Steptronic (DKG)
+BMW,X1,xDrive30e M Sport,clearance_mm,205,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345275/,ADAC data sheet for the BMW X1 xDrive30e M Sportpaket Steptronic (DKG)
+BMW,X1,xDrive30e M Sport,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345275/,ADAC data sheet for the BMW X1 xDrive30e M Sportpaket Steptronic (DKG)
+BMW,X1,xDrive30e M Sport,electric_range_km,81,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/345275/,ADAC data sheet for the BMW X1 xDrive30e M Sportpaket Steptronic (DKG) (WLTP)
+BMW,i4,eDrive35,boot_litres,470,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340342/,ADAC data sheet for the BMW i4 eDrive35 M Sportpaket
+BMW,i4,eDrive35,clearance_mm,125,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340342/,ADAC data sheet for the BMW i4 eDrive35 M Sportpaket
+BMW,i4,eDrive35,electric_range_km,514,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340342/,ADAC data sheet for the BMW i4 eDrive35 M Sportpaket (WLTP)
+BMW,i4,M60,boot_litres,470,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340348/,ADAC data sheet for the BMW i4 xDrive40 M Sportpaket; same body as the M60
+BMW,i5,eDrive40,electric_range_km,627,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328696/,ADAC data sheet for the BMW i5 eDrive40 M Sportpaket (WLTP)
+BMW,iX3,40 M Sport,clearance_mm,176,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/350551/,ADAC data sheet for the BMW iX3 40 M Sportpaket
+BMW,iX3,40 M Sport,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/350551/,ADAC data sheet for the BMW iX3 40 M Sportpaket
+BMW,iX3,40 M Sport,electric_range_km,630,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/350551/,ADAC data sheet for the BMW iX3 40 M Sportpaket (WLTP)
+Bentley,Bentayga,^(?!.*(EWB|Speed)),boot_litres,484,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/bentayga/1generation-facelift/314457/,ADAC data sheet for the Bentley Bentayga V8
+Bentley,Bentayga,^(?!.*(EWB|Speed)),seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/bentayga/1generation-facelift/314457/,ADAC data sheet for the Bentley Bentayga V8
+Bentley,Bentayga,Speed,boot_litres,484,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/bentayga/1generation-facelift/352072/,ADAC data sheet for the Bentley Bentayga V8 Speed
+Bentley,Bentayga,Speed,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/bentayga/1generation-facelift/352072/,ADAC data sheet for the Bentley Bentayga V8 Speed
+Bentley,Bentayga,EWB,boot_litres,484,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/bentayga/1generation-facelift/328649/,ADAC data sheet for the Bentley Bentayga EWB V8
+Bentley,Bentayga,EWB,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/bentayga/1generation-facelift/328649/,ADAC data sheet for the Bentley Bentayga EWB V8
+Bentley,Continental,GT (Azure|Mulliner|S)$|GT$,boot_litres,260,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339901/,ADAC data sheet for the Bentley Continental GT
+Bentley,Continental,GT (Azure|Mulliner|S)$|GT$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339901/,ADAC data sheet for the Bentley Continental GT
+Bentley,Continental,GT (Azure|Mulliner|S)$|GT$,electric_range_km,84,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339901/,ADAC data sheet for the Bentley Continental GT (WLTP)
+Bentley,Continental,GT Speed,boot_litres,260,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339902/,ADAC data sheet for the Bentley Continental GT Speed
+Bentley,Continental,GT Speed,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339902/,ADAC data sheet for the Bentley Continental GT Speed
+Bentley,Continental,GT Speed,electric_range_km,84,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339902/,ADAC data sheet for the Bentley Continental GT Speed (WLTP)
+Bentley,Flying-Spur,^(?!.*(Speed|Mulliner)),boot_litres,346,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339899/,ADAC data sheet for the Bentley Flying Spur
+Bentley,Flying-Spur,^(?!.*(Speed|Mulliner)),electric_range_km,80,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339899/,ADAC data sheet for the Bentley Flying Spur (WLTP)
+Bentley,Flying-Spur,Speed,boot_litres,346,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339900/,ADAC data sheet for the Bentley Flying Spur Speed
+Bentley,Flying-Spur,Speed,electric_range_km,80,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339900/,ADAC data sheet for the Bentley Flying Spur Speed (WLTP)
+BYD,Dolphin-Surf,,clearance_mm,154,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/353142/,ADAC data sheet for the BYD Dolphin Surf Comfort (4-Sitzer)
+BYD,Sealion-7,Premium,boot_litres,520,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337793/,ADAC data sheet for the BYD Sealion 7 Comfort
+BYD,Sealion-7,Premium,clearance_mm,157,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337793/,ADAC data sheet for the BYD Sealion 7 Comfort
+BYD,Sealion-7,Performance,boot_litres,520,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337794/,ADAC data sheet for the BYD Sealion 7 Design AWD
+BYD,Sealion-7,Performance,clearance_mm,163,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337794/,ADAC data sheet for the BYD Sealion 7 Design AWD
+Dongfeng,Box,,boot_litres,326,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dongfeng/box/1generation/343112/,ADAC data sheet for the Dongfeng Box E3
+Dongfeng,Box,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dongfeng/box/1generation/343112/,ADAC data sheet for the Dongfeng Box E3
+Ferrari,12Cilindri,coupe,boot_litres,270,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/12cilindri/1generation/335162/,ADAC data sheet for the Ferrari 12Cilindri (F1 Schaltung)
+Ferrari,12Cilindri,coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/12cilindri/1generation/335162/,ADAC data sheet for the Ferrari 12Cilindri (F1 Schaltung)
+Ferrari,296,GTS,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/296/1generation/321212/,ADAC data sheet for the Ferrari 296 GTB (F1 Schaltung); the closed GTB; the GTS is the same two-seater
+Ferrari,849-Testarossa,coupe,boot_litres,74,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/849-testarossa/1generation/343951/,ADAC data sheet for the Ferrari 849 Testarossa (F1 Schaltung)
+Ferrari,849-Testarossa,coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/849-testarossa/1generation/343951/,ADAC data sheet for the Ferrari 849 Testarossa (F1 Schaltung)
+Ferrari,849-Testarossa,coupe,electric_range_km,21,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/849-testarossa/1generation/343951/,ADAC data sheet for the Ferrari 849 Testarossa (F1 Schaltung) (WLTP)
+Ferrari,849-Testarossa,Spider,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/849-testarossa/1generation/343951/,ADAC data sheet for the Ferrari 849 Testarossa (F1 Schaltung); the closed coupe; the Spider is the same two-seater
+Ferrari,12Cilindri,Spider,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/12cilindri/1generation/335162/,ADAC data sheet for the Ferrari 12Cilindri (F1 Schaltung); the closed coupe; the Spider is the same two-seater
+Ferrari,Amalfi,coupe,boot_litres,273,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/amalfi/1generation/341149/,ADAC data sheet for the Ferrari Amalfi (F1 Schaltung)
+Ferrari,Amalfi,coupe,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/amalfi/1generation/341149/,ADAC data sheet for the Ferrari Amalfi (F1 Schaltung)
+Ferrari,Purosangue,,boot_litres,473,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/purosangue/1generation/326560/,ADAC data sheet for the Ferrari Purosangue (F1 Schaltung)
+Ferrari,Purosangue,,clearance_mm,185,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/purosangue/1generation/326560/,ADAC data sheet for the Ferrari Purosangue (F1 Schaltung)
+Ferrari,Purosangue,,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/purosangue/1generation/326560/,ADAC data sheet for the Ferrari Purosangue (F1 Schaltung)
+Ford,Mustang,GT,boot_litres,381,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/mustang/2generation/350322/,ADAC data sheet for the Ford Mustang Fastback 5.0 Ti-VCT V8 GT
+Ford,Mustang,GT,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/mustang/2generation/350322/,ADAC data sheet for the Ford Mustang Fastback 5.0 Ti-VCT V8 GT
+Ford,Mustang,Dark,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/mustang/2generation/350324/,ADAC data sheet for the Ford Mustang Fastback 5.0 Ti-VCT V8 Dark Horse
+Geely,E2,,clearance_mm,163,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/geely/e2/1generation/352115/,ADAC data sheet for the Geely E2 Max
+Geely,E5,^(?!.*EM-i),clearance_mm,173,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/geely/e5/1generation/350873/,ADAC data sheet for the Geely E5 Pro
+Hyundai,Staria,2\.2D (Elite|Luxury|Executive),clearance_mm,186,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/staria/1generation/328208/,ADAC data sheet for the Hyundai Staria 2.2 CRDi Trend Automatik
+Jeep,Wrangler,Sahara,boot_litres,533,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/wrangler/jl-facelift/330705/,ADAC data sheet for the Jeep Wrangler Unlimited 2.0 T-GDI Sahara Automatik
+Jeep,Wrangler,Sahara,clearance_mm,242,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/wrangler/jl-facelift/330705/,ADAC data sheet for the Jeep Wrangler Unlimited 2.0 T-GDI Sahara Automatik
+Jeep,Wrangler,Sahara,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/wrangler/jl-facelift/330705/,ADAC data sheet for the Jeep Wrangler Unlimited 2.0 T-GDI Sahara Automatik
+Jeep,Wrangler,Rubicon,boot_litres,533,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/wrangler/jl-facelift/330706/,ADAC data sheet for the Jeep Wrangler Unlimited 2.0 T-GDI Rubicon Automatik
+Jeep,Wrangler,Rubicon,clearance_mm,252,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/wrangler/jl-facelift/330706/,ADAC data sheet for the Jeep Wrangler Unlimited 2.0 T-GDI Rubicon Automatik
+Jeep,Wrangler,Rubicon,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/wrangler/jl-facelift/330706/,ADAC data sheet for the Jeep Wrangler Unlimited 2.0 T-GDI Rubicon Automatik
+Kia,Picanto,^(?!.*panel),seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/picanto/ja-facelift-2/335132/,ADAC data sheet for the Kia Picanto 1.2 Vision
+Kia,Sorento,4X,clearance_mm,176,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/sorento/mq4-facelift/346651/,ADAC data sheet for the Kia Sorento 2.2 CRDi Vision AWD DCT8 (5-Sitzer)
+Kia,Sorento,EX\+,clearance_mm,176,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/sorento/mq4-facelift/353334/,ADAC data sheet for the Kia Sorento 2.2 CRDi Vision 2WD DCT8 (5-Sitzer)
+Lamborghini,Revuelto,,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/revuelto/1generation/327681/,ADAC data sheet for the Lamborghini Revuelto e-DCT
+Lamborghini,Temerario,,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/temerario/1generation/336769/,ADAC data sheet for the Lamborghini Temerario e-DCT
+Land-Rover,Defender,110 D250,boot_litres,786,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340379/,ADAC data sheet for the Land Rover Defender 110 D250 S AWD Automatik
+Land-Rover,Defender,110 D250,clearance_mm,218,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340379/,ADAC data sheet for the Land Rover Defender 110 D250 S AWD Automatik
+Land-Rover,Defender,110 D250,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340379/,ADAC data sheet for the Land Rover Defender 110 D250 S AWD Automatik
+Land-Rover,Defender,110 D350,boot_litres,786,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340386/,ADAC data sheet for the Land Rover Defender 110 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,110 D350,clearance_mm,227,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340386/,ADAC data sheet for the Land Rover Defender 110 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,110 D350,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340386/,ADAC data sheet for the Land Rover Defender 110 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,110 P400e,boot_litres,696,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340387/,ADAC data sheet for the Land Rover Defender 110 P300e X-Dynamic HSE AWD Automatik; P300e; SA sells the P400e in the same body
+Land-Rover,Defender,110 P400e,clearance_mm,218,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340387/,ADAC data sheet for the Land Rover Defender 110 P300e X-Dynamic HSE AWD Automatik; P300e; SA sells the P400e in the same body
+Land-Rover,Defender,110 P400e,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340387/,ADAC data sheet for the Land Rover Defender 110 P300e X-Dynamic HSE AWD Automatik; P300e; SA sells the P400e in the same body
+Land-Rover,Defender,110 P400e,electric_range_km,48,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340387/,ADAC data sheet for the Land Rover Defender 110 P300e X-Dynamic HSE AWD Automatik (WLTP); P300e; SA sells the P400e in the same body
+Land-Rover,Defender,110 Octa,boot_litres,786,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/351932/,ADAC data sheet for the Land Rover Defender 110 P540 OCTA AWD Automatik
+Land-Rover,Defender,110 Octa,clearance_mm,250,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/351932/,ADAC data sheet for the Land Rover Defender 110 P540 OCTA AWD Automatik
+Land-Rover,Defender,110 Octa,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/351932/,ADAC data sheet for the Land Rover Defender 110 P540 OCTA AWD Automatik
+Land-Rover,Defender,110 P425,boot_litres,786,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/351925/,ADAC data sheet for the Land Rover Defender 110 P380 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,110 P425,clearance_mm,218,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/351925/,ADAC data sheet for the Land Rover Defender 110 P380 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,110 P425,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/351925/,ADAC data sheet for the Land Rover Defender 110 P380 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,90 D250,clearance_mm,226,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340366/,ADAC data sheet for the Land Rover Defender 90 D250 S AWD Automatik
+Land-Rover,Defender,90 D250,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340366/,ADAC data sheet for the Land Rover Defender 90 D250 S AWD Automatik
+Land-Rover,Defender,90 D350,clearance_mm,226,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340372/,ADAC data sheet for the Land Rover Defender 90 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,90 D350,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340372/,ADAC data sheet for the Land Rover Defender 90 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,130 D350,boot_litres,293,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340396/,ADAC data sheet for the Land Rover Defender 130 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Defender,130 D350,seats,8,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340396/,ADAC data sheet for the Land Rover Defender 130 D350 X-Dynamic HSE AWD Automatik
+Land-Rover,Discovery-Sport,P300e,boot_litres,780,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/discovery-sport/1generation-facelift/312096/,ADAC data sheet for the Land Rover Discovery Sport P300e AWD Automatik
+Land-Rover,Discovery-Sport,P300e,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/discovery-sport/1generation-facelift/312096/,ADAC data sheet for the Land Rover Discovery Sport P300e AWD Automatik
+Land-Rover,Discovery-Sport,P300e,electric_range_km,60,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/discovery-sport/1generation-facelift/312096/,ADAC data sheet for the Land Rover Discovery Sport P300e AWD Automatik (WLTP)
+Land-Rover,Range-Rover-Velar,D200,boot_litres,552,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-velar/1generation-facelift/352857/,ADAC data sheet for the Land Rover Range Rover Velar D200 Dynamic S Automatik
+Land-Rover,Range-Rover-Velar,D200,clearance_mm,214,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-velar/1generation-facelift/352857/,ADAC data sheet for the Land Rover Range Rover Velar D200 Dynamic S Automatik
+Land-Rover,Range-Rover-Velar,D200,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-velar/1generation-facelift/352857/,ADAC data sheet for the Land Rover Range Rover Velar D200 Dynamic S Automatik
+Land-Rover,Range-Rover-Velar,D300,boot_litres,552,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-velar/1generation-facelift/342211/,ADAC data sheet for the Land Rover Range Rover Velar D300 Autobiography Automatik
+Land-Rover,Range-Rover-Velar,D300,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-velar/1generation-facelift/342211/,ADAC data sheet for the Land Rover Range Rover Velar D300 Autobiography Automatik
+Land-Rover,Range-Rover-Evoque,D200,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-evoque/ii-facelift/352701/,ADAC data sheet for the Land Rover Range Rover Evoque D200 Dynamic S AWD Automatik
+Land-Rover,Range-Rover-Evoque,P160,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-evoque/ii-facelift/352698/,ADAC data sheet for the Land Rover Range Rover Evoque P160 Dynamic S FWD Automatik
+Land-Rover,Range-Rover,D350 (HSE|Autobiography)$,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/341173/,ADAC data sheet for the Land Rover Range Rover D350 HSE Automatik
+Land-Rover,Range-Rover,P460e,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/351061/,ADAC data sheet for the Land Rover Range Rover P460e HSE Automatik
+Land-Rover,Range-Rover,P460e,electric_range_km,115,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/351061/,ADAC data sheet for the Land Rover Range Rover P460e HSE Automatik (WLTP)
+Land-Rover,Range-Rover,P530 (HSE|Autobiography)$,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/351068/,ADAC data sheet for the Land Rover Range Rover P540 HSE Automatik
+Land-Rover,Range-Rover-Sport,P460e,electric_range_km,118,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-sport/iii/350790/,ADAC data sheet for the Land Rover Range Rover Sport P460e Dynamic HSE Automatik (WLTP)
+Lexus,NX,350h,clearance_mm,185,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/nx/az2/342008/,ADAC data sheet for the Lexus NX 350h E-FOUR Automatik
+Lexus,NX,450h,clearance_mm,185,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/nx/az2/342016/,ADAC data sheet for the Lexus NX 450h+ E-FOUR Automatik
+Lexus,NX,450h,electric_range_km,72,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/nx/az2/342016/,ADAC data sheet for the Lexus NX 450h+ E-FOUR Automatik (WLTP)
+Lexus,RX,350h,boot_litres,461,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/347830/,ADAC data sheet for the Lexus RX 350h Comfort AWD CVT
+Lexus,RX,350h,clearance_mm,183,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/347830/,ADAC data sheet for the Lexus RX 350h Comfort AWD CVT
+Lexus,RX,450h,boot_litres,461,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/347835/,ADAC data sheet for the Lexus RX 450h+ Comfort AWD CVT
+Lexus,RX,450h,clearance_mm,182,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/347835/,ADAC data sheet for the Lexus RX 450h+ Comfort AWD CVT
+Lexus,RX,450h,electric_range_km,67,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/347835/,ADAC data sheet for the Lexus RX 450h+ Comfort AWD CVT (WLTP)
+Lexus,RX,500h,boot_litres,461,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/342022/,ADAC data sheet for the Lexus RX 500h F Sport+ AWD Automatik
+Lexus,RX,500h,clearance_mm,183,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/rx/al3/342022/,ADAC data sheet for the Lexus RX 500h F Sport+ AWD Automatik
+Lexus,UX,,boot_litres,320,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/ux/za1/350738/,ADAC data sheet for the Lexus UX 300h Comfort Automatik
+Lexus,UX,,clearance_mm,160,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/ux/za1/350738/,ADAC data sheet for the Lexus UX 300h Comfort Automatik
+Lexus,UX,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lexus/ux/za1/350738/,ADAC data sheet for the Lexus UX 300h Comfort Automatik
+Mazda,CX-3,,clearance_mm,155,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-3/dj1-facelift/290457/,ADAC data sheet for the Mazda CX-3 SKYACTIV-G 121 Prime-Line
+Mazda,CX-30,,clearance_mm,175,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-30/dm/351406/,ADAC data sheet for the Mazda CX-30 2.0 e-SKYACTIV-X 186 Center-Line
+Mazda,CX-30,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-30/dm/351406/,ADAC data sheet for the Mazda CX-30 2.0 e-SKYACTIV-X 186 Center-Line
+Mazda,CX-5,^(?!.*AWD),clearance_mm,200,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-5/km/341244/,ADAC data sheet for the Mazda CX-5 2.5 e-SKYACTIV-G 141 Prime-Line SKYACTIV-Drive
+Mazda,CX-5,AWD,clearance_mm,200,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-5/km/341241/,ADAC data sheet for the Mazda CX-5 2.5 e-SKYACTIV-G 141 Center-Line AWD SKYACTIV-Drive
+Mazda,CX-60,,clearance_mm,179,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-60/kh/346711/,ADAC data sheet for the Mazda CX-60 3.3 e-Skyactiv D 254 Exclusive-Line AWD Automatik
+Mazda,Mazda2,,clearance_mm,143,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/2/dj1-facelift-2/327267/,ADAC data sheet for the Mazda 2 1.5 SKYACTIV-G 90 M Center-Line SKYACTIV-Drive
+Mazda,Mazda2,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/2/dj1-facelift-2/327267/,ADAC data sheet for the Mazda 2 1.5 SKYACTIV-G 90 M Center-Line SKYACTIV-Drive
+Mazda,Mazda3,,clearance_mm,140,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/3/bp/351022/,ADAC data sheet for the Mazda 3 2.0 e-SKYACTIV-X 186 M Hybrid Center-Line
+Mazda,Mazda3,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/3/bp/351022/,ADAC data sheet for the Mazda 3 2.0 e-SKYACTIV-X 186 M Hybrid Center-Line
+MG,Cyberster,,boot_litres,200,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/cyberster/1generation/335805/,ADAC data sheet for the MG Cyberster Dual Motor XPOWER
+MG,Cyberster,,clearance_mm,116,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/cyberster/1generation/335805/,ADAC data sheet for the MG Cyberster Dual Motor XPOWER
+MG,Cyberster,,electric_range_km,443,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/cyberster/1generation/335805/,ADAC data sheet for the MG Cyberster Dual Motor XPOWER (WLTP)
+Mercedes-Benz,A-Class,,boot_litres,350,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/a-klasse/177-facelift/338352/,ADAC data sheet for the Mercedes-Benz A 200 7G-DCT
+Mercedes-Benz,A-Class,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/a-klasse/177-facelift/338352/,ADAC data sheet for the Mercedes-Benz A 200 7G-DCT
+Mercedes-AMG,A-Class,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/a-klasse/177-facelift/338352/,ADAC data sheet for the Mercedes-Benz A 200 7G-DCT; the A 200; the AMG hatches share its cabin
+Mercedes-Benz,CLA,CLA250,boot_litres,405,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/340163/,ADAC data sheet for the Mercedes-Benz CLA Coupé 250+ elektrisch Progressive
+Mercedes-Benz,CLA,CLA250,electric_range_km,792,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/340163/,ADAC data sheet for the Mercedes-Benz CLA Coupé 250+ elektrisch Progressive (WLTP)
+Mercedes-Benz,G-Class,G450d,boot_litres,575,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/g-klasse/465/339166/,ADAC data sheet for the Mercedes-Benz G 450 d Station-Wagen lang 9G-TRONIC
+Mercedes-Benz,G-Class,G450d,clearance_mm,241,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/g-klasse/465/339166/,ADAC data sheet for the Mercedes-Benz G 450 d Station-Wagen lang 9G-TRONIC
+Mercedes-Benz,G-Class,G450d,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/g-klasse/465/339166/,ADAC data sheet for the Mercedes-Benz G 450 d Station-Wagen lang 9G-TRONIC
+Mercedes-Benz,G-Class,G580,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/g-klasse/465/339166/,ADAC data sheet for the Mercedes-Benz G 450 d Station-Wagen lang 9G-TRONIC; the G 450 d; same body
+Mercedes-AMG,G-Class,G63,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/g-klasse/465/339166/,ADAC data sheet for the Mercedes-Benz G 450 d Station-Wagen lang 9G-TRONIC; the G 450 d; same body
+Mercedes-Benz,GLA,GLA200 ,boot_litres,425,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gla/247-facelift/328571/,ADAC data sheet for the Mercedes-Benz GLA 200 Progressive Line Advanced 7G-DCT
+Mercedes-Benz,GLA,GLA200 ,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gla/247-facelift/328571/,ADAC data sheet for the Mercedes-Benz GLA 200 Progressive Line Advanced 7G-DCT
+Mercedes-Benz,GLA,GLA200d,boot_litres,427,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gla/247-facelift/328584/,ADAC data sheet for the Mercedes-Benz GLA 200 d 8G-DCT
+Mercedes-Benz,GLA,GLA200d,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gla/247-facelift/328584/,ADAC data sheet for the Mercedes-Benz GLA 200 d 8G-DCT
+Mercedes-Benz,GLC,^(?!.*coupe).*GLC(200|300) ,clearance_mm,187,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/254/339330/,ADAC data sheet for the Mercedes-Benz GLC 200 Avantgarde Advanced 4MATIC 9G-TRONIC
+Mercedes-Benz,GLC,^(?!.*coupe).*GLC(220|300)d,clearance_mm,187,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/254/341668/,ADAC data sheet for the Mercedes-Benz GLC 220 d Avantgarde Advanced 4MATIC 9G-TRONIC
+Mercedes-Benz,GLE,^(?!.*coupe),boot_litres,630,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gle/167-facelift-2/351272/,ADAC data sheet for the Mercedes-Benz GLE 450 d 4MATIC 9G-TRONIC
+Mercedes-Benz,GLE,^(?!.*coupe),clearance_mm,205,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gle/167-facelift-2/351272/,ADAC data sheet for the Mercedes-Benz GLE 450 d 4MATIC 9G-TRONIC
+Mercedes-Benz,GLE,^(?!.*coupe),seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gle/167-facelift-2/351272/,ADAC data sheet for the Mercedes-Benz GLE 450 d 4MATIC 9G-TRONIC
+Mercedes-AMG,GLE,^(?!.*coupe),boot_litres,630,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gle/167-facelift-2/351263/,ADAC data sheet for the Mercedes-Benz GLE 450 4MATIC 9G-TRONIC; the GLE 450; same body
+Mercedes-AMG,GLE,^(?!.*coupe),seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gle/167-facelift-2/351263/,ADAC data sheet for the Mercedes-Benz GLE 450 4MATIC 9G-TRONIC; the GLE 450; same body
+Mercedes-Benz,GLS,,clearance_mm,215,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/gls/167-facelift-2/351260/,ADAC data sheet for the Mercedes-Benz GLS 450 d 4MATIC 9G-TRONIC
+Mercedes-Benz,S-Class,S350d,boot_litres,510,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223-facelift/348876/,ADAC data sheet for the Mercedes-Benz S 350 d lang 4MATIC 9G-TRONIC
+Mercedes-Benz,S-Class,S350d,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223-facelift/348876/,ADAC data sheet for the Mercedes-Benz S 350 d lang 4MATIC 9G-TRONIC
+Mercedes-Benz,S-Class,S580e,boot_litres,345,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223-facelift/348872/,ADAC data sheet for the Mercedes-Benz S 580 e lang 4MATIC 9G-TRONIC
+Mercedes-Benz,S-Class,S580e,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223-facelift/348872/,ADAC data sheet for the Mercedes-Benz S 580 e lang 4MATIC 9G-TRONIC
+Mercedes-Benz,S-Class,S580e,electric_range_km,102,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223-facelift/348872/,ADAC data sheet for the Mercedes-Benz S 580 e lang 4MATIC 9G-TRONIC (WLTP)
+Mercedes-AMG,GT,,boot_litres,182,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/amg-gt/192/341747/,ADAC data sheet for the Mercedes-Benz AMG GT 63 S E PERFORMANCE Coupé 4MATIC+ SPEEDSHIFT MCT 9G
+Mercedes-AMG,GT,,electric_range_km,11,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/amg-gt/192/341747/,ADAC data sheet for the Mercedes-Benz AMG GT 63 S E PERFORMANCE Coupé 4MATIC+ SPEEDSHIFT MCT 9G (WLTP)
+Mercedes-AMG,SL,,boot_litres,213,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/341948/,ADAC data sheet for the Mercedes-Benz AMG SL 63 4MATIC+ SPEEDSHIFT MCT 9G
+Mercedes-AMG,SL,,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/341948/,ADAC data sheet for the Mercedes-Benz AMG SL 63 4MATIC+ SPEEDSHIFT MCT 9G
+Mercedes-Benz,E-Class,E200,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/e-klasse/214/339125/,ADAC data sheet for the Mercedes-Benz E 200 Avantgarde Advanced 9G-TRONIC
+Porsche,911,Carrera coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339828/,ADAC data sheet for the Porsche 911 Carrera Coupé PDK
+Porsche,911,Carrera S coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/338084/,ADAC data sheet for the Porsche 911 Carrera Coupé S PDK
+Porsche,911,Carrera 4S coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/341151/,ADAC data sheet for the Porsche 911 Carrera Coupé 4S PDK
+Porsche,Cayenne,^(?!.*(coupe|hybrid|GT$)),seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339834/,ADAC data sheet for the Porsche Cayenne Tiptronic S
+Porsche,Cayenne,^(?!.*(coupe|S e-|turbo)).*hybrid,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339836/,ADAC data sheet for the Porsche Cayenne E-Hybrid Tiptronic S
+Porsche,Cayenne,^(?!.*(coupe|S e-|turbo)).*hybrid,electric_range_km,83,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339836/,ADAC data sheet for the Porsche Cayenne E-Hybrid Tiptronic S (WLTP)
+Porsche,Cayenne,^(?!.*(coupe|turbo)).*S e-hybrid,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339837/,ADAC data sheet for the Porsche Cayenne S E-Hybrid Tiptronic S
+Porsche,Cayenne,^(?!.*(coupe|turbo)).*S e-hybrid,electric_range_km,83,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339837/,ADAC data sheet for the Porsche Cayenne S E-Hybrid Tiptronic S (WLTP)
+Porsche,Macan,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/macan/95b-facelift-2/321364/,ADAC data sheet for the Porsche Macan PDK
+Porsche,Macan,Macan S$,clearance_mm,202,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/macan/95b-facelift-2/321365/,ADAC data sheet for the Porsche Macan S PDK
+Porsche,Panamera,4 e-hybrid$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339849/,ADAC data sheet for the Porsche Panamera 4 E-Hybrid PDK
+Porsche,Panamera,4 e-hybrid$,electric_range_km,97,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339849/,ADAC data sheet for the Porsche Panamera 4 E-Hybrid PDK (WLTP)
+Porsche,Panamera,4 e-hybrid executive,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339856/,ADAC data sheet for the Porsche Panamera 4 E-Hybrid Executive PDK
+Porsche,Panamera,4 e-hybrid executive,electric_range_km,94,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339856/,ADAC data sheet for the Porsche Panamera 4 E-Hybrid Executive PDK (WLTP)
+Porsche,Panamera,4S e-hybrid,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339851/,ADAC data sheet for the Porsche Panamera 4S E-Hybrid PDK
+Porsche,Panamera,4S e-hybrid,electric_range_km,92,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339851/,ADAC data sheet for the Porsche Panamera 4S E-Hybrid PDK (WLTP)
+Porsche,Panamera,,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339847/,ADAC data sheet for the Porsche Panamera PDK
+Porsche,Taycan,Taycan$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332596/,ADAC data sheet for the Porsche Taycan
+Porsche,Taycan,Taycan$,electric_range_km,592,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332596/,ADAC data sheet for the Porsche Taycan (WLTP)
+Porsche,Taycan,Taycan 4$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/337721/,ADAC data sheet for the Porsche Taycan 4
+Porsche,Taycan,Taycan 4$,electric_range_km,560,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/337721/,ADAC data sheet for the Porsche Taycan 4 (WLTP)
+Porsche,Taycan,Taycan 4S$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332598/,ADAC data sheet for the Porsche Taycan 4S
+Porsche,Taycan,Taycan 4S$,electric_range_km,561,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332598/,ADAC data sheet for the Porsche Taycan 4S (WLTP)
+Porsche,Taycan,Taycan (GTS|turbo|turbo S)$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332596/,ADAC data sheet for the Porsche Taycan; the base Taycan; same body
+Renault,Captur,,clearance_mm,169,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/captur/ii-facelift/334298/,ADAC data sheet for the Renault Captur Mild Hybrid 160 Techno EDC
+Renault,Captur,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/captur/ii-facelift/334298/,ADAC data sheet for the Renault Captur Mild Hybrid 160 Techno EDC
+Toyota,GR86,,boot_litres,276,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/gt86-gr86/t2/324006/,ADAC data sheet for the Toyota GR86 2.4 Pure
+Toyota,GR86,,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/gt86-gr86/t2/324006/,ADAC data sheet for the Toyota GR86 2.4 Pure
+Volvo,EC40,,boot_litres,404,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ec40/1generation/350400/,ADAC data sheet for the Volvo EC40 Twin Motor Performance Ultra AWD
+Volvo,EC40,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ec40/1generation/350400/,ADAC data sheet for the Volvo EC40 Twin Motor Performance Ultra AWD
+Volvo,EC40,,electric_range_km,551,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ec40/1generation/350400/,ADAC data sheet for the Volvo EC40 Twin Motor Performance Ultra AWD (WLTP)
+Volvo,EX90,,clearance_mm,212,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex90/1generation/344727/,ADAC data sheet for the Volvo EX90 Twin Motor Plus AWD (6/7-Sitzer)
+Volvo,EX90,Twin Motor Plus,electric_range_km,625,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex90/1generation/344727/,ADAC data sheet for the Volvo EX90 Twin Motor Plus AWD (6/7-Sitzer) (WLTP)
+Volvo,ES90,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339495/,ADAC data sheet for the Volvo ES90 Single Motor Extended Range Core
+Maxus,eTerron-9,,clearance_mm,260,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/maxus/eterron-9/1generation/338681/,ADAC data sheet for the Maxus eTERRON 9 Premium 4WD
+Maxus,eTerron-9,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/maxus/eterron-9/1generation/338681/,ADAC data sheet for the Maxus eTERRON 9 Premium 4WD
+Maxus,eTerron-9,,electric_range_km,430,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/maxus/eterron-9/1generation/338681/,ADAC data sheet for the Maxus eTERRON 9 Premium 4WD (WLTP)
+Maxus,eDeliver-3,panel van,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/maxus/deliver-3/1generation/324017/,ADAC data sheet for the Maxus eDeliver 3 Kastenwagen L1 (50 kWh)
+Maxus,eDeliver-5,panel van,seats,3,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/maxus/deliver-5/1generation/337719/,ADAC data sheet for the Maxus eDeliver 5 Kastenwagen L1 (64 kWh)
+Ford,Transit-Custom,LWB,seats,3,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/transit-custom/2generation/327250/,ADAC data sheet for the Ford Transit Custom Kastenwagen 280 L2 2.0 EcoBlue Trend
+Haval,Jolion-Max,HEV Premium,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/gwm/haval-jolion-max/1generation/354008/,ADAC data sheet for the GWM HAVAL Jolion Max 1.5 Turbo HEV Premium DHT
+Alfa-Romeo,Junior,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/alfa-romeo-junior/,
+Alfa-Romeo,Junior,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/alfa-romeo-junior/,
+Alfa-Romeo,Junior,Elettrica$,electric_range_km,410,spec site,https://sportutilityvehicles.co.za/suvs/alfa-romeo-junior/,WLTP
+Alfa-Romeo,Stelvio,2\.0T,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/alfa-romeo-stelvio/,
+Alfa-Romeo,Stelvio,2\.0T,service_plan_km,100000,spec site,https://sportutilityvehicles.co.za/suvs/alfa-romeo-stelvio/,
+Alfa-Romeo,Stelvio,2\.0T,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/alfa-romeo-stelvio/,The site marks this count as not confirmed
+Audi,Q5,Sportback,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/audi-q5-sportback/,
+Audi,Q5,Sportback,warranty_years,1,spec site,https://sportutilityvehicles.co.za/suvs/audi-q5-sportback/,
+Audi,Q5,,warranty_years,1,spec site,https://sportutilityvehicles.co.za/suvs/audi-q5/,
+Audi,Q5,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/audi-q5/,The site marks this count as not confirmed
+Audi,SQ5,,warranty_years,1,spec site,https://sportutilityvehicles.co.za/suvs/audi-sq5/,
+Audi,SQ5,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/audi-sq5/,The site marks this count as not confirmed
+Audi,Q8,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/audi-q8/,The site marks this count as not confirmed
+Audi,SQ8,,warranty_years,1,spec site,https://sportutilityvehicles.co.za/suvs/audi-sq8/,
+Audi,SQ8,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/audi-sq8/,The site marks this count as not confirmed
+Audi,RSQ8,,warranty_years,1,spec site,https://sportutilityvehicles.co.za/suvs/audi-rs-q8-performance/,
+Audi,RSQ8,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/audi-rs-q8-performance/,The site marks this count as not confirmed
+Audi,Q7,55TFSI,boot_litres,295,spec site,https://sportutilityvehicles.co.za/suvs/audi-q7/,All seven seats in use
+Audi,SQ7,,seats,7,spec site,https://sportutilityvehicles.co.za/suvs/audi-sq7/,
+BAIC,B40-Plus,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/baic-b40-plus/,
+BAIC,B40-Plus,,service_plan_km,60000,spec site,https://sportutilityvehicles.co.za/suvs/baic-b40-plus/,
+BAIC,Beijing-X55,,boot_litres,350,spec site,https://sportutilityvehicles.co.za/suvs/baic-x55-plus/,
+BAIC,Beijing-X55,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/baic-x55-plus/,
+BMW,iX1,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/bmw-ix1/,
+BMW,iX1,,electric_range_km,440,spec site,https://sportutilityvehicles.co.za/suvs/bmw-ix1/,WLTP
+BMW,iX2,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/bmw-ix2/,
+BMW,X1,M35i,boot_litres,540,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x1-m35i-xdrive/,
+BMW,X1,M35i,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x1-m35i-xdrive/,
+BMW,X1,M35i,clearance_mm,205,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x1-m35i-xdrive/,
+BMW,X1,M35i|sDrive|xDrive30e,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x1/,
+BMW,X2,,boot_litres,495,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x2/,
+BMW,X2,,clearance_mm,207,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x2/,
+BMW,X5,40d,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x5-range/,
+BMW,X6,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x6-m60i-xdrive/,
+BMW,X6,M competition,boot_litres,580,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x6-m-competition/,
+BMW,X6,M competition,clearance_mm,214,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x6-m-competition/,
+BMW,X6,M competition,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/bmw-x6-m-competition/,
+BMW,iX,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/bmw-ix/,The site marks this count as not confirmed
+BMW,iX3,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/bmw-ix3/,The site marks this count as not confirmed
+BMW,XM,,electric_range_km,82,spec site,https://sportutilityvehicles.co.za/suvs/bmw-xm/,"Battery-only range, WLTP"
+BYD,Atto-2,Dynamic EV,boot_litres,380,spec site,https://sportutilityvehicles.co.za/suvs/byd-atto-2-ev/,
+BYD,Atto-2,Dynamic EV,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/byd-atto-2-ev/,
+BYD,Atto-3,Extended,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/byd-atto-3-extended-range/,
+BYD,Sealion-6,AWD,clearance_mm,173,spec site,https://sportutilityvehicles.co.za/suvs/byd-sealion-6-premium-awd/,
+BYD,Sealion-6,AWD,service_plan_km,100000,spec site,https://sportutilityvehicles.co.za/suvs/byd-sealion-6-premium-awd/,
+BYD,Sealion-6,,clearance_mm,180,spec site,https://sportutilityvehicles.co.za/suvs/byd-sealion-6/,
+BYD,Sealion-6,,service_plan_km,100000,spec site,https://sportutilityvehicles.co.za/suvs/byd-sealion-6/,
+BYD,Sealion-6,AWD,electric_range_km,70,spec site,https://sportutilityvehicles.co.za/suvs/byd-sealion-6-premium-awd/,Battery-only range
+BYD,Sealion-7,,service_plan_km,100000,spec site,https://sportutilityvehicles.co.za/suvs/byd-sealion-7/,
+Changan,Deepal-S05,REEV,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/changan-deepal-s05/,
+Changan,Deepal-S07,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/changan-deepal-s07/,
+Changan,Hunter,REEV,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/changan-hunter-reev/,
+Changan,Hunter,REEV,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/changan-hunter-reev/,
+Changan,Hunter,2\.0TD,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/changan-hunter/,
+Changan,Uni-S, CS,airbags,4,spec site,https://sportutilityvehicles.co.za/suvs/changan-uni-s/,
+Changan,Uni-S, (CE|CL),airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/changan-uni-s/,Count for the CL and CE
+Chery,Q,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/chery-q/,
+Chery,Tiggo-7,CSH,airbags,8,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-7-csh/,
+Chery,Tiggo-8,CSH,boot_litres,117,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-8-csh/,All seven seats in use
+Chery,Tiggo-Cross,LiT,boot_litres,340,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-4-cross/,
+Chery,Tiggo-Cross,LiT,clearance_mm,180,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-4-cross/,
+Chery,Tiggo-Cross,1\.5T,boot_litres,340,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-4-cross/,Quoted for the LiT; same body
+Chery,Tiggo-Cross,1\.5T,clearance_mm,180,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-4-cross/,Quoted for the LiT; same body
+Chery,Tiggo-Cross,CSH,boot_litres,350,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-cross-csh/,
+Chery,Tiggo-Cross,CSH,clearance_mm,185,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-cross-csh/,
+Chery,Tiggo-9,2\.0T,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-9/,
+Chery,Tiggo-9,2\.0T,service_plan_km,90000,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-9/,
+Citroen,Aircross,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/citroen-aircross/,
+Citroen,Aircross,^(?!.*7-seater),seats,5,spec site,https://sportutilityvehicles.co.za/suvs/citroen-aircross/,
+Citroen,Aircross,7-seater,boot_litres,44,spec site,https://sportutilityvehicles.co.za/suvs/citroen-aircross/,All seven seats in use
+Citroen,Basalt,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/citroen-basalt/,
+Ford,Everest,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/ford-everest-3-0-v6-4wd-platinum-10at/,
+Ford,Ranger,V6 double cab Platinum,airbags,9,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger-platinum-3-0-v6-4wd-10at/,
+Ford,Ranger,V6 double cab Platinum,clearance_mm,237,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger-platinum-3-0-v6-4wd-10at/,
+Ford,Ranger,V6 double cab Wildtrak,airbags,9,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger-wildtrak-3-0-v6-4wd-10at/,
+Ford,Ranger,V6 double cab Wildtrak,clearance_mm,237,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger-wildtrak-3-0-v6-4wd-10at/,
+Ford,Ranger,Raptor,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger-raptor/,
+Ford,Ranger,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger/,
+Ford,Ranger,double cab XL,clearance_mm,237,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger/,
+Ford,Tourneo-Custom,,boot_litres,673,spec site,https://sportutilityvehicles.co.za/suvs/ford-tourneo-custom/,All eight seats in use
+Ford,Tourneo-Custom,,seats,8,spec site,https://sportutilityvehicles.co.za/suvs/ford-tourneo-custom/,
+Ford,Tourneo-Custom,,clearance_mm,140,spec site,https://sportutilityvehicles.co.za/suvs/ford-tourneo-custom/,
+Foton,Tunland-G7,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/foton-tunland-g7/,
+Foton,View,,warranty_years,3,spec site,https://sportutilityvehicles.co.za/suvs/foton-view-luxury-shuttlebus/,
+GAC,Emkoo,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/gac-emkoo/,
+GAC,Emkoo,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/gac-emkoo/,
+GAC,Emkoo,,clearance_mm,180,spec site,https://sportutilityvehicles.co.za/suvs/gac-emkoo/,
+GAC,M8,,boot_litres,280,spec site,https://sportutilityvehicles.co.za/suvs/gac-m8/,
+GAC,M8,,clearance_mm,143,spec site,https://sportutilityvehicles.co.za/suvs/gac-m8/,
+GWM,P300,2\.0T double cab SX,airbags,4,spec site,https://sportutilityvehicles.co.za/suvs/gwm-p300/,
+GWM,P300,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/gwm-p300/,
+GWM,P300,2\.4T double cab LS,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/gwm-p300-2-4td/,
+Geely,E5,^(?!.*EM-i),airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/geely-e5-ev/,
+Geely,Coolray,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/geely-coolray/,
+Geely,Riddara,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/geely-riddara-rd6/,
+Haval,H6,2\.0T,clearance_mm,170,spec site,https://sportutilityvehicles.co.za/suvs/haval-h6-2-0t-luxury-2wd/,
+Haval,H6,HEV,boot_litres,560,spec site,https://sportutilityvehicles.co.za/suvs/haval-h6-1-5t-dht-ultra-luxury-2wd-hybrid/,
+Haval,H6,HEV,clearance_mm,170,spec site,https://sportutilityvehicles.co.za/suvs/haval-h6-1-5t-dht-ultra-luxury-2wd-hybrid/,
+Haval,H6-GT,,boot_litres,392,spec site,https://sportutilityvehicles.co.za/suvs/haval-h6-gt/,
+Haval,H6-GT,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/haval-h6-gt/,
+Haval,H6-GT,PHEV,clearance_mm,170,spec site,https://sportutilityvehicles.co.za/suvs/haval-h6-gt-phev/,
+Haval,Jolion,,boot_litres,337,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion/,
+Haval,Jolion-Max,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion-max/,
+Haval,Jolion-Max,PHEV,clearance_mm,188,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion-max-phev/,
+Haval,Jolion-Pro,1\.5T,boot_litres,291,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion-pro/,
+Haval,Jolion-Pro,HEV,boot_litres,255,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion-pro-hev-ultra-luxury/,
+Honda,CR-V,,airbags,8,spec site,https://sportutilityvehicles.co.za/suvs/honda-cr-v-1-5t-exclusive-cvt/,Quoted for the 1.5T Exclusive
+Honda,CR-V,1\.5T,clearance_mm,198,spec site,https://sportutilityvehicles.co.za/suvs/honda-cr-v-1-5t-exclusive-cvt/,
+Hyundai,Creta,,boot_litres,416,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-creta/,
+Hyundai,Creta,,clearance_mm,190,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-creta/,
+Hyundai,Creta,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-creta/,
+Hyundai,Exter,^(?!.*Cargo),clearance_mm,185,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-exter/,
+Hyundai,Exter,^(?!.*Cargo),seats,5,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-exter/,
+Hyundai,Staria,9-seater,boot_litres,831,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-staria/,Third row in use
+Hyundai,Tucson,,boot_litres,539,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-tucson-2-0-premium-at/,
+Hyundai,Tucson,,clearance_mm,181,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-tucson-2-0-premium-at/,
+Hyundai,Venue,,boot_litres,350,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-venue-second-generation/,
+Hyundai,Venue,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-venue-second-generation/,
+Ineos,Grenadier,station wagon,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/ineos-grenadier-station-wagon/,
+Ineos,Grenadier,Quartermaster,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/ineos-grenadier-quartermaster/,
+Isuzu,D-Max,AT35,airbags,8,spec site,https://sportutilityvehicles.co.za/suvs/isuzu-d-max-double-cab-3-0-ddi-arctic-4x4-at/,
+Isuzu,D-Max,AT35,clearance_mm,266,spec site,https://sportutilityvehicles.co.za/suvs/isuzu-d-max-double-cab-3-0-ddi-arctic-4x4-at/,
+JAC,T6,single cab,seats,2,spec site,https://sportutilityvehicles.co.za/suvs/jac-t6/,
+JAC,T8,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/jac-t8/,
+JMC,Grand-Avenue,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/jmc-grand-avenue/,
+JMC,Vigus,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/jmc-vigus/,
+Jeep,Gladiator,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/jeep-gladiator/,
+Jeep,Gladiator,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/jeep-gladiator/,
+Jetour,T1,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/jetour-t1/,
+iCaur,V23,,boot_litres,372,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v23/,
+iCaur,V23,,clearance_mm,205,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v23/,
+iCaur,V23,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v23/,
+iCaur,V23,,warranty_years,8,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v23/,
+iCaur,V23,,service_plan_km,100000,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v23/,
+iCaur,03T,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/icaur-03t/,
+iCaur,V27,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v27/,
+Kia,Carnival,SXL,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/kia-carnival/,
+Kia,Sorento,,boot_litres,179,spec site,https://sportutilityvehicles.co.za/suvs/kia-sorento/,All seven seats in use
+LDV,T60,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/ldv-t60/,
+Land-Rover,Defender,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/land-rover-defender-110/,The site marks this count as not confirmed
+Land-Rover,Range-Rover,^(?!.*EV550),airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/range-rover/,The site marks this count as not confirmed
+Land-Rover,Range-Rover-Sport,^(?!.*EV550),airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/range-rover-sport/,The site marks this count as not confirmed
+Land-Rover,Range-Rover-Evoque,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/range-rover-evoque/,The site marks this count as not confirmed
+Land-Rover,Range-Rover-Velar,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/range-rover-velar/,The site marks this count as not confirmed
+Land-Rover,Discovery-Sport,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/land-rover-discovery-sport/,
+Lepas,L4,Javan,airbags,4,spec site,https://sportutilityvehicles.co.za/suvs/lepas-l4/,
+Lepas,L4,,clearance_mm,160,spec site,https://sportutilityvehicles.co.za/suvs/lepas-l4/,
+Lexus,RX,350( F Sport)?$,clearance_mm,185,spec site,https://sportutilityvehicles.co.za/suvs/lexus-rx/,
+Lexus,RZ,500e,electric_range_km,500,spec site,https://sportutilityvehicles.co.za/suvs/lexus-rz/,WLTP
+MG,HS,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/mg-hs/,
+MG,HS,,service_plan_km,90000,spec site,https://sportutilityvehicles.co.za/suvs/mg-hs/,
+MINI,Countryman,SE,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/mini-countryman/,
+Mahindra,Pik-Up,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-pik-up/,
+Mahindra,Scorpio-N,,clearance_mm,187,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-scorpio-n/,
+Mahindra,Scorpio-N,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-scorpio-n/,
+Mahindra,Scorpio-N,,service_plan_km,100000,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-scorpio-n/,
+Mahindra,XUV-3XO,,clearance_mm,201,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-xuv-3xo/,
+Mahindra,XUV700,AX7,boot_litres,240,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-xuv700/,Third row in use
+Mazda,CX-3,,boot_litres,264,spec site,https://sportutilityvehicles.co.za/suvs/mazda-cx-3/,
+Mazda,CX-3,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/mazda-cx-3/,
+Mercedes-Benz,EQV,,boot_litres,610,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-eqv/,
+Mercedes-Benz,G-Class,G580,boot_litres,555,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-g-class-electric/,
+Mercedes-Benz,G-Class,G580,electric_range_km,447,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-g-class-electric/,WLTP
+Mercedes-Benz,GLC,coupe,boot_litres,545,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-glc-coupe/,
+Mercedes-Benz,GLE,coupe,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-gle-coupe/,
+Mercedes-AMG,GLE,coupe,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-amg-gle-53-coupe/,
+Mercedes-Benz,V-Class,,boot_litres,542,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-v-class/,All seven seats in use
+Mercedes-Benz,V-Class,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-v-class/,
+Mercedes-Benz,V-Class,,seats,7,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-v-class/,
+Mercedes-Benz,V-Class,,clearance_mm,133,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-v-class/,
+Mercedes-Benz,Vito,Tourer,airbags,2,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-vito-tourer/,
+Mercedes-Benz,Vito,Tourer,boot_litres,990,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-vito-tourer/,
+Mitsubishi,Outlander,,seats,7,spec site,https://sportutilityvehicles.co.za/suvs/mitsubishi-outlander/,
+Mitsubishi,Triton,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/mitsubishi-triton/,
+Nissan,Tekton,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/nissan-tekton/,
+Omoda,C9,PHEV,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/omoda-c9-shs/,
+Opel,Grandland,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/opel-grandland/,
+Opel,Grandland,,clearance_mm,199,spec site,https://sportutilityvehicles.co.za/suvs/opel-grandland/,
+Opel,Grandland,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/opel-grandland/,
+Opel,Mokka,,boot_litres,350,spec site,https://sportutilityvehicles.co.za/suvs/opel-mokka/,
+Opel,Mokka,,clearance_mm,160,spec site,https://sportutilityvehicles.co.za/suvs/opel-mokka/,
+Opel,Mokka,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/opel-mokka/,
+Peugeot,2008,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
+Peugeot,2008,,boot_litres,434,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
+Peugeot,2008,,clearance_mm,210,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
+Peugeot,2008,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
+Peugeot,2008,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
+Peugeot,2008,,service_plan_km,60000,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
+Peugeot,Landtrek,double cab,clearance_mm,214,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,
+Peugeot,Landtrek,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,
+Porsche,Cayenne,turbo GT,boot_litres,538,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-turbo-gt/,
+Porsche,Cayenne,turbo GT,clearance_mm,173,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-turbo-gt/,
+Porsche,Cayenne,turbo GT,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-turbo-gt/,
+Porsche,Cayenne,coupe,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-coupe/,
+Porsche,Cayenne,turbo e-hybrid,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-turbo-e-hybrid/,
+Porsche,Macan,,boot_litres,458,spec site,https://sportutilityvehicles.co.za/suvs/porsche-macan/,
+Renault,Captur,,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/renault-captur/,
+Renault,Trafic,panel van,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/renault-trafic-passenger/,Quoted for the passenger Trafic
+Suzuki,Grand-Vitara,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/suzuki-grand-vitara/,
+Suzuki,Jimny,5-door,seats,4,spec site,https://sportutilityvehicles.co.za/suvs/suzuki-jimny-5-door-1-5-glx-4at/,
+Tata,Harrier,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/tata-harrier/,
+Tata,Osprey,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/tata-osprey/,
+Tata,Punch,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/tata-punch/,
+Toyota,Fortuner,,boot_litres,200,spec site,https://sportutilityvehicles.co.za/suvs/toyota-fortuner/,All seven seats in use
+Toyota,Hilux,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/toyota-hilux/,
+Toyota,Land-Cruiser-300,GX-R,seats,7,spec site,https://sportutilityvehicles.co.za/suvs/toyota-land-cruiser-300/,
+Toyota,Land-Cruiser-79,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/toyota-land-cruiser-79-double-cab/,
+Toyota,Land-Cruiser-FJ,,boot_litres,795,spec site,https://sportutilityvehicles.co.za/suvs/toyota-land-cruiser-fj/,
+Toyota,Land-Cruiser-FJ,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/toyota-land-cruiser-fj/,
+Toyota,Land-Cruiser-Prado,,boot_litres,130,spec site,https://sportutilityvehicles.co.za/suvs/toyota-land-cruiser-prado/,All seven seats in use
+Toyota,Land-Cruiser-Prado,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/toyota-land-cruiser-prado/,
+Toyota,Quantum,11-seater,clearance_mm,175,spec site,https://sportutilityvehicles.co.za/suvs/toyota-quantum-bus/,
+Toyota,bZ4X,^(?!.*Touring),electric_range_km,481,spec site,https://sportutilityvehicles.co.za/suvs/toyota-bz4x/,
+Volkswagen,T-Roc,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/vw-t-roc/,
+Volkswagen,Taigo,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/vw-taigo/,
+Volkswagen,Tiguan,2\.0TSI R-Line,clearance_mm,201,spec site,https://sportutilityvehicles.co.za/suvs/vw-tiguan-r-line-2-0-tsi-4motion-dsg/,
+Volvo,EC40,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/volvo-ec40/,
+Volvo,EC40,,service_plan_km,60000,spec site,https://sportutilityvehicles.co.za/suvs/volvo-ec40/,
+Volvo,EX30,,airbags,7,spec site,https://sportutilityvehicles.co.za/suvs/volvo-ex30/,
+Ford,Ranger,,service_plan_km,0,article,https://www.fromtheroad.ford.com/img/en/articles/2026/2026-ford-ranger-south-africa-specs,Service plan is optional
+Porsche,911,GT3,service_plan_km,100000,article,https://topauto.co.za/news/117976/new-porsche-911-gt3-unveiled-south-african-pricing/,5-year Driveplan
+Porsche,Macan,,service_plan_km,100000,article,https://topauto.co.za/news/19772/new-porsche-macan-in-south-africa-pricing-and-details/,3-year Driveplan
+Porsche,Taycan,,service_plan_km,100000,article,https://topauto.co.za/features/22348/audi-e-tron-gt-quattro-vs-porsche-taycan-super-ev-battle/,3-year Driveplan
+Porsche,Macan,,warranty_years,2,spec site,https://sportutilityvehicles.co.za/suvs/porsche-macan/,The site marks this as not confirmed; the other Porsches also have 2 years
+Subaru,WRX,,warranty_years,5,article,https://topauto.co.za/news/50680/new-subaru-wrx-launches-in-south-africa-pricing-and-specifications/,
+Alfa-Romeo,Giulia,2\.0T,warranty_years,5,article,https://topauto.co.za/news/55900/alfa-romeo-giulia-and-stelvio-updated-everything-new/,
+Alfa-Romeo,Giulia,2\.0T,service_plan_km,100000,article,https://topauto.co.za/news/55900/alfa-romeo-giulia-and-stelvio-updated-everything-new/,
+Ferrari,296,,warranty_years,3,article,https://topauto.co.za/features/44244/how-much-monthly-payments-are-on-the-new-ferrari-296-gtb/,Quoted for the 296 GTB; unlimited km
+Kia,Pegas,,service_plan_km,60000,article,https://topauto.co.za/news/16840/new-kia-pegas-compact-sedan-in-south-africa-pricing-and-features/,2021 launch terms
+Toyota,Quantum,,service_plan_km,90000,article,https://topauto.co.za/news/2736/upgraded-toyota-quantum-pricing-and-model-options/,"2021 terms, all models"
