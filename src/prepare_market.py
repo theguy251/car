@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from prepare_data import DATA, HIJACK_LIST, hijack_target, make_marks
+from risk import body_risk
 
 BODY_TYPES = {"Hatch": "Hatchback", "Cross-over": "Crossover", "Cabriolet": "Convertible",
               "Minibus Taxi": "Minibus"}
@@ -235,7 +236,8 @@ def clean_market(raw, sheets, table, african, overseas):
     cars["plan_type"] = raw["Service Plan"]
     cars["on_hijack_list"] = [pair in HIJACK_LIST or pair == ("Volkswagen", "Polo Sedan")
                               for pair in zip(cars["make"], cars["model"])]
-    cars["hijack_target"] = ""                  # needs units_sold_model, so filled in below
+    cars["hijack_target"], cars["hijack_reason"] = hijack_target(cars)
+    cars["hijack_body_rate"] = cars["body_type"].map(body_risk).round(2)
     cars["date_introduced"] = raw["Date Introduced"]
     cars["date_checked"] = raw["date_fetched"]
     cars["top50_car_id"] = ""
@@ -250,7 +252,6 @@ def clean_market(raw, sheets, table, african, overseas):
     cars = fill_blanks(cars, sheets)
     cars = add_crash_tests(cars, african, "crash", "market_african_crash.csv")
     cars = add_crash_tests(cars, overseas, "overseas", "market_overseas_crash.csv")
-    cars["hijack_target"] = hijack_target(cars)
 
     # The service plan: TopAuto says per variant whether one is included. 0 km = none included.
     plan = cars["plan_type"].fillna("")

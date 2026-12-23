@@ -1,0 +1,334 @@
+make,model,hijack_target,hijack_reason,named_by,cartrack_tier,parked_theft_pct,fleet_estimate,chance_top20,crime_rate,crime_rate_low,crime_rate_high
+Alfa Romeo,Giulia,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Alfa Romeo,Junior,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Alfa Romeo,Stelvio,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Arcfox,T1,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ashok Leyland,Dost,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ashok Leyland,Phoenix,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,A1,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,A3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,A5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,Q2,not enough info,"no list names it, but too few are on the road to be sure",,,,4600.0,0.0,1.0,0.41,2.45
+Audi,Q3,not enough info,"no list names it, but too few are on the road to be sure",,,,8100.0,0.0,1.0,0.41,2.44
+Audi,Q5,not enough info,"no list names it, but too few are on the road to be sure",,,,4800.0,0.0,1.0,0.41,2.45
+Audi,Q7,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,Q8,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,RS e-tron GT,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,RS3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,RS5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,RSQ8,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,S3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,SQ5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,SQ7,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Audi,SQ8,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BAIC,B30,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BAIC,B40 Plus,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BAIC,Beijing X55,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,1-Series,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,2-Series,not enough info,"no list names it, but too few are on the road to be sure",,,,3200.0,0.0,1.0,0.41,2.45
+BMW,3-Series,some signs,named by one company: Fidelity,Fidelity,,,,,,,
+BMW,4-Series,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,5-Series,not enough info,"no list names it, but too few are on the road to be sure",,,,400.0,0.0,1.0,0.41,2.45
+BMW,7-Series,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,M2,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,M3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,M4,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,M5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,X1,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,X2,not enough info,"no list names it, but too few are on the road to be sure",,,,400.0,0.0,1.0,0.41,2.45
+BMW,X3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,X5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,X6,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,X7,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,XM,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,i4,not enough info,"no list names it, but too few are on the road to be sure",,,,200.0,0.0,1.0,0.41,2.45
+BMW,i5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,i7,not enough info,"no list names it, but too few are on the road to be sure",,,,100.0,0.0,1.0,0.41,2.45
+BMW,iX,not enough info,"no list names it, but too few are on the road to be sure",,,,500.0,0.0,1.0,0.41,2.45
+BMW,iX1,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,iX2,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BMW,iX3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Atto 2,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Atto 3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Atto 8,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Dolphin,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Dolphin Surf,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Seal,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Sealion 5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+BYD,Sealion 6,not enough info,"no list names it, but too few are on the road to be sure",,,,400.0,0.0,1.0,0.41,2.45
+BYD,Sealion 7,not enough info,"no list names it, but too few are on the road to be sure",,,,0.0,0.0,1.0,0.41,2.45
+BYD,Shark 6,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Bentley,Bentayga,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Bentley,Continental,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Bentley,Flying Spur,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,Alsvin,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,CS75 Pro,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,Deepal S05,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,Deepal S07,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,Hunter,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,Star,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Changan,Uni-S,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Chery,Q,not enough info,"Chery is named as a targeted make, but not this model",,,,1400.0,0.0,1.0,0.41,2.45
+Chery,Tiggo 7,not enough info,only named in weak or unverified sources,,,,15200.0,0.02,0.99,0.41,2.32
+Chery,Tiggo 8,not enough info,"Chery is named as a targeted make, but not this model",,,,400.0,0.0,1.0,0.41,2.45
+Chery,Tiggo 8 Pro,not enough info,"Chery is named as a targeted make, but not this model",,,,7300.0,0.0,1.0,0.41,2.44
+Chery,Tiggo 9,not enough info,"Chery is named as a targeted make, but not this model",,,,200.0,0.0,1.0,0.41,2.45
+Chery,Tiggo Cross,not enough info,"Chery is named as a targeted make, but not this model",,,,58200.0,0.41,0.69,0.34,1.06
+Citroen,Aircross,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Citroen,Basalt,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Citroen,C3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+DFSK,C35,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+DFSK,K01S,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Dongfeng,007,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Dongfeng,Box,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Dongfeng,Vigo,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ferrari,12Cilindri,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ferrari,296,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ferrari,849 Testarossa,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ferrari,Amalfi,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ferrari,Purosangue,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Fiat,Doblo,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ford,Everest,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ford,Mustang,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ford,Ranger,targeted more,"named by 6 companies: Ami, Bryte, Cartrack, Fidelity, Hollard, Old Mutual",Ami; Bryte; Cartrack; Fidelity; Hollard; Old Mutual,3.0,71.0,279300.0,0.98,0.54,0.44,0.63
+Ford,Territory,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ford,Tourneo Custom,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Ford,Transit Custom,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,Asambe,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,Miler Lite,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,Truckmate,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,Tunland G7,not enough info,"no list names it, but too few are on the road to be sure",,,,5700.0,0.0,1.0,0.41,2.45
+Foton,Tunland V7,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,Tunland V9,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,View,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,eTruckmate,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Foton,eView,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+GAC,Emkoo,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+GAC,GS3 Emzoom,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+GAC,M8,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+GWM,Ora 5,not enough info,"no list names it, but too few are on the road to be sure",,,,1000.0,0.0,1.0,0.41,2.45
+GWM,P300,not enough info,"no list names it, but too few are on the road to be sure",,,,31700.0,0.14,0.89,0.39,1.71
+GWM,P500,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+GWM,Tank 300,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+GWM,Tank 500,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Geely,Coolray,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Geely,E2,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Geely,E5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Geely,Riddara,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Haval,H6,not enough info,only named in weak or unverified sources,,,,18000.0,0.03,0.98,0.4,2.23
+Haval,H6 GT,not enough info,"Haval is named as a targeted make, but not this model",,,,,,,,
+Haval,H7,not enough info,"Haval is named as a targeted make, but not this model",,,,,,,,
+Haval,Jolion,not enough info,only named in weak or unverified sources,,,,53800.0,0.36,0.72,0.34,1.13
+Haval,Jolion Max,not enough info,"Haval is named as a targeted make, but not this model",,,,53800.0,0.36,0.72,0.34,1.13
+Haval,Jolion Pro,not enough info,only named in weak or unverified sources,,,,53800.0,0.36,0.72,0.34,1.13
+Honda,Amaze,not enough info,"no list names it, but too few are on the road to be sure",,,,7800.0,0.0,1.0,0.41,2.44
+Honda,CR-V,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Honda,Elevate,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Honda,Fit,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Honda,HR-V,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Hyundai,Alcazar,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Hyundai,Creta,not enough info,"no list names it, but too few are on the road to be sure",,,,27800.0,0.1,0.92,0.39,1.85
+Hyundai,Exter,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Hyundai,Grand i10,targeted more,"named by 2 companies: Cartrack, Fidelity",Cartrack; Fidelity,4.0,49.0,111700.0,0.76,0.81,0.65,0.99
+Hyundai,H-100,targeted more,"named by 4 companies: Cartrack, Fidelity, Old Mutual, Santam",Cartrack; Fidelity; Old Mutual; Santam,,57.0,,,,,
+Hyundai,Santa Fe,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Hyundai,Staria,not enough info,"no list names it, but too few are on the road to be sure",,,,7600.0,0.0,1.0,0.41,2.44
+Hyundai,Tucson,not enough info,"no list names it, but too few are on the road to be sure",,,,23500.0,0.06,0.95,0.4,2.02
+Hyundai,Venue,some signs,named by one company: Fidelity,Fidelity,,,31500.0,0.13,0.89,0.39,1.71
+Hyundai,i20,some signs,named by one company: Fidelity,Fidelity,,,,,,,
+Ineos,Grenadier,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Isuzu,D-Max,targeted more,"named by 4 companies: Ami, Cartrack, Old Mutual, Santam",Ami; Cartrack; Old Mutual; Santam,3.0,53.0,174900.0,0.91,0.84,0.7,1.01
+Isuzu,D-Max Gen 6,targeted more,"named by 4 companies: Ami, Cartrack, Old Mutual, Santam",Ami; Cartrack; Old Mutual; Santam,3.0,53.0,174900.0,0.91,0.84,0.7,1.01
+Isuzu,mu-X,not enough info,"no list names it, but too few are on the road to be sure",,,,3600.0,0.0,1.0,0.41,2.45
+JAC,T6,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+JAC,T8,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+JAC,T9,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+JAC,X200,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+JMC,Grand Avenue,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+JMC,Vigus,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+JY,Air,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Jaecoo,J5,not enough info,"no list names it, but too few are on the road to be sure",,,,4500.0,0.0,1.0,0.41,2.45
+Jaecoo,J7,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Jeep,Gladiator,not enough info,"no list names it, but too few are on the road to be sure",,,,500.0,0.0,1.0,0.41,2.45
+Jeep,Wrangler,not enough info,"no list names it, but too few are on the road to be sure",,,,1200.0,0.0,1.0,0.41,2.45
+Jetour,Dashing,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Jetour,T1,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Jetour,T2,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Jetour,X70 Plus,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Kia,Carens,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Kia,Carnival,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Kia,K2500,targeted more,"named by 2 companies: Old Mutual, Santam",Old Mutual; Santam,,,,,,,
+Kia,K2700,targeted more,"named by 3 companies: Cartrack, Old Mutual, Santam",Cartrack; Old Mutual; Santam,,71.0,,,,,
+Kia,Pegas,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Kia,Picanto,not enough info,only named in weak or unverified sources,,,,54200.0,0.37,0.72,0.34,1.13
+Kia,Seltos,not enough info,"no list names it, but too few are on the road to be sure",,,,22200.0,0.05,0.95,0.4,2.08
+Kia,Sonet,not enough info,"no list names it, but too few are on the road to be sure",,,,34600.0,0.16,0.87,0.38,1.61
+Kia,Sorento,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Kia,Sportage,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Kia,Tasman,not enough info,"no list names it, but too few are on the road to be sure",,,,100.0,0.0,1.0,0.41,2.45
+LDV,D90,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+LDV,G10+,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+LDV,T60,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+LDV,Terron 9,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Lamborghini,Revuelto,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Lamborghini,Temerario,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Lamborghini,Urus,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Land Rover,Defender,not enough info,"no list names it, but too few are on the road to be sure",,,,7100.0,0.0,1.0,0.41,2.44
+Land Rover,Discovery,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Land Rover,Discovery Sport,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Land Rover,Range Rover,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Land Rover,Range Rover Evoque,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Land Rover,Range Rover Sport,not enough info,"no list names it, but too few are on the road to be sure",,,,3300.0,0.0,1.0,0.41,2.45
+Land Rover,Range Rover Velar,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Lepas,L4,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Lepas,L6,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Lexus,ES,some signs,named by one company: Hollard,Hollard,,,,,,,
+Lexus,GX,some signs,named by one company: Hollard,Hollard,,,,,,,
+Lexus,LX,targeted more,"named by 3 companies: Ami, Hollard, Santam",Ami; Hollard; Santam,,,100.0,0.0,1.0,0.41,2.45
+Lexus,NX,some signs,named by one company: Hollard,Hollard,,,1300.0,0.0,1.0,0.41,2.45
+Lexus,RX,some signs,named by one company: Hollard,Hollard,,,,,,,
+Lexus,RZ,some signs,named by one company: Hollard,Hollard,,,,,,,
+Lexus,UX,some signs,named by one company: Hollard,Hollard,,,,,,,
+MG,Cyberster,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MG,HS,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MG,MG3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MG,ZS,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MG,ZS Pro,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MINI,Aceman,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MINI,Cooper,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+MINI,Countryman,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mahindra,Bolero,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mahindra,Pik Up,not enough info,"no list names it, but too few are on the road to be sure",,,,49400.0,0.32,0.75,0.35,1.22
+Mahindra,Scorpio-N,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mahindra,XUV 3XO,not enough info,"no list names it, but too few are on the road to be sure",,,,11300.0,0.01,1.0,0.41,2.41
+Mahindra,XUV700,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Maxus,eDeliver 3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Maxus,eDeliver 5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Maxus,eTerron 9,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mazda,CX-3,not enough info,"no list names it, but too few are on the road to be sure",,,,25400.0,0.08,0.93,0.4,1.95
+Mazda,CX-30,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mazda,CX-5,not enough info,"no list names it, but too few are on the road to be sure",,,,33400.0,0.15,0.87,0.38,1.65
+Mazda,CX-60,not enough info,"no list names it, but too few are on the road to be sure",,,,900.0,0.0,1.0,0.41,2.45
+Mazda,Mazda2,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mazda,Mazda3,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,A-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,CLE,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,E-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,G-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,GLE,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,GT,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-AMG,SL,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,A-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,C-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,CLA,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,CLE,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,E-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,EQV,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,G-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,GLA,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,GLC,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,GLE,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,GLS,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,S-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,V-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Benz,Vito,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Maybach,S-Class,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mercedes-Maybach,SL,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mitsubishi,Destinator,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mitsubishi,Outlander,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mitsubishi,Outlander Sport,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mitsubishi,Pajero Sport,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Mitsubishi,Triton,not enough info,"no list names it, but too few are on the road to be sure",,,,3100.0,0.0,1.0,0.41,2.45
+Mitsubishi,Xpander,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Nissan,Magnite,not enough info,"no list names it, but too few are on the road to be sure",,,,41700.0,0.24,0.81,0.37,1.4
+Nissan,Navara,not enough info,only named in weak or unverified sources,,,,26600.0,0.09,0.93,0.39,1.9
+Nissan,Tekton,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Nissan,X-Trail,not enough info,"no list names it, but too few are on the road to be sure",,,,9900.0,0.0,1.0,0.41,2.42
+Omoda,C5,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Omoda,C7,not enough info,"no list names it, but too few are on the road to be sure",,,,2400.0,0.0,1.0,0.41,2.45
+Omoda,C9,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Opel,Corsa,not enough info,"no list names it, but too few are on the road to be sure",,,,8600.0,0.0,1.0,0.41,2.44
+Opel,Grandland,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Opel,Mokka,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Peugeot,2008,not enough info,"no list names it, but too few are on the road to be sure",,,,700.0,0.0,1.0,0.41,2.45
+Peugeot,Landtrek,not enough info,"no list names it, but too few are on the road to be sure",,,,3900.0,0.0,1.0,0.41,2.45
+Peugeot,Partner,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Porsche,911,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Porsche,Cayenne,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Porsche,Macan,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Porsche,Panamera,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Porsche,Taycan,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Renault,Captur,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Renault,Duster,not enough info,"no list names it, but too few are on the road to be sure",,,,15700.0,0.02,0.98,0.41,2.31
+Renault,Kiger,not enough info,"no list names it, but too few are on the road to be sure",,,,36500.0,0.18,0.85,0.38,1.55
+Renault,Kwid,not enough info,only named in weak or unverified sources,,,,82600.0,0.61,0.55,0.29,0.77
+Renault,Trafic,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Renault,Triber,some signs,named by one company: Cartrack,Cartrack,4.0,60.0,32000.0,0.14,2.61,2.22,3.31
+Subaru,Crosstrek,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Subaru,Forester,not enough info,"no list names it, but too few are on the road to be sure",,,,1300.0,0.0,1.0,0.41,2.45
+Subaru,Outback,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Subaru,WRX,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,Across,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,Baleno,not enough info,"no list names it, but too few are on the road to be sure",,,,23200.0,0.06,0.95,0.4,2.03
+Suzuki,Celerio,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,DZire,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,Eeco,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,Ertiga,targeted more,"named by 2 companies: Cartrack, Fidelity",Cartrack; Fidelity,3.0,53.0,30200.0,0.12,4.46,3.93,5.54
+Suzuki,Fronx,not enough info,"no list names it, but too few are on the road to be sure",,,,29100.0,0.11,0.91,0.39,1.8
+Suzuki,Grand Vitara,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,Jimny,not enough info,"no list names it, but too few are on the road to be sure",,,,23900.0,0.07,0.94,0.4,2.01
+Suzuki,S-Presso,not enough info,"no list names it, but too few are on the road to be sure",,,,25600.0,0.08,0.93,0.4,1.94
+Suzuki,Super Carry,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Suzuki,Swift,some signs,named by one company: Cartrack,Cartrack,4.0,73.0,120100.0,0.79,0.76,0.61,0.92
+Suzuki,XL6,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Tata,Curvv,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Tata,Harrier,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Tata,Osprey,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Tata,Punch,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Tata,Tiago,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Toyota,Corolla,targeted more,"named by 2 companies: Cartrack, Fidelity",Cartrack; Fidelity,2.0,69.0,171200.0,0.91,1.37,1.12,1.71
+Toyota,Corolla Cross,targeted more,"named by 6 companies: Ami, Blue Hawk, Discovery, Fidelity, Ghost, Old Mutual",Ami; Blue Hawk; Discovery; Fidelity; Ghost; Old Mutual,,,104800.0,0.73,0.46,0.26,0.62
+Toyota,Fortuner,targeted more,"named by 7 companies: Ami, Bryte, Cartrack, Fidelity, Hollard, Old Mutual, Santam",Ami; Bryte; Cartrack; Fidelity; Hollard; Old Mutual; Santam,3.0,90.0,117400.0,0.78,1.23,1.03,1.49
+Toyota,GR Corolla,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Toyota,GR Yaris,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Toyota,GR86,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Toyota,Hiace,targeted more,"named by 2 companies: Fidelity, Old Mutual",Fidelity; Old Mutual,1.0,73.0,156800.0,0.88,2.66,2.09,4.47
+Toyota,Hilux,targeted more,"named by 7 companies: Ami, Bryte, Cartrack, Fidelity, Hollard, Old Mutual, Santam",Ami; Bryte; Cartrack; Fidelity; Hollard; Old Mutual; Santam,1.0,67.0,409800.0,0.99,1.37,0.86,2.88
+Toyota,Land Cruiser 300,targeted more,"named by 2 companies: Old Mutual, Santam",Old Mutual; Santam,,,,,,,
+Toyota,Land Cruiser 76,some signs,named by one company: Old Mutual,Old Mutual,,,100.0,0.0,1.0,0.41,2.45
+Toyota,Land Cruiser 78,some signs,named by one company: Old Mutual,Old Mutual,,,,,,,
+Toyota,Land Cruiser 79,some signs,named by one company: Old Mutual,Old Mutual,,,34800.0,0.17,0.86,0.38,1.6
+Toyota,Land Cruiser FJ,some signs,named by one company: Old Mutual,Old Mutual,,,800.0,0.0,1.0,0.41,2.45
+Toyota,Land Cruiser Prado,targeted more,"named by 5 companies: Ami, Fidelity, Hollard, Old Mutual, Santam",Ami; Fidelity; Hollard; Old Mutual; Santam,,,16600.0,0.02,0.98,0.41,2.28
+Toyota,Quantum,targeted more,"named by 4 companies: Cartrack, Fidelity, Old Mutual, Santam",Cartrack; Fidelity; Old Mutual; Santam,1.0,73.0,156800.0,0.88,2.66,2.09,4.47
+Toyota,RAV4,targeted more,"named by 3 companies: Ami, Fidelity, Santam",Ami; Fidelity; Santam,,,34200.0,0.16,0.87,0.38,1.62
+Toyota,Rumion,some signs,named by one company: Cartrack,Cartrack,4.0,54.0,21300.0,0.05,3.81,3.3,4.87
+Toyota,Starlet,targeted more,"named by 2 companies: Ami, Cartrack",Ami; Cartrack,4.0,81.0,74600.0,0.55,1.18,0.96,1.46
+Toyota,Starlet Cross,not enough info,"no list names it, but too few are on the road to be sure",,,,20200.0,0.04,0.97,0.4,2.15
+Toyota,Urban Cruiser,some signs,named by one company: Cartrack,Cartrack,4.0,91.0,49100.0,0.32,1.74,1.45,2.19
+Toyota,Vitz,some signs,named by one company: Cartrack,Cartrack,4.0,51.0,25400.0,0.08,3.23,2.78,4.12
+Toyota,bZ4X,not enough info,"no list names it, but too few are on the road to be sure",,,,0.0,0.0,1.0,0.41,2.45
+Volkswagen,Amarok,not enough info,"no list names it, but too few are on the road to be sure",,,,33400.0,0.15,0.87,0.38,1.65
+Volkswagen,Caddy,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volkswagen,Caravelle,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volkswagen,Golf,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volkswagen,ID. Buzz,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volkswagen,Polo,targeted more,"named by 6 companies: Ami, Bryte, Cartrack, Fidelity, Hollard, Old Mutual",Ami; Bryte; Cartrack; Fidelity; Hollard; Old Mutual,1.0,74.0,510200.0,1.0,1.24,0.72,2.72
+Volkswagen,Polo Sedan,targeted more,"named by 2 companies: Ami, Fidelity",Ami; Fidelity,1.0,74.0,510200.0,1.0,1.24,0.72,2.72
+Volkswagen,Polo Vivo,targeted more,"named by 2 companies: Ami, Fidelity",Ami; Fidelity,1.0,74.0,510200.0,1.0,1.24,0.72,2.72
+Volkswagen,T-Cross,not enough info,"no list names it, but too few are on the road to be sure",,,,49000.0,0.32,0.75,0.35,1.23
+Volkswagen,T-Roc,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volkswagen,Taigo,not enough info,"no list names it, but too few are on the road to be sure",,,,8200.0,0.0,1.0,0.41,2.44
+Volkswagen,Tayron,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volkswagen,Tiguan,not enough info,"no list names it, but too few are on the road to be sure",,,,35500.0,0.17,0.86,0.38,1.58
+Volkswagen,Transporter,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volvo,EC40,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volvo,ES90,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volvo,EX30,not enough info,"no list names it, but too few are on the road to be sure",,,,800.0,0.0,1.0,0.41,2.45
+Volvo,EX90,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volvo,XC40,not enough info,"no list names it, but too few are on the road to be sure",,,,2700.0,0.0,1.0,0.41,2.45
+Volvo,XC60,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+Volvo,XC90,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+iCaur,03T,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+iCaur,V23,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,
+iCaur,V27,not enough info,"no list names it, and we don't know how many are on the road",,,,,,,,

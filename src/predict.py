@@ -19,7 +19,7 @@ MODEL_PATH = DATA / "model.json"
 # for work is set off against its minus: features, words if it helps, words if it hurts
 REASONS = [
     (["budget_margin"], "cheaper than most you can afford", "pricier than most you can afford"),
-    (["service_plan"], "long service plan", "short or no service plan"),
+    (["service_plan", "city_family_x_service_plan"], "long service plan", "short or no service plan"),
     (["warranty"], "long warranty", "short warranty"),
     (["clearance", "gravel_x_clearance"], "high ground clearance", "low ground clearance"),
     (["fuel", "km_x_fuel"], "low fuel use for your km", "high fuel use for your km"),
@@ -90,12 +90,16 @@ def score_cars(cars, user):
     contribs = diff.fillna(0) * weights[FEATURE_COLS]
     chance = (1 / (1 + np.exp(-contribs.sum(axis=1)))).round(2)    # so 75% is always an A
 
+    # If the picks leaned towards dearer cars, a high price adds to the score. The words for a plus are
+    # "cheaper than most", which would then be false, so leave the price out of the reasons
+    to_explain = contribs.drop(columns="budget_margin") if weights["budget_margin"] < 0 else contribs
+
     out = cars.copy()
     out["score"] = contribs.sum(axis=1)
     out["grade"] = chance.map(score_to_grade)
     # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right just under 9 times in 10
     out["beats_typical_pct"] = (chance * 100).round().clip(upper=95).astype(int)
-    out[["why", "watch_out"]] = [explain_car(row) for _, row in contribs.iterrows()]
+    out[["why", "watch_out"]] = [explain_car(row) for _, row in to_explain.iterrows()]
     out["not_known"] = [missing_figures(car) for _, car in cars.iterrows()]
     return out.sort_values("score", ascending=False, kind="stable").reset_index(drop=True)
 

@@ -27,6 +27,7 @@ FEATURE_COLS = [
     "km_x_fuel",
     "gravel_x_clearance",
     "work_x_bakkie",
+    "city_family_x_service_plan",
 ]
 
 
@@ -64,6 +65,9 @@ def build_car_features(cars_df, buyer_df):
     feats["km_x_fuel"] = (buyer_df["km_month"] / 1000.0) * fuel
     feats["gravel_x_clearance"] = (buyer_df["area"] == "Gravel/farm").astype(float) * clearance
     feats["work_x_bakkie"] = (buyer_df["use"] == "Work/towing").astype(float) * is_bakkie
+    # Families who drive in the city get their own service plan weight, on top of the general one
+    city_family = (buyer_df["area"] == "City") & (buyer_df["use"] == "Family")
+    feats["city_family_x_service_plan"] = city_family.astype(float) * feats["service_plan"]
     feats["hijack_exposure"] = get_risk_area(buyer_df) * body_type.map(body_risk)
     return feats
 

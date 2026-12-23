@@ -12,10 +12,12 @@ from datetime import datetime
 
 import pandas as pd
 
+from prepare_data import NEW_SCREEN
 from risk import DATA, area_risk, body_risk, risk_band
 
 # screen says what the picker could see about crime: "hijack list" (first 129 picks),
-# "risk" (area risk, and bakkies against other cars) or "levels" (the same plus hijack_target)
+# "risk" (area risk, and bakkies against other cars), "levels" (the same plus the first version of
+# hijack_target) or "sourced levels" (the same with the hijack_target of car_risk.py)
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -46,9 +48,9 @@ SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
 
 KEY = """
 Hijack target is about the model, for hijackings and not crashes:
-- targeted more: on a published list of the models hijackers go for
-- fewer signs: sells a lot but isn't on those lists
-- not enough info: isn't on the lists, but may be too rare to show up. It doesn't mean safe
+- targeted more: at least two companies (insurers, trackers, security) name it
+- some signs: one company names it
+- not enough info: nobody names it, but it may be too rare to show up. It doesn't mean safe
 It matters most when "Where they live" says hijacking HIGH."""
 
 
@@ -163,7 +165,7 @@ def main():
             if answer == "s":
                 continue
             writer.writerow([datetime.now().isoformat(timespec="seconds"), picker,
-                             buyer["buyer_id"], a["car_id"], b["car_id"], answer.upper(), "levels"])
+                             buyer["buyer_id"], a["car_id"], b["car_id"], answer.upper(), NEW_SCREEN])
             f.flush()
             done += 1
     print(f"Saved {done} picks to {picks_file}")

@@ -1,6 +1,6 @@
 """Theft risk of an area and of a kind of car. In both, 1.0 is the South African average.
 
-The area files are made by the risk model notebook.
+The area files are made by risk_pipeline.py, and the figures per model by car_risk.py.
 """
 from pathlib import Path
 
@@ -19,12 +19,35 @@ RISK_FILES = {
     "Car theft": "area_risk_vehicle_thefts.csv",
 }
 
-# Carjackings July to September 2026 (SAPS, via TopAuto) and vehicles registered in 2025.
+# What SAPS and the vehicle register (NaTIS) call each kind. Both count panel vans with bakkies.
 # Nobody publishes this per model, so every bakkie gets the same number.
-CARJACKED = {"bakkie": 1165, "car or SUV": 1752 + 343}
-REGISTERED = {"bakkie": 2_769_166, "car or SUV": 8_140_000}
-AVERAGE = sum(CARJACKED.values()) / sum(REGISTERED.values())
-BODY_RISK = {body: CARJACKED[body] / REGISTERED[body] / AVERAGE for body in CARJACKED}
+SAPS_NAMES = {
+    "bakkie": ["Bakkie/ Panel Van"],
+    "car or SUV": ["Sedan/ Hatchback/ Coupe", "SUV/ Station Wagon"],
+    "minibus": ["Micro Bus/ Mini Bus"],
+}
+NATIS_NAMES = {
+    "bakkie": "LDV's, panel vans, other light load veh's GVM <= 3500kg",
+    "car or SUV": "Motor cars and station wagons",
+    "minibus": "Minibuses",
+}
+
+
+def body_rates():
+    """Carjackings per registered vehicle over the newest four quarters. 1.0 = these kinds together."""
+    crimes = pd.read_csv(DATA / "carjackings_by_vehicle_type.csv")
+    quarters = sorted(q for q in crimes["quarter"].unique() if len(q) == 6)[-4:]
+    crimes = crimes[crimes["quarter"].isin(quarters)].groupby("category")["count"].sum()
+    register = pd.read_csv(DATA / "registered_vehicles.csv")
+    register = register[(register["date"] == register["date"].max()) & (register["province"] == "RSA")]
+    register = register.set_index("vehicle_class")["registered"]
+    table = pd.DataFrame({"crimes": {body: crimes[names].sum() for body, names in SAPS_NAMES.items()},
+                          "vehicles": {body: register[name] for body, name in NATIS_NAMES.items()}})
+    average = table["crimes"].sum() / table["vehicles"].sum()
+    return (table["crimes"] / table["vehicles"] / average).to_dict()
+
+
+BODY_RISK = body_rates()
 
 
 def area_risk(province, metro):
@@ -45,7 +68,7 @@ def risk_band(risk):
 
 
 def body_risk(body_type):
-    """How often this kind of car is hijacked. Blank for minibuses, which are counted apart."""
+    """How often this kind of car is hijacked."""
     if body_type == "Minibus":
-        return np.nan
-    return BODY_RISK["bakkie" if "Bakkie" in body_type else "car or SUV"]
+        return BODY_RISK["minibus"]
+    return BODY_RISK["bakkie" if "Bakkie" in body_type or body_type == "Panel van" else "car or SUV"]

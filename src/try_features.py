@@ -36,11 +36,17 @@ def popularity(merged):
         "no_sales_figure": merged["car_a"].map(unknown) - merged["car_b"].map(unknown)})
 
 
-def city_family_plan(merged):
-    """An own service plan weight for families who drive in the city."""
-    city_family = (merged["area"] == "City") & (merged["use"] == "Family")
-    gap = merged["service_plan_km_a"] - merged["service_plan_km_b"]
-    return pd.DataFrame({"city_family_x_service_plan": city_family * gap})
+def targeted_where_they_live(merged):
+    """Hijack target of A minus B, times the hijacking risk where the buyer lives. Only the picks
+    whose screen showed the level can say anything about it."""
+    showed = merged["screen"].isin(["levels", "sourced levels"])
+    return pd.DataFrame({"area_x_targeted": merged["area_x_targeted_diff"] * showed})
+
+
+def bakkie_hijackings(merged):
+    """Hijacking risk of the area, times how often that kind of car is hijacked."""
+    showed = merged["screen"] != "hijack list"
+    return pd.DataFrame({"hijack_risk": merged["hijack_risk_diff"] * showed})
 
 
 def error(X, y, buyers, C, seed):
@@ -92,7 +98,8 @@ def main():
     city_families = ((merged["area"] == "City") & (merged["use"] == "Family")).sum()
     print(f"{len(y)} picks, {city_families} of them for city families")
     judge("Popularity (November 2026 sales)", popularity(merged), X, y, buyers, C)
-    judge("Own service plan weight for city families", city_family_plan(merged), X, y, buyers, C)
+    judge("Hijack target times area risk", targeted_where_they_live(merged), X, y, buyers, C)
+    judge("Body type's hijack rate times area risk", bakkie_hijackings(merged), X, y, buyers, C)
 
 
 if __name__ == "__main__":

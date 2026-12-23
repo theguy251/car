@@ -4,6 +4,7 @@ import sqlite3
 
 from predict import score_cars
 from prepare_data import DATA
+from risk import BODY_RISK
 #Questions for users -simple
 
 # Not cars that a private buyer looks for
@@ -33,9 +34,10 @@ RISK_FILES = {
 }
 
 HIJACK_LEVELS = {
-    "targeted more": "named on a published list of the models hijackers go for",
-    "fewer signs": "sells a lot but isn't on the published lists. That doesn't make it safe",
-    "not enough info": "not on the published lists, but it may just be too rare to show up",
+    "targeted more": "at least two insurers, tracking or security companies name this model",
+    "some signs": "one of those companies names it",
+    "fewer signs": "nobody names it, though many are on the road. That doesn't make it safe",
+    "not enough info": "nobody names it, but it may just be too rare to show up",
 }
 
 
@@ -111,7 +113,7 @@ def show_area_risk(answers):
     for crime, band in bands.items():
         print(f"- {crime}: {band}")
     print("Low is less than half the average, high is above average. Based on police reports\n"
-          "per resident up to September 2025, so low does not mean no risk.")
+          "per resident up to September 2026, so low does not mean no risk.")
     if "high" in bands.values():
         print("Budget for a tracker and safe overnight parking, and get an insurance quote "
               "before you buy.")
@@ -124,7 +126,8 @@ def show_top(cars):
         print(f"   Beats a typical car that fits your answers: {car.beats_typical_pct}%")
         print(f"   Why: {car.why}")
         print(f"   Watch out: {car.watch_out}")
-        print(f"   Crash stars: {stars}. Hijack target: {car.hijack_target}")
+        print(f"   Crash stars: {stars}. Hijack target: {car.hijack_target} "
+              f"({car.hijack_reason})")
         print(f"   Not known: {car.not_known}")
 
 
@@ -209,7 +212,8 @@ def main():
     if not shown.empty:
         explain_hijack_levels(shown)
     if shown["body_type"].eq("Bakkie").any():
-        print("\nBakkies are hijacked about 1.6 times as often as cars and SUVs in South Africa.")
+        times = BODY_RISK["bakkie"] / BODY_RISK["car or SUV"]
+        print(f"\nBakkies are hijacked about {times:.1f} times as often as cars and SUVs in South Africa.")
 
     unknown = unknown_seats(df, answers, cars)
     if not unknown.empty:
