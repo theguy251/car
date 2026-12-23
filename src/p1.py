@@ -46,10 +46,13 @@ def load_cars():
 
 
 def not_ruled_out(df, answers):
-    """True for cars that pass budget, fuel type and safety, as far as we know."""
+    """True for cars that pass budget, fuel type, gearbox and safety, as far as we know."""
     ok = df["price"] <= answers["budget"]
     if answers["fuel"] != "No preference":
         ok &= df["fuel_type"].isin(FUEL_TYPES[answers["fuel"]])
+    # "No" means an automatic isn't needed, so it keeps both
+    if answers.get("auto") == "Yes":
+        ok &= df["gearbox"] == "automatic"
     # Only a rating we know can rule a car out. A blank is not zero stars.
     return ok & ~(df["crash_stars"] < answers["min_safety"])
 
