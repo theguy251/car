@@ -1,4 +1,5 @@
 """The reasons a buyer reads must be true, whatever the weights turn out to be."""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -18,6 +19,18 @@ class Reasons(unittest.TestCase):
             text = scored["why"] + " " + scored["watch_out"]
             self.assertTrue((scored.loc[text.str.contains("cheaper than"), "price"] <= typical).all())
             self.assertTrue((scored.loc[text.str.contains("pricier than"), "price"] >= typical).all())
+
+    def test_a_higher_price_earns_few_points(self):
+        weights = json.loads(predict.MODEL_PATH.read_text())
+        a_quarter_of_the_budget_dearer = -0.25 * weights["budget_margin"]
+        self.assertLessEqual(a_quarter_of_the_budget_dearer, 0.1 + 1e-9)
+
+    def test_shows_the_cheapest_of_equally_good_versions(self):
+        cars = pd.DataFrame({"make": "Test", "model": ["A", "A", "A", "B"],
+                             "price": [300, 200, 100, 250], "score": [1.0, 0.98, 0.5, 0.9]})
+        shown = predict.one_version_per_model(cars)
+        # The car of 100 scores clearly lower, so it is not the one to show
+        self.assertEqual(shown["price"].tolist(), [200, 250])
 
 
 if __name__ == "__main__":

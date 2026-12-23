@@ -13,7 +13,7 @@ import pandas as pd
 from sklearn.metrics import log_loss
 
 from features import build_training_pairs
-from train import DATA, choose_C, load_pairs, make_pipeline
+from train import DATA, choose_C, load_pairs, make_pipeline, raw_weights, MAX_PRICE_BONUS
 
 RUNS = 20
 MUST_WIN = 16
@@ -95,6 +95,9 @@ def main():
     X, y = build_training_pairs(merged)
     buyers = merged["buyer_id"]
     C, _ = choose_C(X, y, buyers)
+    # The real model limits what a higher price can add. Leaving the price out is close to that
+    if raw_weights(make_pipeline(C).fit(X, y))["budget_margin"] < -MAX_PRICE_BONUS:
+        X = X.assign(budget_margin=0.0)
     city_families = ((merged["area"] == "City") & (merged["use"] == "Family")).sum()
     print(f"{len(y)} picks, {city_families} of them for city families")
     judge("Popularity (November 2026 sales)", popularity(merged), X, y, buyers, C)

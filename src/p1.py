@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import sqlite3
 
-from predict import score_cars
+from predict import one_version_per_model, score_cars
 from prepare_data import DATA
 from risk import BODY_RISK
 #Questions for users -simple
@@ -197,8 +197,8 @@ def main():
     show_area_risk(answers)
 
     cars = score_car(df, answers)
-    confirmed = one_per_model(cars[cars["safety_ok"]])
-    unrated = one_per_model(cars[~cars["safety_ok"]])
+    confirmed = one_version_per_model(cars[cars["safety_ok"]])
+    unrated = one_version_per_model(cars[~cars["safety_ok"]])
     if confirmed.empty:
         print("\nNo car in the table is confirmed to fit all of those answers.")
     else:
