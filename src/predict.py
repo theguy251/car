@@ -92,7 +92,7 @@ def score_cars(cars, user):
     out = cars.copy()
     out["score"] = contribs.sum(axis=1)
     out["grade"] = chance.map(score_to_grade)
-    # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right 89% of the time
+    # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right just under 9 times in 10
     out["beats_typical_pct"] = (chance * 100).round().clip(upper=95).astype(int)
     out[["why", "watch_out"]] = [explain_car(row) for _, row in contribs.iterrows()]
     out["not_known"] = [missing_figures(car) for _, car in cars.iterrows()]

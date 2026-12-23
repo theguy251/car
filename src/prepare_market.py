@@ -2,7 +2,7 @@
 
 Run from anywhere:  python3 src/prepare_market.py
 Reads data/market_variants_raw.csv (from scrape_topauto.py), data/market_spec_sheets.csv,
-data/market_overseas_crash.csv and data/cars_clean.csv. Changes none of them.
+data/market_african_crash.csv, data/market_overseas_crash.csv and data/cars_clean.csv. Changes none of them.
 Writes to data/:
   market_cars_clean.csv   one row per variant, real units, blank = not known
   market_marks.csv        the same cars, on the same scale as marks.csv
@@ -31,7 +31,7 @@ WORK_BODIES = ["Panel van", "Bakkie", "Minibus"]
 # Who a figure in market_spec_sheets.csv comes from, most trusted first. The South African maker
 # always wins. The top-50 table comes next, and the others only fill cells still blank after that.
 MAKER = "maker"
-FILLERS = ["maker overseas", "crash test", "article"]
+FILLERS = ["maker overseas", "crash test", "article", "spec site"]
 
 # How the top-50 table names a model -> how TopAuto does
 TABLE_NAMES = {("Chery", "Tiggo 4 / Tiggo Cross"): [("Chery", "Tiggo Cross")],
@@ -131,14 +131,16 @@ def fill_blanks(cars, sheets):
     return cars
 
 
-def add_overseas_crash(cars, tests):
-    """Euro NCAP and ANCAP stars go in columns of their own and give no marks: the cars sold here
-    can be built differently. The Haval Jolion has 5 stars in Australia and 2 in Africa."""
+def add_crash_tests(cars, tests, prefix, file):
+    """Put crash results in the columns that start with prefix, where they are still blank.
+    Euro NCAP, ANCAP, ASEAN NCAP and Indian stars go in "overseas" columns and give no marks: the
+    cars sold here can be built differently. The Haval Jolion has 5 stars in Australia and 2 in
+    Africa. African results that are only for some grades of a model go in the "crash" columns."""
     for line in tests.itertuples():
-        hit = matching(cars, line, "market_overseas_crash.csv")
-        hit &= ~cars["body_type"].eq("Panel van") & cars["overseas_stars"].isna()
+        hit = matching(cars, line, file)
+        hit &= ~cars["body_type"].eq("Panel van") & cars[prefix + "_stars"].isna()
         for field in ["stars", "programme", "year", "detail"]:
-            cars.loc[hit, "overseas_" + field] = getattr(line, field)
+            cars.loc[hit, prefix + "_" + field] = getattr(line, field)
     return cars
 
 
@@ -179,7 +181,7 @@ def add_table_figures(cars, table):
     return cars
 
 
-def clean_market(raw, sheets, table, tests):
+def clean_market(raw, sheets, table, african, overseas):
     # A few cars are listed twice with nothing different but the web address
     raw["title"] = raw["title"].str.replace("slngle cab", "single cab")      # typo on the site
     raw = raw.drop_duplicates([c for c in raw.columns if c != "url"]).reset_index(drop=True)
@@ -246,12 +248,14 @@ def clean_market(raw, sheets, table, tests):
     cars = add_maker_figures(pd.concat([cars, helpers], axis=1), sheets)
     cars = add_table_figures(cars, table)
     cars = fill_blanks(cars, sheets)
-    cars = add_overseas_crash(cars, tests)
+    cars = add_crash_tests(cars, african, "crash", "market_african_crash.csv")
+    cars = add_crash_tests(cars, overseas, "overseas", "market_overseas_crash.csv")
     cars["hijack_target"] = hijack_target(cars)
 
     # The service plan: TopAuto says per variant whether one is included. 0 km = none included.
     plan = cars["plan_type"].fillna("")
-    included = plan.str.match("Service|Maintenance")
+    # "opt Without" is how Ford lists a plan that you pay extra for, so 0 agrees with that
+    included = plan.str.match("Service|Maintenance") & ~plan.str.contains("opt Without")
     cars.loc[plan.str.startswith("Opt"), "service_plan_km"] = 0
     disagree = included & cars["service_plan_km"].eq(0)
     cars.loc[disagree, "service_plan_km"] = np.nan         # the two sources disagree: not known
@@ -265,9 +269,10 @@ def clean_market(raw, sheets, table, tests):
 def main():
     raw = pd.read_csv(DATA / "market_variants_raw.csv")
     sheets = pd.read_csv(DATA / "market_spec_sheets.csv", dtype=str, keep_default_na=False)
-    tests = pd.read_csv(DATA / "market_overseas_crash.csv", keep_default_na=False)
+    african = pd.read_csv(DATA / "market_african_crash.csv", keep_default_na=False)
+    overseas = pd.read_csv(DATA / "market_overseas_crash.csv", keep_default_na=False)
     table = pd.read_csv(DATA / "cars_clean.csv")
-    cars = clean_market(raw, sheets, table, tests)
+    cars = clean_market(raw, sheets, table, african, overseas)
     marks = make_marks(cars, table)
     cars.to_csv(DATA / "market_cars_clean.csv", index=False)
     marks.round(4).to_csv(DATA / "market_marks.csv", index=False)

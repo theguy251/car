@@ -42,3 +42,44 @@ gwm-ora-5-hybrid,fuel,5.1,search summary,https://www.cars.co.za/motoring-news/gw
 gwm-ora-5-hybrid,airbags,6,maker,https://www.gwm.co.za/news/2026/GWM-South-Africa-Launches-All-New-ORA-5-SUV,six standard across range
 gwm-ora-5-electric,airbags,6,maker,https://www.gwm.co.za/news/2026/GWM-South-Africa-Launches-All-New-ORA-5-SUV,six standard across range
 volkswagen-polo-sedan-petrol,crash,"2 stars adult / 4 child, Global NCAP Africa (Dec 2026, 2-airbag car)",maker,https://www.globalncap.org/news/omoda-responds-with-six-airbags-as-popular-models-fall-short-on-adult-safety,"Global NCAP announcement; VW says the 2-airbag version is out of production"
+chery-q-ev-electric,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/chery-q/,
+chery-q-ev-electric,clearance,162,article,https://www.citizen.co.za/motoring/chery-q-first-drive-south-africa-review/,
+chery-tiggo-4-tiggo-cross-petrol,boot,340,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-4-cross/,quoted for the LiT; same body
+chery-tiggo-4-tiggo-cross-hybrid,boot,350,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-cross-csh/,
+chery-tiggo-4-tiggo-cross-hybrid,clearance,185,spec site,https://sportutilityvehicles.co.za/suvs/chery-tiggo-cross-csh/,from an overseas document
+gwm-haval-jolion-petrol,boot,291,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion-pro/,
+gwm-haval-jolion-hybrid,boot,255,spec site,https://sportutilityvehicles.co.za/suvs/haval-jolion-pro-hev-ultra-luxury/,Australian figure
+toyota-rumion-petrol,boot,153,article,https://topauto.co.za/news/81042/new-toyota-rumion-in-south-africa-pricing-and-features/,all three rows up
+renault-triber-petrol,boot,84,article,https://www.citizen.co.za/motoring/renault-triber-cheapest-of-seater-south-africa/,all three rows up
+toyota-fortuner-diesel,boot,200,spec site,https://sportutilityvehicles.co.za/suvs/toyota-fortuner/,all three rows up
+toyota-fortuner-diesel-mild-hybrid,boot,200,spec site,https://sportutilityvehicles.co.za/suvs/toyota-fortuner/,all three rows up
+toyota-fortuner-diesel-mild-hybrid,clearance,279,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Fortuner.pdf,
+hyundai-i20-petrol,boot,311,article,https://topauto.co.za/news/109714/new-hyundai-i20-officially-goes-on-sale-in-south-africa-pricing-and-features/,
+hyundai-staria-diesel,boot,831,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-staria/,third row in use
+hyundai-staria-diesel,clearance,186,spec site,https://sportutilityvehicles.co.za/suvs/hyundai-staria/,
+hyundai-staria-diesel,airbags,6,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-staria-lux-2026-brochure-web-417fa5d82ac9bd6d.pdf?v=1.28.13,
+toyota-starlet-petrol,clearance,150,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Toyota-Starlet.pdf,
+omoda-c5-hybrid,clearance,145,maker,https://www.omoda.co.za/c5-shs/brochure.pdf,
+omoda-c5-hybrid,service_plan,"75,000 km",listing,https://topauto.co.za/car-prices/Omoda/C5/1.5T-SHS-HEV/4210,
+volkswagen-amarok-petrol,clearance,237,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/cv/2026/VW-Amarok-MY-26-Specsheet.pdf,
+volkswagen-amarok-petrol,airbags,7,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/cv/2026/VW-Amarok-MY-26-Specsheet.pdf,
+volkswagen-amarok-petrol,service_plan,"100,000 km",listing,https://topauto.co.za/car-prices/Volkswagen/Amarok/2.3TSI-double-cab-PanAmericana-4Motion/4017,
+jaecoo-j5-hybrid,clearance,176,maker,https://www.jaecoo.co.za/brochure/JAECOO-J5-HEV-%26-EV-Brochure.pdf,
+jaecoo-j5-electric,clearance,184,maker,https://www.jaecoo.co.za/brochure/JAECOO-J5-HEV-%26-EV-Brochure.pdf,
+toyota-rav4-plug-in-hybrid,clearance,201,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Rav4.pdf,
+toyota-rav4-plug-in-hybrid,airbags,7,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Rav4.pdf,
+toyota-rav4-plug-in-hybrid,warranty,3 yr,listing,https://topauto.co.za/car-prices/Toyota/RAV4/2.5-PHEV-E-Four/4296,
+toyota-rav4-plug-in-hybrid,service_plan,"90,000 km",listing,https://topauto.co.za/car-prices/Toyota/RAV4/2.5-PHEV-E-Four/4296,
+gwm-ora-5-petrol,clearance,175,article,https://www.citizen.co.za/motoring/gwm-adds-more-powertrains-to-newly-introduced-ora-5-range/,
+gwm-ora-5-hybrid,clearance,175,article,https://www.citizen.co.za/motoring/gwm-adds-more-powertrains-to-newly-introduced-ora-5-range/,
+gwm-ora-5-electric,clearance,175,article,https://www.citizen.co.za/motoring/gwm-adds-more-powertrains-to-newly-introduced-ora-5-range/,
+gwm-ora-5-electric,boot,362,article,https://www.citizen.co.za/motoring/gwm-ora-5-is-compact-but-has-much-to-offer/,a spec site says 470
+toyota-hilux-petrol,airbags,3,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Hilux-Single-Cab-S-SR.pdf,
+toyota-hilux-petrol,service_plan,"90,000 km",listing,https://topauto.co.za/car-prices/Toyota/Hilux/2.0-single-cab-S-(aircon)/2595,
+kia-pegas-petrol,warranty,5 yr,listing,https://topauto.co.za/car-prices/Kia/Pegas/1.4-LX-manual/3935,
+kia-pegas-petrol,service_plan,"60,000 km",article,https://topauto.co.za/news/16840/new-kia-pegas-compact-sedan-in-south-africa-pricing-and-features/,2021 launch terms
+jetour-t2-plug-in-hybrid,warranty,7 yr,listing,https://topauto.co.za/car-prices/Jetour/T2/1.5T-i-DM-PHEV/4220,
+jetour-t2-plug-in-hybrid,service_plan,"75,000 km",listing,https://topauto.co.za/car-prices/Jetour/T2/1.5T-i-DM-PHEV/4220,
+ford-ranger-diesel,airbags,6,article,https://topauto.co.za/car-finance/159419/the-salary-you-need-to-afford-a-ford-ranger-in-south-africa-in-2026/,
+hyundai-i20-petrol,clearance,170,search summary,https://cdn.hyundai.co.za/C_i20_BI3_Technical_Spec_sheet_20220218_pdf_1655744689.pdf,2022 spec sheet; the file no longer opens
+hyundai-grand-i10-petrol,clearance,157,search summary,https://www.pressreader.com/south-africa/the-hilton-south-africa/20201127/281638192763112,
