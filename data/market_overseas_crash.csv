@@ -7,7 +7,7 @@ Audi,Q5,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Audi Q5 R4 2.0 TDI
 Audi,Q7,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Audi Q7 50 TDI quattro S line",https://www.euroncap.com/assessments/audi/q7/0788/
 Audi,Q8,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Audi Q8 50 TDI quattro",https://www.euroncap.com/assessments/audi/q8/0789/
 BMW,1-Series,,4,Euro NCAP,2025,"4 stars, Euro NCAP (2025), tested: BMW 1-Series 1.5 M Sport",https://www.euroncap.com/assessments/bmw/1+series/1125/
-BMW,3-Series,,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: BMW 320d",https://www.euroncap.com/assessments/bmw/3+series/0774/
+BMW,3-Series,^(?!.*M340i),5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: BMW 320d",https://www.euroncap.com/assessments/bmw/3+series/0774/
 BMW,5-Series,,5,Euro NCAP,2023,"5 stars, Euro NCAP (2023)",https://www.euroncap.com/assessments/bmw/5+series/1032/
 BMW,X1,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022), tested: BMW X1 2.0 diesel X-Line",https://www.euroncap.com/assessments/bmw/x1/0997/
 BMW,X2,,5,Euro NCAP,2022,"5 stars, Euro NCAP (2022)",https://www.euroncap.com/assessments/bmw/x2/1065/
@@ -132,7 +132,7 @@ BMW,2-Series,218 Gran Coupe,4,ANCAP,2025,"4 stars, ANCAP (2025), for the Austral
 BMW,iX1,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/ad425e
 Chery,Tiggo-7,1\.6T,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/7f567d
 Chery,Tiggo-8,1\.6T,5,ANCAP,2025,"5 stars, ANCAP (2025), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/60ce71
-Chery,Tiggo-Cross,LiT|1\.5T,5,ANCAP,2023,"5 stars, ANCAP (2023), for the Australian and New Zealand car, sold there as the Tiggo 4 Pro",https://www.ancap.com.au/safety-ratings/1fb84e
+Chery,Tiggo-Cross,LiT (auto|manual)|1\.5T,5,ANCAP,2023,"5 stars, ANCAP (2023), for the Australian and New Zealand car, sold there as the Tiggo 4 Pro",https://www.ancap.com.au/safety-ratings/1fb84e
 GWM,P300,2\.\dT double cab,5,ANCAP,2021,"5 stars, ANCAP (2021), for the Australian and New Zealand car, sold there as the Cannon",https://www.ancap.com.au/safety-ratings/69b07e
 Isuzu,mu-X,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/2f75e8
 Isuzu,D-Max,Extended|single,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car",https://www.ancap.com.au/safety-ratings/d9fa82
@@ -190,3 +190,11 @@ Tata,Harrier,,5,Bharat NCAP,2023,"5 stars adult / 5 child, Bharat NCAP (2023), f
 Citroen,Basalt,,4,Bharat NCAP,2024,"4 stars adult / 4 child, Bharat NCAP (2024), for the Indian car",https://www.bncap.in/vehicle/citroen-basalt/
 Kia,Carens,,3,Global NCAP India,2024,"3 stars adult / 5 child, Global NCAP India (2024), for the Indian car built after 11 December 2023; the earlier car scored 0",https://www.autocarindia.com/car-news/kia-carens-receives-3-star-global-ncap-rating-in-fresh-tests-431352
 Mahindra,XUV700,,5,Global NCAP India,2021,"5 stars adult / 4 child, Global NCAP India (2021), for the Indian car, tested with 2 airbags",https://www.autocarindia.com/car-news/mahindra-xuv700-scores-5-stars-in-global-ncap-crash-test-422593
+Hyundai,i20,1\.[24] Premium,3,Global NCAP India,2022,"3 stars adult / 3 child, Global NCAP India (2022), for the Indian car with 2 airbags; frontal test only",https://www.globalncap.org/news/four-stars-for-toyota-urban-cruiser-and-three-for-hyundai-creta-and-i20
+Chery,Tiggo-8-Pro,Pro Max,5,ANCAP,2023,"5 stars, ANCAP (2023), for the Australian car with a knee and a centre airbag, partly based on tests of the Tiggo 7 Pro",https://www.ancap.com.au/safety-ratings/28d53e
+Haval,H6-GT,,5,ANCAP,2022,"5 stars, ANCAP (2022), for the Australian and New Zealand car, which has a centre airbag; based on tests of the H6",https://www.ancap.com.au/safety-ratings/b7830d
+Changan,Deepal-S05,REEV,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: electric Deepal S05, rating covers the plug-in hybrid",https://www.euroncap.com/assessments/changan+deepal/s05/1162/
+Audi,S3,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: A3 35 TFSI, rating covers the S3",https://www.euroncap.com/assessments/audi/a3/1149/
+Audi,SQ5,,5,Euro NCAP,2025,"5 stars, Euro NCAP (2025), tested: Audi Q5 R4 2.0 TDI MHEV, rating covers the SQ5",https://www.euroncap.com/assessments/audi/q5/1106/
+BMW,i5,,5,Euro NCAP,2023,"5 stars, Euro NCAP (2023), tested: BMW i5 eDrive40, rating covers the M60",https://www.euroncap.com/assessments/bmw/5+series/1032/
+Mercedes-AMG,G-Class,G63,5,Euro NCAP,2019,"5 stars, Euro NCAP (2019), tested: Mercedes-Benz G350d, rating covers the G63",https://www.euroncap.com/assessments/mercedes-benz/g-class/0749/

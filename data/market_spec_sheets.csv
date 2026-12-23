@@ -244,7 +244,7 @@ Hyundai,i20,Premium,airbags,2,maker,https://cdn1.hyundai.co.za/images/vehicles/n
 Hyundai,i20,Premium,service_plan_km,60000,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,
 Hyundai,i20,N Line,airbags,6,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,
 Hyundai,i20,N Line,service_plan_km,60000,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,
-Hyundai,i20,Executive,service_plan_km,60000,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,"Airbags left blank: 2 on model year 2024, 6 on model year 2026"
+Hyundai,i20,Executive,service_plan_km,60000,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,
 Hyundai,*,,warranty_years,5,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-tucson-brochure-4907f4af749d64f8.pdf?v=1.28.13,Plus 2 years on the powertrain. The website advertises this as 7 years / 200 000 km
 Isuzu,D-Max-Gen-6,safety,clearance_mm,225,maker,https://ik.imagekit.io/isuzu/singlecab_renew/250_HO_SINGLE.pdf,
 Isuzu,D-Max-Gen-6,safety,airbags,2,maker,https://ik.imagekit.io/isuzu/singlecab_renew/250_HO_SINGLE.pdf,
@@ -1452,7 +1452,7 @@ Kia,Carnival,,service_plan_km,90000,article,https://topauto.co.za/new-models/135
 Kia,Sorento,,service_plan_km,90000,article,https://topauto.co.za/new-models/133860/new-kia-sorento-launched-in-south-africa-pricing-and-features/,
 Kia,Tasman,,airbags,6,article,https://topauto.co.za/features/153583/how-many-kia-tasman-bakkies-have-been-sold-in-south-africa/,
 LDV,T60,,warranty_years,5,article,https://www.citizen.co.za/motoring/ldv-t60-utility-south-africa-price/,
-LDV,T60,,service_plan_km,100000,article,https://www.citizen.co.za/motoring/ldv-t60-utility-south-africa-price/,
+LDV,T60,^(?!.*Utility),service_plan_km,100000,article,https://www.citizen.co.za/motoring/ldv-t60-utility-south-africa-price/,
 LDV,Terron-9,,seats,5,article,https://www.citizen.co.za/motoring/ldv-terron-9-bully-the-competition/,
 Lepas,L4,,seats,5,article,https://www.citizen.co.za/motoring/lepas-l4-south-african-launch-drive/,
 Lepas,L4,Amur,airbags,4,article,https://www.citizen.co.za/motoring/lepas-l4-south-african-launch-drive/,
@@ -2151,7 +2151,7 @@ Peugeot,2008,,clearance_mm,210,spec site,https://sportutilityvehicles.co.za/suvs
 Peugeot,2008,,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
 Peugeot,2008,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
 Peugeot,2008,,service_plan_km,60000,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-2008/,
-Peugeot,Landtrek,double cab,clearance_mm,214,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,
+Peugeot,Landtrek,double cab Professional,clearance_mm,214,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,
 Peugeot,Landtrek,double cab,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,
 Porsche,Cayenne,turbo GT,boot_litres,538,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-turbo-gt/,
 Porsche,Cayenne,turbo GT,clearance_mm,173,spec site,https://sportutilityvehicles.co.za/suvs/porsche-cayenne-turbo-gt/,
@@ -2193,3 +2193,382 @@ Alfa-Romeo,Giulia,2\.0T,service_plan_km,100000,article,https://topauto.co.za/new
 Ferrari,296,,warranty_years,3,article,https://topauto.co.za/features/44244/how-much-monthly-payments-are-on-the-new-ferrari-296-gtb/,Quoted for the 296 GTB; unlimited km
 Kia,Pegas,,service_plan_km,60000,article,https://topauto.co.za/news/16840/new-kia-pegas-compact-sedan-in-south-africa-pricing-and-features/,2021 launch terms
 Toyota,Quantum,,service_plan_km,90000,article,https://topauto.co.za/news/2736/upgraded-toyota-quantum-pricing-and-model-options/,"2021 terms, all models"
+BYD,Dolphin-Surf,,seats,4,maker overseas,https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf,Brochure for Germany; a South African review also calls it a four-seater
+BYD,Dolphin-Surf,Dynamic,airbags,6,article,https://topauto.co.za/new-models/136227/say-hello-to-the-most-affordable-electric-car-in-south-africa/,"Counted: two front and two curtain airbags, plus two at the sides on the Dynamic"
+BYD,Dolphin-Surf,Comfort,airbags,4,article,https://topauto.co.za/new-models/136227/say-hello-to-the-most-affordable-electric-car-in-south-africa/,Counted: two front and two curtain airbags
+BYD,Dolphin-Surf,Dynamic,electric_range_km,295,article,https://topauto.co.za/new-models/136227/say-hello-to-the-most-affordable-electric-car-in-south-africa/,
+BYD,Dolphin-Surf,Comfort,electric_range_km,232,article,https://topauto.co.za/new-models/136227/say-hello-to-the-most-affordable-electric-car-in-south-africa/,
+Citroen,C3,Max,service_plan_km,30000,article,https://topauto.co.za/new-models/141010/new-citroen-c3-launched-in-south-africa-pricing-and-features/,
+Kia,Pegas,,airbags,2,article,https://topauto.co.za/news/16840/new-kia-pegas-compact-sedan-in-south-africa-pricing-and-features/,
+Haval,H6-GT,2\.0,clearance_mm,170,article,https://topauto.co.za/features/65840/new-chery-tiggo-8-pro-max-vs-haval-h6-gt-a-r50-difference/,
+Suzuki,Eeco,,seats,2,maker,https://content.suzukiauto.co.za/hubfs/Suzuki_Brochures_Latest/Suzuki%20Eeco%20Brochure.pdf,
+Nissan,Magnite,panel van,seats,2,article,https://topauto.co.za/features/122154/the-nissan-np200-replacement-launching-in-south-africa-this-month/,The article says the rear seats are taken out
+Volkswagen,Tayron,Life|R-Line,seats,7,spec site,https://sportutilityvehicles.co.za/suvs/vw-tayron/,VW South Africa's spec sheet also lists the third row as standard
+Volkswagen,Tayron,Life|R-Line,boot_litres,345,spec site,https://sportutilityvehicles.co.za/suvs/vw-tayron/,All seven seats in use; 850 with the third row folded
+Volkswagen,Tayron,1\.4TSI$,boot_litres,885,spec site,https://sportutilityvehicles.co.za/suvs/vw-tayron/,
+Dongfeng,Vigo,E1 400,electric_range_km,300,article,https://topauto.co.za/new-models/148735/south-africas-cheapest-electric-suv-yet-officially-goes-on-sale-pricing-and-features/,About 300 km on WLTP; the 400 in the name is the Chinese test
+Dongfeng,Vigo,E3 470,electric_range_km,350,article,https://topauto.co.za/new-models/148735/south-africas-cheapest-electric-suv-yet-officially-goes-on-sale-pricing-and-features/,WLTP; the 470 in the name is the Chinese test
+Toyota,Hilux,single cab (S|SR|SRX|Raider|4x4 (SR|Raider)),seats,2,maker,https://toyota.co.za/vehicles/hilux-single-cab,from the per-model data in the page (seats field)
+Toyota,Hilux,Xtra cab,seats,2,maker,https://toyota.co.za/vehicles/hilux-xtra-cab,from the per-model data in the page (seats field)
+Toyota,Hilux,flat deck,seats,2,maker,https://toyota.co.za/vehicles/hilux-custom-builds,from the per-model data in the page (seats field)
+Toyota,Hilux,single cab (4x4 )?Raider,airbags,7,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Hilux-Single-Cab-Raider.pdf,"counted: side 2, curtain 2, driver, passenger, knee"
+Toyota,Hilux,flat deck,airbags,3,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Hilux-Custom-Builds.pdf,
+Toyota,Hilux,flat deck,service_plan_km,90000,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Hilux-Custom-Builds.pdf,
+Toyota,Corolla,Corolla 1\.8,boot_litres,470,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Corolla.pdf,
+Toyota,GR-Yaris,,boot_litres,174,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/GR-Yaris.pdf,
+Toyota,Starlet,,boot_litres,314,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Toyota-Starlet.pdf,
+Toyota,Land-Cruiser-300,,boot_litres,143,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Land-Cruiser-300.pdf,behind the third row
+Toyota,RAV4,PHEV,boot_litres,651,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Rav4.pdf,
+Toyota,RAV4,GR-Sport,clearance_mm,186,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Rav4.pdf,
+Toyota,bZ4X,Touring,boot_litres,603,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/bZ4X.pdf,
+Toyota,bZ4X,Touring,airbags,8,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/bZ4X.pdf,"counted: curtain 2, front side 2, driver, passenger, knee, centre"
+Toyota,bZ4X,Touring,electric_range_km,487,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/bZ4X.pdf,top of the range 462-487
+Toyota,bZ4X,Touring,kwh_100km,16.6,maker overseas,https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/260513-bZ4X-Touring-Tech-Specs.pdf,3.74 miles per kWh converted (62.14 / 3.74)
+Toyota,Corolla,Corolla 1\.8,airbags,7,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Corolla.pdf,"counted: curtain 2, front side 2, driver, passenger, knee"
+Toyota,GR86,,airbags,7,maker,https://media.cdntoyota.co.za/spec-sheets/GR86.pdf,"counted: curtain 2, front side 2, driver, passenger, knee"
+Toyota,Corolla,Corolla 1\.8,seats,5,maker,https://toyota.co.za/vehicles/corolla,from the per-model data in the page (seats field)
+Toyota,Corolla,hatch,seats,5,maker,https://toyota.co.za/vehicles/corolla-hatch,from the per-model data in the page (seats field)
+Toyota,GR-Corolla,,seats,5,maker,https://toyota.co.za/vehicles/gr-corolla,from the per-model data in the page (seats field)
+Toyota,GR-Yaris,,seats,4,maker,https://toyota.co.za/vehicles/gr-yaris,from the per-model data in the page (seats field)
+Toyota,Land-Cruiser-300,3\.3D (GR-Sport|ZX),seats,7,maker,https://toyota.co.za/vehicles/land-cruiser-300,from the per-model data in the page (seats field)
+Toyota,Land-Cruiser-78,,seats,5,maker,https://toyota.co.za/vehicles/land-cruiser-76,from the per-model data in the page (seats field)
+Toyota,Land-Cruiser-79,single cab,seats,2,maker,https://toyota.co.za/vehicles/land-cruiser-79-single-cab,from the per-model data in the page (seats field)
+Toyota,Quantum,panel van,seats,3,maker,https://toyota.co.za/vehicles/quantum-panel-van,
+Toyota,Quantum,crew cab,seats,6,maker,https://toyota.co.za/vehicles/quantum-panel-van,
+Toyota,Land-Cruiser-78,,airbags,2,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/land-cruiser-76.pdf,
+Toyota,Land-Cruiser-78,,clearance_mm,235,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/land-cruiser-76.pdf,
+Toyota,Land-Cruiser-78,,service_plan_km,90000,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/land-cruiser-76.pdf,
+Chery,Tiggo-7,CSH,electric_range_km,93,maker,https://www.chery.co.za/brochures/Tiggo-7-CSH-Specsheet.pdf,test cycle not stated
+Chery,Tiggo-8,CSH,electric_range_km,90,maker,https://www.chery.co.za/brochures/Tiggo-8-CSH-Specsheet.pdf,test cycle not stated
+Chery,Tiggo-9,CSH.*Pinnacle,electric_range_km,90,maker,https://www.chery.co.za/brochures/Tiggo-9-CSH-Specsheet.pdf,test cycle not stated
+Chery,Tiggo-9,CSH.*Vanguard,electric_range_km,160,maker,https://www.chery.co.za/brochures/Tiggo-9-CSH-Specsheet.pdf,test cycle not stated
+Chery,Tiggo-8-Pro,Pro Max.*Executive$,airbags,9,maker,https://www.chery.co.za/models/tiggo-8-pro-max,
+Chery,Tiggo-8-Pro,Pro Max.*AWD,airbags,10,maker,https://www.chery.co.za/models/tiggo-8-pro-max,the 9 of the Executive plus a far-side airbag
+LDV,D90,,boot_litres,343,spec site,https://sportutilityvehicles.co.za/suvs/ldv-d90/,"behind the third row, LDV Australia figure"
+LDV,G10+,,seats,2,maker overseas,https://resource.digitaldealer.com.au/pdf/49325974867e3468e47d48488446224.pdf,LDV Australia sheet for the G10 diesel van
+LDV,T60,single cab Utility,seats,2,spec site,https://sportutilityvehicles.co.za/suvs/ldv-t60/,
+Mazda,Mazda3,,boot_litres,358,article,https://www.topgear.co.za/reviews/mazda3-2-0l-astina-hatchback,
+Land-Rover,Defender,130 V8,boot_litres,290,maker overseas,https://www.landrover.com/content/dam/lrdx/pdfs/xi/wltp/Land-Rover-Defender-TD-Insert-1L6632600000XIEN01P.pdf,behind the third row
+Land-Rover,Defender,90 V8,clearance_mm,216,maker overseas,https://www.landrover.com/content/dam/lrdx/pdfs/xi/wltp/Land-Rover-Defender-TD-Insert-1L6632600000XIEN01P.pdf,V8 has air suspension
+Land-Rover,Defender,130 V8,seats,8,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340400/,
+Land-Rover,Defender,90 V8,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/defender/ii-facelift/340375/,
+Land-Rover,Range-Rover-Velar,D300,clearance_mm,205,maker overseas,https://cdn.uc.assets.prezly.com/1b0abbc7-08da-4904-a40d-9856b044959f/-/inline/no/rrvelar24mytechnicaldata180123.pdf,standard ride height; these versions have air suspension in South Africa
+Land-Rover,Range-Rover,EV550 (?!SV L),boot_litres,733,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/352636/,
+Land-Rover,Range-Rover,EV550 SV L,boot_litres,571,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/352641/,with the lounge rear seats
+Land-Rover,Range-Rover,EV550 (?!SV L),seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/352636/,
+Land-Rover,Range-Rover,EV550 SV L,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover/v/352641/,South African page lists these with a fixed rear centre console
+Land-Rover,Range-Rover,(D350|P530) Autobiography L$,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/range-rover/,
+Land-Rover,Range-Rover,P615 SV( Black| Ultra)?$,seats,5,spec site,https://sportutilityvehicles.co.za/suvs/range-rover/,
+Land-Rover,Range-Rover-Sport,EV550,boot_litres,627,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/land-rover/range-rover-sport/iii/352902/,
+Ashok-Leyland,Dost,,airbags,0,article,https://topgear.co.za/news/ashok-leyland-enters-the-commercial-market-with-a-cheap-shot/,
+DFSK,K01S,,seats,2,maker,https://dfsksa.com/dfsk-k01s-mini-truck/,
+DFSK,K01S,,warranty_years,5,maker,https://dfsksa.com/dfsk-k01s-mini-truck/,"Cars sold at the 2025 launch had 1 year, later 2"
+DFSK,C35,panel van,seats,2,maker,https://dfsksa.com/dfsk-c35-panel-van/,
+Isuzu,D-Max,Extended cab,seats,2,maker,https://ik.imagekit.io/isuzu/spec-sheet/2026-06/SACU%20MY26%20EC%20D-MAX%20SPEC%20BOOKLET_27052026.pdf,
+Isuzu,D-Max,single cab L ,seats,2,maker,https://ik.imagekit.io/isuzu/spec-sheet/apr26/MY26%20D-MAX%20SINGLE%20CAB%20SPEC%20BOOKLET%20_22042026.pdf,
+Isuzu,D-Max-Gen-6,250 single cab Fleetside,seats,3,maker,https://ik.imagekit.io/isuzu/singlecab_renew/FLEETSIDE_spces.pdf,Three seats: a front bench with a centre lap belt
+Isuzu,D-Max-Gen-6,250C single cab,seats,3,maker,https://ik.imagekit.io/isuzu/singlecab_renew/DMAX_250C_SINGLE.pdf,Three seats: a front bench with a centre lap belt
+Isuzu,D-Max-Gen-6,250C single cab,service_plan_km,90000,maker,https://ik.imagekit.io/isuzu/singlecab_renew/DMAX_250C_SINGLE.pdf,
+Isuzu,D-Max-Gen-6,250C single cab,warranty_years,5,maker,https://ik.imagekit.io/isuzu/singlecab_renew/DMAX_250C_SINGLE.pdf,
+Isuzu,mu-X,,boot_litres,311,spec site,https://sportutilityvehicles.co.za/suvs/isuzu-mu-x-3-0-lse-4wd/,Boot with all seven seats in use; 1119 litres with the third row folded. Isuzu Australia figures for the same body
+Kia,Picanto,panel van,seats,2,article,https://topauto.co.za/news/116527/new-kia-picanto-workhorse-in-south-africa-pricing-and-specifications/,Sold as the Runner at launch
+Kia,Sonet,panel van,seats,2,spec site,https://toprated.co.za/vehicle-library/cars/kia-sonet-15-lx-runner-panel-van-2025,"Source describes the same van under its earlier name, LX Runner"
+Ineos,Grenadier,station wagon,boot_litres,1152,spec site,https://autotijd.be/en/dimensions/ineos/grenadier,"ADAC also gives 1152 litres; measuring method not stated, looks larger than a floor-to-cover figure"
+Jaecoo,J5,EV,kwh_100km,14.3,maker overseas,https://www.jaecoo.com.au/models/jaecoo-j5-ev,"Jaecoo Australia, same 58.9 kWh battery and 402 km range"
+Jaecoo,J7,SHS,boot_litres,340,maker overseas,https://www.omodajaecoo.com.au/sites/default/files/2026-09/153_24_Jaecoo_J7_Spec_Sheet_AU_SHS_v1.3_compressed%20%281%29.pdf,"VDA, up to the cargo cover. Some South African reviews quote 500 litres"
+BMW,2-Series,M235,clearance_mm,145,spec site,https://www.auto-data.net/en/bmw-2-series-gran-coupe-f74-m235-300hp-xdrive-steptronic-dct-52962,
+BMW,4-Series,420i Gran Coupe M Sport,boot_litres,470,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340352/,
+BMW,4-Series,420i Gran Coupe M Sport,clearance_mm,140,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340352/,
+BMW,4-Series,420i Gran Coupe M Sport,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340352/,
+BMW,4-Series,420d Gran Coupe M Sport,boot_litres,470,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340352/,ADAC data sheet for the 420i Gran Coupé M Sport; same body as the 420d
+BMW,4-Series,420d Gran Coupe M Sport,clearance_mm,140,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340352/,ADAC data sheet for the 420i Gran Coupé M Sport; same body as the 420d
+BMW,4-Series,420d Gran Coupe M Sport,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340352/,ADAC data sheet for the 420i Gran Coupé M Sport; same body as the 420d
+BMW,4-Series,M440i xDrive Gran Coupe,boot_litres,470,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/344807/,
+BMW,4-Series,M440i xDrive Gran Coupe,clearance_mm,140,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/344807/,
+BMW,4-Series,M440i xDrive Gran Coupe,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/344807/,
+BMW,4-Series,420i convertible,clearance_mm,124,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340912/,
+BMW,4-Series,M440i xDrive convertible,clearance_mm,126,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/344809/,
+BMW,4-Series,M440i xDrive coupe,clearance_mm,129,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/344805/,
+BMW,M2,M xDrive,boot_litres,390,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/2er-reihe/g42-g87-facelift/351362/,
+BMW,M2,M xDrive,clearance_mm,123,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/2er-reihe/g42-g87-facelift/351362/,
+BMW,M2,M xDrive,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/2er-reihe/g42-g87-facelift/351362/,
+BMW,M5,^(?!.*Touring),electric_range_km,69,maker overseas,https://newsroom.bmwgroup.com/global/download/da7b4645-6bba-4eee-912f-12fbf3814c20/20260723090047316-978.pdf,"WLTP battery-only range, 67 to 69 km depending on equipment"
+BMW,M5,Touring,electric_range_km,67,maker overseas,https://newsroom.bmwgroup.com/global/download/47282702-5693-461e-80be-6b1c85842ce9/20260723095231097-236.pdf,"WLTP battery-only range, 61 to 67 km depending on equipment"
+BMW,X3,30e,electric_range_km,90,maker overseas,https://newsroom.bmwgroup.com/emea/download/5ea44c31-1330-4275-bc93-5f8ecf1f2e88/20260824094304157-109.pdf,"WLTP battery-only range, 81 to 90 km depending on equipment"
+BMW,i4,M60,clearance_mm,125,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340350/,
+BMW,i4,M60,electric_range_km,551,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340350/,WLTP
+BMW,i5,M60,clearance_mm,136,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328671/,
+BMW,i5,M60,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328671/,
+BMW,i5,M60,electric_range_km,540,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328671/,WLTP. 516 km was quoted at the 2024 launch
+BMW,i7,50,electric_range_km,726,maker overseas,https://newsroom.bmwgroup.com/global/download/91b036d5-3e71-42fa-88f9-7f0625056065/20261020082205295-440.pdf,"WLTP, 620 to 726 km depending on equipment"
+BYD,Atto-2,DM-i,electric_range_km,40,maker,https://www.byd.com/material/byd-site/za/product/atto2-dmi/ATTO%202%20SA%20Spec%20Sheet%20Update_09%20June%202026.pdf,WLTC cycle
+BYD,Atto-2,Dynamic EV,clearance_mm,170,maker overseas,https://www.reverautomotive.com/en/model/atto2/tech-spec,"Unladen; BYD distributor in Thailand, same 51.13 kWh/130 kW car. BYD Europe gives 165 for the 45 kWh car"
+BYD,Atto-3,Extended,kwh_100km,15.6,maker overseas,https://www.byd.com/material/byd-site/eu/product/atto3/BYD%20ATTO3-Brochure.pdf,WLTP
+BYD,Dolphin,Extended Range EV,service_plan_km,60000,maker,https://www.byd.com/za/service-maintenance/warranty-details,
+BYD,Seal,Extended,kwh_100km,16.6,maker overseas,https://www.byd.com/material/byd-site/eu/product/seal/BYD%20SEAL%20V4.pdf,"WLTP; sold as Design in Europe, same battery, 230 kW and 570 km"
+BYD,Seal,AWD,kwh_100km,18.2,maker overseas,https://www.byd.com/material/byd-site/eu/product/seal/BYD%20SEAL%20V4.pdf,"WLTP; sold as Excellence AWD in Europe, same battery, 390 kW and 520 km"
+BYD,Seal,,service_plan_km,100000,maker,https://www.byd.com/za/service-maintenance/warranty-details,Maintenance plan
+BYD,Sealion-6,(Comfort|Dynamic),electric_range_km,80,maker,https://www.byd.com/material/byd-site/za/product/sealion-6/BYD%20Sealion%206%20DMi%20Specifications%20%20-%20SA.pdf,"WLTP; columns are Comfort/Dynamic, then Premium"
+Haval,H7,Hi4,airbags,6,maker,https://www.gwm.co.za/content/dam/gwm/pages/za/en/models/h7/GWM_NEW_H7_BROCHURE_V10_1.pdf,"No count is printed: two front, two side and two curtain airbags, all ticked in the 4WD (Hi4) column"
+Haval,Jolion,,clearance_mm,168,spec site,https://www.carexpert.com.au/gwm/jolion/2025-lux-jsamaoma20251001,Unladen; Australian Jolion Lux with the same 105 kW petrol engine
+Haval,Jolion-Pro,HEV,clearance_mm,165,spec site,https://www.carexpert.com.au/gwm/jolion/2025-ultra-1-5l-suv-fwd-petrol-automatic-jsffssks20251001,"Unladen; Australian Jolion Ultra hybrid, same 140 kW/375 Nm"
+Haval,Jolion-Pro,HEV,torque_nm,375,maker,https://www.gwm.co.za/content/dam/gwm/pages/za/en/models/jolion-pro/brochure/JOLION%20PRO_BROCHURE.pdf,
+Mahindra,Pik-Up,single cab.*S6,airbags,2,maker,https://www.mahindra.co.za/models/pikup-sc/brochure.pdf,Ticked in the two S6 columns only
+Mahindra,Pik-Up,single cab.*S4,airbags,0,maker,https://www.mahindra.co.za/models/pikup-sc/brochure.pdf,The airbag row is ticked for S6 only
+Mahindra,Pik-Up,single cab,seats,2,article,https://topauto.co.za/news/90450/new-mahindra-pik-up-karoo-single-cab-for-south-africa-pricing-and-specifications/,
+Mahindra,Pik-Up,single cab.*S6,service_plan_km,90000,maker,https://www.mahindra.co.za/models/pikup-sc/brochure.pdf,"Columns are S4 (optional), then S6"
+Mahindra,Scorpio-N,^(?!.*4XPlor),fuel_l_100km,6.9,spec site,https://sportutilityvehicles.co.za/suvs/mahindra-scorpio-n/,Quoted for the 4x2
+Mahindra,XUV700,,fuel_l_100km,8.7,article,https://topauto.co.za/news/62113/new-mahindra-xuv700-in-south-africa-pricing-and-specifications/,"Later TopAuto articles say 6.6, which does not fit the official Australian 8.3"
+Mercedes-Benz,CLE,cabriolet,seats,4,maker overseas,https://media.mercedes-benz.com/article/03dce67a-d134-4bd1-9a30-1bb9509e23f6,
+Mercedes-Benz,V-Class,,warranty_years,5,spec site,https://sportutilityvehicles.co.za/suvs/mercedes-benz-v-class/,
+Mercedes-Benz,Vito,panel van,seats,2,article,https://topauto.co.za/news/107569/new-mercedes-benz-vito-goes-on-sale-in-south-africa-pricing-and-specifications/,
+Subaru,WRX,tS,boot_litres,411,spec site,https://www.carexpert.com.au/subaru/wrx/2024-ts-2-4l-sedan-4x4-petrol-automatic-jsfa5wf820240321,Australian WRX tS sedan
+Subaru,WRX,^(?!.*tS),boot_litres,411,spec site,https://www.carexpert.com.au/subaru/wrx/2025/specs,411 or 414 l by grade in Australia
+Subaru,WRX,tS,clearance_mm,135,spec site,https://www.carexpert.com.au/subaru/wrx/2024-ts-2-4l-sedan-4x4-petrol-automatic-jsfa5wf820240321,Unladen
+Subaru,WRX,^(?!.*tS),clearance_mm,135,spec site,https://www.carexpert.com.au/subaru/wrx/2025/specs,Unladen; every sedan grade
+Subaru,WRX,tS,seats,5,spec site,https://www.carexpert.com.au/subaru/wrx/2024-ts-2-4l-sedan-4x4-petrol-automatic-jsfa5wf820240321,
+Subaru,WRX,^(?!.*tS),seats,5,spec site,https://www.carexpert.com.au/subaru/wrx/2025/specs,
+Tata,Tiago,(XM|XT auto),clearance_mm,170,spec site,https://www.autocarindia.com/car-reviews/2026-tata-tiago-review-economical-yet-aspirational-440445,Indian road test; says the figure is unchanged from the previous car
+iCaur,03T,iWD,electric_range_km,436,article,https://topauto.co.za/new-models/154403/new-icaur-03t-in-south-africa-pricing-revealed/,NEDC
+iCaur,V23,2WD,electric_range_km,360,spec site,https://sportutilityvehicles.co.za/suvs/icaur-v23/,NEDC
+Suzuki,S-Presso,,seats,5,maker,https://content.suzukiauto.co.za/hubfs/Suzuki%20Brochures%20-%20Latest%20May%202020/Suzuki_S-Presso_Brochure.pdf,"2020 brochure, same generation; only two rear head restraints"
+Suzuki,Super-Carry,,seats,2,maker,https://iris.carsalesportal.co.za/cars-for-sale/brand/suzuki/SUPPER-CARRY-LIGHT-DELIVERY-SSC/10084-superCarry-Brochure-63.pdf,Suzuki's brochure on a dealer's site
+Suzuki,Super-Carry,,fuel_l_100km,5.9,maker,https://blog.suzukiauto.co.za/blog/7-tips-for-choosing-a-small-business-delivery-vehicle,
+Suzuki,Super-Carry,,warranty_years,3,maker,https://www.suzukiauto.co.za/cars/super-carry,
+Suzuki,Super-Carry,,service_plan_km,0,article,https://archives.focusontransport.co.za/going-light/,2016 launch article; Suzuki today lists only the warranty
+Suzuki,Super-Carry,,airbags,0,article,https://archives.focusontransport.co.za/going-light/,2016 launch article
+Nissan,X-Trail,Acenta Plus 4WD,boot_litres,485,maker,https://www.nissan.co.za/vehicles/new/new-x-trail/specifications.html,All seven seats in use; 651 with the third row folded
+Volkswagen,Polo-Vivo,Xpress,seats,2,article,https://topauto.co.za/news/124444/2-new-vw-polo-vivo-models-coming-to-south-africa-details/,"Back seats removed, front seats only"
+Peugeot,Landtrek,1\.9D double cab Allure,airbags,6,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,
+Volkswagen,Tayron,1\.4TSI$,seats,5,article,https://www.topgear.co.za/news/first-drive-review-new-volkswagen-tayron,
+Volkswagen,Tayron,1\.4TSI( Life)?$,clearance_mm,181,spec site,https://www.carsales.com.au/research/volkswagen/tayron/2026/110tsi-life/,Australian 110 kW front-wheel-drive Tayron
+Volkswagen,Tiguan,1\.4TSI( Life)?$,clearance_mm,191,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/pv/2024-desktop-brochure/may/vw-brochure-updates-Tiguan-spec-sheet-28-may.pdf,
+Volkswagen,Tiguan,R-Line,clearance_mm,201,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/pv/2024-desktop-brochure/may/vw-brochure-updates-Tiguan-spec-sheet-28-may.pdf,
+Volkswagen,Golf,GTI,airbags,9,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/pv/2026/VW-Golf-GTI-Spec-Sheet_5%20MARCH.pdf,Counted from the list: includes 2 rear side and 1 centre airbag
+Volkswagen,Caddy,Maxi 2\.0TDI$,boot_litres,446,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/cv/2026/VW-The-Caddy-People-Mover-Spec-sheet-2026.pdf,"All seven seats in use; 1 720 behind the second row, loaded to the roof"
+Volkswagen,Caravelle,,airbags,7,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/cv/2026/VW-Caravelle-Spec-sheet-2026.pdf,Counted from the list: includes 1 centre airbag
+Volkswagen,Caravelle,,boot_litres,469,maker overseas,https://www.volkswagen-vans.co.uk/en/new-vehicles/multivan.html,"All seven seats in use; figure for the same short body, sold as Multivan in Britain"
+Volkswagen,ID.-Buzz,Pro,airbags,7,maker,https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/brochures/cv/2026/ID-Buzz-Spec-sheet-2026.pdf,Counted from the list: includes 1 centre airbag
+Volkswagen,ID.-Buzz,Pro,clearance_mm,158,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350816/,ADAC data sheet for the long ID. Buzz Pro
+Geely,E5,EM-i,clearance_mm,172,maker overseas,https://admin.i-motor.com.au/ssl/CMS/files_cms/107509_geely-starray-em-i-specification-guide_aug-25.pdf,Sold as Starray EM-i in Australia: same 18.4 kWh battery and 943 km total range
+Geely,E5,EM-i,electric_range_km,83,maker overseas,https://admin.i-motor.com.au/ssl/CMS/files_cms/107509_geely-starray-em-i-specification-guide_aug-25.pdf,"Battery-only range (WLTP), 18.4 kWh battery"
+Audi,Q2,,warranty_years,1,maker,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:b1e04dba-3343-479a-946a-f6fbb7a11ac0/original/as/Audi-In-Car-Booklet-warranty-2026.pdf,Audi South Africa's warranty for all new cars
+Audi,RS5,,warranty_years,1,maker,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:b1e04dba-3343-479a-946a-f6fbb7a11ac0/original/as/Audi-In-Car-Booklet-warranty-2026.pdf,Audi South Africa's warranty for all new cars
+Audi,RS-e-tron-GT,,warranty_years,1,maker,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:b1e04dba-3343-479a-946a-f6fbb7a11ac0/original/as/Audi-In-Car-Booklet-warranty-2026.pdf,Audi South Africa's warranty for all new cars; the battery has its own
+Audi,RS5,Avant,boot_litres,361,maker overseas,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:aa61b79a-547a-4e80-bb60-2b86d0bfb7ce/original/as/RS_5_Avant_MY26_Specification.pdf,
+Audi,RS5,Avant,seats,5,maker overseas,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:aa61b79a-547a-4e80-bb60-2b86d0bfb7ce/original/as/RS_5_Avant_MY26_Specification.pdf,
+Alfa-Romeo,Giulia,Quadrifoglio,boot_litres,480,maker overseas,https://alfaromeo.co.nz/uploads/ed1a89e47ae875853ace13ed906ea629.pdf,
+Alfa-Romeo,Stelvio,Quadrifoglio,seats,5,spec site,https://www.carexpert.com.au/alfa-romeo/stelvio/2025/quadrifoglio/features-and-specs,
+Alfa-Romeo,Stelvio,Quadrifoglio,clearance_mm,200,spec site,https://www.carexpert.com.au/alfa-romeo/stelvio/2025/quadrifoglio/features-and-specs,Australian listing
+Alfa-Romeo,Giulia,Quadrifoglio,seats,5,spec site,https://www.carsales.com.au/research/alfa-romeo/giulia/2025/quadrifoglio/,
+BAIC,B40-Plus,,airbags,2,maker,https://www.baic.co.za/brochures/b40.pdf,
+BAIC,B40-Plus,,service_plan_km,0,maker,https://www.baic.co.za/brochures/b40.pdf,Optional extra; sportutilityvehicles.co.za says 4 years/60 000 km
+Dongfeng,007,,seats,5,spec site,https://www.auto-data.net/en/dongfeng-e-pi-007-56.83-kwh-218hp-electric-54862,"Chinese-market sheet, same body"
+Dongfeng,007,,clearance_mm,163,spec site,https://www.auto-data.net/en/dongfeng-e-pi-007-56.83-kwh-218hp-electric-54862,Chinese-market sheet; the 620 and AWD pages also say 163
+Dongfeng,007,E1 530,electric_range_km,530,article,https://topauto.co.za/new-models/138935/new-chinese-james-bond-car-goes-on-sale-in-south-africa-pricing-and-features/,"CLTC, not WLTP"
+Dongfeng,007,E1 620,electric_range_km,620,article,https://topauto.co.za/new-models/138935/new-chinese-james-bond-car-goes-on-sale-in-south-africa-pricing-and-features/,"CLTC, not WLTP"
+Dongfeng,007,E2 540,electric_range_km,540,article,https://topauto.co.za/new-models/138935/new-chinese-james-bond-car-goes-on-sale-in-south-africa-pricing-and-features/,"CLTC, not WLTP"
+Dongfeng,Box,,airbags,2,article,https://topauto.co.za/news/138123/new-chinese-car-brand-goes-on-sale-in-south-africa-2/,Listed as standard for the whole range
+Dongfeng,Box,E2 430,electric_range_km,310,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dongfeng/box/1generation/343111/,"WLTP, 42.3 kWh car; the 430 in the name is CLTC"
+Dongfeng,Box,E3 430,electric_range_km,310,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dongfeng/box/1generation/343112/,"WLTP, 42.3 kWh car; the 430 in the name is CLTC"
+Dongfeng,Vigo,,airbags,6,article,https://topauto.co.za/new-models/148735/south-africas-cheapest-electric-suv-yet-officially-goes-on-sale-pricing-and-features/,
+Dongfeng,Vigo,,boot_litres,500,article,https://topauto.co.za/new-models/148735/south-africas-cheapest-electric-suv-yet-officially-goes-on-sale-pricing-and-features/,
+Dongfeng,Vigo,,warranty_years,5,article,https://topauto.co.za/new-models/148735/south-africas-cheapest-electric-suv-yet-officially-goes-on-sale-pricing-and-features/,
+Dongfeng,Vigo,,service_plan_km,100000,article,https://topauto.co.za/new-models/148735/south-africas-cheapest-electric-suv-yet-officially-goes-on-sale-pricing-and-features/,
+GWM,P300,single cab,seats,2,spec site,https://sportutilityvehicles.co.za/suvs/gwm-p300/,
+GWM,Tank-500,,boot_litres,98,spec site,https://www.carexpert.com.au/car-reviews/2027-gwm-tank-500-30td-review,All seven seats up; Citizen gives 98 for the SA hybrid too. 795 with third row folded
+Mercedes-AMG,A-Class,A35,boot_litres,350,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/a-klasse/177-facelift/328430/,ADAC data sheet for the A 35 AMG hatch
+Mercedes-AMG,A-Class,A45,boot_litres,350,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/a-klasse/177-facelift/349393/,ADAC data sheet for the A 45 S AMG hatch
+Mercedes-AMG,CLE,,boot_litres,410,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cle/236/332064/,
+Mercedes-AMG,CLE,,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cle/236/332064/,
+Mercedes-AMG,E-Class,,boot_litres,370,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/e-klasse/214/341581/,
+Mercedes-AMG,E-Class,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/e-klasse/214/341581/,
+Mercedes-AMG,E-Class,,electric_range_km,100,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/e-klasse/214/341581/,WLTP; Citizen also says 100
+Mercedes-AMG,G-Class,,boot_litres,640,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/g-klasse/465/339175/,
+Mercedes-AMG,GT,,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/amg-gt/192/341747/,Two seats standard; ADAC gives a maximum of 4 (rear seats optional)
+Mitsubishi,Outlander-Sport,,boot_litres,410,spec site,https://sportutilityvehicles.co.za/suvs/mitsubishi-outlander-sport/,Figure from the Malaysian specification of the same car
+Mitsubishi,Pajero-Sport,,boot_litres,131,spec site,https://www.carexpert.com.au/car-reviews/2025-mitsubishi-pajero-sport-review,All seven seats up; 502 with third row folded
+Mitsubishi,Triton,Bi-Turbo,clearance_mm,228,maker,https://mitsubishi-motors.co.za/wp-content/uploads/2026/07/4251-Mitsubishi-Triton-SHP-Spec-Sheet-R04_-1.pdf,
+Mitsubishi,Triton,Athlete|Xtreme,clearance_mm,228,maker,https://mitsubishi-motors.co.za/wp-content/uploads/2025/05/Next-Gen-Triton-Spec-Sheet-2025.pdf,"GLS figure; these are accessory packages on the GLS, with near-equal tyre height"
+Mitsubishi,Triton,single cab,seats,2,spec site,https://www.carsales.com.au/research/mitsubishi/triton/2026/glx/85ae0b76-a124-4096-88dc-44d4e640f684/,Australian single cab of the same generation
+Omoda,C9,PHEV,electric_range_km,150,maker,https://www.omoda.co.za/c9-shs/c9-shs-brochure.pdf,WLTC as printed
+Volvo,ES90,,airbags,9,article,https://topauto.co.za/new-models/145421/new-luxury-sedan-goes-on-sale-in-south-africa-pricing-and-features/,
+Volvo,ES90,,warranty_years,5,article,https://topauto.co.za/new-models/145421/new-luxury-sedan-goes-on-sale-in-south-africa-pricing-and-features/,
+Volvo,XC40,Recharge,boot_litres,410,maker overseas,https://volvoclub.org.uk/pdf/ex40/ex40-2025-specs.pdf,Volvo renamed the XC40 Recharge EX40; ADAC says 452 for the older name
+Volvo,XC40,Recharge,clearance_mm,181,maker overseas,https://volvoclub.org.uk/pdf/ex40/ex40-2025-specs.pdf,Volvo renamed the XC40 Recharge EX40; 175 with one person aboard
+Volvo,XC40,Recharge Single,electric_range_km,478,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/xc40/1generation-facelift/326918/,WLTP
+Volvo,XC40,Recharge Twin,electric_range_km,541,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/xc40/1generation-facelift/326922/,WLTP
+Volvo,XC40,Recharge Single,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/xc40/1generation-facelift/326918/,
+Volvo,XC40,Recharge Twin,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/xc40/1generation-facelift/326922/,
+Citroen,C3,Max,boot_litres,315,article,https://topauto.co.za/news/99758/new-citroen-c3-max-launched-in-south-africa-pricing-and-specifications/,
+Citroen,C3,Max,clearance_mm,180,article,https://topauto.co.za/news/99758/new-citroen-c3-max-launched-in-south-africa-pricing-and-specifications/,
+Citroen,C3,Max,seats,5,spec site,https://www.autocarindia.com/cars/citroen/c3/specifications,Page for the same India-built C3
+Citroen,C3,Hola,seats,2,article,https://topauto.co.za/new-models/154101/new-citroen-c3-panel-van-goes-on-sale-in-south-africa-pricing-and-features/,
+GAC,M8,,electric_range_km,106,article,https://dealerfloor.co.za/product-news/gac-south-africa-introduces-the-first-plug-in-hybrid-mpv,WLTC (Chinese) cycle according to sportutilityvehicles.co.za
+JAC,T9,PHEV,electric_range_km,100,maker,https://jacmotors.co.za/jac-t9-phev/,"NEDC, so expect less in use"
+JAC,X200,2.0CTI 1.5-ton,clearance_mm,185,maker,https://jacmotors.co.za/wp-content/uploads/2026/12/JAC-X200-Pro-SC-Spec-Brochure-Dec-2026.pdf,Measured at the rear axle
+JAC,X200,2.0CTI 1.3-ton,clearance_mm,182,maker,https://jacmotors.co.za/wp-content/uploads/2026/12/JAC-X200-Pro-DC-Spec-Brochure-Dec-2026.pdf,Measured at the rear axle
+JAC,X200,EV,electric_range_km,200,maker,https://jacmotors.co.za/wp-content/uploads/2026/09/JAC-X200-EV-Spec-Brochure-Sept-2026.pdf,"C-WTVC cycle; JAC gives 180 to 200 km, this is the top of it"
+JAC,X200,EV,seats,3,maker,https://jacmotors.co.za/wp-content/uploads/2026/09/JAC-X200-EV-Spec-Brochure-Sept-2026.pdf,Counted from the three seat belts listed; no seat number is printed
+JAC,X200,2.8TDi 1.5-ton,service_plan_km,0,maker,https://jacmotors.co.za/wp-content/uploads/2026/09/JAC-X200-SC-Spec-Brochure-Sept-2026.pdf,Only the 80 kW version includes a service plan; the Lite is the 68 kW
+JAC,X200,2.8TDi 1.3-ton,service_plan_km,0,maker,https://jacmotors.co.za/wp-content/uploads/2026/09/JAC-X200-DC-Spec-Brochure-Sept-2026.pdf,Only the 80 kW version includes a service plan; the Lite is the 68 kW
+Mercedes-Maybach,S-Class,,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223/339773/,
+Mercedes-Maybach,S-Class,,boot_litres,505,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/s-klasse/223/339773/,
+Mercedes-Maybach,SL,,boot_litres,240,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/341965/,
+Porsche,911,Carrera T coupe,clearance_mm,115,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/337375/,Rear seats are a separate choice on the coupes
+Porsche,911,Carrera T coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/337375/,Rear seats are a separate choice on the coupes
+Porsche,911,Carrera T cab,clearance_mm,114,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/337376/,
+Porsche,911,Carrera T cab,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/337376/,
+Porsche,911,Carrera GTS coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339829/,Rear seats are a separate choice on the coupes
+Porsche,911,Carrera 4 GTS coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339830/,Rear seats are a separate choice on the coupes
+Porsche,911,turbo S coupe,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/343928/,Rear seats are a separate choice on the coupes
+Porsche,911,GT3 S/C,seats,2,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/350737/,
+Porsche,911,Carrera cabriolet,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339831/,
+Porsche,911,Carrera S cab,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/338085/,
+Porsche,911,Carrera 4S cab,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/341152/,
+Porsche,911,Carrera GTS cab,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339833/,
+Porsche,911,Carrera 4 GTS cab,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339832/,
+Porsche,911,targa 4S,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/341153/,
+Porsche,911,targa 4 GTS,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/339827/,
+Porsche,911,turbo S cab,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/911/992-facelift/343927/,
+Porsche,Cayenne,Cayenne e-hybrid coupe Black,electric_range_km,75,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/341260/,WLTP
+Porsche,Cayenne,Cayenne S e-hybrid coupe Black,electric_range_km,76,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/341261/,WLTP
+Porsche,Cayenne,Cayenne e-hybrid coupe$,electric_range_km,83,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339842/,WLTP
+Porsche,Cayenne,Cayenne S e-hybrid coupe$,electric_range_km,83,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339843/,WLTP
+Porsche,Cayenne,turbo e-hybrid$,electric_range_km,78,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339839/,WLTP
+Porsche,Cayenne,turbo e-hybrid coupe$,electric_range_km,77,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/9ya-facelift/339845/,WLTP
+Porsche,Macan,Macan T$,clearance_mm,187,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/macan/95b-facelift-2/323585/,
+Porsche,Macan,GTS,clearance_mm,177,spec site,https://www.auto-data.net/en/porsche-macan-i-95b-facelift-2021-gts-2.9-v6-440hp-pdk-44010,carexpert.co.nz gives the same figure
+Porsche,Panamera,turbo S e-hybrid,electric_range_km,85,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339854/,WLTP
+Porsche,Panamera,Panamera turbo e-hybrid,electric_range_km,94,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/panamera/972/339853/,WLTP
+Porsche,Panamera,,service_plan_km,100000,article,https://topauto.co.za/news/92664/new-porsche-panamera-revealed-south-african-pricing-and-launch-date/,5-year Driveplan
+Porsche,Panamera,,warranty_years,2,article,https://topauto.co.za/news/134067/new-porsche-911-4s-for-south-africa-pricing-revealed/,From a 911 4S article that calls it the standard Porsche warranty
+Porsche,Taycan,,warranty_years,2,article,https://topauto.co.za/news/134067/new-porsche-911-4s-for-south-africa-pricing-revealed/,From a 911 4S article that calls it the standard Porsche warranty
+Porsche,911,GT3,warranty_years,2,article,https://topauto.co.za/news/134067/new-porsche-911-4s-for-south-africa-pricing-revealed/,From a 911 4S article that calls it the standard Porsche warranty
+Porsche,Taycan,GT Weissach,clearance_mm,126,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/333605/,
+Porsche,Taycan,GT Weissach,electric_range_km,556,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/333605/,WLTP
+Porsche,Taycan,GT Weissach,seats,2,article,https://topauto.co.za/news/100360/r5-7-million-taycan-turbo-gt-unveiled-the-most-powerful-porsche-of-all-time/,Four-seat Taycan with the rear seats left out
+Porsche,Taycan,turbo GT$,electric_range_km,552,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/333604/,WLTP
+Porsche,Taycan,turbo GT$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/333604/,
+Porsche,Taycan,Taycan 4 Cross,electric_range_km,614,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332608/,WLTP
+Porsche,Taycan,Taycan 4 Cross,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332608/,
+Porsche,Taycan,4S Cross,electric_range_km,614,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332609/,WLTP
+Porsche,Taycan,4S Cross,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332609/,
+Porsche,Taycan,turbo Cross,electric_range_km,601,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332610/,WLTP
+Porsche,Taycan,turbo Cross,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332610/,
+Porsche,Taycan,Taycan GTS$,electric_range_km,630,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/337723/,WLTP
+Porsche,Taycan,Taycan turbo$,electric_range_km,634,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332600/,WLTP
+Porsche,Taycan,turbo S$,electric_range_km,634,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332601/,WLTP
+Ferrari,12Cilindri,Spider,boot_litres,200,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/12cilindri/1generation/335161/,
+Ferrari,849-Testarossa,Spider,boot_litres,74,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/849-testarossa/1generation/343952/,
+Ferrari,849-Testarossa,Spider,electric_range_km,21,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/849-testarossa/1generation/343952/,WLTP
+Ferrari,296,GTS,boot_litres,201,spec site,https://www.carsales.com.au/research/ferrari/296-gts/2025/,
+Ferrari,12Cilindri,,warranty_years,3,article,https://www.zero2turbo.com/?p=90976,"Article about Ferrari cover in general, written on the Purosangue"
+Ferrari,849-Testarossa,,warranty_years,3,article,https://www.zero2turbo.com/?p=90976,"Article about Ferrari cover in general, written on the Purosangue"
+Ferrari,Amalfi,,warranty_years,3,article,https://www.zero2turbo.com/?p=90976,"Article about Ferrari cover in general, written on the Purosangue"
+Ferrari,Purosangue,,warranty_years,3,article,https://www.zero2turbo.com/?p=90976,"Article about Ferrari cover in general, written on the Purosangue"
+Arcfox,T1,,clearance_mm,181,article,https://www.aa.co.nz/cars/car-reviews/arcfox-t1/,"New Zealand car, same 42.3 kWh / 70 kW version"
+Foton,Miler-Lite,aircon \+ airbags,airbags,2,maker,https://fotonsa.co.za/wp-content/uploads/2026/05/Foton-Miler-Lite-Brochure.pdf,
+Foton,Miler-Lite,standard,airbags,0,maker,https://fotonsa.co.za/wp-content/uploads/2026/05/Foton-Miler-Lite-Brochure.pdf,Marked with a cross for both airbags
+Foton,Truckmate,,seats,2,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/truckmate,Single cab; belts listed for driver and one passenger only
+Foton,Truckmate,,warranty_years,5,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/truckmate,
+Foton,Truckmate,,service_plan_km,0,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/truckmate,Plans sold separately
+Foton,Tunland-G7,single cab,seats,2,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/tunland-g7-single-cab,Separate driver and passenger seats; no centre seat listed
+Foton,View,panel van,seats,2,maker,https://media-compatible.b-cdn.net/new-cars/foton-za/view-panel-van/view-panel-van-brochure.pdf,
+Foton,View,Royal Saloon,seats,15,maker,https://media-compatible.b-cdn.net/new-cars/foton-za/view-luxury-shuttlebus/brochure.pdf,Sold as View Luxury Shuttlebus (15 Seater)
+Foton,View,Royal Saloon,service_plan_km,0,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/view-luxury-shuttlebus,Plans sold separately
+Foton,eTruckmate,,electric_range_km,280,maker,https://media-compatible.b-cdn.net/new-cars/foton-za/etruckmate/etruckmate-brochure.pdf,"NEDC, not WLTP"
+Foton,eTruckmate,,seats,2,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/etruckmate,Single cab; belts listed for driver and one passenger only
+Foton,eTruckmate,,service_plan_km,0,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/etruckmate,Plans sold separately
+Foton,eTruckmate,,warranty_years,3,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/etruckmate,Battery and motor 5 years
+Foton,eView,,seats,2,maker,https://foton-wp-sa.safrica.adtorqueedge.com/foton-range/eview-panel-van,
+JY,Air,,seats,5,spec site,https://www.auto-data.net/en/jy-air-standard-51-kwh-204hp-56737,
+Lexus,GX,Overtrail,boot_litres,1063,spec site,https://sportutilityvehicles.co.za/suvs/lexus-gx/,
+Lexus,LX,500d F Sport,boot_litres,1109,maker,https://webportal.motuscorp.co.za/api/assets/toyota/a68df1b4-7a03-4dcb-99e0-c04c915b4bfa,South African LX brochure from before the 700h
+Lexus,LX,500d F Sport,clearance_mm,205,spec site,https://sportutilityvehicles.co.za/suvs/lexus-lx/,An older SA brochure says 210
+Lexus,NX,350 F Sport,clearance_mm,195,maker,https://cms.motuscorp.co.za/api/assets/toyota/4471c843-3a18-493e-94b0-df9f1a606216,
+Lexus,RZ,550e,electric_range_km,450,article,https://topauto.co.za/new-models/144125/new-lexus-rz-launched-in-south-africa-pricing-and-features/,
+Lexus,RZ,600e,electric_range_km,420,article,https://sundayworld.co.za/motoring/luxury-brand-lexus-launches-its-first-fully-electric-suv-in-sa,Quoted before the 600e went on sale
+MINI,Aceman,Works,electric_range_km,355,maker overseas,https://newsroom.bmwgroup.com/global/download/b6be80d5-82b5-4aee-92b8-50f87f850a96/20260723103635620-676.pdf,WLTP best case; SA press quotes up to 380
+MINI,Aceman,Works,kwh_100km,16.0,maker overseas,https://newsroom.bmwgroup.com/global/download/b6be80d5-82b5-4aee-92b8-50f87f850a96/20260723103635620-676.pdf,WLTP best case of 16.0 to 16.4
+MINI,Cooper,Works Electric,electric_range_km,371,maker overseas,https://newsroom.bmwgroup.com/global/download/1a70a901-a2d8-46d0-b19d-350681decfee/20260723103815307-202.pdf,WLTP; SA press quotes up to 400
+MINI,Cooper,Cooper SE,electric_range_km,402,maker overseas,https://newsroom.bmwgroup.com/global/download/5dfdf780-d2d2-406a-b630-1a634993fec3/20260723103815401-390.pdf,WLTP
+MINI,Countryman,SE ALL4,clearance_mm,171,maker overseas,https://newsroom.bmwgroup.com/global/download/24c36d17-8b6b-4d93-b74d-662106d26051/20260723103816237-297.pdf,
+Maxus,eDeliver-3,chassis cab,airbags,2,article,https://topauto.co.za/news/87130/south-africas-first-electric-double-cab-officially-goes-on-sale-pricing-and-specifications/,2023 launch
+Maxus,eDeliver-3,chassis cab,warranty_years,5,article,https://topauto.co.za/news/87130/south-africas-first-electric-double-cab-officially-goes-on-sale-pricing-and-specifications/,2023 launch
+Maxus,eDeliver-3,chassis cab,service_plan_km,0,article,https://topauto.co.za/news/87130/south-africas-first-electric-double-cab-officially-goes-on-sale-pricing-and-specifications/,Optional extra at the 2023 launch
+Maxus,eDeliver-3,chassis cab,seats,2,maker overseas,https://www.motuscommercials.co.uk/docstore/maxus-edeliver3-brochure.pdf,
+Renault,Trafic,Evolution|Techno,boot_litres,1890,maker,https://cms.renault.co.za/sites/default/files/2026-08/Trafic%20Passenger-Brochure_SA-14S.pdf,"All 9 seats up, VDA"
+MINI,Cooper,Cooper C Convertible,seats,4,maker overseas,https://newsroom.bmwgroup.com/global/download/39d6f037-c2e2-422c-bd06-21f4780924d7/20260723103920686-195.pdf,
+MINI,Cooper,Cooper C Convertible,clearance_mm,124,maker overseas,https://newsroom.bmwgroup.com/global/download/39d6f037-c2e2-422c-bd06-21f4780924d7/20260723103920686-195.pdf,
+MINI,Cooper,Cooper S Convertible,seats,4,maker overseas,https://newsroom.bmwgroup.com/global/download/0274d4c5-9746-4155-9184-1000b5a8a25f/20260723103920803-207.pdf,
+MINI,Cooper,Cooper S Convertible,clearance_mm,124,maker overseas,https://newsroom.bmwgroup.com/global/download/0274d4c5-9746-4155-9184-1000b5a8a25f/20260723103920803-207.pdf,
+MINI,Cooper,Works Convertible,seats,4,maker overseas,https://newsroom.bmwgroup.com/global/download/287a3747-5513-469b-bfc3-d29f0a245a9b/20260723103920935-447.pdf,
+MINI,Cooper,Works Convertible,clearance_mm,124,maker overseas,https://newsroom.bmwgroup.com/global/download/287a3747-5513-469b-bfc3-d29f0a245a9b/20260723103920935-447.pdf,
+Changan,Star,single cab dropside,seats,2,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Single+Dropside.pdf,
+Changan,Star,single cab dropside,warranty_years,5,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Single+Dropside.pdf,
+Changan,Star,single cab dropside,service_plan_km,0,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Single+Dropside.pdf,plan is an optional extra
+Changan,Star,double cab,seats,5,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Double+Dropside.pdf,
+Changan,Star,double cab,warranty_years,5,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Double+Dropside.pdf,
+Changan,Star,double cab,service_plan_km,0,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Double+Dropside.pdf,plan is an optional extra
+Changan,Star,box body,seats,2,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Box+Body.pdf,
+Changan,Star,box body,warranty_years,5,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Box+Body.pdf,
+Changan,Star,box body,service_plan_km,0,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Box+Body.pdf,plan is an optional extra
+Changan,Star,panel van,seats,2,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/Changan_LCV+range_Silent-Salesman_PRINT_BURO_NO+CROP_Panel+Van.pdf,
+Changan,Alsvin,,clearance_mm,150,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/44787_Changan_Alsvin+Brochure_Digital.pdf,
+Changan,Alsvin,1.5 CE,service_plan_km,75000,maker,https://irp.cdn-website.com/4e7d5020/files/uploaded/44787_Changan_Alsvin+Brochure_Digital.pdf,
+Changan,Alsvin,,seats,5,spec site,https://www.pakwheels.com/new-cars/changan/alsvin/specifications,from the page for the same sedan in Pakistan
+Changan,Deepal-S05,,clearance_mm,169,maker overseas,https://cache3.pakwheels.com/system/brochures/1448/original/S05_8_Pager_Brochure_copy_1__compressed_%281%29.pdf?1761911423,"maker brochure for Pakistan, same REEV"
+Ford,Ranger,SuperCab,seats,2,spec site,https://sportutilityvehicles.co.za/suvs/ford-ranger/,no rear seats; the Citizen road test of the SuperCab says so too
+Hyundai,Grand-i10,hatch,clearance_mm,157,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-gi10hatch-brochure2026-a4-digital-update-c-web-1f66255231127df2.pdf?v=1.28.13,unlabelled figure in the dimensions drawing
+Hyundai,Grand-i10,sedan,clearance_mm,157,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-gi10sedan-brochure-7bc4dc00d47d0495.pdf?v=1.28.13,unlabelled figure in the dimensions drawing
+Hyundai,Grand-i10,hatch,boot_litres,260,spec site,https://www.autocarindia.com/cars/hyundai/grand-i10-nios/specifications,"same body in India (Nios); a TopAuto article says 360 litres, which is more than the larger i20 (311)"
+Hyundai,Grand-i10,Cargo,seats,2,article,https://focusontransport.co.za/?p=7318,
+Hyundai,H-100,,clearance_mm,185,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-lcv-digital-brochure-h100-2026-c-web-0487ba314fcef0b4.pdf?v=1.28.13,
+Hyundai,i20,,clearance_mm,170,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,unlabelled figure in the dimensions drawing
+JMC,Vigus,single cab,seats,2,maker,https://jmcsouthafrica.co.za/specs/JMC-New-Vigus-Spec-sheet.pdf,"counted from the seatbelts: two in front, no rear row"
+MG,Cyberster,,warranty_years,5,maker,https://www.mgmotor.co.za/warranty.html,for cars registered from 1 May 2026
+MG,Cyberster,,airbags,4,maker,https://www.mgmotor.co.za/cyberster.html,"counted: driver, passenger and a head-thorax bag on each side"
+Lamborghini,Revuelto,Revuelto$,warranty_years,3,article,https://topauto.co.za/features/150510/south-africas-cheapest-and-most-expensive-plug-in-hybrid/,
+Lamborghini,Revuelto,SV,boot_litres,112,maker overseas,https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/0_facelift_2025/model_details_new/revuelto_sv/brochure/10_16_empco/Lamborghini_Revuelto_SV_WCAG_ENG.pdf,front boot
+Lamborghini,Temerario,,boot_litres,112,spec site,https://www.topgear.com/car-news/big-reads/farewell-v10-new-lamborghini-temerario-a-907bhp-v8-hybrid,front boot
+Lamborghini,Urus,SE Performante,boot_litres,454,maker overseas,https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/0_facelift_2025/model_details_new/urus_se_performante/brochure/10_16_empco/Brochure_Lamborghini_Urus_PA2_ENG_WCAG.pdf,
+Lamborghini,Urus,SE$,boot_litres,454,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/335129/,
+Lamborghini,Urus,SE$,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/335129/,
+Lamborghini,Urus,SE$,electric_range_km,60,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/335129/,WLTP
+Lamborghini,Urus,Performante,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/353846/,
+Lamborghini,Urus,Performante,electric_range_km,60,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/353846/,WLTP
+Bentley,Continental,GTC$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,
+Bentley,Continental,GTC$,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,
+Bentley,Continental,GTC$,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,WLTP
+Bentley,Continental,GTC Speed,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339904/,
+Bentley,Continental,GTC Speed,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339904/,
+Bentley,Continental,GTC Speed,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339904/,WLTP
+Bentley,Continental,GTC Azure,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339907/,
+Bentley,Continental,GTC Azure,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339907/,
+Bentley,Continental,GTC Azure,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339907/,WLTP
+Bentley,Continental,GTC Mulliner,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339908/,
+Bentley,Continental,GTC Mulliner,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339908/,
+Bentley,Continental,GTC Mulliner,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339908/,WLTP
+Bentley,Continental,Supersports,seats,2,maker overseas,https://www.bentleymedia.com/en/newsitem/1759-supersports-the-most-driver-focused-bentley-ever,rear seats removed
+Bentley,Flying-Spur,Spur$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339899/,5 seats possible as an option
+Bentley,Flying-Spur,Spur Speed,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339900/,5 seats possible as an option
+Bentley,Flying-Spur,Spur Azure,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339909/,5 seats possible as an option
+Bentley,Flying-Spur,Spur S$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/352123/,5 seats possible as an option
+Bentley,Flying-Spur,Mulliner,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339910/,5 seats possible as an option
+Bentley,Flying-Spur,Mulliner,boot_litres,346,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339910/,
+Bentley,Flying-Spur,Mulliner,electric_range_km,80,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/flying-spur/3generation/339910/,WLTP
+Hyundai,i20,Executive,airbags,6,maker,https://cdn1.hyundai.co.za/images/vehicles/new-vehicles/model-brochure-pdf/hyundai-i20-brochure2026-a4-digital-update-web-1-db4538a01eff611e.pdf?v=1.28.13,"6 on model year 2026, which is what has been sold since April 2026. Model year 2024 had 2"
+BYD,Sealion-6,,service_plan_km,75000,maker,https://www.byd.com/za/service-maintenance/warranty-details,
+BYD,Atto-8,,service_plan_km,70000,maker,https://www.byd.com/za/service-maintenance/warranty-details,
+BYD,Shark-6,,service_plan_km,75000,maker,https://www.byd.com/za/service-maintenance/warranty-details,
+BYD,Atto-2,Dynamic EV,service_plan_km,80000,maker,https://www.byd.com/za/service-maintenance/warranty-details,
+Lexus,NX,350h EX,clearance_mm,185,maker,https://cms.motuscorp.co.za/api/assets/toyota/4471c843-3a18-493e-94b0-df9f1a606216,
+Lexus,NX,350h (SE|F Sport)|450h,clearance_mm,195,maker,https://cms.motuscorp.co.za/api/assets/toyota/4471c843-3a18-493e-94b0-df9f1a606216,
+Toyota,Corolla-Cross,,boot_litres,434,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Corolla-Cross.pdf,
+Toyota,RAV4,GR-Sport,boot_litres,732,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Rav4.pdf,
+Toyota,RAV4,HEV VX,boot_litres,688,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/Rav4.pdf,
+Toyota,GR86,,boot_litres,226,maker,https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/GR86.pdf,
+LDV,T60,Utility,service_plan_km,0,spec site,https://sportutilityvehicles.co.za/suvs/ldv-t60/,"No plan on the Utility, from LDV South Africa's warranty page"
+Peugeot,Landtrek,double cab,clearance_mm,235,spec site,https://sportutilityvehicles.co.za/suvs/peugeot-landtrek/,214 mm on the Professional
+Dongfeng,Vigo,,seats,5,spec site,https://paultan.org/research/dongfeng/vigo/mk1/fwd-2026/,Malaysian car

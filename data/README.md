@@ -128,7 +128,7 @@ The files above cover 70 cars from the top 50. These cover every new car listed 
 | File | What it is | Rebuilt by |
 |---|---|---|
 | market_variants_raw.csv | Every variant on TopAuto's new-car price list, as the site shows it | `src/scrape_topauto.py` |
-| market_spec_sheets.csv | 2,194 figures from makers, ANCAP, motoring articles and spec sites, each with its source | Edited by hand |
+| market_spec_sheets.csv | 2,573 figures from makers, ANCAP, motoring articles and spec sites, each with its source | Edited by hand |
 | market_african_crash.csv | Global NCAP Africa results that are not in the 70-car table. These do count in the marks | Edited by hand |
 | market_overseas_crash.csv | 191 star ratings from Euro NCAP, ANCAP, ASEAN NCAP, Bharat NCAP and Global NCAP India, each with its source | Edited by hand |
 | market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv and some extra | `src/prepare_market.py` |
@@ -165,11 +165,11 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 
   | source_type | Figures | What it is used for |
   |---|---|---|
-  | maker | 804 | The maker's South African site or brochure |
-  | maker overseas | 304 | The maker's documents for other countries: seats, boot and clearance only. Airbags, warranty and plans can differ here, so those are never taken from abroad |
+  | maker | 931 | The maker's South African site or brochure |
+  | maker overseas | 345 | The maker's documents for other countries: seats, boot and clearance only. Airbags, warranty and plans can differ here, so those are never taken from abroad |
   | crash test | 48 | ANCAP's seat count, where it lists only one for the model |
-  | article | 593 | The Citizen and TopAuto, reporting what is sold in South Africa |
-  | spec site | 445 | Used last. sportutilityvehicles.co.za (South African specs per variant), and the car catalogue of the German motoring club ADAC for boot, clearance, seats and electric range only. Airbags are never taken from ADAC, because German cars can have more |
+  | article | 645 | The Citizen and TopAuto, reporting what is sold in South Africa |
+  | spec site | 604 | Used last. sportutilityvehicles.co.za (South African specs per variant), and the car catalogue of the German motoring club ADAC for boot, clearance, seats and electric range only. Airbags are never taken from ADAC, because German cars can have more |
 
 - **Overseas crash ratings** are in their own columns and give no marks, because cars sold here can be built differently. This includes tests of Indian and ASEAN cars, even where the car sold here comes from the same factory. The Haval Jolion Pro has 5 stars from ANCAP and 2 from Global NCAP Africa, and the Corolla Cross has 5 from Euro NCAP and 2 from Global NCAP Africa. `crash_stars` still means what it means in cars_clean.csv.
 - **Boot of a sports car:** Porsche 911 figures are the front boot. For the Taycan and RS e-tron GT they are the rear boot only.
@@ -184,11 +184,13 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 
 ### What is missing
 
-- **How much is known**, out of 1,440 variants: warranty 93%, service plan 92%, seats 84%, clearance 71%, airbags 70%, boot 66% (86% without bakkies and panel vans), African/Latin/Indian crash stars 9%, crash stars from abroad 53%. 40 variants have none of airbags, boot, clearance or warranty.
+- **How much is known**, out of 1,440 variants: warranty 97%, service plan 94%, seats 97%, clearance 76%, airbags 73%, boot 73% (95% without bakkies and panel vans), African/Latin/Indian crash stars 9%, crash stars from abroad 54%. 14 variants have none of airbags, boot, clearance or warranty.
 - **Airbags** are still the weakest for Porsche, Mercedes-Benz, Bentley, Lexus, Volvo and some Ford Rangers and BMWs. No South African source with a clear total was found, or the sources disagree (BMW X7, Discovery, Sorento, Lexus NX).
-- **Seats** of many single and extended cab bakkies are blank, because some have two seats and others a bench for three.
+- **Seats** are blank for 37 variants, mostly single cabs where the makers do not say if there are two seats or a bench for three (Ranger, 1.9 D-Max, Kia K2500 and K2700), and a few supercars.
+- **Second search, 23 December 2026:** about 370 figures were added and 13 wrong ones corrected. The main corrections: the Hyundai i20 Executive has 6 airbags, not 2; BYD service plans now follow its own website; the LDV T60 Utility has no service plan. Left out on purpose: figures that sources disagree about, and power figures that had to be added up by hand.
+- **Mazda service plans** have no km limit, so they are blank and the model treats them as typical. That may be unfair to Mazda.
 - **Nothing or almost nothing found:** Ashok Leyland, DFSK, Dongfeng Vigo and 007, Changan Star, Foton Truckmate, Fiat Doblo and Maxus eDeliver.
-- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za and one Toyota file server bar AI crawlers, so nothing from them is in the table.
+- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za one Toyota file server, Kia's document server, TimesLIVE, Business Day, Sowetan and Cape Argus bar AI crawlers, so nothing from them is in the table. **The Citizen** now bars them too. Nothing new was taken from it, but 289 older lines are from there: decide whether to replace them.
 - **Sources that disagree:** The Citizen gives the Santa Fe and the MG ZS Pro 1.5T a 7-year warranty, but the makers' pages say 5, so 5 is used. One article gives the Mercedes-Benz G450d a 5-year warranty, but others say all Mercedes-Benz cars have 2 years, so 2 is used (except the GLS, quoted with 5).
 - **Prices** are TopAuto's list prices. Against the makers' own lists, all 20 Mazda prices and 69 of 76 Volkswagen prices were the same. Kia's site had a different price for some cars, by up to R100,000 for the Tasman (its site was lower).
 - **Before publishing:** TopAuto credits its data to duoporta, a company that sells car data. Get permission or a licence before putting this table on a public or commercial site. Euro NCAP also asks for permission before commercial use of its ratings. cars.co.za, AutoTrader and CAR Magazine were not used, because they block scripts or their terms don't allow it.
