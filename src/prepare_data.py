@@ -282,9 +282,14 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     listed = cars.set_index("car_id")["on_hijack_list"].astype(int)
     pairs["hijack_list_diff"] = (listed.loc[picks["car_a"]].to_numpy()
                                  - listed.loc[picks["car_b"]].to_numpy())
-    pairs = pairs.merge(buyers.drop(columns="description"), on="buyer_id", validate="many_to_one")
-    pairs = pairs.merge(provinces[["province", "carjackings_per_100k"]], on="province",
+    # how="left" keeps the picks in order. Some versions of pandas sort them otherwise, and then
+    # the columns filled in from picks below, such as who won, land on the wrong rows
+    pairs = pairs.merge(buyers.drop(columns="description"), on="buyer_id", how="left",
                         validate="many_to_one")
+    pairs = pairs.merge(provinces[["province", "carjackings_per_100k"]], on="province",
+                        how="left", validate="many_to_one")
+    assert (pairs["car_a"].to_numpy() == picks["car_a"].to_numpy()).all(), "the picks changed order"
+    assert pairs["budget"].notna().all(), "a pick has a buyer who is not in buyers.csv"
     pairs = add_interactions(pairs, provinces)
 
     # Area risk is the same for both cars, so it only counts multiplied by the car's risk
