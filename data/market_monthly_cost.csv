@@ -1,0 +1,1441 @@
+car_id,make,model,variant,fuel_type,price,plan_type,instalment,fuel,insurance,total,insurance_is_a_guess
+alfa-romeo-giulia-2-0t-veloce,Alfa Romeo,Giulia,2.0T Veloce,Petrol,1176900,Maintenance,22251,3296,1938,27485,True
+alfa-romeo-giulia-quadrifoglio,Alfa Romeo,Giulia,Quadrifoglio,Petrol,2039900,Maintenance,38567,4499,2653,45719,True
+alfa-romeo-junior-elettrica-veloce,Alfa Romeo,Junior,Elettrica Veloce,Electric,1019900,Service,19283,1065,1807,22155,True
+alfa-romeo-junior-elettrica,Alfa Romeo,Junior,Elettrica,Electric,819900,Service,15501,865,1642,18008,True
+alfa-romeo-stelvio-2-0t-veloce-q4,Alfa Romeo,Stelvio,2.0T Veloce Q4,Petrol,1338900,Maintenance,25314,3786,2072,31172,True
+alfa-romeo-stelvio-quadrifoglio-q4,Alfa Romeo,Stelvio,Quadrifoglio Q4,Petrol,2225900,Maintenance,42083,5256,2807,50147,True
+arcfox-t1-max,Arcfox,T1,Max,Electric,399900,Service,7561,882,1294,9736,False
+arcfox-t1-pro,Arcfox,T1,Pro,Electric,359900,Service,6804,882,1260,8947,False
+ashok-leyland-dost-1-5td-drop-sides-deck-ls,Ashok Leyland,Dost,1.5TD drop sides deck LS,Diesel,179900,,3401,3169,1111,7681,False
+ashok-leyland-dost-1-5td-fixed-sides-deck-ls,Ashok Leyland,Dost,1.5TD fixed sides deck LS,Diesel,179900,,3401,3169,1111,7681,False
+ashok-leyland-phoenix-1-5td-drop-sides-deck-lx,Ashok Leyland,Phoenix,1.5TD drop sides deck LX,Diesel,284900,,5386,3935,1198,10520,False
+audi-a1-sportback-30tfsi-advanced,Audi,A1,Sportback 30TFSI Advanced,Petrol,530900,Maintenance,10037,2138,1402,13578,False
+audi-a1-sportback-30tfsi-black-edition,Audi,A1,Sportback 30TFSI Black Edition,Petrol,593390,Maintenance,11219,2138,1454,14811,False
+audi-a1-sportback-30tfsi-s-line,Audi,A1,Sportback 30TFSI S line,Petrol,549000,Maintenance,10380,2138,1417,13935,False
+audi-a3-sportback-tfsi-s-line-black,Audi,A3,Sportback TFSI S line Black,Petrol,834500,Maintenance,15777,2583,1654,20015,True
+audi-a3-sportback-tfsi-s-line-plus,Audi,A3,Sportback TFSI S line Plus,Petrol,808200,Maintenance,15280,2583,1632,19495,True
+audi-a3-sportback-tfsi-s-line,Audi,A3,Sportback TFSI S line,Petrol,769000,Maintenance,14539,2583,1600,18722,True
+audi-a3-sedan-tfsi-s-line-black,Audi,A3,sedan TFSI S line Black,Petrol,849500,Maintenance,16061,2583,1666,20311,True
+audi-a3-sedan-tfsi-s-line-plus,Audi,A3,sedan TFSI S line Plus,Petrol,823200,Maintenance,15564,2583,1644,19792,True
+audi-a5-sedan-tfsi-s-line-black,Audi,A5,sedan TFSI S line Black,Petrol,1166800,Maintenance,22060,3341,1929,27330,True
+audi-a5-sedan-tfsi-s-line,Audi,A5,sedan TFSI S line,Petrol,1123000,Maintenance,21232,3341,1893,26465,True
+audi-a5-sedan-tfsi-quattro-s-line-black,Audi,A5,sedan TFSI quattro S line Black,Petrol,1281800,Maintenance,24234,3608,2025,29867,True
+audi-a5-sedan-tfsi-quattro-s-line,Audi,A5,sedan TFSI quattro S line,Petrol,1238000,Maintenance,23406,3608,1988,29002,True
+audi-q2-35tfsi-black-edition,Audi,Q2,35TFSI Black Edition,Petrol,770980,Maintenance,14576,2717,1601,18895,True
+audi-q2-35tfsi-s-line,Audi,Q2,35TFSI S line,Petrol,679000,Maintenance,12837,2717,1525,17079,False
+audi-q2-35tfsi-urban-edition,Audi,Q2,35TFSI Urban Edition,Petrol,748280,Maintenance,14147,2717,1582,18447,True
+audi-q3-sportback-tdi-advanced,Audi,Q3,Sportback TDI Advanced,Diesel,940600,Maintenance,17783,2556,1742,22081,True
+audi-q3-sportback-tdi-s-line-black,Audi,Q3,Sportback TDI S line Black,Diesel,1002600,Maintenance,18955,2556,1793,23304,True
+audi-q3-sportback-tdi-s-line,Audi,Q3,Sportback TDI S line,Diesel,977600,Maintenance,18483,2556,1772,22811,True
+audi-q3-sportback-tdi-quattro-advanced,Audi,Q3,Sportback TDI quattro Advanced,Diesel,1036000,Maintenance,19587,2964,1821,24372,True
+audi-q3-sportback-tdi-quattro-s-line-black,Audi,Q3,Sportback TDI quattro S line Black,Diesel,1098000,Maintenance,20759,2964,1872,25596,True
+audi-q3-sportback-tdi-quattro-s-line,Audi,Q3,Sportback TDI quattro S line,Diesel,1073000,Maintenance,20286,2964,1851,25102,True
+audi-q3-sportback-tdi-quattro,Audi,Q3,Sportback TDI quattro,Diesel,998500,Maintenance,18878,2964,1790,23632,True
+audi-q3-sportback-tdi,Audi,Q3,Sportback TDI,Diesel,903100,Maintenance,17074,2556,1711,21340,True
+audi-q3-sportback-tfsi-advanced,Audi,Q3,Sportback TFSI Advanced,Petrol,902300,Maintenance,17059,3029,1710,21798,True
+audi-q3-sportback-tfsi-s-line-black,Audi,Q3,Sportback TFSI S line Black,Petrol,964300,Maintenance,18231,3029,1761,23022,True
+audi-q3-sportback-tfsi-s-line,Audi,Q3,Sportback TFSI S line,Petrol,939300,Maintenance,17759,3029,1741,22528,True
+audi-q3-sportback-tfsi,Audi,Q3,Sportback TFSI,Petrol,864800,Maintenance,16350,3029,1679,21058,True
+audi-q3-tdi-advanced,Audi,Q3,TDI Advanced,Diesel,905600,Maintenance,17122,2556,1713,21390,True
+audi-q3-tdi-s-line-black,Audi,Q3,TDI S line Black,Diesel,967600,Maintenance,18294,2556,1764,22613,True
+audi-q3-tdi-s-line,Audi,Q3,TDI S line,Diesel,942600,Maintenance,17821,2556,1743,22120,True
+audi-q3-tdi-quattro-advanced,Audi,Q3,TDI quattro Advanced,Diesel,1001000,Maintenance,18925,2964,1792,23681,True
+audi-q3-tdi-quattro-s-line-black,Audi,Q3,TDI quattro S line Black,Diesel,1063000,Maintenance,20097,2964,1843,24905,True
+audi-q3-tdi-quattro-s-line,Audi,Q3,TDI quattro S line,Diesel,1038000,Maintenance,19625,2964,1822,24412,True
+audi-q3-tdi-quattro,Audi,Q3,TDI quattro,Diesel,963500,Maintenance,18216,2964,1761,22941,True
+audi-q3-tdi,Audi,Q3,TDI,Diesel,868100,Maintenance,16413,2556,1682,20650,True
+audi-q3-tfsi-advanced,Audi,Q3,TFSI Advanced,Petrol,867300,Maintenance,16397,3029,1681,21107,True
+audi-q3-tfsi-s-line-black,Audi,Q3,TFSI S line Black,Petrol,929300,Maintenance,17570,3029,1732,22331,True
+audi-q3-tfsi-s-line,Audi,Q3,TFSI S line,Petrol,904300,Maintenance,17097,3029,1712,21837,True
+audi-q3-tfsi,Audi,Q3,TFSI,Petrol,829800,Maintenance,15688,3029,1650,20367,True
+audi-q5-sportback-tdi-quattro-s-line-black,Audi,Q5,Sportback TDI quattro S line Black,Diesel,1330000,Maintenance,25145,2607,2065,29817,True
+audi-q5-sportback-tdi-quattro-s-line,Audi,Q5,Sportback TDI quattro S line,Diesel,1275000,Maintenance,24106,2607,2019,28731,True
+audi-q5-sportback-tfsi-quattro-s-line-black,Audi,Q5,Sportback TFSI quattro S line Black,Petrol,1420000,Maintenance,26847,3608,2139,32594,True
+audi-q5-sportback-tfsi-quattro-s-line,Audi,Q5,Sportback TFSI quattro S line,Petrol,1365000,Maintenance,25807,3608,2094,31509,True
+audi-q5-tfsi-quattro-s-line-black,Audi,Q5,TFSI quattro S line Black,Petrol,1350000,Maintenance,25523,3608,2081,31213,True
+audi-q5-tfsi-quattro-s-line,Audi,Q5,TFSI quattro S line,Petrol,1295000,Maintenance,24484,3608,2036,30127,True
+audi-q7-55tfsi-quattro-black-edition,Audi,Q7,55TFSI quattro Black Edition,Petrol,1987900,Maintenance,37584,4410,2610,44603,True
+audi-q7-55tfsi-quattro-platinum-edition,Audi,Q7,55TFSI quattro Platinum Edition,Petrol,1958000,Maintenance,37018,4410,2585,44013,True
+audi-q8-45tdi-quattro-black-edition,Audi,Q8,45TDI quattro Black Edition,Diesel,2011700,Maintenance,38034,3987,2630,44650,True
+audi-q8-45tdi-quattro-platinum-edition,Audi,Q8,45TDI quattro Platinum Edition,Diesel,1968700,Maintenance,37221,3987,2594,43801,True
+audi-q8-55tfsi-quattro-black-edition,Audi,Q8,55TFSI quattro Black Edition,Petrol,2088200,Maintenance,39480,4410,2693,46583,True
+audi-q8-55tfsi-quattro-platinum-edition,Audi,Q8,55TFSI quattro Platinum Edition,Petrol,2045200,Maintenance,38667,4410,2657,45734,True
+audi-rs-e-tron-gt-quattro-performance,Audi,RS e-tron GT,quattro performance,Electric,4906100,Maintenance,92756,1131,5029,98916,True
+audi-rs3-sportback-quattro-carbon-edition,Audi,RS3,Sportback quattro Carbon Edition,Petrol,1591900,Maintenance,30097,4009,2282,36387,True
+audi-rs3-sportback-quattro,Audi,RS3,Sportback quattro,Petrol,1498200,Maintenance,28325,4009,2204,34538,True
+audi-rs3-sedan-quattro-carbon-edition,Audi,RS3,sedan quattro Carbon Edition,Petrol,1610700,Maintenance,30452,3964,2297,36714,True
+audi-rs3-sedan-quattro,Audi,RS3,sedan quattro,Petrol,1528200,Maintenance,28893,3964,2229,35086,True
+audi-rs5-avant-quattro,Audi,RS5,Avant quattro,Plug-in hybrid,2470000,Maintenance,46699,,3010,,True
+audi-rs5-sedan-quattro,Audi,RS5,sedan quattro,Plug-in hybrid,2430000,Maintenance,45942,,2976,,True
+audi-rsq8-quattro-performance,Audi,RSQ8,quattro performance,Petrol,3266100,Maintenance,61750,5434,3669,70853,True
+audi-s3-sportback-tfsi-quattro,Audi,S3,Sportback TFSI quattro,Petrol,1091100,Maintenance,20629,3519,1867,26014,True
+audi-s3-sedan-tfsi-quattro,Audi,S3,sedan TFSI quattro,Petrol,1106100,Maintenance,20912,3474,1879,26265,True
+audi-sq5-sportback-tfsi-black,Audi,SQ5,Sportback TFSI Black,Petrol,1635000,Maintenance,30912,4009,2317,37238,True
+audi-sq5-sportback-tfsi,Audi,SQ5,Sportback TFSI,Petrol,1580000,Maintenance,29872,4009,2272,36152,True
+audi-sq5-tfsi-quattro-black,Audi,SQ5,TFSI quattro Black,Petrol,1565000,Maintenance,29588,4009,2259,35856,True
+audi-sq5-tfsi-quattro,Audi,SQ5,TFSI quattro,Petrol,1510000,Maintenance,28548,4009,2214,34771,True
+audi-sq7-tfsi-quattro-black-edition,Audi,SQ7,TFSI quattro Black Edition,Petrol,2574500,Maintenance,48674,5301,3096,57071,True
+audi-sq7-tfsi-quattro,Audi,SQ7,TFSI quattro,Petrol,2540500,Maintenance,48031,5301,3068,56400,True
+audi-sq8-tfsi-quattro-black-edition,Audi,SQ8,TFSI quattro Black Edition,Petrol,2675500,Maintenance,50584,5301,3180,59064,True
+audi-sq8-tfsi-quattro,Audi,SQ8,TFSI quattro,Petrol,2640500,Maintenance,49922,5301,3151,58373,True
+baic-b30-1-5t-elite-adventure,BAIC,B30,1.5T Elite Adventure,Petrol,519000,Service,9812,3608,1392,14813,False
+baic-b30e-1-5t-hev-elite-adventure,BAIC,B30,B30e 1.5T HEV Elite Adventure,Hybrid,639900,Service,12098,2628,1492,16219,False
+baic-b30e-1-5t-hev-premium-adventure-awd,BAIC,B30,B30e 1.5T HEV Premium Adventure AWD,Hybrid,689900,Service,13043,2895,1534,17473,False
+baic-b30-1-5t-premium-adventure,BAIC,B30,1.5T Premium Adventure,Petrol,549900,Service,10397,3608,1418,15422,False
+baic-b40-plus-2-0t-honor-edition,BAIC,B40 Plus,2.0T Honor Edition,Petrol,699500,Service,13225,,1542,,False
+baic-beijing-x55-plus-1-5t-dynamic,BAIC,Beijing X55,Plus 1.5T Dynamic,Petrol,429900,Service,8128,3430,1318,12876,False
+baic-beijing-x55-plus-1-5t-elite,BAIC,Beijing X55,Plus 1.5T Elite,Petrol,469900,Service,8884,3430,1352,13665,False
+baic-beijing-x55-plus-1-5t-premium,BAIC,Beijing X55,Plus 1.5T Premium,Petrol,509900,Service,9640,3430,1385,14455,False
+bmw-118-m-sport,BMW,1-Series,118 M Sport,Petrol,753395,Maintenance,14244,2851,1587,18681,True
+bmw-118-pure-design,BMW,1-Series,118 Pure Design,Petrol,761895,Maintenance,14405,2851,1594,18849,True
+bmw-118,BMW,1-Series,118,Petrol,713395,Maintenance,13488,2851,1553,17892,False
+bmw-m135,BMW,1-Series,M135,Petrol,988767,Maintenance,18694,3474,1782,23950,True
+bmw-218-gran-coupe-m-sport,BMW,2-Series,218 Gran Coupe M Sport,Petrol,773559,Maintenance,14625,2806,1603,19035,True
+bmw-218-gran-coupe,BMW,2-Series,218 Gran Coupe,Petrol,733559,Maintenance,13869,2806,1570,18245,False
+bmw-220d-coupe-m-sport,BMW,2-Series,220d coupe M Sport,Diesel,910037,Maintenance,17205,2453,1716,21375,True
+bmw-220i-coupe-m-sport,BMW,2-Series,220i coupe M Sport,Petrol,863395,Maintenance,16324,2806,1678,20807,True
+bmw-m235-gran-coupe,BMW,2-Series,M235 Gran Coupe,Petrol,1049099,Maintenance,19835,3430,1832,25096,True
+bmw-m240i-xdrive-coupe,BMW,2-Series,M240i xDrive coupe,Petrol,1222611,Maintenance,23115,3563,1976,28654,True
+bmw-320d-m-sport,BMW,3-Series,320d M Sport,Diesel,1017376,Maintenance,19235,2504,1805,23545,True
+bmw-320d,BMW,3-Series,320d,Diesel,967376,Maintenance,18289,2504,1764,22558,True
+bmw-320i-m-sport,BMW,3-Series,320i M Sport,Petrol,970230,Maintenance,18343,2895,1766,23005,True
+bmw-320i,BMW,3-Series,320i,Petrol,920230,Maintenance,17398,2895,1725,22018,True
+bmw-330i-m-sport,BMW,3-Series,330i M Sport,Petrol,1040566,Maintenance,19673,2895,1825,24393,True
+bmw-m340i-xdrive,BMW,3-Series,M340i xDrive,Petrol,1377107,Maintenance,26036,3563,2104,31703,True
+bmw-420d-gran-coupe-m-sport,BMW,4-Series,420d Gran Coupe M Sport,Diesel,1052544,Maintenance,19900,2556,1835,24290,True
+bmw-420d-coupe-m-sport,BMW,4-Series,420d coupe M Sport,Diesel,1051872,Maintenance,19887,2453,1834,24174,True
+bmw-420i-gran-coupe-m-sport,BMW,4-Series,420i Gran Coupe M Sport,Petrol,1005566,Maintenance,19012,2895,1796,23702,True
+bmw-420i-convertible-m-sport,BMW,4-Series,420i convertible M Sport,Petrol,1156070,Maintenance,21857,2940,1920,26717,True
+bmw-420i-coupe-m-sport,BMW,4-Series,420i coupe M Sport,Petrol,1005062,Maintenance,19002,2851,1795,23648,True
+bmw-m440i-xdrive-gran-coupe,BMW,4-Series,M440i xDrive Gran Coupe,Petrol,1511099,Maintenance,28569,3474,2215,34258,True
+bmw-m440i-xdrive-convertible,BMW,4-Series,M440i xDrive convertible,Petrol,1658786,Maintenance,31361,3742,2337,37440,True
+bmw-m440i-xdrive-coupe,BMW,4-Series,M440i xDrive coupe,Petrol,1512107,Maintenance,28588,3563,2215,34367,True
+bmw-520d-m-sport,BMW,5-Series,520d M Sport,Diesel,1286730,Maintenance,24327,2862,2029,29218,True
+bmw-530i-m-sport,BMW,5-Series,530i M Sport,Petrol,1329081,Maintenance,25128,3118,2064,30310,True
+bmw-740-m-sport,BMW,7-Series,740 M Sport,Petrol,2807629,Maintenance,53082,3920,3289,60291,True
+bmw-740d-xdrive-m-sport,BMW,7-Series,740d xDrive M Sport,Diesel,2804439,Maintenance,53022,3527,3287,59835,True
+bmw-m760e-xdrive,BMW,7-Series,M760e xDrive,Plug-in hybrid,3367000,Maintenance,63657,,3753,,True
+bmw-m2-coupe-m-xdrive,BMW,M2,coupe M xDrive,Petrol,1688002,Maintenance,31914,4543,2361,38818,True
+bmw-m2-coupe-auto,BMW,M2,coupe auto,Petrol,1621987,Maintenance,30666,4321,2307,37293,True
+bmw-m2-coupe-manual,BMW,M2,coupe manual,Petrol,1632334,Maintenance,30861,4543,2315,37720,True
+bmw-m3-competition-m-xdrive,BMW,M3,competition M xDrive,Petrol,2213002,Maintenance,41840,4543,2796,49179,True
+bmw-m3-competition-touring-m-xdrive,BMW,M3,competition Touring M xDrive,Petrol,2233506,Maintenance,42227,4632,2813,49673,True
+bmw-m4-competition-convertible-m-xdrive,BMW,M4,competition convertible M xDrive,Petrol,2353841,Maintenance,44502,4632,2913,52048,True
+bmw-m4-competition-coupe-m-xdrive,BMW,M4,competition coupe M xDrive,Petrol,2253002,Maintenance,42596,4543,2830,49969,True
+bmw-m5-touring,BMW,M5,Touring,Plug-in hybrid,2812000,Maintenance,53164,,3293,,True
+bmw-m5,BMW,M5,base,Plug-in hybrid,2782000,Maintenance,52597,,3268,,True
+bmw-x1-m35i,BMW,X1,M35i,Petrol,1196099,Maintenance,22614,3474,1954,28042,True
+bmw-x1-sdrive18d-m-sport,BMW,X1,sDrive18d M Sport,Diesel,896212,Maintenance,16944,2556,1705,21204,True
+bmw-x1-sdrive18d-xline,BMW,X1,sDrive18d xLine,Diesel,851212,Maintenance,16093,2556,1668,20316,True
+bmw-x1-sdrive18i-m-sport,BMW,X1,sDrive18i M Sport,Petrol,858898,Maintenance,16239,2895,1674,20808,True
+bmw-x1-sdrive18i-pure-design,BMW,X1,sDrive18i Pure Design,Petrol,875898,Maintenance,16560,2895,1688,21143,True
+bmw-x1-sdrive18i-xline,BMW,X1,sDrive18i xLine,Petrol,813898,Maintenance,15388,2895,1637,19920,True
+bmw-x1-xdrive30e-m-sport,BMW,X1,xDrive30e M Sport,Plug-in hybrid,1100000,Maintenance,20797,,1874,,True
+bmw-x1-xdrive30e-xline,BMW,X1,xDrive30e xLine,Plug-in hybrid,1055000,Maintenance,19946,,1837,,True
+bmw-x2-m35i,BMW,X2,M35i,Petrol,1236435,Maintenance,23376,3474,1987,28838,True
+bmw-x2-sdrive18d-m-sport,BMW,X2,sDrive18d M Sport,Diesel,921883,Maintenance,17429,2658,1726,21813,True
+bmw-x2-sdrive18i-m-sport,BMW,X2,sDrive18i M Sport,Petrol,889738,Maintenance,16822,2984,1700,21506,True
+bmw-x3-20-m-sport,BMW,X3,20 M Sport,Petrol,1132260,Maintenance,21407,3341,1901,26648,True
+bmw-x3-20-pure-design,BMW,X3,20 Pure Design,Petrol,1122260,Maintenance,21218,3341,1892,26451,True
+bmw-x3-20,BMW,X3,20,Petrol,1077260,Maintenance,20367,3341,1855,25563,True
+bmw-x3-20d-xdrive-m-sport,BMW,X3,20d xDrive M Sport,Diesel,1220917,Maintenance,23083,3169,1974,28226,True
+bmw-x3-20d-xdrive,BMW,X3,20d xDrive,Diesel,1165917,Maintenance,22043,3169,1929,27141,True
+bmw-x3-30e-xdrive-m-sport,BMW,X3,30e xDrive M Sport,Plug-in hybrid,1344500,Maintenance,25419,,2077,,True
+bmw-x3-30e-xdrive,BMW,X3,30e xDrive,Plug-in hybrid,1289500,Maintenance,24380,,2031,,True
+bmw-x3-m50,BMW,X3,M50,Petrol,1565446,Maintenance,29597,3652,2260,35509,True
+bmw-x5-40d-xdrive-m-sport,BMW,X5,40d xDrive M Sport,Diesel,2008432,Maintenance,37972,3373,2627,43972,True
+bmw-x5-40d-xdrive,BMW,X5,40d xDrive,Diesel,1948432,Maintenance,36838,3373,2577,42788,True
+bmw-x6-m-competition,BMW,X6,M competition,Petrol,3361901,Maintenance,63561,5568,3749,72878,True
+bmw-x6-m60i,BMW,X6,M60i,Petrol,2295214,Maintenance,43394,5301,2865,51559,True
+bmw-x6-xdrive30d-m-sport,BMW,X6,xDrive30d M Sport,Diesel,1935636,Maintenance,36596,3987,2567,43149,True
+bmw-x6-xdrive40i-m-sport,BMW,X6,xDrive40i M Sport,Petrol,1976476,Maintenance,37368,4142,2600,44111,True
+bmw-x7-m60i,BMW,X7,M60i,Petrol,2545557,Maintenance,48127,5434,3072,56633,True
+bmw-x7-xdrive40d-design-pure-excellence,BMW,X7,xDrive40d Design Pure Excellence,Diesel,2129308,Maintenance,40257,4089,2727,47073,True
+bmw-x7-xdrive40d-m-sport,BMW,X7,xDrive40d M Sport,Diesel,2204308,Maintenance,41675,4089,2789,48553,True
+bmw-xm-label,BMW,XM,Label,Plug-in hybrid,3675000,Maintenance,69481,,4008,,True
+bmw-i4-m60,BMW,i4,M60,Electric,1750000,Maintenance,33086,979,2413,36478,True
+bmw-i4-edrive35-m-sport,BMW,i4,eDrive35 M Sport,Electric,1500000,Maintenance,28359,859,2205,31424,True
+bmw-i5-m60-xdrive,BMW,i5,M60 xDrive,Electric,2080000,Maintenance,39325,1111,2686,43123,True
+bmw-i5-edrive40-m-sport,BMW,i5,eDrive40 M Sport,Electric,1812000,Maintenance,34258,997,2464,37719,True
+bmw-i7-50-xdrive-m-sport,BMW,i7,50 xDrive M Sport,Electric,2890000,Maintenance,54639,1088,3358,59085,True
+bmw-ix-xdrive45-m-sport,BMW,iX,xDrive45 M Sport,Electric,2249000,Maintenance,42520,1137,2826,46484,True
+bmw-ix-xdrive60-m-sport,BMW,iX,xDrive60 M Sport,Electric,2689000,Maintenance,50839,1140,3191,55170,True
+bmw-ix1-xdrive30-m-sport,BMW,iX1,xDrive30 M Sport,Electric,1255000,Maintenance,23727,1000,2002,26729,True
+bmw-ix1-xdrive30-xline,BMW,iX1,xDrive30 xLine,Electric,1210000,Maintenance,22877,1000,1965,25841,True
+bmw-ix2-edrive20-m-sport,BMW,iX2,eDrive20 M Sport,Electric,1330000,Maintenance,25145,819,2065,28029,True
+bmw-ix2-edrive20,BMW,iX2,eDrive20,Electric,1300000,Maintenance,24578,819,2040,27437,True
+bmw-ix3-40-m-sport,BMW,iX3,40 M Sport,Electric,1498000,Maintenance,28322,874,2204,31399,True
+bmw-ix3-50-xdrive-m-sport,BMW,iX3,50 xDrive M Sport,Electric,1690000,Maintenance,31952,896,2363,35211,True
+byd-atto-2-comfort-dm-i,BYD,Atto 2,Comfort DM-i,Plug-in hybrid,449900,Service,8506,,1335,,False
+byd-atto-2-dynamic-dm-i,BYD,Atto 2,Dynamic DM-i,Plug-in hybrid,489900,Service,9262,,1368,,False
+byd-atto-2-dynamic-ev,BYD,Atto 2,Dynamic EV,Electric,529900,Service,10018,,1401,,False
+byd-atto-3-extended-range-ev,BYD,Atto 3,Extended Range EV,Electric,746900,Maintenance,14121,,1581,,True
+byd-atto-8-performance-dm-p-awd,BYD,Atto 8,Performance DM-P AWD,Plug-in hybrid,1265900,Maintenance,23933,,2011,,True
+byd-atto-8-premium-dm-i,BYD,Atto 8,Premium DM-i,Plug-in hybrid,1064900,Maintenance,20133,,1845,,True
+byd-dolphin-surf-comfort-ev,BYD,Dolphin Surf,Comfort EV,Electric,341900,Service,6464,,1245,,False
+byd-dolphin-surf-dynamic-ev,BYD,Dolphin Surf,Dynamic EV,Electric,395900,Service,7485,,1290,,False
+byd-dolphin-extended-range-ev,BYD,Dolphin,Extended Range EV,Electric,605900,Maintenance,11455,911,1464,13830,False
+byd-seal-performance-awd-3-8s,BYD,Seal,Performance AWD 3.8S,Electric,1223900,Maintenance,23139,,1977,,True
+byd-seal-premium-extended-range,BYD,Seal,Premium Extended Range,Electric,1017900,Maintenance,19245,,1806,,True
+byd-sealion-5-comfort-dm-i,BYD,Sealion 5,Comfort DM-i,Plug-in hybrid,512900,Maintenance,9697,,1387,,False
+byd-sealion-5-dynamic-dm-i,BYD,Sealion 5,Dynamic DM-i,Plug-in hybrid,573900,Maintenance,10850,,1438,,False
+byd-sealion-6-comfort-dm-i,BYD,Sealion 6,Comfort DM-i,Plug-in hybrid,641900,Maintenance,12136,,1494,,False
+byd-sealion-6-dynamic-dm-i,BYD,Sealion 6,Dynamic DM-i,Plug-in hybrid,701900,Maintenance,13270,,1544,,False
+byd-sealion-6-premium-dm-i-awd,BYD,Sealion 6,Premium DM-i AWD,Plug-in hybrid,801900,Maintenance,15161,,1627,,True
+byd-sealion-7-performance-ev-awd-4-5s,BYD,Sealion 7,Performance EV AWD 4.5S,Electric,1325900,Maintenance,25068,1214,2061,28343,True
+byd-sealion-7-premium-ev,BYD,Sealion 7,Premium EV,Electric,1114900,Maintenance,21079,1134,1886,24099,True
+byd-shark-6-double-cab-performance-dmo-awd,BYD,Shark 6,double cab Performance DMO AWD,Plug-in hybrid,1149900,Maintenance,21740,,1915,,True
+byd-shark-6-double-cab-premium-dmo-awd,BYD,Shark 6,double cab Premium DMO AWD,Plug-in hybrid,999900,Maintenance,18904,,1791,,True
+bentley-bentayga-artenara-edition,Bentley,Bentayga,Artenara Edition,Petrol,5259000,Maintenance,99428,5701,5321,110451,True
+bentley-bentayga-azure,Bentley,Bentayga,Azure,Petrol,5544000,Maintenance,104816,5701,5558,116076,True
+bentley-bentayga-ewb-artenara-edition,Bentley,Bentayga,EWB Artenara Edition,Petrol,5808000,Maintenance,109808,5924,5777,121508,True
+bentley-bentayga-ewb-azure,Bentley,Bentayga,EWB Azure,Petrol,5947000,Maintenance,112436,5924,5892,124252,True
+bentley-bentayga-ewb-mulliner,Bentley,Bentayga,EWB Mulliner,Petrol,6872000,Maintenance,129924,5924,6659,142507,True
+bentley-bentayga-ewb-v8,Bentley,Bentayga,EWB V8,Petrol,5263000,Maintenance,99504,5924,5325,110753,True
+bentley-bentayga-speed,Bentley,Bentayga,Speed,Petrol,5886000,Maintenance,111282,5835,5841,122959,True
+bentley-bentayga-v8,Bentley,Bentayga,V8,Petrol,4642000,Maintenance,87763,5701,4810,98274,True
+bentley-continental-gt-azure,Bentley,Continental,GT Azure,Plug-in hybrid,6360000,Maintenance,120244,,6234,,True
+bentley-continental-gt-mulliner,Bentley,Continental,GT Mulliner,Plug-in hybrid,7057000,Maintenance,133422,,6812,,True
+bentley-continental-gt-s,Bentley,Continental,GT S,Plug-in hybrid,5532000,Maintenance,104590,,5548,,True
+bentley-continental-gt-speed,Bentley,Continental,GT Speed,Plug-in hybrid,6534000,Maintenance,123534,,6378,,True
+bentley-continental-gt,Bentley,Continental,GT,Plug-in hybrid,5269000,Maintenance,99617,,5330,,True
+bentley-continental-gtc-azure,Bentley,Continental,GTC Azure,Plug-in hybrid,6815000,Maintenance,128846,,6611,,True
+bentley-continental-gtc-mulliner,Bentley,Continental,GTC Mulliner,Plug-in hybrid,7651000,Maintenance,144652,,7304,,True
+bentley-continental-gtc-s,Bentley,Continental,GTC S,Plug-in hybrid,6085000,Maintenance,115045,,6006,,True
+bentley-continental-gtc-speed,Bentley,Continental,GTC Speed,Plug-in hybrid,7083000,Maintenance,133913,,6833,,True
+bentley-continental-gtc,Bentley,Continental,GTC,Plug-in hybrid,5795000,Maintenance,109562,,5766,,True
+bentley-continental-supersports,Bentley,Continental,Supersports,Petrol,11644000,Maintenance,220145,,10614,,True
+bentley-flying-spur-azure,Bentley,Flying Spur,Azure,Plug-in hybrid,5980000,Maintenance,113060,,5919,,True
+bentley-flying-spur,Bentley,Flying Spur,base,Plug-in hybrid,4952000,Maintenance,93624,,5067,,True
+bentley-flying-spur-mulliner,Bentley,Flying Spur,Mulliner,Plug-in hybrid,6720000,Maintenance,127050,,6533,,True
+bentley-flying-spur-s,Bentley,Flying Spur,S,Plug-in hybrid,5437000,Maintenance,102793,,5469,,True
+bentley-flying-spur-speed,Bentley,Flying Spur,Speed,Plug-in hybrid,6222000,Maintenance,117635,,6120,,True
+changan-alsvin-1-4-cs,Changan,Alsvin,1.4 CS,Petrol,249900,Service,4725,2583,1169,8477,False
+changan-alsvin-1-5-ce,Changan,Alsvin,1.5 CE,Petrol,289900,Service,5481,3073,1202,9757,False
+changan-cs75-pro-1-5t-ce-5-seater,Changan,CS75 Pro,1.5T CE 5-seater,Petrol,489900,Service,9262,3341,1368,13971,False
+changan-cs75-pro-1-5t-ce-7-seater,Changan,CS75 Pro,1.5T CE 7-seater,Petrol,499900,Service,9451,3341,1376,14168,False
+changan-cs75-pro-1-5t-cs-5-seater,Changan,CS75 Pro,1.5T CS 5-seater,Petrol,449900,Service,8506,3341,1335,13182,False
+changan-cs75-pro-1-5t-cs-7-seater,Changan,CS75 Pro,1.5T CS 7-seater,Petrol,459900,Service,8695,3341,1343,13379,False
+changan-deepal-s05-reev,Changan,Deepal S05,REEV,Plug-in hybrid,699000,Service,13215,,1541,,False
+changan-deepal-s07-l,Changan,Deepal S07,L,Electric,995900,Maintenance,18829,859,1788,21476,True
+changan-hunter-2-0td-double-cab-ce-4x4,Changan,Hunter,2.0TD double cab CE 4x4,Diesel,569900,Opt Service,10775,4651,1434,16860,False
+changan-hunter-2-0td-double-cab-cs,Changan,Hunter,2.0TD double cab CS,Diesel,449900,Opt Service,8506,3987,1335,13828,False
+changan-hunter-k50-reev-double-cab-ce-4x4,Changan,Hunter,K50 REEV double cab CE 4x4,Plug-in hybrid,799900,Maintenance,15123,,1625,,True
+changan-star-1-25-double-cab,Changan,Star,1.25 double cab,Petrol,199000,,3762,3341,1127,8230,False
+changan-star-1-25-panel-van,Changan,Star,1.25 panel van,Petrol,204000,,3857,3162,1131,8151,False
+changan-star-1-25-single-cab-box-body,Changan,Star,1.25 single cab box body,Petrol,219000,,4140,3341,1144,8625,False
+changan-star-1-25-single-cab-dropside,Changan,Star,1.25 single cab dropside,Petrol,189000,,3573,3341,1119,8033,False
+changan-uni-s-1-5t-ce,Changan,Uni-S,1.5T CE,Petrol,469900,Service,8884,3118,1352,13354,False
+changan-uni-s-1-5t-cl,Changan,Uni-S,1.5T CL,Petrol,429900,Service,8128,3118,1318,12564,False
+changan-uni-s-1-5t-cs,Changan,Uni-S,1.5T CS,Petrol,389900,Service,7372,3118,1285,11775,False
+chery-q-ev400-comfort,Chery,Q,EV400 Comfort,Electric,349900,Service,6615,687,1252,8555,False
+chery-q-ev400-elite,Chery,Q,EV400 Elite,Electric,389900,Service,7372,687,1285,9344,False
+chery-tiggo-7-1-5t-csh-plug-in-hybrid-plus,Chery,Tiggo 7,1.5T CSH Plug-In Hybrid Plus,Plug-in hybrid,619900,Service,11720,,1476,,False
+chery-tiggo-7-1-5t-csh-plug-in-hybrid-ultra,Chery,Tiggo 7,1.5T CSH Plug-In Hybrid Ultra,Plug-in hybrid,679900,Service,12854,,1526,,False
+chery-tiggo-7-1-5t-distinction-dark-edition,Chery,Tiggo 7,1.5T Distinction Dark Edition,Petrol,415900,Service,7863,3073,1307,12243,False
+chery-tiggo-7-1-5t-executive,Chery,Tiggo 7,1.5T Executive,Petrol,457900,Service,8657,3073,1342,13072,False
+chery-tiggo-7-1-5t-prime,Chery,Tiggo 7,1.5T Prime,Petrol,429900,Service,8128,3073,1318,12520,False
+chery-tiggo-7-1-6t-legacy,Chery,Tiggo 7,1.6T Legacy,Petrol,549900,Service,10397,3207,1418,15021,False
+chery-tiggo-7-1-6t-prestige,Chery,Tiggo 7,1.6T Prestige,Petrol,499900,Service,9451,3207,1376,14035,False
+chery-tiggo-8-pro-1-6tgdi-290t-ls,Chery,Tiggo 8 Pro,1.6TGDI 290T LS,Petrol,499900,Service,9451,3207,1376,14035,False
+chery-tiggo-8-pro-max-2-0tgdi-390t-executive-awd,Chery,Tiggo 8 Pro,Max 2.0TGDI 390T Executive AWD,Petrol,729900,Service,13800,3875,1567,19242,False
+chery-tiggo-8-pro-max-2-0tgdi-390t-executive,Chery,Tiggo 8 Pro,Max 2.0TGDI 390T Executive,Petrol,669900,Service,12665,3385,1517,17568,False
+chery-tiggo-8-1-5t-csh-plug-in-hybrid-apex,Chery,Tiggo 8,1.5T CSH Plug-In Hybrid Apex,Plug-in hybrid,729900,Service,13800,,1567,,False
+chery-tiggo-8-1-6t-apex,Chery,Tiggo 8,1.6T Apex,Petrol,569900,Service,10775,3430,1434,15639,False
+chery-tiggo-9-1-5t-csh-plug-in-hybrid-pinnacle,Chery,Tiggo 9,1.5T CSH Plug-In Hybrid Pinnacle,Plug-in hybrid,839900,Service,15879,,1658,,True
+chery-tiggo-9-1-5t-csh-plug-in-hybrid-vanguard-awd,Chery,Tiggo 9,1.5T CSH Plug-In Hybrid Vanguard AWD,Plug-in hybrid,989900,Service,18715,,1783,,True
+chery-tiggo-9-2-0t-pinnacle,Chery,Tiggo 9,2.0T Pinnacle,Petrol,689900,Service,13043,3519,1534,18096,False
+chery-tiggo-9-2-0t-vanguard-awd,Chery,Tiggo 9,2.0T Vanguard AWD,Petrol,779900,Service,14745,3697,1609,20051,True
+chery-tiggo-cross-1-5-csh-hybrid-comfort,Chery,Tiggo Cross,1.5 CSH Hybrid Comfort,Hybrid,439900,Service,8317,2405,1327,12049,False
+chery-tiggo-cross-1-5-csh-hybrid-elite,Chery,Tiggo Cross,1.5 CSH Hybrid Elite,Hybrid,469900,Service,8884,2405,1352,12641,False
+chery-tiggo-cross-1-5-lit-auto,Chery,Tiggo Cross,1.5 LiT auto,Petrol,309900,Service,5859,3252,1219,10330,False
+chery-tiggo-cross-1-5-lit-manual,Chery,Tiggo Cross,1.5 LiT manual,Petrol,279900,Service,5292,3118,1194,9604,False
+chery-tiggo-cross-1-5t-elite,Chery,Tiggo Cross,1.5T Elite,Petrol,449900,Service,8506,3029,1335,12870,False
+chery-tiggo-cross-1-5t-million-edition,Chery,Tiggo Cross,1.5T Million Edition,Petrol,359900,Service,6804,3029,1260,11094,False
+citroen-aircross-1-2-plus,Citroen,Aircross,1.2 Plus,Petrol,299900,Service,5670,2762,1211,9642,False
+citroen-aircross-1-2t-max-7-seater,Citroen,Aircross,1.2T Max 7-seater,Petrol,396500,Service,7496,2806,1291,11593,False
+citroen-aircross-1-2t-max,Citroen,Aircross,1.2T Max,Petrol,386500,Service,7307,2806,1282,11396,False
+citroen-basalt-1-2t-max,Citroen,Basalt,1.2T Max,Petrol,369900,Service,6993,2806,1269,11068,False
+citroen-basalt-1-2t-plus,Citroen,Basalt,1.2T Plus,Petrol,354900,Service,6710,2806,1256,10772,False
+citroen-c3-1-2-hola-panel-van,Citroen,C3,1.2 Hola panel van,Petrol,242500,Service,4585,2494,1163,8242,False
+citroen-c3-1-2-max,Citroen,C3,1.2 Max,Petrol,274900,Service,5197,2494,1190,8882,False
+citroen-c3-1-2t-max,Citroen,C3,1.2T Max,Petrol,317900,Service,6010,2806,1226,10042,False
+dfsk-c35-1-5-van-crew-bus-5-seater,DFSK,C35,1.5 Van crew bus 5-seater,Petrol,323950,,6125,3207,1231,10562,False
+dfsk-c35-1-5-van-panel-van,DFSK,C35,1.5 Van panel van,Petrol,284950,,5387,3207,1198,9793,False
+dfsk-k01s-1-2-single-cab,DFSK,K01S,1.2 single cab,Petrol,198950,,3761,3207,1127,8095,False
+dongfeng-007-e1-530,Dongfeng,007,E1 530,Electric,799000,Service,15106,682,1624,17412,True
+dongfeng-007-e1-620,Dongfeng,007,E1 620,Electric,859000,Service,16240,722,1674,18636,True
+dongfeng-007-e2-540-awd,Dongfeng,007,E2 540 AWD,Electric,929000,Service,17564,853,1732,20150,True
+dongfeng-box-e2-330,Dongfeng,Box,E2 330,Electric,329000,Service,6220,,1235,,False
+dongfeng-box-e2-430,Dongfeng,Box,E2 430,Electric,349000,Service,6598,,1251,,False
+dongfeng-box-e3-430,Dongfeng,Box,E3 430,Electric,389000,Service,7355,,1285,,False
+dongfeng-vigo-e1-400,Dongfeng,Vigo,E1 400,Electric,499000,Service,9434,,1376,,False
+dongfeng-vigo-e3-470,Dongfeng,Vigo,E3 470,Electric,579000,Service,10947,,1442,,False
+ferrari-12cilindri-spider,Ferrari,12Cilindri,Spider,Petrol,11495000,Service,217328,7082,10491,234901,True
+ferrari-12cilindri-coupe,Ferrari,12Cilindri,coupe,Petrol,10495000,Service,198421,6904,9662,214987,True
+ferrari-296-gts,Ferrari,296,GTS,Plug-in hybrid,7795000,Service,147374,,7424,,True
+ferrari-849-testarossa-spider,Ferrari,849 Testarossa,Spider,Plug-in hybrid,13550000,Service,256180,,12194,,True
+ferrari-849-testarossa-coupe,Ferrari,849 Testarossa,coupe,Plug-in hybrid,12350000,Service,233493,,11199,,True
+ferrari-amalfi-spider,Ferrari,Amalfi,Spider,Petrol,6250000,Service,118164,5078,6143,129385,True
+ferrari-amalfi-coupe,Ferrari,Amalfi,coupe,Petrol,6150000,Service,116274,4989,6060,127322,True
+ferrari-purosangue,Ferrari,Purosangue,base,Petrol,11795000,Service,223000,7706,10739,241445,True
+fiat-doblo-cargo-maxi-1-6hdi-panel-van,Fiat,Doblo,Cargo Maxi 1.6HDI panel van,Diesel,498900,,9432,2607,1376,13415,False
+ford-everest-2-0-sit-4x4-active,Ford,Everest,2.0 SiT 4x4 Active,Diesel,875000,Service (opt Without),16543,4038,1687,22268,True
+ford-everest-2-0-sit-active,Ford,Everest,2.0 SiT Active,Diesel,825000,Service (opt Without),15598,3833,1646,21077,True
+ford-everest-3-0td-v6-4wd-platinum,Ford,Everest,3.0TD V6 4WD Platinum,Diesel,1340000,Service (opt Without),25334,4344,2073,31752,True
+ford-everest-3-0td-v6-4wd-sport,Ford,Everest,3.0TD V6 4WD Sport,Diesel,1149000,Service (opt Without),21723,4344,1914,27982,True
+ford-everest-3-0td-v6-4wd-tremor,Ford,Everest,3.0TD V6 4WD Tremor,Diesel,1299000,Service (opt Without),24559,4753,2039,31351,True
+ford-everest-3-0td-v6-4wd-wildtrak,Ford,Everest,3.0TD V6 4WD Wildtrak,Diesel,1244000,Service (opt Without),23519,4344,1993,29857,True
+ford-mustang-5-0-dark-horse,Ford,Mustang,5.0 Dark Horse,Petrol,1556400,Service (opt Without),29426,5746,2252,37424,True
+ford-mustang-5-0-gt-nite-pony,Ford,Mustang,5.0 GT Nite Pony,Petrol,1375000,Service (opt Without),25996,5746,2102,33844,True
+ford-mustang-5-0-gt,Ford,Mustang,5.0 GT,Petrol,1350000,Service (opt Without),25523,5746,2081,33351,True
+ford-ranger-2-0-sit-supercab-xl-4x4,Ford,Ranger,2.0 SiT SuperCab XL 4x4,Diesel,679700,Service (opt Without),12851,3782,1525,18158,False
+ford-ranger-2-0-sit-supercab-xl,Ford,Ranger,2.0 SiT SuperCab XL,Diesel,603200,Service (opt Without),11404,3782,1462,16648,False
+ford-ranger-2-0-sit-supercab-xlt-4x4,Ford,Ranger,2.0 SiT SuperCab XLT 4x4,Diesel,735600,Service (opt Without),13907,3935,1572,19415,False
+ford-ranger-2-0-sit-supercab-xlt,Ford,Ranger,2.0 SiT SuperCab XLT,Diesel,659100,Service (opt Without),12461,3782,1508,17752,False
+ford-ranger-2-0-sit-double-cab-xl-4x4-auto,Ford,Ranger,2.0 SiT double cab XL 4x4 auto,Diesel,739600,Service (opt Without),13983,3782,1575,19340,False
+ford-ranger-2-0-sit-double-cab-xl-4x4-manual,Ford,Ranger,2.0 SiT double cab XL 4x4 manual,Diesel,708400,Service (opt Without),13393,3629,1549,18571,False
+ford-ranger-2-0-sit-double-cab-xl-auto,Ford,Ranger,2.0 SiT double cab XL auto,Diesel,655600,Service (opt Without),12395,3782,1505,17683,False
+ford-ranger-2-0-sit-double-cab-xl-manual,Ford,Ranger,2.0 SiT double cab XL manual,Diesel,624900,Service (opt Without),11815,3475,1480,16770,False
+ford-ranger-2-0-sit-double-cab-xlt-4x4,Ford,Ranger,2.0 SiT double cab XLT 4x4,Diesel,793500,Service (opt Without),15002,3935,1620,20557,True
+ford-ranger-2-0-sit-double-cab-xlt,Ford,Ranger,2.0 SiT double cab XLT,Diesel,703900,Service (opt Without),13308,3782,1546,18636,False
+ford-ranger-2-0-sit-single-cab-xl-4x4-auto,Ford,Ranger,2.0 SiT single cab XL 4x4 auto,Diesel,670200,Service (opt Without),12671,3782,1518,17971,False
+ford-ranger-2-0-sit-single-cab-xl-4x4-manual,Ford,Ranger,2.0 SiT single cab XL 4x4 manual,Diesel,639200,Service (opt Without),12085,3629,1492,17206,False
+ford-ranger-2-0-sit-single-cab-xl,Ford,Ranger,2.0 SiT single cab XL,Diesel,593700,Service (opt Without),11225,3782,1454,16461,False
+ford-ranger-2-3t-supercab-sport,Ford,Ranger,2.3T SuperCab Sport,Petrol,739600,Service (opt Without),13983,4142,1575,19701,False
+ford-ranger-2-3t-double-cab-sport,Ford,Ranger,2.3T double cab Sport,Petrol,844900,Service (opt Without),15974,4142,1662,21779,True
+ford-ranger-2-3t-double-cab-wildtrak,Ford,Ranger,2.3T double cab Wildtrak,Petrol,904700,Service (opt Without),17105,4142,1712,22959,True
+ford-ranger-3-0t-v6-double-cab-raptor-4wd,Ford,Ranger,3.0T V6 double cab Raptor 4WD,Petrol,1307300,Service (opt Without),24716,5122,2046,31884,True
+ford-ranger-3-0td-v6-supercab-sport-4wd,Ford,Ranger,3.0TD V6 SuperCab Sport 4WD,Diesel,830200,Service (opt Without),15696,4242,1650,21588,True
+ford-ranger-3-0td-v6-supercab-wildtrak-4x4,Ford,Ranger,3.0TD V6 SuperCab Wildtrak 4x4,Diesel,870500,Service (opt Without),16458,4242,1684,22384,True
+ford-ranger-3-0td-v6-double-cab-platinum-4wd,Ford,Ranger,3.0TD V6 double cab Platinum 4WD,Diesel,1187000,Service (opt Without),22442,4293,1946,28681,True
+ford-ranger-3-0td-v6-double-cab-sport-4wd,Ford,Ranger,3.0TD V6 double cab Sport 4WD,Diesel,1001300,Service (opt Without),18931,4242,1792,24965,True
+ford-ranger-3-0td-v6-double-cab-tremor-4wd,Ford,Ranger,3.0TD V6 double cab Tremor 4WD,Diesel,1045600,Service (opt Without),19768,4804,1829,26402,True
+ford-ranger-3-0td-v6-double-cab-wildtrak-4wd,Ford,Ranger,3.0TD V6 double cab Wildtrak 4WD,Diesel,1076800,Service (opt Without),20358,4293,1855,26506,True
+ford-territory-1-8t-ambiente,Ford,Territory,1.8T Ambiente,Petrol,534900,Service (opt Without),10113,3296,1405,14815,False
+ford-territory-1-8t-titanium,Ford,Territory,1.8T Titanium,Petrol,643900,Service (opt Without),12174,3296,1496,16966,False
+ford-territory-1-8t-trend,Ford,Territory,1.8T Trend,Petrol,584900,Service (opt Without),11058,3296,1447,15801,False
+ford-tourneo-custom-2-0sit-kombi,Ford,Tourneo Custom,2.0SiT Kombi,Diesel,996000,Service (opt Without) / Opt Maintenance,18831,3782,1788,24400,True
+ford-tourneo-custom-2-0sit-sport,Ford,Tourneo Custom,2.0SiT Sport,Diesel,1232000,Service (opt Without) / Opt Maintenance,23293,3782,1983,29058,True
+ford-tourneo-custom-2-0sit-titanium-x-awd,Ford,Tourneo Custom,2.0SiT Titanium X AWD,Diesel,1354100,Service (opt Without) / Opt Maintenance,25601,3782,2085,31468,True
+ford-tourneo-custom-2-0sit-titanium-x,Ford,Tourneo Custom,2.0SiT Titanium X,Diesel,1304100,Service (opt Without) / Opt Maintenance,24656,3782,2043,30481,True
+ford-transit-custom-2-0sit-panel-van-trend-lwb,Ford,Transit Custom,2.0SiT panel van Trend LWB,Diesel,832000,Service (opt Without) / Opt Maintenance,15730,4191,1652,21573,True
+foton-asambe-2-4i-taxi-16-seater,Foton,Asambe,2.4i taxi 16-seater,Petrol,439900,,8317,5345,1327,14989,False
+foton-asambe-2-8d-taxi-16-seater,Foton,Asambe,2.8D taxi 16-seater,Diesel,499900,,9451,4549,1376,15376,False
+foton-miler-lite-2-0td-350-diesel-dropside-aircon-plus-airbags,Foton,Miler Lite,2.0TD 350 Diesel dropside (aircon + airbags),Diesel,339900,,6426,,1244,,False
+foton-miler-lite-2-0td-350-diesel-dropside-standard-no-aircon,Foton,Miler Lite,2.0TD 350 Diesel dropside standard (no aircon),Diesel,309900,,5859,,1219,,False
+foton-truckmate-tm3-1-5-box-body,Foton,Truckmate,TM3 1.5 box body,Petrol,239900,,4536,4232,1161,9928,False
+foton-truckmate-tm3-1-5-dropside-aircon,Foton,Truckmate,TM3 1.5 dropside (aircon),Petrol,215900,,4082,4232,1141,9454,False
+foton-truckmate-tm3-1-5-dropside-no-aircon,Foton,Truckmate,TM3 1.5 dropside (no aircon),Petrol,199900,,3779,4232,1128,9139,False
+foton-tunland-g7-2-0td-double-cab-limited-4x4,Foton,Tunland G7,2.0TD double cab Limited 4x4,Diesel,584900,Service,11058,4600,1447,17105,False
+foton-tunland-g7-2-0td-double-cab-tl-auto,Foton,Tunland G7,2.0TD double cab TL auto,Diesel,469900,Service,8884,4600,1352,14836,False
+foton-tunland-g7-2-0td-double-cab-tl-manual,Foton,Tunland G7,2.0TD double cab TL manual,Diesel,399900,Service,7561,4600,1294,13454,False
+foton-tunland-g7-2-0td-double-cab-tlx-4x4,Foton,Tunland G7,2.0TD double cab TLX 4x4,Diesel,559900,Service,10586,4600,1426,16612,False
+foton-tunland-g7-2-0td-double-cab-tlx,Foton,Tunland G7,2.0TD double cab TLX,Diesel,499900,Service,9451,4600,1376,15428,False
+foton-tunland-g7-2-0td-single-cab-4x4-tlx,Foton,Tunland G7,2.0TD single cab 4x4 TLX,Diesel,419900,Opt Service,7939,4600,1310,13849,False
+foton-tunland-g7-2-0td-single-cab-hi-rider,Foton,Tunland G7,2.0TD single cab Hi Rider,Diesel,329900,Opt Service,6237,4600,1236,12073,False
+foton-tunland-v7-2-0td-double-cab-vlx-4x4,Foton,Tunland V7,2.0TD double cab VLX 4x4,Diesel mild hybrid,765900,Service,14480,5520,1597,21597,True
+foton-tunland-v7-2-0td-double-cab-vlx,Foton,Tunland V7,2.0TD double cab VLX,Diesel mild hybrid,689900,Service,13043,4600,1534,19177,False
+foton-tunland-v9-2-0td-double-cab-ltd-4x4,Foton,Tunland V9,2.0TD double cab LTD 4x4,Diesel mild hybrid,799900,Service,15123,5520,1625,22268,True
+foton-tunland-v9-2-0td-double-cab-vlx,Foton,Tunland V9,2.0TD double cab VLX,Diesel mild hybrid,725900,Service,13724,4600,1564,19888,False
+foton-view-c2-2-0tdi-transor-panel-van-auto,Foton,View,C2 2.0TDI Transor panel van auto,Diesel,469900,,8884,6133,1352,16369,False
+foton-view-c2-2-0tdi-transor-panel-van-high-roof-manual,Foton,View,C2 2.0TDI Transor panel van high-roof manual,Diesel,499900,,9451,6133,1376,16961,False
+foton-view-c2-2-0tdi-transor-panel-van-manual,Foton,View,C2 2.0TDI Transor panel van manual,Diesel,449900,,8506,6133,1335,15974,False
+foton-view-cs2-2-0tdi-royal-saloon-auto,Foton,View,CS2 2.0TDI Royal Saloon auto,Diesel,599900,,11342,6133,1459,18934,False
+foton-view-cs2-2-0tdi-royal-saloon-manual,Foton,View,CS2 2.0TDI Royal Saloon manual,Diesel,569900,,10775,6133,1434,18342,False
+foton-etruckmate-ev-dropside,Foton,eTruckmate,EV dropside,Electric,575000,,10871,,1439,,False
+foton-eview-panel-van,Foton,eView,panel van,Electric,850000,,16070,,1667,,True
+gac-emkoo-1-5t-executive-plus,GAC,Emkoo,1.5T Executive Plus,Petrol,559900,Service,10586,2851,1426,14862,False
+gac-emkoo-1-5t-executive,GAC,Emkoo,1.5T Executive,Petrol,519900,Service,9829,2851,1393,14073,False
+gac-gs3-emzoom-1-5t-executive,GAC,GS3 Emzoom,1.5T Executive,Petrol,379900,Service,7182,2762,1277,11221,False
+gac-gs3-emzoom-1-5t-nova,GAC,GS3 Emzoom,1.5T Nova,Petrol,359900,Service,6804,2762,1260,10826,False
+gac-gs3-emzoom-1-5t-r-style,GAC,GS3 Emzoom,1.5T R Style,Petrol,499900,Service,9451,2762,1376,13589,False
+gac-m8-master-phev-executive-plus,GAC,M8,Master PHEV Executive Plus,Plug-in hybrid,1499900,Service,28358,,2205,,True
+gwm-ora-5-1-5t-hev-super-luxury,GWM,Ora 5,1.5T HEV Super Luxury,Hybrid,424900,Service,8033,2004,1314,11352,False
+gwm-ora-5-1-5t-hev-ultra-luxury,GWM,Ora 5,1.5T HEV Ultra Luxury,Hybrid,474900,Service,8979,2004,1356,12339,False
+gwm-ora-5-1-5t-super-luxury,GWM,Ora 5,1.5T Super Luxury,Petrol,364900,Service,6899,3073,1265,11237,False
+gwm-ora-5-1-5t-ultra-luxury,GWM,Ora 5,1.5T Ultra Luxury,Petrol,409900,Service,7750,3073,1302,12125,False
+gwm-ora-5-ev-super-luxury,GWM,Ora 5,EV Super Luxury,Electric,549900,Service,10397,888,1418,12702,False
+gwm-ora-5-ev-ultra-luxury,GWM,Ora 5,EV Ultra Luxury,Electric,599900,Service,11342,888,1459,13689,False
+gwm-p300-2-0t-phev-double-cab-pioneer-hi4t,GWM,P300,2.0T PHEV double cab Pioneer Hi4T,Plug-in hybrid,914900,Service,17297,,1720,,True
+gwm-p300-2-0t-double-cab-sx-4x4-auto,GWM,P300,2.0T double cab SX 4x4 auto,Diesel,537950,Service,10171,4651,1408,16230,False
+gwm-p300-2-0t-double-cab-sx-4x4-manual,GWM,P300,2.0T double cab SX 4x4 manual,Diesel,499950,Service,9452,5111,1376,15940,False
+gwm-p300-2-0t-double-cab-sx-auto,GWM,P300,2.0T double cab SX auto,Diesel,489950,Service,9263,4140,1368,14771,False
+gwm-p300-2-0t-double-cab-sx-manual,GWM,P300,2.0T double cab SX manual,Diesel,446950,Service,8450,4600,1333,14383,False
+gwm-p300-2-0t-single-cab-sx-4x4,GWM,P300,2.0T single cab SX 4x4,Diesel,471950,Service,8923,5111,1353,15387,False
+gwm-p300-2-0t-single-cab-sx,GWM,P300,2.0T single cab SX,Diesel,414950,Service,7845,3680,1306,12831,False
+gwm-p300-2-4t-double-cab-ls-4x4,GWM,P300,2.4T double cab LS 4x4,Diesel,579900,Service,10964,4089,1443,16495,False
+gwm-p300-2-4t-double-cab-ls,GWM,P300,2.4T double cab LS,Diesel,529900,Service,10018,3782,1401,15202,False
+gwm-p300-2-4t-double-cab-lt-4x4,GWM,P300,2.4T double cab LT 4x4,Diesel,649900,Service,12287,4089,1501,17877,False
+gwm-p300-2-4t-double-cab-lt,GWM,P300,2.4T double cab LT,Diesel,599900,Service,11342,3782,1459,16583,False
+gwm-p300-2-4t-double-cab-ltd-4x4,GWM,P300,2.4T double cab LTD 4x4,Diesel,699900,Service,13233,4191,1542,18966,False
+gwm-p500-3-0t-double-cab-super-luxury,GWM,P500,3.0T double cab Super Luxury,Diesel,724900,Service,13705,3629,1563,18897,False
+gwm-p500-3-0t-double-cab-ultra-luxury-4x4,GWM,P500,3.0T double cab Ultra Luxury 4x4,Diesel,799900,Service,15123,3731,1625,20479,True
+gwm-tank-300-2-4t-luxury,GWM,Tank 300,2.4T Luxury,Diesel,649900,Service,12287,3935,1501,17723,False
+gwm-tank-300-2-4t-super-luxury-4wd,GWM,Tank 300,2.4T Super Luxury 4WD,Diesel,699900,Service,13233,3935,1542,18710,False
+gwm-tank-300-2-4t-ultra-luxury-4wd,GWM,Tank 300,2.4T Ultra Luxury 4WD,Diesel,739900,Service,13989,3935,1575,19500,True
+gwm-tank-500-3-0t-overland-4wd,GWM,Tank 500,3.0T Overland 4WD,Diesel,999900,Service,18904,3629,1791,24324,True
+gwm-tank-500-3-0t-super-luxury,GWM,Tank 500,3.0T Super Luxury,Diesel,849900,Service,16068,3475,1667,21211,True
+gwm-tank-500-3-0t-ultra-luxury-4wd,GWM,Tank 500,3.0T Ultra Luxury 4WD,Diesel,929900,Service,17581,3629,1733,22943,True
+geely-coolray-1-5t-nova,Geely,Coolray,1.5T Nova,Petrol,369900,Service,6993,2895,1269,11157,False
+geely-coolray-1-5t-vanguard,Geely,Coolray,1.5T Vanguard,Petrol,399900,Service,7561,2895,1294,11749,False
+geely-coolray-1-5t-vertex,Geely,Coolray,1.5T Vertex,Petrol,429900,Service,8128,2895,1318,12341,False
+geely-e2-apex,Geely,E2,Apex,Electric,389900,Service,7372,871,1285,9527,False
+geely-e2-aspire,Geely,E2,Aspire,Electric,339900,Service,6426,871,1244,8541,False
+geely-e5-apex-plus,Geely,E5,Apex Plus,Electric,788888,Service,14915,928,1616,17459,True
+geely-e5-apex,Geely,E5,Apex,Electric,759999,Service,14369,916,1592,16877,True
+geely-e5-aspire,Geely,E5,Aspire,Electric,699999,Service,13234,905,1542,15682,False
+geely-e5-em-i-apex,Geely,E5,EM-i Apex,Plug-in hybrid,679999,Service,12856,,1526,,False
+geely-e5-em-i-aspire,Geely,E5,EM-i Aspire,Plug-in hybrid,599999,Service,11344,,1459,,False
+geely-riddara-double-cab-apex-rd6-4wd,Geely,Riddara,double cab Apex RD6 4WD,Electric,781900,Service,14783,,1610,,True
+geely-riddara-double-cab-aspire-econ-4wd,Geely,Riddara,double cab Aspire Econ 4WD,Electric,681900,Service,12892,,1527,,False
+geely-riddara-double-cab-aspire-econ,Geely,Riddara,double cab Aspire Econ,Electric,611900,Service,11569,,1469,,False
+haval-h6-gt-1-5t-phev-ultra-luxury-4wd,Haval,H6 GT,1.5T PHEV Ultra Luxury 4WD,Plug-in hybrid,799900,Service,15123,,1625,,True
+haval-h6-gt-2-0gdit-super-luxury-4wd,Haval,H6 GT,2.0GDIT Super Luxury 4WD,Petrol,665950,Service,12591,3742,1514,17846,False
+haval-h6-1-5t-hev-luxury,Haval,H6,1.5T HEV Luxury,Hybrid,641500,Service,12128,2316,1494,15938,False
+haval-h6-1-5t-hev-ultra-luxury,Haval,H6,1.5T HEV Ultra Luxury,Hybrid,686500,Service,12979,2316,1531,16826,False
+haval-h6-1-5t-phev-ultra-luxury-hi4,Haval,H6,1.5T PHEV Ultra Luxury Hi4,Plug-in hybrid,749900,Service,14178,,1584,,True
+haval-h6-1-5t-phev-ultra-luxury,Haval,H6,1.5T PHEV Ultra Luxury,Plug-in hybrid,699900,Service,13233,,1542,,False
+haval-h6-2-0t-luxury-4wd,Haval,H6,2.0T Luxury 4WD,Petrol,574500,Service,10862,3697,1438,15997,False
+haval-h6-2-0t-luxury,Haval,H6,2.0T Luxury,Petrol,495500,Service,9368,3296,1373,14037,False
+haval-h6-2-0t-super-luxury,Haval,H6,2.0T Super Luxury,Petrol,542500,Service,10257,3296,1412,14965,False
+haval-h6-2-0t-ultra-luxury-4wd,Haval,H6,2.0T Ultra Luxury 4WD,Petrol,614500,Service,11618,3697,1471,16786,False
+haval-h7-1-5t-hev-super-luxury,Haval,H7,1.5T HEV Super Luxury,Hybrid,624900,Service,11815,2361,1480,15655,False
+haval-h7-1-5t-phev-super-luxury,Haval,H7,1.5T PHEV Super Luxury,Plug-in hybrid,734900,Service,13894,,1571,,False
+haval-h7-1-5t-phev-ultra-luxury-hi4,Haval,H7,1.5T PHEV Ultra Luxury Hi4,Plug-in hybrid,794900,Service,15029,,1621,,True
+haval-h7-2-0t-super-luxury,Haval,H7,2.0T Super Luxury,Petrol,554900,Service,10491,3563,1422,15476,False
+haval-h7-2-0t-ultra-luxury-4wd,Haval,H7,2.0T Ultra Luxury 4WD,Petrol,654900,Service,12382,3920,1505,17806,False
+haval-h7-2-0t-ultra-luxury,Haval,H7,2.0T Ultra Luxury,Petrol,594900,Service,11247,3563,1455,16266,False
+haval-jolion-max-1-5t-hev-premium,Haval,Jolion Max,1.5T HEV Premium,Hybrid,469900,Service,8884,2138,1352,12374,False
+haval-jolion-max-1-5t-phev-super-luxury,Haval,Jolion Max,1.5T PHEV Super Luxury,Plug-in hybrid,599900,Service,11342,,1459,,False
+haval-jolion-max-1-5t-premium,Haval,Jolion Max,1.5T Premium,Petrol,429900,Service,8128,3207,1318,12653,False
+haval-jolion-max-1-5t-super-luxury,Haval,Jolion Max,1.5T Super Luxury,Petrol,459900,Service,8695,3207,1343,13245,False
+haval-jolion-max-1-5t-ultra-luxury,Haval,Jolion Max,1.5T Ultra Luxury,Petrol,494900,Service,9357,3207,1372,13936,False
+haval-jolion-pro-1-5-hev-ultra-luxury,Haval,Jolion Pro,1.5 HEV Ultra Luxury,Hybrid,521450,Service,9859,2272,1394,13525,False
+haval-jolion-pro-1-5t-premium,Haval,Jolion Pro,1.5T Premium,Petrol,392150,Service,7414,3608,1287,12309,False
+haval-jolion-pro-1-5t-s-ultra-luxury,Haval,Jolion Pro,1.5T S Ultra Luxury,Petrol,500450,Service,9462,3341,1377,14179,False
+haval-jolion-pro-1-5t-super-luxury-limited-edition,Haval,Jolion Pro,1.5T Super Luxury Limited Edition,Petrol,431450,Service,8157,3608,1320,13085,False
+haval-jolion-pro-1-5t-super-luxury,Haval,Jolion Pro,1.5T Super Luxury,Petrol,428950,Service,8110,3608,1318,13035,False
+haval-jolion-pro-1-5t-ultra-luxury,Haval,Jolion Pro,1.5T Ultra Luxury,Petrol,466450,Service,8819,3608,1349,13775,False
+haval-jolion-1-5t-city-plus,Haval,Jolion,1.5T City Plus,Petrol,373950,Service,7070,3608,1272,11950,False
+haval-jolion-1-5t-city,Haval,Jolion,1.5T City,Petrol,348950,Service,6597,3474,1251,11323,False
+honda-amaze-1-2-comfort-auto,Honda,Amaze,1.2 Comfort auto,Petrol,297100,Service,5617,2450,1208,9275,False
+honda-amaze-1-2-comfort-manual,Honda,Amaze,1.2 Comfort manual,Petrol,277000,Service,5237,2450,1192,8879,False
+honda-amaze-1-2-trend,Honda,Amaze,1.2 Trend,Petrol,256800,Service,4855,2450,1175,8480,False
+honda-cr-v-1-5t-exclusive,Honda,CR-V,1.5T Exclusive,Petrol,1041300,Service,19687,3296,1825,24808,True
+honda-cr-v-2-0-e-hev-rs-awd,Honda,CR-V,2.0 e.HEV RS AWD,Hybrid,949900,Service,17959,2405,1749,22114,True
+honda-elevate-1-5-comfort,Honda,Elevate,1.5 Comfort,Petrol,373800,Service,7067,2984,1272,11323,False
+honda-elevate-1-5-elegance,Honda,Elevate,1.5 Elegance,Petrol,434000,Service,8205,2717,1322,12244,False
+honda-fit-1-5-comfort,Honda,Fit,1.5 Comfort,Petrol,383400,Service,7249,2450,1280,10978,False
+honda-fit-1-5-elegance,Honda,Fit,1.5 Elegance,Petrol,419600,Service,7933,2450,1310,11693,False
+honda-fit-1-5-hybrid-e-hev,Honda,Fit,1.5 Hybrid e.HEV,Hybrid,544900,Service,10302,1648,1414,13364,False
+honda-hr-v-1-5-elegance,Honda,HR-V,1.5 Elegance,Petrol,539900,Service,10207,2673,1410,14290,False
+hyundai-alcazar-1-5d-elite,Hyundai,Alcazar,1.5D Elite,Diesel,669900,Service,12665,3016,1517,17198,False
+hyundai-alcazar-1-5d-executive,Hyundai,Alcazar,1.5D Executive,Diesel,599900,Service,11342,3016,1459,15817,False
+hyundai-alcazar-2-0-executive,Hyundai,Alcazar,2.0 Executive,Petrol,499900,Service,9451,3341,1376,14168,False
+hyundai-creta-1-5-premium,Hyundai,Creta,1.5 Premium,Petrol,434900,Service,8222,2806,1323,12351,False
+hyundai-creta-1-5t-n-line,Hyundai,Creta,1.5T N Line,Petrol,569000,Service,10758,3073,1434,15265,False
+hyundai-exter-1-2-elite,Hyundai,Exter,1.2 Elite,Petrol,334900,Service,6332,2628,1240,10199,False
+hyundai-exter-1-2-executive-auto,Hyundai,Exter,1.2 Executive auto,Petrol,314900,Service,5954,2628,1223,9805,False
+hyundai-exter-1-2-executive-manual,Hyundai,Exter,1.2 Executive manual,Petrol,289900,Service,5481,2539,1202,9222,False
+hyundai-exter-1-2-premium-cargo-panel-van,Hyundai,Exter,1.2 Premium Cargo panel van,Petrol,284500,Service,5379,2539,1198,9116,False
+hyundai-exter-1-2-premium-auto,Hyundai,Exter,1.2 Premium auto,Petrol,294900,Service,5575,2628,1207,9410,False
+hyundai-exter-1-2-premium-manual,Hyundai,Exter,1.2 Premium manual,Petrol,269900,Service,5103,2539,1186,8827,False
+hyundai-grand-i10-1-0-executive-cargo-panel-van,Hyundai,Grand i10,1.0 Executive Cargo panel van,Petrol,260500,Service,4925,2450,1178,8553,False
+hyundai-grand-i10-1-0-executive-hatch,Hyundai,Grand i10,1.0 Executive hatch,Petrol,235900,Service,4460,2450,1158,8067,False
+hyundai-grand-i10-1-0-premium-cargo-panel-van,Hyundai,Grand i10,1.0 Premium Cargo panel van,Petrol,249500,Service,4717,2450,1169,8336,False
+hyundai-grand-i10-1-0-premium-hatch,Hyundai,Grand i10,1.0 Premium hatch,Petrol,227400,Service,4299,2450,1151,7900,False
+hyundai-grand-i10-1-2-executive-cargo-panel-van,Hyundai,Grand i10,1.2 Executive Cargo panel van,Petrol,299900,Service,5670,2628,1211,9509,False
+hyundai-grand-i10-1-2-executive-hatch,Hyundai,Grand i10,1.2 Executive hatch,Petrol,279900,Service,5292,2628,1194,9114,False
+hyundai-grand-i10-1-2-executive-sedan-auto,Hyundai,Grand i10,1.2 Executive sedan auto,Petrol,312400,Service,5906,2539,1221,9666,False
+hyundai-grand-i10-1-2-executive-sedan-manual,Hyundai,Grand i10,1.2 Executive sedan manual,Petrol,282400,Service,5339,2450,1196,8985,False
+hyundai-grand-i10-1-2-premium-cargo-panel-van,Hyundai,Grand i10,1.2 Premium Cargo panel van,Petrol,289900,Service,5481,2628,1202,9311,False
+hyundai-grand-i10-1-2-premium-hatch,Hyundai,Grand i10,1.2 Premium hatch,Petrol,272400,Service,5150,2628,1188,8966,False
+hyundai-h-100-bakkie-2-6d-taut-liner-aircon,Hyundai,H-100,Bakkie 2.6D Taut Liner (aircon),Diesel,469500,Service,8876,5213,1351,15441,False
+hyundai-h-100-bakkie-2-6d-taut-liner,Hyundai,H-100,Bakkie 2.6D Taut Liner,Diesel,444900,Service,8411,5213,1331,14955,False
+hyundai-h-100-bakkie-2-6d-chassis-cab-aircon,Hyundai,H-100,Bakkie 2.6D chassis cab (aircon),Diesel,391900,Service,7409,5213,1287,13910,False
+hyundai-h-100-bakkie-2-6d-chassis-cab,Hyundai,H-100,Bakkie 2.6D chassis cab,Diesel,367900,Service,6956,5213,1267,13436,False
+hyundai-h-100-bakkie-2-6d-deck-aircon,Hyundai,H-100,Bakkie 2.6D deck (aircon),Diesel,412900,Service,7806,5213,1304,14324,False
+hyundai-h-100-bakkie-2-6d-deck,Hyundai,H-100,Bakkie 2.6D deck,Diesel,389900,Service,7372,5213,1285,13870,False
+hyundai-h-100-bakkie-2-6d-tipper-aircon,Hyundai,H-100,Bakkie 2.6D tipper (aircon),Diesel,457900,Service,8657,5213,1342,15212,False
+hyundai-h-100-bakkie-2-6d-tipper,Hyundai,H-100,Bakkie 2.6D tipper,Diesel,432900,Service,8185,5213,1321,14719,False
+hyundai-santa-fe-1-6t-hybrid-elite-awd,Hyundai,Santa Fe,1.6T hybrid Elite AWD,Hybrid,1249900,Service,23631,3341,1998,28970,True
+hyundai-staria-2-2d-elite,Hyundai,Staria,2.2D Elite,Diesel,1099900,Service,20795,4447,1874,27115,True
+hyundai-staria-2-2d-executive-11-seater,Hyundai,Staria,2.2D Executive 11-seater,Diesel,969900,Service,18337,4447,1766,24550,True
+hyundai-staria-2-2d-executive-9-seater,Hyundai,Staria,2.2D Executive 9-seater,Diesel,959900,Service,18148,4447,1758,24352,True
+hyundai-staria-2-2d-luxury,Hyundai,Staria,2.2D Luxury,Diesel,1324900,Service,25049,4447,2060,31556,True
+hyundai-staria-2-2d-panel-van,Hyundai,Staria,2.2D panel van,Diesel,719900,Service,13611,4447,1559,19616,False
+hyundai-tucson-2-0-premium,Hyundai,Tucson,2.0 Premium,Petrol,559900,Service,10586,3964,1426,15976,False
+hyundai-tucson-2-0d-awd-n-line,Hyundai,Tucson,2.0D AWD N Line,Diesel,859900,Service,16258,3782,1675,21715,True
+hyundai-tucson-2-0d-executive,Hyundai,Tucson,2.0D Executive,Diesel,709900,Service,13422,3782,1551,18754,False
+hyundai-venue-1-0t-n-line,Hyundai,Venue,1.0T N Line,Petrol,499900,Service,9451,3073,1376,13901,False
+hyundai-venue-1-0t-premium,Hyundai,Venue,1.0T Premium,Petrol,349900,Service,6615,3073,1252,10941,False
+hyundai-venue-1-2-premium,Hyundai,Venue,1.2 Premium,Petrol,319900,Service,6048,2895,1227,10171,False
+hyundai-i20-1-0t-n-line,Hyundai,i20,1.0T N Line,Petrol,474500,Service,8971,2583,1355,12910,False
+hyundai-i20-1-2-executive,Hyundai,i20,1.2 Executive,Petrol,354900,Service,6710,2628,1256,10594,False
+hyundai-i20-1-2-premium,Hyundai,i20,1.2 Premium,Petrol,314900,Service,5954,2628,1223,9805,False
+hyundai-i20-1-4-executive,Hyundai,i20,1.4 Executive,Petrol,374900,Service,7088,3073,1273,11434,False
+hyundai-i20-1-4-premium,Hyundai,i20,1.4 Premium,Petrol,334900,Service,6332,3073,1240,10645,False
+ineos-grenadier-3-0t-quartermaster-double-cab-fieldmaster-edition,Ineos,Grenadier,3.0T Quartermaster double cab Fieldmaster Edition,Petrol,1680400,Opt Service / Opt Maintenance,31770,5701,2355,39827,True
+ineos-grenadier-3-0t-quartermaster-double-cab-trialmaster-edition,Ineos,Grenadier,3.0T Quartermaster double cab Trialmaster Edition,Petrol,1680400,Opt Service / Opt Maintenance,31770,5701,2355,39827,True
+ineos-grenadier-3-0t-quartermaster-double-cab,Ineos,Grenadier,3.0T Quartermaster double cab,Petrol,1519000,Opt Service / Opt Maintenance,28719,5701,2221,36641,True
+ineos-grenadier-3-0t-commercial,Ineos,Grenadier,3.0T commercial,Petrol,1379999,Opt Service / Opt Maintenance,26091,5701,2106,33898,True
+ineos-grenadier-3-0t-station-wagon-fieldmaster-edition,Ineos,Grenadier,3.0T station wagon Fieldmaster Edition,Petrol,1680400,Opt Service / Opt Maintenance,31770,5701,2355,39827,True
+ineos-grenadier-3-0t-station-wagon-trialmaster-edition,Ineos,Grenadier,3.0T station wagon Trialmaster Edition,Petrol,1680400,Opt Service / Opt Maintenance,31770,5701,2355,39827,True
+ineos-grenadier-3-0t-station-wagon,Ineos,Grenadier,3.0T station wagon,Petrol,1519000,Opt Service / Opt Maintenance,28719,5701,2221,36641,True
+ineos-grenadier-3-0td-quartermaster-double-cab-fieldmaster-edition,Ineos,Grenadier,3.0TD Quartermaster double cab Fieldmaster Edition,Diesel,1699650,Opt Service / Opt Maintenance,32134,4753,2371,39258,True
+ineos-grenadier-3-0td-quartermaster-double-cab-trialmaster-edition,Ineos,Grenadier,3.0TD Quartermaster double cab Trialmaster Edition,Diesel,1699650,Opt Service / Opt Maintenance,32134,4753,2371,39258,True
+ineos-grenadier-3-0td-quartermaster-double-cab,Ineos,Grenadier,3.0TD Quartermaster double cab,Diesel,1538250,Opt Service / Opt Maintenance,29083,4753,2237,36073,True
+ineos-grenadier-3-0td-commercial,Ineos,Grenadier,3.0TD commercial,Diesel,1399249,Opt Service / Opt Maintenance,26455,4753,2122,33330,True
+ineos-grenadier-3-0td-station-wagon-fieldmaster-edition,Ineos,Grenadier,3.0TD station wagon Fieldmaster Edition,Diesel,1699650,Opt Service / Opt Maintenance,32134,4753,2371,39258,True
+ineos-grenadier-3-0td-station-wagon-trialmaster-edition,Ineos,Grenadier,3.0TD station wagon Trialmaster Edition,Diesel,1699650,Opt Service / Opt Maintenance,32134,4753,2371,39258,True
+ineos-grenadier-3-0td-station-wagon,Ineos,Grenadier,3.0TD station wagon,Diesel,1538250,Opt Service / Opt Maintenance,29083,4753,2237,36073,True
+isuzu-d-max-gen-6-250-single-cab-fleetside-safety,Isuzu,D-Max Gen 6,250 single cab Fleetside safety,Diesel,439800,Service,8315,3884,1327,13526,False
+isuzu-d-max-gen-6-250c-single-cab-fleetside,Isuzu,D-Max Gen 6,250C single cab Fleetside,Diesel,410000,Service,7752,4038,1302,13091,False
+isuzu-d-max-gen-6-250c-single-cab,Isuzu,D-Max Gen 6,250C single cab,Diesel,379400,Service,7173,4038,1277,12487,False
+isuzu-d-max-1-9td-extended-cab-l-4x4-manual,Isuzu,D-Max,1.9TD Extended cab L 4x4 manual,Diesel,583690,Service,11035,3782,1446,16263,False
+isuzu-d-max-1-9td-extended-cab-l-auto,Isuzu,D-Max,1.9TD Extended cab L auto,Diesel,553690,Service,10468,3629,1421,15518,False
+isuzu-d-max-1-9td-extended-cab-l-manual,Isuzu,D-Max,1.9TD Extended cab L manual,Diesel,533690,Service,10090,3629,1404,15123,False
+isuzu-d-max-1-9td-extended-cab-ls-4x4-auto,Isuzu,D-Max,1.9TD Extended cab LS 4x4 auto,Diesel,634340,Service,11993,3884,1488,17365,False
+isuzu-d-max-1-9td-extended-cab-ls-auto,Isuzu,D-Max,1.9TD Extended cab LS auto,Diesel,584340,Service,11048,3731,1446,16225,False
+isuzu-d-max-1-9td-extended-cab-ls-manual,Isuzu,D-Max,1.9TD Extended cab LS manual,Diesel,561190,Service,10610,3629,1427,15666,False
+isuzu-d-max-1-9td-double-cab-l-4x4-manual,Isuzu,D-Max,1.9TD double cab L 4x4 manual,Diesel,670800,Service,12682,3782,1518,17983,False
+isuzu-d-max-1-9td-double-cab-l-auto,Isuzu,D-Max,1.9TD double cab L auto,Diesel,593880,Service,11228,3731,1454,16413,False
+isuzu-d-max-1-9td-double-cab-l-manual,Isuzu,D-Max,1.9TD double cab L manual,Diesel,574010,Service,10852,3731,1438,16021,False
+isuzu-d-max-1-9td-double-cab-ls-4x4-auto,Isuzu,D-Max,1.9TD double cab LS 4x4 auto,Diesel,717700,Service,13569,3884,1557,19010,False
+isuzu-d-max-1-9td-double-cab-ls-x-rider-4x4-auto,Isuzu,D-Max,1.9TD double cab LS X-Rider 4x4 auto,Diesel,776890,Service,14688,3884,1606,20179,True
+isuzu-d-max-1-9td-double-cab-ls-x-rider-auto,Isuzu,D-Max,1.9TD double cab LS X-Rider auto,Diesel,690810,Service,13061,3782,1535,18377,False
+isuzu-d-max-1-9td-double-cab-ls-x-rider-manual,Isuzu,D-Max,1.9TD double cab LS X-Rider manual,Diesel,668990,Service,12648,3782,1517,17947,False
+isuzu-d-max-1-9td-double-cab-ls-auto,Isuzu,D-Max,1.9TD double cab LS auto,Diesel,633290,Service,11973,3731,1487,17191,False
+isuzu-d-max-1-9td-double-cab-ls-manual,Isuzu,D-Max,1.9TD double cab LS manual,Diesel,611730,Service,11566,3782,1469,16817,False
+isuzu-d-max-1-9td-single-cab-l-4x4-auto,Isuzu,D-Max,1.9TD single cab L 4x4 auto,Diesel,603600,Service,11412,3782,1462,16656,False
+isuzu-d-max-1-9td-single-cab-l-4x4-manual,Isuzu,D-Max,1.9TD single cab L 4x4 manual,Diesel,585200,Service,11064,3629,1447,16140,False
+isuzu-d-max-1-9td-single-cab-l-auto,Isuzu,D-Max,1.9TD single cab L auto,Diesel,502230,Service,9495,3782,1378,14656,False
+isuzu-d-max-1-9td-single-cab-l-manual,Isuzu,D-Max,1.9TD single cab L manual,Diesel,483650,Service,9144,3629,1363,14136,False
+isuzu-d-max-1-9td-single-cab-low-rider,Isuzu,D-Max,1.9TD single cab low-rider,Diesel,433860,Service,8203,3578,1322,13102,False
+isuzu-d-max-1-9td-single-cab,Isuzu,D-Max,1.9TD single cab,Diesel,463860,Service,8770,3731,1347,13847,False
+isuzu-d-max-3-0td-extended-cab-lse-4x4,Isuzu,D-Max,3.0TD Extended cab LSE 4x4,Diesel,785720,Service,14855,4038,1613,20506,True
+isuzu-d-max-3-0td-extended-cab-lse,Isuzu,D-Max,3.0TD Extended cab LSE,Diesel,700760,Service,13249,4038,1543,18829,False
+isuzu-d-max-3-0td-double-cab-at35-4x4,Isuzu,D-Max,3.0TD double cab AT35 4x4,Diesel,1211910,Service,22913,4344,1967,29224,True
+isuzu-d-max-3-0td-double-cab-ls-4x4-auto,Isuzu,D-Max,3.0TD double cab LS 4x4 auto,Diesel,810960,Service,15332,4038,1634,21004,True
+isuzu-d-max-3-0td-double-cab-ls-4x4-manual,Isuzu,D-Max,3.0TD double cab LS 4x4 manual,Diesel,791200,Service,14959,4191,1618,20768,True
+isuzu-d-max-3-0td-double-cab-ls-x-rider-4x4,Isuzu,D-Max,3.0TD double cab LS X-Rider 4x4,Diesel,844470,Service,15966,4140,1662,21768,True
+isuzu-d-max-3-0td-double-cab-ls-x-rider,Isuzu,D-Max,3.0TD double cab LS X-Rider,Diesel,792470,Service,14983,4038,1619,20639,True
+isuzu-d-max-3-0td-double-cab-lse-4x4,Isuzu,D-Max,3.0TD double cab LSE 4x4,Diesel,900310,Service,17022,4140,1708,22870,True
+isuzu-d-max-3-0td-double-cab-lse,Isuzu,D-Max,3.0TD double cab LSE,Diesel,850880,Service,16087,4038,1667,21792,True
+isuzu-d-max-3-0td-double-cab-v-cross-4x4,Isuzu,D-Max,3.0TD double cab V-Cross 4x4,Diesel,948930,Service,17941,4140,1749,23829,True
+isuzu-d-max-3-0td-double-cab-v-cross,Isuzu,D-Max,3.0TD double cab V-Cross,Diesel,898380,Service,16985,4038,1707,22729,True
+isuzu-d-max-3-0td-single-cab-l-4x4-auto,Isuzu,D-Max,3.0TD single cab L 4x4 auto,Diesel,689090,Service,13028,3987,1533,18548,False
+isuzu-mu-x-1-9td-ls-4wd,Isuzu,mu-X,1.9TD LS 4WD,Diesel,789700,Service,14930,3833,1617,20380,True
+isuzu-mu-x-1-9td-ls,Isuzu,mu-X,1.9TD LS,Diesel,752400,Service,14225,3578,1586,19389,True
+isuzu-mu-x-3-0td-ls-4wd,Isuzu,mu-X,3.0TD LS 4WD,Diesel,939700,Service,17766,3884,1741,23392,True
+isuzu-mu-x-3-0td-ls,Isuzu,mu-X,3.0TD LS,Diesel,852700,Service,16121,3884,1669,21675,True
+isuzu-mu-x-3-0td-lse-4wd,Isuzu,mu-X,3.0TD LSE 4WD,Diesel,973800,Service,18411,3884,1769,24065,True
+isuzu-mu-x-3-0td-lse,Isuzu,mu-X,3.0TD LSE,Diesel,886800,Service,16766,3884,1697,22348,True
+isuzu-mu-x-3-0td-onyx-xt-4wd,Isuzu,mu-X,3.0TD Onyx XT 4WD,Diesel,1032190,Service,19515,3884,1818,25217,True
+jac-t6-2-0cti-single-cab-4wd-comfort,JAC,T6,2.0CTI single cab 4WD Comfort,Diesel,369900,Opt Service,6993,3782,1269,12044,False
+jac-t6-2-0cti-single-cab-4wd-lux,JAC,T6,2.0CTI single cab 4WD Lux,Diesel,389900,Opt Service,7372,3782,1285,12439,False
+jac-t6-2-0cti-single-cab-comfort,JAC,T6,2.0CTI single cab Comfort,Diesel,309000,Opt Service,5842,3527,1218,10587,False
+jac-t6-2-0cti-single-cab-lux,JAC,T6,2.0CTI single cab Lux,Diesel,324900,Opt Service,6143,3527,1231,10901,False
+jac-t8-2-0cti-double-cab-4wd-lux,JAC,T8,2.0CTI double cab 4WD Lux,Diesel,449900,Service,8506,3987,1335,13828,False
+jac-t8-2-0cti-double-cab-4wd-super-lux,JAC,T8,2.0CTI double cab 4WD Super Lux,Diesel,484900,Service,9168,3987,1364,14518,False
+jac-t8-2-0cti-double-cab-comfort,JAC,T8,2.0CTI double cab Comfort,Diesel,349900,,6615,3987,1252,11854,False
+jac-t8-2-0cti-double-cab-lux,JAC,T8,2.0CTI double cab Lux,Diesel,399900,Service,7561,3987,1294,12841,False
+jac-t8-2-0cti-double-cab-super-lux,JAC,T8,2.0CTI double cab Super Lux,Diesel,434900,Service,8222,3987,1323,13531,False
+jac-t9-2-0cti-double-cab-4wd-black-edition,JAC,T9,2.0CTI double cab 4WD Black Edition,Diesel,629900,Service,11909,4038,1484,17431,False
+jac-t9-2-0cti-double-cab-4wd-hunter-black-edition,JAC,T9,2.0CTI double cab 4WD Hunter Black Edition,Diesel,689900,Service,13043,4038,1534,18615,False
+jac-t9-2-0cti-double-cab-4wd-hunter,JAC,T9,2.0CTI double cab 4WD Hunter,Diesel,689900,Service,13043,4038,1534,18615,False
+jac-t9-2-0cti-double-cab-4wd-lux,JAC,T9,2.0CTI double cab 4WD Lux,Diesel,609900,Service,11531,4038,1468,17036,False
+jac-t9-2-0cti-double-cab-4wd-super-lux,JAC,T9,2.0CTI double cab 4WD Super Lux,Diesel,659900,Service,12476,4038,1509,18023,False
+jac-t9-2-0cti-double-cab-hunter,JAC,T9,2.0CTI double cab Hunter,Diesel,629900,Service,11909,4038,1484,17431,False
+jac-t9-2-0cti-double-cab-lux,JAC,T9,2.0CTI double cab Lux,Diesel,549900,Service,10397,4038,1418,15852,False
+jac-t9-2-0cti-double-cab-super-lux,JAC,T9,2.0CTI double cab Super Lux,Diesel,599900,Service,11342,4038,1459,16839,False
+jac-t9-2-0t-phev-double-cab-4wd-black-edition-plus,JAC,T9,2.0T PHEV double cab 4WD Black Edition Plus,Plug-in hybrid,869900,Service,16447,,1683,,True
+jac-x200-2-0cti-1-3-ton-double-cab-dropside-pro,JAC,X200,2.0CTI 1.3-ton double cab dropside Pro,Diesel,384900,Opt Service,7277,3527,1281,12085,False
+jac-x200-2-0cti-1-5-ton-single-cab-dropside-pro,JAC,X200,2.0CTI 1.5-ton single cab dropside Pro,Diesel,369900,Opt Service,6993,3527,1269,11789,False
+jac-x200-2-8tdi-1-3-ton-double-cab-dropside-lite,JAC,X200,2.8TDi 1.3-ton double cab dropside Lite,Diesel,334900,,6332,4702,1240,12274,False
+jac-x200-2-8tdi-1-5-ton-single-cab-dropside-lite,JAC,X200,2.8TDi 1.5-ton single cab dropside Lite,Diesel,309900,,5859,4089,1219,11167,False
+jac-x200-ev-1-9-ton-single-cab-chassis-cab,JAC,X200,EV 1.9-ton single cab chassis cab,Electric,679900,Service,12854,,1526,,False
+jmc-grand-avenue-2-5td-double-cab-gl-4wd,JMC,Grand Avenue,2.5TD double cab GL 4WD,Diesel,579900,Service,10964,3680,1443,16086,False
+jmc-grand-avenue-2-5td-double-cab-gl,JMC,Grand Avenue,2.5TD double cab GL,Diesel,529900,Service,10018,3680,1401,15100,False
+jmc-grand-avenue-2-5td-double-cab-lx-4wd,JMC,Grand Avenue,2.5TD double cab LX 4WD,Diesel,689900,Service,13043,3680,1534,18257,False
+jmc-grand-avenue-2-5td-double-cab-lx,JMC,Grand Avenue,2.5TD double cab LX,Diesel,639900,Service,12098,3680,1492,17271,False
+jmc-vigus-2-5td-double-cab-gl-4wd,JMC,Vigus,2.5TD double cab GL 4WD,Diesel,499900,Service,9451,3833,1376,14661,False
+jmc-vigus-2-5td-double-cab-gl-auto,JMC,Vigus,2.5TD double cab GL auto,Diesel,459900,Service,8695,3578,1343,13616,False
+jmc-vigus-2-5td-double-cab-gl-manual,JMC,Vigus,2.5TD double cab GL manual,Diesel,399900,Service,7561,3578,1294,12432,False
+jmc-vigus-2-5td-single-cab-gl,JMC,Vigus,2.5TD single cab GL,Diesel,329900,Opt Service,6237,3578,1236,11050,False
+jy-air-lite,JY,Air,Lite,Electric,599000,,11325,,1459,,False
+jaecoo-j5-1-5t-core,Jaecoo,J5,1.5T Core,Petrol,339900,Service,6426,3341,1244,11011,False
+jaecoo-j5-1-5t-glacier,Jaecoo,J5,1.5T Glacier,Petrol,439900,Service,8317,3341,1327,12984,False
+jaecoo-j5-1-5t-hybrid,Jaecoo,J5,1.5T Hybrid,Hybrid,459900,Service,8695,2428,1343,12466,False
+jaecoo-j5-1-5t-inferno,Jaecoo,J5,1.5T Inferno,Petrol,479900,Service,9073,3341,1360,13774,False
+jaecoo-j5-1-5t-vortex,Jaecoo,J5,1.5T Vortex,Petrol,379900,Service,7182,3341,1277,11800,False
+jaecoo-j5-ev,Jaecoo,J5,EV,Electric,549900,Service,10397,,1418,,False
+jaecoo-j7-1-5t-shs-phev,Jaecoo,J7,1.5T SHS PHEV,Plug-in hybrid,689900,Service,13043,,1534,,False
+jaecoo-j7-1-6t-glacier,Jaecoo,J7,1.6T Glacier,Petrol,579900,Service,10964,3118,1443,15524,False
+jaecoo-j7-1-6t-inferno-awd,Jaecoo,J7,1.6T Inferno AWD,Petrol,679900,Service,12854,3474,1526,17854,False
+jaecoo-j7-1-6t-vortex,Jaecoo,J7,1.6T Vortex,Petrol,519900,Service,9829,3118,1393,14340,False
+jeep-gladiator-3-6-rubicon-double-cab-jeep-85,Jeep,Gladiator,3.6 Rubicon double cab Jeep 85,Petrol,1459900,Service,27601,5479,2172,35252,True
+jeep-gladiator-3-6-rubicon-double-cab,Jeep,Gladiator,3.6 Rubicon double cab,Petrol,1427900,Service,26996,5479,2146,34621,True
+jeep-wrangler-unlimited-2-0t-rubicon-jeep-85,Jeep,Wrangler,Unlimited 2.0T Rubicon Jeep 85,Petrol,1399900,Service,26467,5301,2122,33890,True
+jeep-wrangler-unlimited-2-0t-rubicon,Jeep,Wrangler,Unlimited 2.0T Rubicon,Petrol,1366900,Service,25843,5301,2095,33239,True
+jeep-wrangler-unlimited-2-0t-sahara,Jeep,Wrangler,Unlimited 2.0T Sahara,Petrol,1315900,Service,24879,4944,2053,31876,True
+jetour-dashing-1-5t-core,Jetour,Dashing,1.5T Core,Petrol,359900,Service,6804,3474,1260,11539,False
+jetour-dashing-1-5t-prestige,Jetour,Dashing,1.5T Prestige,Petrol,429900,Service,8128,3029,1318,12475,False
+jetour-dashing-1-5t-prime,Jetour,Dashing,1.5T Prime,Petrol,479900,Service,9073,3029,1360,13462,False
+jetour-t1-1-5t-aspire,Jetour,T1,1.5T Aspire,Petrol,544900,Service,10302,3385,1414,15101,False
+jetour-t1-1-5t-edge,Jetour,T1,1.5T Edge,Petrol,514900,Service,9735,3385,1389,14509,False
+jetour-t1-1-5t-i-dm-phev,Jetour,T1,1.5T i-DM PHEV,Plug-in hybrid,689900,Service,13043,,1534,,False
+jetour-t1-2-0t-odyssey-xwd,Jetour,T1,2.0T Odyssey XWD,Petrol,634900,Service,12004,4009,1488,17501,False
+jetour-t1-2-0t-xplora-xwd,Jetour,T1,2.0T Xplora XWD,Petrol,594900,Service,11247,4009,1455,16711,False
+jetour-t2-1-5t-aspire,Jetour,T2,1.5T Aspire,Petrol,569900,Service,10775,3519,1434,15728,False
+jetour-t2-1-5t-i-dm-phev,Jetour,T2,1.5T i-DM PHEV,Plug-in hybrid,779900,Service,14745,,1609,,True
+jetour-t2-2-0t-odyssey-xwd,Jetour,T2,2.0T Odyssey XWD,Petrol,679900,Service,12854,4142,1526,18522,False
+jetour-t2-2-0t-xplora-xwd,Jetour,T2,2.0T Xplora XWD,Petrol,639900,Service,12098,4142,1492,17733,False
+jetour-x70-plus-1-5t-prestige,Jetour,X70 Plus,1.5T Prestige,Petrol,444900,Service,8411,3073,1331,12816,False
+jetour-x70-plus-1-5t-prime,Jetour,X70 Plus,1.5T Prime,Petrol,494900,Service,9357,3073,1372,13802,False
+kia-carens-1-5-ls,Kia,Carens,1.5 LS,Petrol,359995,Service,6806,3207,1260,11274,False
+kia-carens-1-5d-ex,Kia,Carens,1.5D EX,Diesel,499995,Service,9453,2709,1377,13538,False
+kia-carens-1-5d-ls,Kia,Carens,1.5D LS,Diesel,399995,Service,7562,2556,1294,11412,False
+kia-carens-1-5d-lx,Kia,Carens,1.5D LX,Diesel,459995,Service,8697,2709,1343,12749,False
+kia-carens-1-5d-sx,Kia,Carens,1.5D SX,Diesel,599995,Service,11344,2709,1459,15512,False
+kia-carnival-2-2crdi-ex,Kia,Carnival,2.2CRDi EX,Diesel,1049995,Service,19851,3424,1832,25108,True
+kia-carnival-2-2crdi-sxl,Kia,Carnival,2.2CRDi SXL,Diesel,1299995,Service,24578,3424,2040,30042,True
+kia-k2500-2-5td-tipper,Kia,K2500,2.5TD tipper,Diesel,460995,Service,8716,4804,1344,14864,False
+kia-k2500-2-5td-workhorse-dropside-aircon,Kia,K2500,2.5TD workhorse dropside (aircon),Diesel,440995,Service,8338,4804,1328,14470,False
+kia-k2500-2-5td-workhorse-dropside-no-aircon,Kia,K2500,2.5TD workhorse dropside (no aircon),Diesel,424995,Service,8035,4804,1314,14154,False
+kia-k2700-2-7d-workhorse-chassis-cab,Kia,K2700,2.7D workhorse chassis cab,Diesel,376995,Service,7128,5469,1275,13871,False
+kia-k2700-2-7d-workhorse-dropside-aircon,Kia,K2700,2.7D workhorse dropside (aircon),Diesel,409995,Service,7751,5469,1302,14522,False
+kia-k2700-2-7d-workhorse-dropside-no-aircon,Kia,K2700,2.7D workhorse dropside (no aircon),Diesel,393995,Service,7449,5469,1289,14206,False
+kia-k2700-2-7d-workhorse-tipper,Kia,K2700,2.7D workhorse tipper,Diesel,429995,Service,8130,5469,1318,14917,False
+kia-pegas-1-4-ex-auto,Kia,Pegas,1.4 EX auto,Petrol,318995,Service,6031,2673,1226,9930,False
+kia-pegas-1-4-ex-manual,Kia,Pegas,1.4 EX manual,Petrol,303995,Service,5747,2539,1214,9500,False
+kia-pegas-1-4-lx-auto,Kia,Pegas,1.4 LX auto,Petrol,307995,Service,5823,2673,1217,9713,False
+kia-pegas-1-4-lx-manual,Kia,Pegas,1.4 LX manual,Petrol,292995,Service,5539,2539,1205,9283,False
+kia-picanto-1-0-ls-auto,Kia,Picanto,1.0 LS auto,Petrol,256995,Service,4859,2361,1175,8395,False
+kia-picanto-1-0-ls-manual,Kia,Picanto,1.0 LS manual,Petrol,236995,Service,4481,2272,1159,7911,False
+kia-picanto-1-0-ls-panel-van-auto,Kia,Picanto,1.0 LS panel van auto,Petrol,269995,Service,5105,2361,1186,8651,False
+kia-picanto-1-0-ls-panel-van-manual,Kia,Picanto,1.0 LS panel van manual,Petrol,249995,Service,4726,2272,1169,8167,False
+kia-picanto-1-0-lx-auto,Kia,Picanto,1.0 LX auto,Petrol,278995,Service,5275,2361,1193,8829,False
+kia-picanto-1-0-lx-manual,Kia,Picanto,1.0 LX manual,Petrol,260995,Service,4934,2272,1178,8384,False
+kia-picanto-1-2-ex-plus-auto,Kia,Picanto,1.2 EX+ auto,Petrol,325995,Service,6163,2583,1232,9979,False
+kia-picanto-1-2-ex-plus-manual,Kia,Picanto,1.2 EX+ manual,Petrol,307995,Service,5823,2227,1217,9268,False
+kia-picanto-1-2-ex-auto,Kia,Picanto,1.2 EX auto,Petrol,302995,Service,5729,2583,1213,9525,False
+kia-picanto-1-2-ex-manual,Kia,Picanto,1.2 EX manual,Petrol,284995,Service,5388,2272,1198,8858,False
+kia-seltos-1-5-gt-line,Kia,Seltos,1.5 GT Line,Petrol,514995,Service,9737,2851,1389,13976,False
+kia-seltos-1-5-ls-auto,Kia,Seltos,1.5 LS auto,Petrol,414995,Service,7846,2851,1306,12003,False
+kia-seltos-1-5-ls-manual,Kia,Seltos,1.5 LS manual,Petrol,389995,Service,7373,2762,1285,11420,False
+kia-seltos-1-5-lx,Kia,Seltos,1.5 LX,Petrol,464995,Service,8791,2851,1347,12990,False
+kia-seltos-1-5crdi-gt-line,Kia,Seltos,1.5CRDi GT Line,Diesel,544995,Service,10304,2709,1414,14426,False
+kia-seltos-1-5crdi-x-line,Kia,Seltos,1.5CRDi X Line,Diesel,614995,Service,11627,2709,1472,15808,False
+kia-seltos-1-5t-gdi-gt-line-s,Kia,Seltos,1.5T-GDi GT Line S,Petrol,614995,Service,11627,2806,1472,15905,False
+kia-sonet-1-5-ex,Kia,Sonet,1.5 EX,Petrol,404995,Service,7657,2762,1298,11716,False
+kia-sonet-1-5-ls-plus-auto,Kia,Sonet,1.5 LS+ auto,Petrol,339995,Service,6428,2762,1244,10434,False
+kia-sonet-1-5-ls-plus-manual,Kia,Sonet,1.5 LS+ manual,Petrol,309995,Service,5861,2940,1219,10020,False
+kia-sonet-1-5-ls-auto,Kia,Sonet,1.5 LS auto,Petrol,324995,Service,6144,2762,1231,10138,False
+kia-sonet-1-5-ls-manual,Kia,Sonet,1.5 LS manual,Petrol,299995,Service,5672,2940,1211,9822,False
+kia-sonet-1-5-ls-panel-van-auto,Kia,Sonet,1.5 LS panel van auto,Petrol,319995,Service,6050,2762,1227,10039,False
+kia-sonet-1-5-ls-panel-van-manual,Kia,Sonet,1.5 LS panel van manual,Petrol,294995,Service,5577,2940,1207,9724,False
+kia-sonet-1-5-lx,Kia,Sonet,1.5 LX,Petrol,374995,Service,7090,2762,1273,11124,False
+kia-sonet-1-5-sx,Kia,Sonet,1.5 SX,Petrol,484995,Service,9169,2762,1364,13295,False
+kia-sorento-2-2crdi-ex-plus,Kia,Sorento,2.2CRDi EX+,Diesel,999995,Service,18906,3067,1791,23764,True
+kia-sorento-2-2crdi-sx-4x,Kia,Sorento,2.2CRDi SX 4X,Diesel,1199995,Service,22687,3067,1957,27711,True
+kia-sorento-2-2crdi-sxl-4x,Kia,Sorento,2.2CRDi SXL 4X,Diesel,1299995,Service,24578,3067,2040,29684,True
+kia-sportage-1-6crdi-ex,Kia,Sportage,1.6CRDi EX,Diesel,716995,Service,13556,2556,1556,17668,False
+kia-sportage-1-6crdi-gt-line-plus,Kia,Sportage,1.6CRDi GT Line Plus,Diesel,790995,Service,14955,2556,1618,19128,True
+kia-sportage-1-6crdi-lx,Kia,Sportage,1.6CRDi LX,Diesel,662995,Service,12535,2556,1512,16602,False
+kia-sportage-1-6t-gdi-gt-line-plus,Kia,Sportage,1.6T-GDi GT Line Plus,Petrol,766995,Service,14501,2806,1598,18905,True
+kia-sportage-1-6t-gdi-gt-line-s,Kia,Sportage,1.6T-GDi GT Line S,Petrol,823995,Service,15579,2806,1645,20030,True
+kia-sportage-1-6t-gdi-gt-line,Kia,Sportage,1.6T-GDi GT Line,Petrol,738995,Service,13972,2806,1575,18352,False
+kia-tasman-2-2d-double-cab-lx-colour-coded,Kia,Tasman,2.2D double cab LX (colour coded),Diesel,684999,Service,12951,3833,1530,18314,False
+kia-tasman-2-2d-double-cab-lx,Kia,Tasman,2.2D double cab LX,Diesel,679995,Service,12856,3833,1526,18215,False
+kia-tasman-2-2d-double-cab-sx-4x4-colour-coded,Kia,Tasman,2.2D double cab SX 4x4 (colour coded),Diesel,884999,Service,16732,3987,1696,22414,True
+kia-tasman-2-2d-double-cab-sx-4x4,Kia,Tasman,2.2D double cab SX 4x4,Diesel,879995,Service,16637,3987,1692,22316,True
+kia-tasman-2-2d-double-cab-x-pro-4x4-colour-coded,Kia,Tasman,2.2D double cab X pro 4x4 (colour coded),Diesel,1004999,Service,19001,3987,1795,24783,True
+kia-tasman-2-2d-double-cab-x-pro-4x4,Kia,Tasman,2.2D double cab X pro 4x4,Diesel,999995,Service,18906,3987,1791,24684,True
+ldv-d90-2-0td-bi-turbo-elite-4wd,LDV,D90,2.0TD Bi-Turbo Elite 4WD,Diesel,749900,Service,14178,4651,1584,20413,True
+ldv-d90-2-0td-bi-turbo-flagship-4wd,LDV,D90,2.0TD Bi-Turbo Flagship 4WD,Diesel,899900,Service,17014,4651,1708,23373,True
+ldv-g10-plus-2-0td-panel-van,LDV,G10+,2.0TD panel van,Diesel,530000,Opt Service,10020,4038,1401,15459,False
+ldv-t60-2-0td-bi-turbo-double-cab-max-luxe-4x4-auto,LDV,T60,2.0TD Bi-Turbo double cab Max Luxe 4x4 auto,Diesel,702900,Service,13289,4753,1545,19587,False
+ldv-t60-2-0td-bi-turbo-double-cab-max-plus-4x4,LDV,T60,2.0TD Bi-Turbo double cab Max Plus 4x4,Diesel,699900,Service,13233,4549,1542,19324,False
+ldv-t60-2-0td-bi-turbo-double-cab-max-pro-4x4-auto,LDV,T60,2.0TD Bi-Turbo double cab Max Pro 4x4 auto,Diesel,652000,Service,12327,4753,1503,18583,False
+ldv-t60-2-0td-double-cab-elite-4x4-auto,LDV,T60,2.0TD double cab Elite 4x4 auto,Diesel,519900,Service,9829,4344,1393,15567,False
+ldv-t60-2-0td-double-cab-elite-4x4-manual,LDV,T60,2.0TD double cab Elite 4x4 manual,Diesel,479900,Service,9073,4344,1360,14777,False
+ldv-t60-2-0td-double-cab-elite-auto,LDV,T60,2.0TD double cab Elite auto,Diesel,479900,Service,9073,4344,1360,14777,False
+ldv-t60-2-0td-double-cab-elite-manual,LDV,T60,2.0TD double cab Elite manual,Diesel,439900,Service,8317,4344,1327,13988,False
+ldv-t60-2-0td-double-cab-utility-4x4,LDV,T60,2.0TD double cab Utility 4x4,Diesel,429900,,8128,4753,1318,14199,False
+ldv-t60-2-0td-double-cab-utility,LDV,T60,2.0TD double cab Utility,Diesel,389900,,7372,4753,1285,13410,False
+ldv-t60-2-0td-single-cab-utility-4x4,LDV,T60,2.0TD single cab Utility 4x4,Diesel,358900,,6785,4753,1260,12798,False
+ldv-t60-2-0td-single-cab-utility,LDV,T60,2.0TD single cab Utility,Diesel,299900,,5670,4753,1211,11634,False
+ldv-terron-9-2-5td-double-cab-flagship-4x4,LDV,Terron 9,2.5TD double cab Flagship 4x4,Diesel,849900,Service,16068,4038,1667,21773,True
+ldv-terron-9-2-5td-double-cab-premium-4x4,LDV,Terron 9,2.5TD double cab Premium 4x4,Diesel,779900,Service,14745,4038,1609,20391,True
+lamborghini-revuelto-sv,Lamborghini,Revuelto,SV,Plug-in hybrid,15000000,Maintenance,283594,,13396,,True
+lamborghini-revuelto,Lamborghini,Revuelto,base,Plug-in hybrid,12800000,Maintenance,242000,,11572,,True
+lamborghini-temerario,Lamborghini,Temerario,base,Plug-in hybrid,6995000,Maintenance,132249,,6760,,True
+lamborghini-urus-se-performante,Lamborghini,Urus,SE Performante,Plug-in hybrid,5500000,Maintenance,103985,,5521,,True
+lamborghini-urus-se,Lamborghini,Urus,SE,Plug-in hybrid,4875000,Maintenance,92168,,5003,,True
+land-rover-defender-110-d250-hard-top-s,Land Rover,Defender,110 D250 Hard Top S,Diesel,1733500,Maintenance,32774,4242,2399,39415,True
+land-rover-defender-110-d250-s,Land Rover,Defender,110 D250 S,Diesel,1643300,Maintenance,31069,4242,2324,37635,True
+land-rover-defender-110-d250-x-dynamic-se,Land Rover,Defender,110 D250 X-Dynamic SE,Diesel,1878300,Maintenance,35512,4242,2519,42273,True
+land-rover-defender-110-d350-trophy,Land Rover,Defender,110 D350 Trophy,Diesel,2129600,Maintenance,40263,4242,2727,47232,True
+land-rover-defender-110-d350-vertex,Land Rover,Defender,110 D350 Vertex,Diesel,2315700,Maintenance,43781,4344,2882,51007,True
+land-rover-defender-110-d350-x-dynamic-hse,Land Rover,Defender,110 D350 X-Dynamic HSE,Diesel,2044800,Maintenance,38660,4242,2657,45559,True
+land-rover-defender-110-d350-x,Land Rover,Defender,110 D350 X,Diesel,2315700,Maintenance,43781,4242,2882,50905,True
+land-rover-defender-110-octa-black,Land Rover,Defender,110 Octa Black,Petrol,4009400,Maintenance,75803,6013,4286,86102,True
+land-rover-defender-110-octa,Land Rover,Defender,110 Octa,Petrol,3749900,Maintenance,70897,6013,4070,80980,True
+land-rover-defender-110-p400e-x-dynamic-hse,Land Rover,Defender,110 P400e X-Dynamic HSE,Plug-in hybrid,2382000,Maintenance,45035,,2937,,True
+land-rover-defender-110-p400e-x,Land Rover,Defender,110 P400e X,Plug-in hybrid,2446400,Maintenance,46252,,2990,,True
+land-rover-defender-110-p425-vertex,Land Rover,Defender,110 P425 Vertex,Petrol,2399700,Maintenance,45369,5880,2951,54200,True
+land-rover-defender-110-p425-x-dynamic-hse,Land Rover,Defender,110 P425 X-Dynamic HSE,Petrol,2122900,Maintenance,40136,5880,2722,48738,True
+land-rover-defender-110-p425-x-dynamic-se,Land Rover,Defender,110 P425 X-Dynamic SE,Petrol,2090300,Maintenance,39520,5880,2695,48094,True
+land-rover-defender-110-p425-x,Land Rover,Defender,110 P425 X,Petrol,2399700,Maintenance,45369,5880,2951,54200,True
+land-rover-defender-130-d350-outbound,Land Rover,Defender,130 D350 Outbound,Diesel,2164600,Maintenance,40925,4447,2756,48127,True
+land-rover-defender-130-d350-s,Land Rover,Defender,130 D350 S,Diesel,1925500,Maintenance,36404,4447,2558,43409,True
+land-rover-defender-130-d350-vertex,Land Rover,Defender,130 D350 Vertex,Diesel,2461300,Maintenance,46534,4447,3002,53983,True
+land-rover-defender-130-d350-x-dynamic-hse,Land Rover,Defender,130 D350 X-Dynamic HSE,Diesel,2186500,Maintenance,41339,4447,2775,48560,True
+land-rover-defender-130-d350-x-dynamic-se,Land Rover,Defender,130 D350 X-Dynamic SE,Diesel,2088700,Maintenance,39490,4447,2693,46630,True
+land-rover-defender-130-d350-x,Land Rover,Defender,130 D350 X,Diesel,2461300,Maintenance,46534,4447,3002,53983,True
+land-rover-defender-130-v8,Land Rover,Defender,130 V8,Petrol,2628300,Maintenance,49691,5701,3141,58534,True
+land-rover-defender-90-d250-s,Land Rover,Defender,90 D250 S,Diesel,1613000,Maintenance,30496,4242,2299,37037,True
+land-rover-defender-90-d250-x-dynamic-se,Land Rover,Defender,90 D250 X-Dynamic SE,Diesel,1846500,Maintenance,34910,4242,2493,41645,True
+land-rover-defender-90-d350-vertex,Land Rover,Defender,90 D350 Vertex,Diesel,2243700,Maintenance,42420,4242,2822,49484,True
+land-rover-defender-90-d350-x-dynamic-hse,Land Rover,Defender,90 D350 X-Dynamic HSE,Diesel,2011300,Maintenance,38026,4242,2629,44898,True
+land-rover-defender-90-d350-x,Land Rover,Defender,90 D350 X,Diesel,2243700,Maintenance,42420,4242,2822,49484,True
+land-rover-defender-90-v8,Land Rover,Defender,90 V8,Petrol,2386200,Maintenance,45114,5701,2940,53756,True
+land-rover-discovery-sport-d200-landmark,Land Rover,Discovery Sport,D200 Landmark,Diesel,1362900,Maintenance,25767,3118,2092,30977,True
+land-rover-discovery-sport-d200-metropolitan,Land Rover,Discovery Sport,D200 Metropolitan,Diesel,1427900,Maintenance,26996,3118,2146,32260,True
+land-rover-discovery-sport-p300e-landmark,Land Rover,Discovery Sport,P300e Landmark,Plug-in hybrid,1740500,Maintenance,32906,,2405,,True
+land-rover-discovery-sport-p300e-metropolitan,Land Rover,Discovery Sport,P300e Metropolitan,Plug-in hybrid,1825600,Maintenance,34515,,2475,,True
+land-rover-discovery-d350-landmark,Land Rover,Discovery,D350 Landmark,Diesel,2136800,Maintenance,40399,3833,2733,46966,True
+land-rover-discovery-d350-s,Land Rover,Discovery,D350 S,Diesel,1824700,Maintenance,34498,3833,2475,40806,True
+land-rover-discovery-d350-tempest,Land Rover,Discovery,D350 Tempest,Diesel,2363000,Maintenance,44676,3833,2921,51430,True
+land-rover-range-rover-evoque-d200-autobiography,Land Rover,Range Rover Evoque,D200 Autobiography,Diesel,1410900,Maintenance,26675,2964,2132,31771,True
+land-rover-range-rover-evoque-d200-hoxton-edition-black,Land Rover,Range Rover Evoque,D200 Hoxton Edition Black,Diesel,1358700,Maintenance,25688,2964,2088,30741,True
+land-rover-range-rover-evoque-d200-hoxton-edition,Land Rover,Range Rover Evoque,D200 Hoxton Edition,Diesel,1337600,Maintenance,25289,2964,2071,30324,True
+land-rover-range-rover-evoque-p160-dynamic-s,Land Rover,Range Rover Evoque,P160 Dynamic S,Petrol,1156000,Maintenance,21856,3029,1920,26805,True
+land-rover-range-rover-evoque-p160-hoxton-edition,Land Rover,Range Rover Evoque,P160 Hoxton Edition,Petrol,1239200,Maintenance,23429,3029,1989,28447,True
+land-rover-range-rover-sport-d350-autobiography,Land Rover,Range Rover Sport,D350 Autobiography,Diesel,2671800,Maintenance,50514,3782,3177,57473,True
+land-rover-range-rover-sport-d350-battersea-edition,Land Rover,Range Rover Sport,D350 Battersea Edition,Diesel,2565500,Maintenance,48504,3782,3089,55375,True
+land-rover-range-rover-sport-d350-dynamic-hse,Land Rover,Range Rover Sport,D350 Dynamic HSE,Diesel,2601700,Maintenance,49188,3782,3119,56089,True
+land-rover-range-rover-sport-d350-dynamic-se,Land Rover,Range Rover Sport,D350 Dynamic SE,Diesel,2470500,Maintenance,46708,3782,3010,53500,True
+land-rover-range-rover-sport-ev550-autobiography,Land Rover,Range Rover Sport,EV550 Autobiography,Electric,3532900,Maintenance,66794,1274,3891,71959,True
+land-rover-range-rover-sport-ev550-dynamic-hse,Land Rover,Range Rover Sport,EV550 Dynamic HSE,Electric,3402900,Maintenance,64336,1274,3783,69393,True
+land-rover-range-rover-sport-ev550-dynamic-se,Land Rover,Range Rover Sport,EV550 Dynamic SE,Electric,3291100,Maintenance,62222,1274,3690,67187,True
+land-rover-range-rover-sport-ev550-first-edition,Land Rover,Range Rover Sport,EV550 First Edition,Electric,3609200,Maintenance,68237,1274,3954,73465,True
+land-rover-range-rover-sport-p360-autobiography,Land Rover,Range Rover Sport,P360 Autobiography,Petrol,2425700,Maintenance,45861,4187,2973,53021,True
+land-rover-range-rover-sport-p360-battersea-edition,Land Rover,Range Rover Sport,P360 Battersea Edition,Petrol,2307700,Maintenance,43630,4187,2875,50692,True
+land-rover-range-rover-sport-p360-dynamic-hse,Land Rover,Range Rover Sport,P360 Dynamic HSE,Petrol,2335900,Maintenance,44163,4187,2898,51249,True
+land-rover-range-rover-sport-p360-dynamic-se,Land Rover,Range Rover Sport,P360 Dynamic SE,Petrol,2212700,Maintenance,41834,4187,2796,48817,True
+land-rover-range-rover-sport-p460e-autobiography,Land Rover,Range Rover Sport,P460e Autobiography,Plug-in hybrid,2927900,Maintenance,55356,,3389,,True
+land-rover-range-rover-sport-p460e-battersea-edition,Land Rover,Range Rover Sport,P460e Battersea Edition,Plug-in hybrid,2891300,Maintenance,54664,,3359,,True
+land-rover-range-rover-sport-p460e-dynamic-hse,Land Rover,Range Rover Sport,P460e Dynamic HSE,Plug-in hybrid,2841500,Maintenance,53722,,3317,,True
+land-rover-range-rover-sport-p460e-dynamic-se,Land Rover,Range Rover Sport,P460e Dynamic SE,Plug-in hybrid,2796300,Maintenance,52868,,3280,,True
+land-rover-range-rover-sport-p530-autobiography,Land Rover,Range Rover Sport,P530 Autobiography,Petrol,3009800,Maintenance,56904,5256,3457,65617,True
+land-rover-range-rover-sport-p530-dynamic-hse,Land Rover,Range Rover Sport,P530 Dynamic HSE,Petrol,2939000,Maintenance,55566,5256,3398,64220,True
+land-rover-range-rover-sport-p530-dynamic-se,Land Rover,Range Rover Sport,P530 Dynamic SE,Petrol,2833000,Maintenance,53561,5256,3310,62128,True
+land-rover-range-rover-sport-p635-sv-black,Land Rover,Range Rover Sport,P635 SV Black,Petrol,3803500,Maintenance,71910,5211,4115,81236,True
+land-rover-range-rover-sport-p635-sv-carbon,Land Rover,Range Rover Sport,P635 SV Carbon,Petrol,3950300,Maintenance,74685,5211,4237,84134,True
+land-rover-range-rover-sport-p635-sv,Land Rover,Range Rover Sport,P635 SV,Petrol,3554200,Maintenance,67197,5211,3908,76316,True
+land-rover-range-rover-velar-d200-belgravia-edition-black,Land Rover,Range Rover Velar,D200 Belgravia Edition Black,Diesel,1620300,Maintenance,30634,3016,2305,35955,True
+land-rover-range-rover-velar-d200-dynamic-s,Land Rover,Range Rover Velar,D200 Dynamic S,Diesel,1466800,Maintenance,27732,3016,2178,32925,True
+land-rover-range-rover-velar-d300-autobiography,Land Rover,Range Rover Velar,D300 Autobiography,Diesel,2002300,Maintenance,37856,3731,2622,44209,True
+land-rover-range-rover-velar-d300-belgravia-edition-black,Land Rover,Range Rover Velar,D300 Belgravia Edition Black,Diesel,1812900,Maintenance,34275,3731,2465,40471,True
+land-rover-range-rover-d350-autobiography-l-7-seats,Land Rover,Range Rover,D350 Autobiography L 7 seats,Diesel,4151300,Maintenance,78486,3782,4403,86671,True
+land-rover-range-rover-d350-autobiography-l,Land Rover,Range Rover,D350 Autobiography L,Diesel,4115900,Maintenance,77816,3782,4374,85972,True
+land-rover-range-rover-d350-autobiography,Land Rover,Range Rover,D350 Autobiography,Diesel,4017300,Maintenance,75952,3782,4292,84026,True
+land-rover-range-rover-d350-hse,Land Rover,Range Rover,D350 HSE,Diesel,3501400,Maintenance,66198,3782,3865,73845,True
+land-rover-range-rover-ev550-autobiography,Land Rover,Range Rover,EV550 Autobiography,Electric,4460500,Maintenance,84331,1292,4660,90283,True
+land-rover-range-rover-ev550-first-edition,Land Rover,Range Rover,EV550 First Edition,Electric,4531000,Maintenance,85664,1292,4718,91674,True
+land-rover-range-rover-ev550-hse,Land Rover,Range Rover,EV550 HSE,Electric,3916800,Maintenance,74052,1292,4209,79553,True
+land-rover-range-rover-ev550-sv-black,Land Rover,Range Rover,EV550 SV Black,Electric,5311500,Maintenance,100421,1292,5365,107077,True
+land-rover-range-rover-ev550-sv-l-black,Land Rover,Range Rover,EV550 SV L Black,Electric,5709600,Maintenance,107947,1297,5695,114940,True
+land-rover-range-rover-ev550-sv-l-ultra,Land Rover,Range Rover,EV550 SV L Ultra,Electric,6035000,Maintenance,114099,1297,5965,121361,True
+land-rover-range-rover-ev550-sv-l,Land Rover,Range Rover,EV550 SV L,Electric,5470900,Maintenance,103434,1297,5497,110229,True
+land-rover-range-rover-ev550-sv-ultra,Land Rover,Range Rover,EV550 SV Ultra,Electric,5666900,Maintenance,107140,1292,5660,114091,True
+land-rover-range-rover-ev550-sv,Land Rover,Range Rover,EV550 SV,Electric,4994400,Maintenance,94426,1292,5102,100819,True
+land-rover-range-rover-p460e-autobiography,Land Rover,Range Rover,P460e Autobiography,Plug-in hybrid,3975100,Maintenance,75154,,4257,,True
+land-rover-range-rover-p460e-hse,Land Rover,Range Rover,P460e HSE,Plug-in hybrid,3476200,Maintenance,65722,,3844,,True
+land-rover-range-rover-p460e-se,Land Rover,Range Rover,P460e SE,Plug-in hybrid,3288900,Maintenance,62181,,3688,,True
+land-rover-range-rover-p460e-westminster-edition,Land Rover,Range Rover,P460e Westminster Edition,Plug-in hybrid,3424100,Maintenance,64737,,3800,,True
+land-rover-range-rover-p530-autobiography-l-7-seats,Land Rover,Range Rover,P530 Autobiography L 7 seats,Petrol,4578200,Maintenance,86557,5256,4757,96570,True
+land-rover-range-rover-p530-autobiography-l,Land Rover,Range Rover,P530 Autobiography L,Petrol,4541000,Maintenance,85853,5256,4726,95836,True
+land-rover-range-rover-p530-autobiography,Land Rover,Range Rover,P530 Autobiography,Petrol,4437300,Maintenance,83893,5256,4640,93789,True
+land-rover-range-rover-p530-hse,Land Rover,Range Rover,P530 HSE,Petrol,3897200,Maintenance,73682,5256,4193,83130,True
+land-rover-range-rover-p615-sv-black,Land Rover,Range Rover,P615 SV Black,Petrol,5376900,Maintenance,101657,5211,5419,112288,True
+land-rover-range-rover-p615-sv-l-black,Land Rover,Range Rover,P615 SV L Black,Petrol,5828300,Maintenance,110191,5256,5793,121241,True
+land-rover-range-rover-p615-sv-l-ultra,Land Rover,Range Rover,P615 SV L Ultra,Petrol,6180500,Maintenance,116850,5256,6085,128192,True
+land-rover-range-rover-p615-sv-l,Land Rover,Range Rover,P615 SV L,Petrol,5592700,Maintenance,105737,5256,5598,116591,True
+land-rover-range-rover-p615-sv-ultra,Land Rover,Range Rover,P615 SV Ultra,Petrol,5729100,Maintenance,108316,5211,5711,119239,True
+land-rover-range-rover-p615-sv,Land Rover,Range Rover,P615 SV,Petrol,5065900,Maintenance,95777,5211,5161,106150,True
+lepas-l4-1-5-amur,Lepas,L4,1.5 Amur,Petrol,299900,Service,5670,3073,1211,9954,False
+lepas-l4-1-5t-javan,Lepas,L4,1.5T Javan,Petrol,369900,Service,6993,3118,1269,11380,False
+lepas-l4-1-5t-pantera,Lepas,L4,1.5T Pantera,Petrol,419900,Service,7939,3118,1310,12367,False
+lepas-l6-1-5t-javan,Lepas,L6,1.5T Javan,Petrol,469900,Service,8884,3207,1352,13443,False
+lepas-l6-1-5t-pantera,Lepas,L6,1.5T Pantera,Petrol,499900,Service,9451,3207,1376,14035,False
+lexus-es-350e-se,Lexus,ES,350e SE,Electric,1561000,Maintenance,29513,,2256,,True
+lexus-es-350h-ex,Lexus,ES,350h EX,Hybrid,1051200,Maintenance,19874,1960,1833,23668,True
+lexus-es-350h-se,Lexus,ES,350h SE,Hybrid,1232700,Maintenance,23306,1960,1984,27250,True
+lexus-gx-550-overtrail,Lexus,GX,550 Overtrail,Petrol,1856600,Maintenance,35101,5479,2501,43081,True
+lexus-gx-550-se,Lexus,GX,550 SE,Petrol,1928000,Maintenance,36451,5479,2560,44490,True
+lexus-lx-500d-f-sport,Lexus,LX,500d F Sport,Diesel,2697500,Maintenance,51000,4242,3198,58440,True
+lexus-lx-500d-overtrail,Lexus,LX,500d Overtrail,Diesel,2708300,Maintenance,51204,4242,3207,58653,True
+lexus-lx-700h-f-sport,Lexus,LX,700h F Sport,Hybrid,2811900,Maintenance,53163,4454,3293,60910,True
+lexus-lx-700h-overtrail,Lexus,LX,700h Overtrail,Hybrid,2841000,Maintenance,53713,4454,3317,61484,True
+lexus-lx-700h-urban,Lexus,LX,700h Urban,Hybrid,2829200,Maintenance,53490,4454,3307,61251,True
+lexus-nx-350-f-sport,Lexus,NX,350 F Sport,Petrol,1276500,Maintenance,24134,3608,2020,29762,True
+lexus-nx-350h-ex,Lexus,NX,350h EX,Hybrid,1074200,Maintenance,20309,2227,1852,24389,True
+lexus-nx-350h-f-sport,Lexus,NX,350h F Sport,Hybrid,1277500,Maintenance,24153,2227,2021,28401,True
+lexus-nx-350h-se,Lexus,NX,350h SE,Hybrid,1248000,Maintenance,23595,2227,1997,27819,True
+lexus-nx-450h-plus-f-sport,Lexus,NX,450h+ F Sport,Plug-in hybrid,1428700,Maintenance,27011,,2146,,True
+lexus-rx-350-f-sport,Lexus,RX,350 F Sport,Petrol,1647900,Maintenance,31156,3875,2328,37359,True
+lexus-rx-350,Lexus,RX,350,Petrol,1521500,Maintenance,28766,3875,2223,34864,True
+lexus-rx-350h,Lexus,RX,350h,Hybrid,1573400,Maintenance,29747,2405,2266,34419,True
+lexus-rx-450h-plus,Lexus,RX,450h+,Plug-in hybrid,1717400,Maintenance,32470,,2386,,True
+lexus-rx-500h-f-sport,Lexus,RX,500h F Sport,Hybrid,1815900,Maintenance,34332,2895,2467,39694,True
+lexus-rz-500e-direct4-ex,Lexus,RZ,500e Direct4 EX,Electric,1682600,Maintenance,31812,951,2357,35119,True
+lexus-rz-500e-direct4-se,Lexus,RZ,500e Direct4 SE,Electric,1860400,Maintenance,35173,1042,2504,38720,True
+lexus-rz-550e-direct4-f-sport,Lexus,RZ,550e Direct4 F Sport,Electric,1977600,Maintenance,37389,1054,2601,41044,True
+lexus-rz-600e-direct4-f-sport,Lexus,RZ,600e Direct4 F Sport,Electric,2628500,Maintenance,49695,1128,3141,53964,True
+lexus-ux-300h-ex,Lexus,UX,300h EX,Hybrid,957100,Maintenance,18095,1871,1755,21721,True
+mg-cyberster-dual-motor,MG,Cyberster,Dual Motor,Electric,1399900,Maintenance,26467,1094,2122,29683,True
+mg-hs-1-5t-comfort,MG,HS,1.5T Comfort,Petrol,499900,Service,9451,3073,1376,13901,False
+mg-hs-1-5t-luxury,MG,HS,1.5T Luxury,Petrol,534900,Service,10113,3073,1405,14592,False
+mg-hs-2-0t-comfort,MG,HS,2.0T Comfort,Petrol,629900,Service,11909,3831,1484,17224,False
+mg-hs-2-0t-luxury,MG,HS,2.0T Luxury,Petrol,665900,Service,12590,3831,1514,17934,False
+mg-mg3-1-5-comfort-auto,MG,MG3,1.5 Comfort auto,Petrol,309900,Service,5859,2673,1219,9751,False
+mg-mg3-1-5-comfort-manual,MG,MG3,1.5 Comfort manual,Petrol,269900,Service,5103,2673,1186,8961,False
+mg-mg3-1-5-hybrid-plus-luxury,MG,MG3,1.5 Hybrid+ Luxury,Hybrid,469900,Service,8884,1915,1352,12151,False
+mg-mg3-1-5-luxury,MG,MG3,1.5 Luxury,Petrol,359900,Service,6804,2673,1260,10737,False
+mg-zs-pro-1-5-comfort,MG,ZS Pro,1.5 Comfort,Petrol,328900,Service,6218,2851,1235,10304,False
+mg-zs-pro-1-5-luxury,MG,ZS Pro,1.5 Luxury,Petrol,344900,Service,6521,2984,1248,10753,False
+mg-zs-pro-1-5t-comfort,MG,ZS Pro,1.5T Comfort,Petrol,397900,Service,7523,3073,1292,11888,False
+mg-zs-pro-1-5t-luxury,MG,ZS Pro,1.5T Luxury,Petrol,431900,Service,8166,3073,1320,12559,False
+mg-zs-1-5-comfort,MG,ZS,1.5 Comfort,Petrol,289900,Service,5481,3162,1202,9846,False
+mg-zs-1-5-luxury,MG,ZS,1.5 Luxury,Petrol,309900,Service,5859,3162,1219,10240,False
+mini-aceman-e,MINI,Aceman,E,Electric,805000,Maintenance,15220,825,1629,17674,True
+mini-aceman-john-cooper-works-daredevil-edition,MINI,Aceman,John Cooper Works Daredevil Edition,Electric,1098700,Maintenance,20772,,1873,,True
+mini-aceman-se,MINI,Aceman,SE,Electric,902000,Maintenance,17053,808,1710,19571,True
+mini-cooper-c-3-door,MINI,Cooper,C 3-door,Petrol,612051,Maintenance,11572,2673,1469,15714,False
+mini-cooper-c-5-door,MINI,Cooper,C 5-door,Petrol,632051,Maintenance,11950,2673,1486,16108,False
+mini-cooper-c-convertible,MINI,Cooper,C Convertible,Petrol,701402,Maintenance,13261,2940,1543,17744,False
+mini-cooper-john-cooper-works-convertible-daredevil-edition,MINI,Cooper,John Cooper Works Convertible Daredevil Edition,Petrol,976309,Maintenance,18458,3029,1771,23259,True
+mini-cooper-john-cooper-works-daredevil-edition,MINI,Cooper,John Cooper Works Daredevil Edition,Petrol,907074,Maintenance,17149,3029,1714,21892,True
+mini-cooper-john-cooper-works-electric-daredevil-edition,MINI,Cooper,John Cooper Works Electric Daredevil Edition,Electric,994200,Maintenance,18797,888,1786,21471,True
+mini-cooper-john-cooper-works,MINI,Cooper,John Cooper Works,Petrol,750574,Maintenance,14191,3029,1584,18804,True
+mini-cooper-s-3-door,MINI,Cooper,S 3-door,Petrol,660395,Maintenance,12486,2806,1509,16801,False
+mini-cooper-s-5-door,MINI,Cooper,S 5-door,Petrol,691395,Maintenance,13072,2806,1535,17413,False
+mini-cooper-s-convertible,MINI,Cooper,S Convertible,Petrol,774234,Maintenance,14638,2940,1604,19182,True
+mini-cooper-se,MINI,Cooper,SE,Electric,811000,Maintenance,15333,865,1634,17832,True
+mini-countryman-c,MINI,Countryman,C,Petrol,751906,Maintenance,14216,3029,1585,18830,True
+mini-countryman-john-cooper-works-all4-daredevil-edition,MINI,Countryman,John Cooper Works ALL4 Daredevil Edition,Petrol,1126267,Maintenance,21294,3430,1896,26619,True
+mini-countryman-john-cooper-works-all4,MINI,Countryman,John Cooper Works ALL4,Petrol,999767,Maintenance,18902,3430,1791,24122,True
+mini-countryman-s-all4,MINI,Countryman,S ALL4,Petrol,832928,Maintenance,15748,3385,1652,20785,True
+mini-countryman-se-all4,MINI,Countryman,SE ALL4,Electric,1120000,Maintenance,21175,1017,1890,24082,True
+mahindra-bolero-maxx-pik-up-2-5di-city-1-3,Mahindra,Bolero,MaXX Pik-Up 2.5Di City 1.3,Diesel,199000,Opt Service,3762,3016,1127,7905,False
+mahindra-bolero-maxx-pik-up-2-5di-city-1-5,Mahindra,Bolero,MaXX Pik-Up 2.5Di City 1.5,Diesel,229000,Opt Service,4330,3322,1152,8804,False
+mahindra-bolero-maxx-pik-up-2-5di-hd-1-7l,Mahindra,Bolero,MaXX Pik-Up 2.5Di HD 1.7L,Diesel,259000,Opt Service,4897,3782,1177,9856,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11-karoo-dawn,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11 Karoo Dawn,Diesel,672699,Service,12718,4753,1520,18991,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11-karoo-dew,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11 Karoo Dew,Diesel,657399,Service,12429,4753,1507,18689,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11-karoo-dusk,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11 Karoo Dusk,Diesel,657399,Service,12429,4753,1507,18689,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11-karoo-mist,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11 Karoo Mist,Diesel,672699,Service,12718,4753,1520,18991,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11-karoo-storm,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11 Karoo Storm,Diesel,672699,Service,12718,4753,1520,18991,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11-karoo,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11 Karoo,Diesel,560499,Service,10597,4753,1427,16777,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s11,Mahindra,Pik Up,2.2CRDe double cab 4x4 S11,Diesel,527899,Service,9981,4753,1400,16133,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s6-karoo-auto,Mahindra,Pik Up,2.2CRDe double cab 4x4 S6 Karoo auto,Diesel,512599,Service,9691,4753,1387,15832,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s6-karoo-manual,Mahindra,Pik Up,2.2CRDe double cab 4x4 S6 Karoo manual,Diesel,480899,Service,9092,4038,1361,14490,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s6-auto,Mahindra,Pik Up,2.2CRDe double cab 4x4 S6 auto,Diesel,485099,Service,9171,4753,1364,15289,False
+mahindra-pik-up-2-2crde-double-cab-4x4-s6-manual,Mahindra,Pik Up,2.2CRDe double cab 4x4 S6 manual,Diesel,454249,Service,8588,4038,1339,13964,False
+mahindra-pik-up-2-2crde-double-cab-s11-karoo,Mahindra,Pik Up,2.2CRDe double cab S11 Karoo,Diesel,519599,Service,9824,4753,1393,15970,False
+mahindra-pik-up-2-2crde-double-cab-s11,Mahindra,Pik Up,2.2CRDe double cab S11,Diesel,487099,Service,9209,4753,1366,15328,False
+mahindra-pik-up-2-2crde-double-cab-s6-karoo-auto,Mahindra,Pik Up,2.2CRDe double cab S6 Karoo auto,Diesel,471799,Service,8920,4753,1353,15026,False
+mahindra-pik-up-2-2crde-double-cab-s6-karoo-manual,Mahindra,Pik Up,2.2CRDe double cab S6 Karoo manual,Diesel,440099,Service,8321,3935,1327,13583,False
+mahindra-pik-up-2-2crde-double-cab-s6-auto,Mahindra,Pik Up,2.2CRDe double cab S6 auto,Diesel,445299,Service,8419,4753,1331,14503,False
+mahindra-pik-up-2-2crde-double-cab-s6-manual,Mahindra,Pik Up,2.2CRDe double cab S6 manual,Diesel,413849,Service,7824,3935,1305,13065,False
+mahindra-pik-up-2-2crde-single-cab-4x4-s4-aircon,Mahindra,Pik Up,2.2CRDe single cab 4x4 S4 (aircon),Diesel,351399,Opt Service,6644,4038,1253,11935,False
+mahindra-pik-up-2-2crde-single-cab-4x4-s4-no-aircon,Mahindra,Pik Up,2.2CRDe single cab 4x4 S4 (no aircon),Diesel,336699,Opt Service,6366,4038,1241,11645,False
+mahindra-pik-up-2-2crde-single-cab-4x4-s6-karoo,Mahindra,Pik Up,2.2CRDe single cab 4x4 S6 Karoo,Diesel,475599,Service,8992,4038,1356,14386,False
+mahindra-pik-up-2-2crde-single-cab-4x4-s6,Mahindra,Pik Up,2.2CRDe single cab 4x4 S6,Diesel,408999,Service,7733,4038,1301,13071,False
+mahindra-pik-up-2-2crde-single-cab-s4-aircon,Mahindra,Pik Up,2.2CRDe single cab S4 (aircon),Diesel,303549,Opt Service,5739,3935,1214,10888,False
+mahindra-pik-up-2-2crde-single-cab-s4-no-aircon,Mahindra,Pik Up,2.2CRDe single cab S4 (no aircon),Diesel,289249,Opt Service,5469,3935,1202,10606,False
+mahindra-pik-up-2-2crde-single-cab-s6-karoo,Mahindra,Pik Up,2.2CRDe single cab S6 Karoo,Diesel,435599,Service,8236,3935,1323,13494,False
+mahindra-pik-up-2-2crde-single-cab-s6,Mahindra,Pik Up,2.2CRDe single cab S6,Diesel,354499,Service,6702,3935,1256,11894,False
+mahindra-pik-up-2-2crde-single-cab-chassis-cab-s4-aircon,Mahindra,Pik Up,2.2CRDe single cab chassis cab S4 (aircon),Diesel,296999,Opt Service,5615,3935,1208,10759,False
+mahindra-pik-up-2-2crde-single-cab-chassis-cab-s4-no-aircon,Mahindra,Pik Up,2.2CRDe single cab chassis cab S4 (no aircon),Diesel,281699,Opt Service,5326,3935,1196,10457,False
+mahindra-pik-up-2-2crde-single-cab-dropside-s4-aircon,Mahindra,Pik Up,2.2CRDe single cab dropside S4 (aircon),Diesel,315749,Opt Service,5970,3935,1224,11129,False
+mahindra-pik-up-2-2crde-single-cab-dropside-s4-no-aircon,Mahindra,Pik Up,2.2CRDe single cab dropside S4 (no aircon),Diesel,301599,Opt Service,5702,3935,1212,10850,False
+mahindra-scorpio-n-2-2d-z4,Mahindra,Scorpio-N,2.2D Z4,Diesel,489999,Service,9264,,1368,,False
+mahindra-scorpio-n-2-2d-z8-4xplor,Mahindra,Scorpio-N,2.2D Z8 4XPlor,Diesel,594599,Service,11242,,1455,,False
+mahindra-scorpio-n-2-2d-z8,Mahindra,Scorpio-N,2.2D Z8,Diesel,543099,Service,10268,,1412,,False
+mahindra-scorpio-n-2-2d-z8l-4xplor,Mahindra,Scorpio-N,2.2D Z8L 4XPlor,Diesel,629899,Service,11909,,1484,,False
+mahindra-xuv-3xo-1-2t-ax5-auto,Mahindra,XUV 3XO,1.2T AX5 auto,Petrol,349099,Service,6600,2494,1251,10346,False
+mahindra-xuv-3xo-1-2t-ax5-manual,Mahindra,XUV 3XO,1.2T AX5 manual,Petrol,323899,Service,6124,2361,1231,9715,False
+mahindra-xuv-3xo-1-2t-ax7,Mahindra,XUV 3XO,1.2T AX7,Petrol,374999,Service,7090,2494,1273,10857,False
+mahindra-xuv-3xo-1-2t-ax7l,Mahindra,XUV 3XO,1.2T AX7L,Petrol,409699,Service,7746,2494,1302,11542,False
+mahindra-xuv-3xo-1-2t-mx2-auto,Mahindra,XUV 3XO,1.2T MX2 auto,Petrol,279999,Service,5294,2494,1194,8982,False
+mahindra-xuv-3xo-1-2t-mx2-manual,Mahindra,XUV 3XO,1.2T MX2 manual,Petrol,259999,Service,4916,2361,1178,8454,False
+mahindra-xuv-3xo-1-2t-mx3-auto,Mahindra,XUV 3XO,1.2T MX3 auto,Petrol,304599,Service,5759,2494,1215,9468,False
+mahindra-xuv-3xo-1-2t-mx3-manual,Mahindra,XUV 3XO,1.2T MX3 manual,Petrol,283499,Service,5360,2361,1197,8918,False
+mahindra-xuv-3xo-1-2t-mx4,Mahindra,XUV 3XO,1.2T MX4,Petrol,324999,Service,6145,2494,1231,9870,False
+mahindra-xuv700-2-0t-ax5,Mahindra,XUV700,2.0T AX5,Petrol,495199,Service,9362,,1373,,False
+mahindra-xuv700-2-0t-ax7,Mahindra,XUV700,2.0T AX7,Petrol,551399,Service,10425,,1419,,False
+mahindra-xuv700-2-0t-ax7l-black-edition,Mahindra,XUV700,2.0T AX7L Black Edition,Petrol,627899,Service,11871,,1483,,False
+mahindra-xuv700-2-0t-ax7l,Mahindra,XUV700,2.0T AX7L,Petrol,599999,Service,11344,,1459,,False
+maxus-edeliver-3-cab-chassis-cab,Maxus,eDeliver 3,Cab chassis cab,Electric,729100,,13785,,1566,,False
+maxus-edeliver-3-panel-van,Maxus,eDeliver 3,panel van,Electric,729100,,13785,1283,1566,16634,False
+maxus-edeliver-5-crew-cab,Maxus,eDeliver 5,crew cab,Electric,849950,,16069,1369,1667,19105,True
+maxus-edeliver-5-panel-van,Maxus,eDeliver 5,panel van,Electric,849950,,16069,1369,1667,19105,True
+maxus-eterron-9-double-cab-4x4,Maxus,eTerron 9,double cab 4x4,Electric,1380000,,26091,1529,2106,29726,True
+mazda-cx-3-2-0-active-auto,Mazda,CX-3,2.0 Active auto,Petrol,440000,Service,8319,2806,1327,12452,False
+mazda-cx-3-2-0-carbon-edition,Mazda,CX-3,2.0 Carbon Edition,Petrol,551600,Service,10429,2806,1419,14654,False
+mazda-cx-3-2-0-dynamic,Mazda,CX-3,2.0 Dynamic,Petrol,479300,Service,9062,2806,1359,13227,False
+mazda-cx-3-2-0-individual,Mazda,CX-3,2.0 Individual,Petrol,551600,Service,10429,2806,1419,14654,False
+mazda-cx-30-2-0-active,Mazda,CX-30,2.0 Active,Petrol,539800,Service,10206,2940,1410,14555,False
+mazda-cx-30-2-0-carbon-edition,Mazda,CX-30,2.0 Carbon Edition,Petrol,606800,Service,11472,2940,1465,15877,False
+mazda-cx-30-2-0-dynamic,Mazda,CX-30,2.0 Dynamic,Petrol,588100,Service,11119,2940,1450,15508,False
+mazda-cx-30-2-0-individual,Mazda,CX-30,2.0 Individual,Petrol,651500,Service,12317,2940,1502,16759,False
+mazda-cx-5-2-5-active,Mazda,CX-5,2.5 Active,Petrol,578250,Service,10933,3385,1441,15759,False
+mazda-cx-5-2-5-dynamic,Mazda,CX-5,2.5 Dynamic,Petrol,636000,Service,12024,3385,1489,16899,False
+mazda-cx-5-2-5-homura-awd,Mazda,CX-5,2.5 Homura AWD,Petrol,749100,Service,14163,3430,1583,19175,True
+mazda-cx-5-2-5-individual-awd,Mazda,CX-5,2.5 Individual AWD,Petrol,717000,Service,13556,3430,1556,18542,False
+mazda-cx-60-3-3d-awd-individual,Mazda,CX-60,3.3D AWD Individual,Diesel mild hybrid,941000,Service,17791,2504,1742,22037,True
+mazda-cx-60-3-3d-awd-takumi-plus,Mazda,CX-60,3.3D AWD Takumi Plus,Diesel mild hybrid,1102900,Service,20852,2504,1876,25232,True
+mazda-cx-60-3-3d-awd-takumi,Mazda,CX-60,3.3D AWD Takumi,Diesel mild hybrid,1101400,Service,20823,2504,1875,25203,True
+mazda-mazda2-1-5-active,Mazda,Mazda2,1.5 Active,Petrol,289900,Service,5481,2539,1202,9222,False
+mazda-mazda2-1-5-dynamic,Mazda,Mazda2,1.5 Dynamic,Petrol,371300,Service,7020,2673,1270,10962,False
+mazda-mazda2-1-5-individual,Mazda,Mazda2,1.5 Individual,Petrol,417300,Service,7890,2673,1308,11870,False
+mazda-mazda3-hatch-2-0-astina,Mazda,Mazda3,hatch 2.0 Astina,Petrol,642300,Service,12144,2806,1494,16444,False
+mazda-mazda3-hatch-2-0-dynamic,Mazda,Mazda3,hatch 2.0 Dynamic,Petrol,547200,Service,10346,2806,1416,14567,False
+mercedes-amg-a35-hatch-4matic,Mercedes-AMG,A-Class,A35 hatch 4Matic,Petrol,1303931,Maintenance,24652,3296,2043,29992,True
+mercedes-amg-a45-s-hatch-4matic-plus,Mercedes-AMG,A-Class,A45 S hatch 4Matic+,Petrol,1461468,Maintenance,27631,3964,2174,33769,True
+mercedes-amg-cle53-coupe,Mercedes-AMG,CLE,CLE53 coupe,Hybrid,2090833,Maintenance,39530,4321,2695,46546,True
+mercedes-amg-e53,Mercedes-AMG,E-Class,E53,Plug-in hybrid,2518425,Maintenance,47614,,3050,,True
+mercedes-amg-g63,Mercedes-AMG,G-Class,G63,Petrol,4506774,Maintenance,85206,6548,4698,96452,True
+mercedes-amg-gle53-4matic-plus,Mercedes-AMG,GLE,GLE53 4Matic+,Petrol,2455737,Maintenance,46429,4588,2998,54014,True
+mercedes-amg-gle53-coupe-4matic-plus,Mercedes-AMG,GLE,GLE53 coupe 4Matic+,Petrol,2586164,Maintenance,48895,4588,3106,56588,True
+mercedes-amg-gt63-s-coupe,Mercedes-AMG,GT,GT63 S coupe,Plug-in hybrid,4391911,Maintenance,83035,,4603,,True
+mercedes-amg-sl63,Mercedes-AMG,SL,SL63,Petrol,3982165,Maintenance,75288,5835,4263,85386,True
+mercedes-benz-a200-hatch-amg-line,Mercedes-Benz,A-Class,A200 hatch AMG Line,Petrol,815674,Maintenance,15421,2806,1638,19866,True
+mercedes-benz-a200-hatch-night-edition,Mercedes-Benz,A-Class,A200 hatch Night Edition,Petrol,899774,Maintenance,17011,2806,1708,21525,True
+mercedes-benz-a200-hatch-progressive,Mercedes-Benz,A-Class,A200 hatch Progressive,Petrol,815674,Maintenance,15421,2806,1638,19866,True
+mercedes-benz-c200-amg-line,Mercedes-Benz,C-Class,C200 AMG Line,Petrol,1011699,Maintenance,19127,3029,1801,23957,True
+mercedes-benz-c200-avantgarde,Mercedes-Benz,C-Class,C200 Avantgarde,Petrol,943506,Maintenance,17838,3029,1744,22611,True
+mercedes-benz-c220d-amg-line,Mercedes-Benz,C-Class,C220d AMG Line,Diesel,1066790,Maintenance,20169,2402,1846,24418,True
+mercedes-benz-c220d-avantgarde,Mercedes-Benz,C-Class,C220d Avantgarde,Diesel,987665,Maintenance,18673,2402,1781,22856,True
+mercedes-benz-cla200-amg-line,Mercedes-Benz,CLA,CLA200 AMG Line,Hybrid,1018401,Maintenance,19254,2405,1806,23466,True
+mercedes-benz-cla200-progressive,Mercedes-Benz,CLA,CLA200 Progressive,Hybrid,941701,Maintenance,17804,2405,1743,21952,True
+mercedes-benz-cla250-plus-amg-line,Mercedes-Benz,CLA,CLA250+ AMG Line,Electric,1289350,Maintenance,24377,770,2031,27178,True
+mercedes-benz-cla250-plus-progressive,Mercedes-Benz,CLA,CLA250+ Progressive,Electric,1212650,Maintenance,22927,770,1967,25664,True
+mercedes-benz-cle200-cabriolet-amg-line,Mercedes-Benz,CLE,CLE200 cabriolet AMG Line,Petrol,1485520,Maintenance,28086,3252,2193,33531,True
+mercedes-benz-cle200-coupe-amg-line,Mercedes-Benz,CLE,CLE200 coupe AMG Line,Petrol,1324514,Maintenance,25042,3118,2060,30220,True
+mercedes-benz-cle300-4matic-cabriolet-amg-line,Mercedes-Benz,CLE,CLE300 4Matic cabriolet AMG Line,Petrol,1544850,Maintenance,29207,3474,2243,34924,True
+mercedes-benz-cle300-4matic-coupe-amg-line,Mercedes-Benz,CLE,CLE300 4Matic coupe AMG Line,Petrol,1400675,Maintenance,26482,3296,2123,31901,True
+mercedes-benz-e200-amg-line,Mercedes-Benz,E-Class,E200 AMG Line,Petrol,1439267,Maintenance,27211,3207,2155,32573,True
+mercedes-benz-e200-avantgarde,Mercedes-Benz,E-Class,E200 Avantgarde,Petrol,1334267,Maintenance,25226,3207,2068,30501,True
+mercedes-benz-e220d-amg-line,Mercedes-Benz,E-Class,E220d AMG Line,Diesel,1533014,Maintenance,28984,2556,2233,33772,True
+mercedes-benz-e220d-avantgarde,Mercedes-Benz,E-Class,E220d Avantgarde,Diesel,1428014,Maintenance,26998,2556,2146,31700,True
+mercedes-benz-eqv300,Mercedes-Benz,EQV,EQV300,Electric,2300000,Opt Maintenance,43484,1592,2869,47945,True
+mercedes-benz-g450d-amg-line,Mercedes-Benz,G-Class,G450d AMG Line,Diesel,3561202,Maintenance,67329,4804,3914,76048,True
+mercedes-benz-g580-eq-amg-line,Mercedes-Benz,G-Class,G580 EQ AMG Line,Electric,3861657,Maintenance,73010,1661,4163,78834,True
+mercedes-benz-gla200-amg-line,Mercedes-Benz,GLA,GLA200 AMG Line,Petrol,913640,Maintenance,17274,3252,1719,22245,True
+mercedes-benz-gla200-night-edition,Mercedes-Benz,GLA,GLA200 Night Edition,Petrol,984140,Maintenance,18606,3252,1778,23636,True
+mercedes-benz-gla200-progressive,Mercedes-Benz,GLA,GLA200 Progressive,Petrol,913640,Maintenance,17274,3252,1719,22245,True
+mercedes-benz-gla200d-amg-line,Mercedes-Benz,GLA,GLA200d AMG Line,Diesel,1011780,Maintenance,19129,2607,1801,23536,True
+mercedes-benz-gla200d-progressive,Mercedes-Benz,GLA,GLA200d Progressive,Diesel,982080,Maintenance,18567,2607,1776,22950,True
+mercedes-benz-glc200-4matic-amg-line,Mercedes-Benz,GLC,GLC200 4Matic AMG Line,Petrol,1135188,Maintenance,21462,3073,1903,26439,True
+mercedes-benz-glc200-4matic-avantgarde,Mercedes-Benz,GLC,GLC200 4Matic Avantgarde,Petrol,1059938,Maintenance,20039,3073,1841,24954,True
+mercedes-benz-glc220d-4matic-amg-line,Mercedes-Benz,GLC,GLC220d 4Matic AMG Line,Diesel,1278901,Maintenance,24179,2658,2022,28859,True
+mercedes-benz-glc220d-4matic-avantgarde,Mercedes-Benz,GLC,GLC220d 4Matic Avantgarde,Diesel,1194200,Maintenance,22578,2658,1952,27188,True
+mercedes-benz-glc220d-coupe-4matic-amg-line,Mercedes-Benz,GLC,GLC220d coupe 4Matic AMG Line,Diesel,1530772,Maintenance,28941,2607,2231,33779,True
+mercedes-benz-glc220d-coupe-4matic-avantgarde,Mercedes-Benz,GLC,GLC220d coupe 4Matic Avantgarde,Diesel,1443772,Maintenance,27296,2607,2159,32062,True
+mercedes-benz-glc300-4matic-amg-line,Mercedes-Benz,GLC,GLC300 4Matic AMG Line,Petrol,1478535,Maintenance,27954,3252,2188,33393,True
+mercedes-benz-glc300-4matic-avantgarde,Mercedes-Benz,GLC,GLC300 4Matic Avantgarde,Petrol,1393835,Maintenance,26352,3252,2117,31721,True
+mercedes-benz-glc300d-4matic-amg-line,Mercedes-Benz,GLC,GLC300d 4Matic AMG Line,Diesel,1431755,Maintenance,27069,2811,2149,32029,True
+mercedes-benz-glc300d-4matic-avantgarde,Mercedes-Benz,GLC,GLC300d 4Matic Avantgarde,Diesel,1347054,Maintenance,25468,2811,2079,30358,True
+mercedes-benz-glc300d-coupe-4matic-amg-line,Mercedes-Benz,GLC,GLC300d coupe 4Matic AMG Line,Diesel,1591129,Maintenance,30082,2811,2281,35174,True
+mercedes-benz-glc300d-coupe-4matic-avantgarde,Mercedes-Benz,GLC,GLC300d coupe 4Matic Avantgarde,Diesel,1504129,Maintenance,28437,2811,2209,33457,True
+mercedes-benz-gle450d-4matic-amg-line,Mercedes-Benz,GLE,GLE450d 4Matic AMG Line,Diesel,2071022,Maintenance,39155,3884,2679,45718,True
+mercedes-benz-gle450d-4matic-avantgarde,Mercedes-Benz,GLE,GLE450d 4Matic Avantgarde,Diesel,1974997,Maintenance,37340,3884,2599,43823,True
+mercedes-benz-gle450d-coupe-4matic-amg-line,Mercedes-Benz,GLE,GLE450d coupe 4Matic AMG Line,Diesel,2395267,Maintenance,45286,3833,2948,52066,True
+mercedes-benz-gls450d-4matic-amg-line,Mercedes-Benz,GLS,GLS450d 4Matic AMG Line,Diesel,2462017,Maintenance,46548,3833,3003,53384,True
+mercedes-benz-gls450d-4matic,Mercedes-Benz,GLS,GLS450d 4Matic,Diesel,2368817,Maintenance,44786,3833,2926,51544,True
+mercedes-benz-gls580-4matic-amg-line,Mercedes-Benz,GLS,GLS580 4Matic AMG Line,Petrol,2972799,Maintenance,56205,6102,3426,65733,True
+mercedes-benz-s350d-l-amg-line,Mercedes-Benz,S-Class,S350d L AMG Line,Diesel,2662145,Maintenance,50331,3220,3169,56720,True
+mercedes-benz-s350d-l,Mercedes-Benz,S-Class,S350d L,Diesel,2583545,Maintenance,48845,3220,3104,55169,True
+mercedes-benz-s580e-l-4matic-amg-line,Mercedes-Benz,S-Class,S580e L 4Matic AMG Line,Plug-in hybrid,3302701,Maintenance,62442,,3700,,True
+mercedes-benz-s580e-l-4matic,Mercedes-Benz,S-Class,S580e L 4Matic,Plug-in hybrid,3224101,Maintenance,60956,,3635,,True
+mercedes-benz-v300d-exclusive,Mercedes-Benz,V-Class,V300d Exclusive,Diesel,2301577,Opt Maintenance,43514,3578,2870,49962,True
+mercedes-benz-vito-114-cdi-mixto-crewcab-auto,Mercedes-Benz,Vito,114 CDI Mixto crewcab auto,Diesel,1049420,Opt Service / Opt Maintenance,19841,2964,1832,24637,True
+mercedes-benz-vito-114-cdi-mixto-crewcab-manual,Mercedes-Benz,Vito,114 CDI Mixto crewcab manual,Diesel,995946,Opt Service / Opt Maintenance,18830,3118,1788,23735,True
+mercedes-benz-vito-114-cdi-tourer-pro,Mercedes-Benz,Vito,114 CDI Tourer Pro,Diesel,1167984,Opt Service / Opt Maintenance,22082,2964,1930,26977,True
+mercedes-benz-vito-114-cdi-tourer,Mercedes-Benz,Vito,114 CDI Tourer,Diesel,1144524,Opt Service / Opt Maintenance,21639,2964,1911,26514,True
+mercedes-benz-vito-114-cdi-panel-van-pro-auto,Mercedes-Benz,Vito,114 CDI panel van Pro auto,Diesel,969311,Opt Service / Opt Maintenance,18326,2964,1766,23056,True
+mercedes-benz-vito-114-cdi-panel-van-pro-manual,Mercedes-Benz,Vito,114 CDI panel van Pro manual,Diesel,915837,Opt Service / Opt Maintenance,17315,3118,1721,22154,True
+mercedes-benz-vito-114-cdi-panel-van,Mercedes-Benz,Vito,114 CDI panel van,Diesel,907212,Opt Service / Opt Maintenance,17152,3118,1714,21984,True
+mercedes-benz-vito-116-cdi-mixto-pro-crewcab,Mercedes-Benz,Vito,116 CDI Mixto Pro crewcab,Diesel,1033735,Opt Service / Opt Maintenance,19544,3527,1819,24890,True
+mercedes-benz-vito-116-cdi-tourer-pro,Mercedes-Benz,Vito,116 CDI Tourer Pro,Diesel,1195809,Opt Service / Opt Maintenance,22608,3527,1953,28088,True
+mercedes-benz-vito-119-cdi-mixto-select-crewcab,Mercedes-Benz,Vito,119 CDI Mixto Select crewcab,Diesel,1290748,Opt Maintenance,24403,3680,2032,30115,True
+mercedes-benz-vito-119-cdi-tourer-select,Mercedes-Benz,Vito,119 CDI Tourer Select,Diesel,1403838,Opt Maintenance,26541,3680,2126,32347,True
+mercedes-maybach-s580,Mercedes-Maybach,S-Class,S580,Petrol,4199994,Maintenance,79406,4900,4444,88749,True
+mercedes-maybach-sl680,Mercedes-Maybach,SL,SL680,Petrol,5127930,Maintenance,96950,6058,5213,108221,True
+mitsubishi-destinator-1-5t-exceed,Mitsubishi,Destinator,1.5T Exceed,Petrol,569990,Service,10776,3207,1435,15418,False
+mitsubishi-destinator-1-5t-gls,Mitsubishi,Destinator,1.5T GLS,Petrol,489990,Service,9264,3207,1368,13839,False
+mitsubishi-outlander-sport-1-5-exceed,Mitsubishi,Outlander Sport,1.5 Exceed,Petrol,499990,Service,9453,2762,1377,13591,False
+mitsubishi-outlander-sport-1-5-gls,Mitsubishi,Outlander Sport,1.5 GLS,Petrol,449990,Service,8508,2762,1335,12604,False
+mitsubishi-outlander-2-5-edition-25,Mitsubishi,Outlander,2.5 Edition 25,Petrol,819995,Service,15503,3608,1642,20753,True
+mitsubishi-outlander-2-5-exceed,Mitsubishi,Outlander,2.5 Exceed,Petrol,819995,Service,15503,3608,1642,20753,True
+mitsubishi-outlander-2-5-gls-plus,Mitsubishi,Outlander,2.5 GLS Plus,Petrol,769995,Service,14558,3608,1600,19766,True
+mitsubishi-outlander-2-5-gls,Mitsubishi,Outlander,2.5 GLS,Petrol,759995,Service,14369,3608,1592,19569,True
+mitsubishi-pajero-sport-2-4di-d-4x4-exceed,Mitsubishi,Pajero Sport,2.4DI-D 4x4 Exceed,Diesel,904990,Service,17110,4140,1712,22962,True
+mitsubishi-pajero-sport-2-4di-d-4x4,Mitsubishi,Pajero Sport,2.4DI-D 4x4,Diesel,854990,Service,16165,4140,1671,21975,True
+mitsubishi-pajero-sport-2-4di-d,Mitsubishi,Pajero Sport,2.4DI-D,Diesel,789990,Service,14936,4140,1617,20693,True
+mitsubishi-triton-2-4di-d-bi-turbo-double-cab-4x4,Mitsubishi,Triton,2.4DI-D Bi-Turbo double cab 4x4,Diesel,959990,Service,18150,4293,1758,24201,True
+mitsubishi-triton-2-4di-d-double-cab-athlete-4x4,Mitsubishi,Triton,2.4DI-D double cab Athlete 4x4,Diesel,859990,Service,16259,4242,1675,22176,True
+mitsubishi-triton-2-4di-d-double-cab-athlete,Mitsubishi,Triton,2.4DI-D double cab Athlete,Diesel,779990,Service,14747,4242,1609,20597,True
+mitsubishi-triton-2-4di-d-double-cab-edition-46-4x4,Mitsubishi,Triton,2.4DI-D double cab Edition 46 4x4,Diesel,889990,Service,16826,4242,1700,22768,True
+mitsubishi-triton-2-4di-d-double-cab-gl-4x4,Mitsubishi,Triton,2.4DI-D double cab GL 4x4,Diesel,639990,Service,12100,4549,1493,18141,False
+mitsubishi-triton-2-4di-d-double-cab-gls-4x4-auto,Mitsubishi,Triton,2.4DI-D double cab GLS 4x4 auto,Diesel,759990,Service,14369,4242,1592,20203,True
+mitsubishi-triton-2-4di-d-double-cab-gls-4x4-manual,Mitsubishi,Triton,2.4DI-D double cab GLS 4x4 manual,Diesel,739990,Service,13990,3935,1575,19501,True
+mitsubishi-triton-2-4di-d-double-cab-gls,Mitsubishi,Triton,2.4DI-D double cab GLS,Diesel,679990,Service,12856,4242,1526,18624,False
+mitsubishi-triton-2-4di-d-double-cab-xtreme-4x4,Mitsubishi,Triton,2.4DI-D double cab Xtreme 4x4,Diesel,849990,Service,16070,4242,1667,21979,True
+mitsubishi-triton-2-4di-d-double-cab-xtreme,Mitsubishi,Triton,2.4DI-D double cab Xtreme,Diesel,769990,Service,14558,4242,1600,20400,True
+mitsubishi-triton-2-4di-d-single-cab-gl-4x4,Mitsubishi,Triton,2.4DI-D single cab GL 4x4,Diesel,559990,Service,10587,4549,1426,16562,False
+mitsubishi-triton-2-4di-d-single-cab-gl,Mitsubishi,Triton,2.4DI-D single cab GL,Diesel,499990,Service,9453,4549,1377,15378,False
+mitsubishi-xpander-1-5-auto,Mitsubishi,Xpander,1.5 auto,Petrol,385995,Service,7298,3118,1282,11698,False
+mitsubishi-xpander-1-5-manual,Mitsubishi,Xpander,1.5 manual,Petrol,365995,Service,6920,2984,1265,11169,False
+nissan-magnite-1-0-acenta-plus,Nissan,Magnite,1.0 Acenta Plus,Petrol,323900,Service,6124,2628,1231,9982,False
+nissan-magnite-1-0-acenta-auto,Nissan,Magnite,1.0 Acenta auto,Petrol,294400,Service,5566,2628,1206,9400,False
+nissan-magnite-1-0-acenta-manual,Nissan,Magnite,1.0 Acenta manual,Petrol,277300,Service,5243,2628,1192,9063,False
+nissan-magnite-1-0-move-panel-van,Nissan,Magnite,1.0 Move panel van,Petrol,229900,,4347,2628,1153,8127,False
+nissan-magnite-1-0-turbo-acenta-plus,Nissan,Magnite,1.0 Turbo Acenta Plus,Petrol,370900,Service,7012,2673,1269,10954,False
+nissan-magnite-1-0-turbo-acenta-auto,Nissan,Magnite,1.0 Turbo Acenta auto,Petrol,344900,Service,6521,2673,1248,10441,False
+nissan-magnite-1-0-turbo-acenta-manual,Nissan,Magnite,1.0 Turbo Acenta manual,Petrol,329900,Service,6237,2361,1236,9833,False
+nissan-magnite-1-0-turbo-visia,Nissan,Magnite,1.0 Turbo Visia,Petrol,301900,Service,5708,2361,1212,9281,False
+nissan-magnite-1-0-visia-auto,Nissan,Magnite,1.0 Visia auto,Petrol,269200,Service,5090,2628,1185,8903,False
+nissan-magnite-1-0-visia-manual,Nissan,Magnite,1.0 Visia manual,Petrol,252200,Service,4768,2628,1171,8567,False
+nissan-navara-2-5ddti-double-cab-le-plus-4x4,Nissan,Navara,2.5DDTi double cab LE Plus 4x4,Diesel,780000,Service,14747,4140,1609,20495,True
+nissan-navara-2-5ddti-double-cab-pro-4x-4x4,Nissan,Navara,2.5DDTi double cab Pro-4X 4x4,Diesel,835000,Service,15787,4140,1654,21581,True
+nissan-navara-2-5ddti-double-cab-se-plus-4x4,Nissan,Navara,2.5DDTi double cab SE Plus 4x4,Diesel,620000,Service,11722,3884,1476,17082,False
+nissan-navara-2-5ddti-double-cab-se-plus,Nissan,Navara,2.5DDTi double cab SE Plus,Diesel,618000,Service,11684,4140,1474,17298,False
+nissan-tekton-1-0t-t160-visia,Nissan,Tekton,1.0T T160 Visia,Petrol,339999,Service,6428,2628,1244,10300,False
+nissan-tekton-1-3t-t260-acenta,Nissan,Tekton,1.3T T260 Acenta,Petrol,459999,Service,8697,2806,1343,12846,False
+nissan-tekton-1-3t-t260-tekna-plus,Nissan,Tekton,1.3T T260 Tekna+,Petrol,529999,Service,10020,2806,1401,14228,False
+nissan-tekton-1-3t-t260-tekna,Nissan,Tekton,1.3T T260 Tekna,Petrol,499999,Service,9453,2806,1377,13636,False
+nissan-tekton-1-3t-t260-visia,Nissan,Tekton,1.3T T260 Visia,Petrol,399999,Service,7562,2806,1294,11662,False
+nissan-x-trail-2-5-acenta-plus-4wd,Nissan,X-Trail,2.5 Acenta Plus 4WD,Petrol,770900,Service,14575,3474,1601,19650,True
+nissan-x-trail-2-5-acenta,Nissan,X-Trail,2.5 Acenta,Petrol,688900,Service,13025,3296,1533,17854,False
+nissan-x-trail-2-5-visia,Nissan,X-Trail,2.5 Visia,Petrol,599900,Service,11342,3296,1459,16097,False
+omoda-c5-1-5t-230t-elegance-x,Omoda,C5,1.5T 230T Elegance X,Petrol,465900,Service,8808,3073,1348,13230,False
+omoda-c5-1-5t-230t-lux-x,Omoda,C5,1.5T 230T Lux X,Petrol,425900,Service,8052,3073,1315,12441,False
+omoda-c5-1-5t-230t-street-plus,Omoda,C5,1.5T 230T Street +,Petrol,339900,Service,6426,3073,1244,10743,False
+omoda-c5-1-5t-230t-style-x,Omoda,C5,1.5T 230T Style X,Petrol,374900,Service,7088,3073,1273,11434,False
+omoda-c5-1-5t-shs-hev,Omoda,C5,1.5T SHS HEV,Hybrid,479900,Service,9073,2183,1360,12616,False
+omoda-c7-1-5t-shs-phev,Omoda,C7,1.5T SHS PHEV,Plug-in hybrid,689900,Service,13043,,1534,,False
+omoda-c7-1-6t-elegance,Omoda,C7,1.6T Elegance,Petrol,589900,Service,11153,3341,1451,15945,False
+omoda-c7-1-6t-luxury,Omoda,C7,1.6T Luxury,Petrol,539900,Service,10207,3341,1410,14958,False
+omoda-c9-1-5t-phev-explore-awd,Omoda,C9,1.5T PHEV Explore AWD,Plug-in hybrid,999900,Service,18904,,1791,,True
+omoda-c9-2-0tgdi-400t-explore-awd,Omoda,C9,2.0TGDI 400T Explore AWD,Petrol,885900,Service,16749,3786,1696,22232,True
+omoda-c9-2-0tgdi-400t-inspire,Omoda,C9,2.0TGDI 400T Inspire,Petrol,785900,Service,14858,3652,1614,20124,True
+opel-corsa-1-2t-gs-line,Opel,Corsa,1.2T GS Line,Petrol,489900,Service,9262,2806,1368,13436,False
+opel-grandland-1-6t-edition,Opel,Grandland,1.6T Edition,Petrol,754900,Service,14272,3118,1588,18978,True
+opel-grandland-1-6t-gs-line,Opel,Grandland,1.6T GS Line,Petrol,799900,Service,15123,3118,1625,19866,True
+opel-mokka-1-2t-edition,Opel,Mokka,1.2T Edition,Petrol,534900,Service,10113,2717,1405,14235,False
+opel-mokka-1-2t-gs-line,Opel,Mokka,1.2T GS Line,Petrol,579900,Service,10964,2717,1443,15124,False
+peugeot-2008-1-2t-allure,Peugeot,2008,1.2T Allure,Petrol,529900,Service,10018,2895,1401,14315,False
+peugeot-2008-1-2t-gt,Peugeot,2008,1.2T GT,Petrol,589900,Service,11153,2895,1451,15499,False
+peugeot-landtrek-1-9d-double-cab-4action-4x4,Peugeot,Landtrek,1.9D double cab 4Action 4x4,Diesel,759900,Service,14367,4651,1592,20610,True
+peugeot-landtrek-1-9d-double-cab-active-4x4,Peugeot,Landtrek,1.9D double cab Active 4x4,Diesel,556900,Opt Service,10529,3833,1424,15786,False
+peugeot-landtrek-1-9d-double-cab-allure,Peugeot,Landtrek,1.9D double cab Allure,Diesel,666900,Service,12609,4549,1515,18672,False
+peugeot-landtrek-1-9d-double-cab-professional,Peugeot,Landtrek,1.9D double cab Professional,Diesel,463900,Opt Service,8771,3629,1347,13746,False
+peugeot-landtrek-1-9d-single-cab-professional,Peugeot,Landtrek,1.9D single cab Professional,Diesel,396900,Opt Service,7504,3629,1291,12424,False
+peugeot-landtrek-2-2d-double-cab-4action-4x4,Peugeot,Landtrek,2.2D double cab 4Action 4x4,Diesel,759900,Service,14367,4242,1592,20201,True
+peugeot-landtrek-2-2d-double-cab-allure,Peugeot,Landtrek,2.2D double cab Allure,Diesel,666900,Service,12609,3884,1515,18008,False
+peugeot-partner-1-6hdi-lwb-panel-van,Peugeot,Partner,1.6HDI LWB panel van,Diesel,508900,Service,9621,2607,1384,13612,False
+peugeot-partner-1-6hdi-swb-panel-van,Peugeot,Partner,1.6HDI SWB panel van,Diesel,479900,Service,9073,2607,1360,13040,False
+porsche-911-carrera-4-gts-cabriolet,Porsche,911,Carrera 4 GTS cabriolet,Hybrid,4099000,Maintenance,77497,4855,4360,86712,True
+porsche-911-carrera-4-gts-coupe,Porsche,911,Carrera 4 GTS coupe,Hybrid,3831000,Maintenance,72430,4766,4138,81334,True
+porsche-911-carrera-4s-cabriolet,Porsche,911,Carrera 4S cabriolet,Petrol,3668000,Maintenance,69348,4811,4003,78161,True
+porsche-911-carrera-4s-coupe,Porsche,911,Carrera 4S coupe,Petrol,3401000,Maintenance,64300,4721,3781,72803,True
+porsche-911-carrera-gts-cabriolet,Porsche,911,Carrera GTS cabriolet,Hybrid,3945000,Maintenance,74585,4811,4232,83628,True
+porsche-911-carrera-gts-coupe,Porsche,911,Carrera GTS coupe,Hybrid,3677000,Maintenance,69518,4766,4010,78294,True
+porsche-911-carrera-s-cabriolet,Porsche,911,Carrera S cabriolet,Petrol,3513000,Maintenance,66418,4677,3874,74969,True
+porsche-911-carrera-s-coupe,Porsche,911,Carrera S coupe,Petrol,3246000,Maintenance,61370,4543,3653,69566,True
+porsche-911-carrera-t-cabriolet,Porsche,911,Carrera T cabriolet,Petrol,3356000,Maintenance,63449,5211,3744,72405,True
+porsche-911-carrera-t-coupe,Porsche,911,Carrera T coupe,Petrol,3072000,Maintenance,58080,5122,3509,66711,True
+porsche-911-carrera-cabriolet,Porsche,911,Carrera cabriolet,Petrol,3080000,Maintenance,58231,4766,3515,66513,True
+porsche-911-carrera-coupe,Porsche,911,Carrera coupe,Petrol,2811000,Maintenance,53146,4721,3292,61159,True
+porsche-911-gt3-s-c,Porsche,911,GT3 S/C,Petrol,6138000,Maintenance,116047,6770,6050,128867,True
+porsche-911-gt3-auto,Porsche,911,GT3 auto,Petrol,4795000,Maintenance,90656,6058,4937,101650,True
+porsche-911-gt3-manual,Porsche,911,GT3 manual,Petrol,4795000,Maintenance,90656,6770,4937,102363,True
+porsche-911-gt3-touring-auto,Porsche,911,GT3 touring auto,Petrol,4795000,Maintenance,90656,6058,4937,101650,True
+porsche-911-gt3-touring-manual,Porsche,911,GT3 touring manual,Petrol,4795000,Maintenance,90656,6770,4937,102363,True
+porsche-911-targa-4-gts,Porsche,911,targa 4 GTS,Hybrid,4099000,Maintenance,77497,4855,4360,86712,True
+porsche-911-targa-4s,Porsche,911,targa 4S,Petrol,3703000,Maintenance,70010,4811,4032,78852,True
+porsche-911-turbo-s-cabriolet,Porsche,911,turbo S cabriolet,Hybrid,5991000,Maintenance,113268,5345,5928,124541,True
+porsche-911-turbo-s-coupe,Porsche,911,turbo S coupe,Hybrid,5722000,Maintenance,108182,5256,5705,119143,True
+porsche-cayenne-black-edition,Porsche,Cayenne,Black Edition,Petrol,2529000,Maintenance,47814,4632,3058,55505,True
+porsche-cayenne,Porsche,Cayenne,base,Petrol,2187000,Maintenance,41348,4632,2775,48755,True
+porsche-cayenne-gts-coupe,Porsche,Cayenne,GTS coupe,Petrol,2788000,Maintenance,52711,5479,3273,61463,True
+porsche-cayenne-gts,Porsche,Cayenne,GTS,Petrol,2707000,Maintenance,51179,5479,3206,59864,True
+porsche-cayenne-s-coupe,Porsche,Cayenne,S coupe,Petrol,2597000,Maintenance,49100,5479,3115,57693,True
+porsche-cayenne-s-e-hybrid-black-edition,Porsche,Cayenne,S e-hybrid Black Edition,Plug-in hybrid,3282000,Maintenance,62050,,3683,,True
+porsche-cayenne-s-e-hybrid-coupe-black-edition,Porsche,Cayenne,S e-hybrid coupe Black Edition,Plug-in hybrid,3527000,Maintenance,66682,,3886,,True
+porsche-cayenne-s-e-hybrid-coupe,Porsche,Cayenne,S e-hybrid coupe,Plug-in hybrid,2980000,Maintenance,56341,,3432,,True
+porsche-cayenne-s-e-hybrid,Porsche,Cayenne,S e-hybrid,Plug-in hybrid,2884000,Maintenance,54526,,3353,,True
+porsche-cayenne-s,Porsche,Cayenne,S,Petrol,2466000,Maintenance,46623,5479,3006,55108,True
+porsche-cayenne-coupe-black-edition,Porsche,Cayenne,coupe Black Edition,Petrol,2799000,Maintenance,52919,4632,3282,60833,True
+porsche-cayenne-coupe,Porsche,Cayenne,coupe,Petrol,2272000,Maintenance,42955,4632,2845,50433,True
+porsche-cayenne-e-hybrid-black-edition,Porsche,Cayenne,e-hybrid Black Edition,Plug-in hybrid,3078000,Maintenance,58194,,3514,,True
+porsche-cayenne-e-hybrid-coupe-black-edition,Porsche,Cayenne,e-hybrid coupe Black Edition,Plug-in hybrid,3313000,Maintenance,62636,,3708,,True
+porsche-cayenne-e-hybrid-coupe,Porsche,Cayenne,e-hybrid coupe,Plug-in hybrid,2758000,Maintenance,52144,,3248,,True
+porsche-cayenne-e-hybrid,Porsche,Cayenne,e-hybrid,Plug-in hybrid,2668000,Maintenance,50442,,3174,,True
+porsche-cayenne-turbo-gt,Porsche,Cayenne,turbo GT,Petrol,4660000,Maintenance,88103,5301,4825,98229,True
+porsche-cayenne-turbo-e-hybrid-coupe,Porsche,Cayenne,turbo e-hybrid coupe,Plug-in hybrid,3902000,Maintenance,73772,,4197,,True
+porsche-cayenne-turbo-e-hybrid,Porsche,Cayenne,turbo e-hybrid,Plug-in hybrid,3843000,Maintenance,72657,,4148,,True
+porsche-macan-gts,Porsche,Macan,GTS,Petrol,2156000,Maintenance,40762,4410,2749,47921,True
+porsche-macan-s,Porsche,Macan,S,Petrol,1854000,Maintenance,35052,4410,2499,41961,True
+porsche-macan-t,Porsche,Macan,T,Petrol,1720000,Maintenance,32519,3920,2388,38826,True
+porsche-panamera-4-e-hybrid-executive,Porsche,Panamera,4 e-hybrid executive,Plug-in hybrid,3054000,Maintenance,57740,,3494,,True
+porsche-panamera-4-e-hybrid,Porsche,Panamera,4 e-hybrid,Plug-in hybrid,2900000,Maintenance,54828,,3366,,True
+porsche-panamera-4,Porsche,Panamera,4,Petrol,2479000,Maintenance,46869,4410,3017,54295,True
+porsche-panamera-4s-e-hybrid,Porsche,Panamera,4S e-hybrid,Plug-in hybrid,3099000,Maintenance,58591,,3531,,True
+porsche-panamera-gts,Porsche,Panamera,GTS,Petrol,3344000,Maintenance,63223,5211,3734,72168,True
+porsche-panamera,Porsche,Panamera,base,Petrol,2402000,Maintenance,45413,4232,2953,52598,True
+porsche-panamera-turbo-s-e-hybrid,Porsche,Panamera,turbo S e-hybrid,Plug-in hybrid,4992000,Maintenance,94380,,5100,,True
+porsche-panamera-turbo-e-hybrid,Porsche,Panamera,turbo e-hybrid,Plug-in hybrid,4382000,Maintenance,82847,,4594,,True
+porsche-taycan-4-cross-turismo,Porsche,Taycan,4 Cross Turismo,Electric,3401000,Maintenance,64300,1166,3781,69247,True
+porsche-taycan-4,Porsche,Taycan,4,Electric,3203000,Maintenance,60557,1094,3617,65268,True
+porsche-taycan-4s-cross-turismo,Porsche,Taycan,4S Cross Turismo,Electric,3615000,Maintenance,68346,1169,3959,73473,True
+porsche-taycan-4s,Porsche,Taycan,4S,Electric,3468000,Maintenance,65567,1108,3837,70512,True
+porsche-taycan-gts,Porsche,Taycan,GTS,Electric,4136000,Maintenance,78196,1111,4391,83698,True
+porsche-taycan,Porsche,Taycan,base,Electric,3067000,Maintenance,57986,1042,3504,62532,True
+porsche-taycan-turbo-cross-turismo,Porsche,Taycan,turbo Cross Turismo,Electric,4592000,Maintenance,86818,1177,4769,92763,True
+porsche-taycan-turbo-gt-weissach,Porsche,Taycan,turbo GT Weissach,Electric,6018000,Maintenance,113778,1200,5951,120929,True
+porsche-taycan-turbo-gt,Porsche,Taycan,turbo GT,Electric,6068000,Maintenance,114723,1211,5992,121927,True
+porsche-taycan-turbo-s,Porsche,Taycan,turbo S,Electric,5660000,Maintenance,107010,1100,5654,113763,True
+porsche-taycan-turbo,Porsche,Taycan,turbo,Electric,4557000,Maintenance,86156,1103,4740,91998,True
+renault-captur-1-3t-esprit-alpine,Renault,Captur,1.3T Esprit Alpine,Petrol,614999,Service,11627,2940,1472,16039,False
+renault-captur-1-3t-iconic,Renault,Captur,1.3T Iconic,Petrol,544999,Service,10304,2940,1414,14658,False
+renault-captur-1-3t-techno,Renault,Captur,1.3T Techno,Petrol,515999,Service,9756,2940,1390,14085,False
+renault-duster-1-0t-evolution,Renault,Duster,1.0T Evolution,Petrol,339999,Service,6428,2316,1244,9988,False
+renault-duster-1-3t-evolution,Renault,Duster,1.3T Evolution,Petrol,379999,Service,7184,2494,1277,10956,False
+renault-duster-1-3t-iconic,Renault,Duster,1.3T Iconic,Petrol,499999,Service,9453,2405,1377,13235,False
+renault-duster-1-3t-techno-plus,Renault,Duster,1.3T Techno+,Petrol,439999,Service,8319,2405,1327,12051,False
+renault-duster-1-3t-techno,Renault,Duster,1.3T Techno,Petrol,399999,Service,7562,2405,1294,11261,False
+renault-kiger-1-0-evolution,Renault,Kiger,1.0 Evolution,Petrol,219999,Service,4159,2361,1144,7665,False
+renault-kiger-1-0-techno-auto,Renault,Kiger,1.0 Techno auto,Petrol,254999,Service,4821,2316,1173,8311,False
+renault-kiger-1-0-techno-manual,Renault,Kiger,1.0 Techno manual,Petrol,244999,Service,4632,2361,1165,8158,False
+renault-kiger-1-0t-iconic-auto,Renault,Kiger,1.0T Iconic auto,Petrol,329999,Service,6239,2673,1236,10147,False
+renault-kiger-1-0t-iconic-manual,Renault,Kiger,1.0T Iconic manual,Petrol,298999,Service,5653,2227,1210,9090,False
+renault-kiger-1-0t-techno,Renault,Kiger,1.0T Techno,Petrol,278999,Service,5275,2227,1193,8695,False
+renault-kwid-1-0-10-anniversary-edition-auto,Renault,Kwid,1.0 10 Anniversary Edition auto,Petrol,219999,Service,4159,2183,1144,7486,False
+renault-kwid-1-0-10-anniversary-edition-manual,Renault,Kwid,1.0 10 Anniversary Edition manual,Petrol,209799,Service,3967,2183,1136,7285,False
+renault-kwid-1-0-climber-auto,Renault,Kwid,1.0 Climber auto,Petrol,222999,Service,4216,2183,1147,7546,False
+renault-kwid-1-0-climber-manual,Renault,Kwid,1.0 Climber manual,Petrol,212999,Service,4027,2183,1139,7348,False
+renault-kwid-1-0-evolution,Renault,Kwid,1.0 Evolution,Petrol,178799,Service,3380,2183,1110,6673,False
+renault-kwid-1-0-techno-auto,Renault,Kwid,1.0 Techno auto,Petrol,209999,Service,3970,2183,1136,7289,False
+renault-kwid-1-0-techno-manual,Renault,Kwid,1.0 Techno manual,Petrol,199999,Service,3781,2183,1128,7092,False
+renault-trafic-2-0dci-evolution-plus,Renault,Trafic,2.0dCi Evolution+,Diesel,1016999,Service,19228,3680,1805,24713,True
+renault-trafic-2-0dci-evolution,Renault,Trafic,2.0dCi Evolution,Diesel,979999,Service,18528,3680,1774,23982,True
+renault-trafic-2-0dci-techno-plus,Renault,Trafic,2.0dCi Techno+,Diesel,1049999,Service,19852,3680,1832,25364,True
+renault-trafic-2-0dci-panel-van,Renault,Trafic,2.0dCi panel van,Diesel,635999,Service,12024,3680,1489,17194,False
+renault-triber-1-0-evolution,Renault,Triber,1.0 Evolution,Petrol,218999,Service,4140,2450,1144,7734,False
+renault-triber-1-0-express-panel-van,Renault,Triber,1.0 Express panel van,Petrol,249999,Service,4727,2450,1169,8346,False
+renault-triber-1-0-iconic-auto,Renault,Triber,1.0 Iconic auto,Petrol,259999,Service,4916,2450,1178,8543,False
+renault-triber-1-0-iconic-manual,Renault,Triber,1.0 Iconic manual,Petrol,249999,Service,4727,2450,1169,8346,False
+renault-triber-1-0-techno,Renault,Triber,1.0 Techno,Petrol,233999,Service,4424,2450,1156,8030,False
+subaru-crosstrek-2-0i-l,Subaru,Crosstrek,2.0i L,Petrol,609000,Maintenance,11514,3207,1467,16188,False
+subaru-crosstrek-2-0i-s,Subaru,Crosstrek,2.0i S,Petrol,699000,Maintenance,13215,3207,1541,17964,False
+subaru-forester-2-5i-field,Subaru,Forester,2.5i Field,Petrol,699000,Maintenance,13215,3519,1541,18276,False
+subaru-forester-2-5i-premium,Subaru,Forester,2.5i Premium,Petrol,830000,Maintenance,15692,3519,1650,20861,True
+subaru-forester-2-5i-sport,Subaru,Forester,2.5i Sport,Petrol,790000,Maintenance,14936,3519,1617,20072,True
+subaru-forester-2-5i-touring,Subaru,Forester,2.5i Touring,Petrol,740000,Maintenance,13991,3519,1575,19085,True
+subaru-outback-2-4t-wilderness-xt,Subaru,Outback,2.4T Wilderness XT,Petrol,1090000,Maintenance,20608,4321,1866,26794,True
+subaru-outback-2-5-premium,Subaru,Outback,2.5 Premium,Petrol,950000,Maintenance,17961,3608,1750,23318,True
+subaru-wrx-2-4t-ts-es,Subaru,WRX,2.4T tS ES,Petrol,999000,Maintenance,18887,3786,1790,24464,True
+subaru-wrx-2-4t,Subaru,WRX,2.4T,Petrol,899000,Maintenance,16997,4410,1707,23114,True
+suzuki-across-1-5-gl-auto,Suzuki,Across,1.5 GL auto,Petrol,372900,Service,7050,2361,1271,10682,False
+suzuki-across-1-5-gl-manual,Suzuki,Across,1.5 GL manual,Petrol,349900,Service,6615,2361,1252,10228,False
+suzuki-across-1-5-glx,Suzuki,Across,1.5 GLX,Petrol,464900,Service,8790,2361,1347,12498,False
+suzuki-baleno-1-5-gl-auto,Suzuki,Baleno,1.5 GL auto,Petrol,294900,Service,5575,2539,1207,9321,False
+suzuki-baleno-1-5-gl-manual,Suzuki,Baleno,1.5 GL manual,Petrol,272900,Service,5160,2405,1188,8753,False
+suzuki-baleno-1-5-glx-auto,Suzuki,Baleno,1.5 GLX auto,Petrol,341900,Service,6464,2539,1245,10248,False
+suzuki-baleno-1-5-glx-manual,Suzuki,Baleno,1.5 GLX manual,Petrol,321900,Service,6086,2405,1229,9720,False
+suzuki-celerio-1-0-ga,Suzuki,Celerio,1.0 GA,Petrol,188900,Service,3571,1960,1119,6650,False
+suzuki-celerio-1-0-gl-auto,Suzuki,Celerio,1.0 GL auto,Petrol,225900,Service,4271,1871,1149,7291,False
+suzuki-celerio-1-0-gl-manual,Suzuki,Celerio,1.0 GL manual,Petrol,210900,Service,3987,1960,1137,7084,False
+suzuki-dzire-1-2-ga,Suzuki,DZire,1.2 GA,Petrol,232900,Service,4403,1960,1155,7518,False
+suzuki-dzire-1-2-gl-plus-auto,Suzuki,DZire,1.2 GL+ auto,Petrol,275900,Service,5216,2004,1191,8411,False
+suzuki-dzire-1-2-gl-plus-manual,Suzuki,DZire,1.2 GL+ manual,Petrol,255900,Service,4838,1960,1174,7972,False
+suzuki-eeco-1-2-panel-van,Suzuki,Eeco,1.2 panel van,Petrol,231900,,4384,2405,1154,7944,False
+suzuki-ertiga-1-5-ga,Suzuki,Ertiga,1.5 GA,Petrol,309900,Service,5859,2762,1219,9840,False
+suzuki-ertiga-1-5-gl-auto,Suzuki,Ertiga,1.5 GL auto,Petrol,369900,Service,6993,2762,1269,11024,False
+suzuki-ertiga-1-5-gl-manual,Suzuki,Ertiga,1.5 GL manual,Petrol,349900,Service,6615,2762,1252,10629,False
+suzuki-fronx-1-5-gl-auto,Suzuki,Fronx,1.5 GL auto,Petrol,328900,Service,6218,2539,1235,9992,False
+suzuki-fronx-1-5-gl-manual,Suzuki,Fronx,1.5 GL manual,Petrol,303900,Service,5746,2450,1214,9409,False
+suzuki-fronx-1-5-glx-auto,Suzuki,Fronx,1.5 GLX auto,Petrol,372900,Service,7050,2539,1271,10860,False
+suzuki-fronx-1-5-glx-manual,Suzuki,Fronx,1.5 GLX manual,Petrol,352900,Service,6672,2450,1255,10376,False
+suzuki-grand-vitara-1-5-gl-auto,Suzuki,Grand Vitara,1.5 GL auto,Petrol,381900,Service,7220,2673,1279,11171,False
+suzuki-grand-vitara-1-5-gl-manual,Suzuki,Grand Vitara,1.5 GL manual,Petrol,359900,Service,6804,2673,1260,10737,False
+suzuki-grand-vitara-1-5-glx-auto,Suzuki,Grand Vitara,1.5 GLX auto,Petrol,453900,Service,8582,2673,1338,12592,False
+suzuki-jimny-1-5-gl-allgrip-5-door-manual,Suzuki,Jimny,1.5 GL AllGrip 5-door manual,Petrol,441900,Service,8355,2806,1328,12489,False
+suzuki-jimny-1-5-glx-allgrip-3-door-dsbsii-auto,Suzuki,Jimny,1.5 GLX AllGrip 3-door DSBSII auto,Petrol,483900,Service,9149,3029,1363,13541,False
+suzuki-jimny-1-5-glx-allgrip-3-door-dsbsii-manual,Suzuki,Jimny,1.5 GLX AllGrip 3-door DSBSII manual,Petrol,461900,Service,8733,2806,1345,12884,False
+suzuki-jimny-1-5-glx-allgrip-3-door-auto,Suzuki,Jimny,1.5 GLX AllGrip 3-door auto,Petrol,468900,Service,8865,3029,1351,13245,False
+suzuki-jimny-1-5-glx-allgrip-3-door-manual,Suzuki,Jimny,1.5 GLX AllGrip 3-door manual,Petrol,446900,Service,8449,2806,1332,12588,False
+suzuki-jimny-1-5-glx-allgrip-5-door-auto,Suzuki,Jimny,1.5 GLX AllGrip 5-door auto,Petrol,491900,Service,9300,3029,1370,13699,False
+suzuki-jimny-1-5-glx-allgrip-5-door-manual,Suzuki,Jimny,1.5 GLX AllGrip 5-door manual,Petrol,469900,Service,8884,2806,1352,13042,False
+suzuki-s-presso-1-0-gl-plus-auto,Suzuki,S-Presso,1.0 GL+ auto,Petrol,203900,Service,3855,1960,1131,6946,False
+suzuki-s-presso-1-0-gl-plus,Suzuki,S-Presso,1.0 GL+,Petrol,189900,Service,3590,2049,1119,6759,False
+suzuki-s-presso-1-0-gl-auto,Suzuki,S-Presso,1.0 GL auto,Petrol,192900,Service,3647,1960,1122,6729,False
+suzuki-s-presso-1-0-gl-manual,Suzuki,S-Presso,1.0 GL manual,Petrol,178900,Service,3382,2049,1110,6542,False
+suzuki-super-carry-1-2,Suzuki,Super Carry,1.2,Petrol,197900,,3742,,1126,,False
+suzuki-swift-1-2-gl-plus-auto,Suzuki,Swift,1.2 GL+ auto,Petrol,270900,Service,5122,2049,1187,8357,False
+suzuki-swift-1-2-gl-plus-manual,Suzuki,Swift,1.2 GL+ manual,Petrol,250900,Service,4744,1960,1170,7873,False
+suzuki-swift-1-2-gl,Suzuki,Swift,1.2 GL,Petrol,228900,Service,4328,1960,1152,7439,False
+suzuki-swift-1-2-glx-auto,Suzuki,Swift,1.2 GLX auto,Petrol,296900,Service,5613,2049,1208,8870,False
+suzuki-swift-1-2-glx-manual,Suzuki,Swift,1.2 GLX manual,Petrol,276900,Service,5235,1960,1192,8387,False
+suzuki-xl6-1-5-gl-auto,Suzuki,XL6,1.5 GL auto,Petrol,381900,Service,7220,2717,1279,11216,False
+suzuki-xl6-1-5-gl-manual,Suzuki,XL6,1.5 GL manual,Petrol,361900,Service,6842,2673,1262,10777,False
+suzuki-xl6-1-5-glx-auto,Suzuki,XL6,1.5 GLX auto,Petrol,402350,Service,7607,2717,1296,11620,False
+tata-curvv-1-2t-accomplished-s,Tata,Curvv,1.2T Accomplished S,Petrol,519900,Service,9829,2717,1393,13939,False
+tata-curvv-1-2t-creative,Tata,Curvv,1.2T Creative,Petrol,419900,Service,7939,2717,1310,11966,False
+tata-curvv-1-2t-pure-plus,Tata,Curvv,1.2T Pure+,Petrol,349900,Service,6615,2539,1252,10406,False
+tata-harrier-2-0td-adventure-plus-a,Tata,Harrier,2.0TD Adventure+ A,Diesel,649900,Service,12287,3373,1501,17161,False
+tata-harrier-2-0td-fearless-plus,Tata,Harrier,2.0TD Fearless+,Diesel,699900,Service,13233,3373,1542,18148,False
+tata-harrier-2-0td-pure-plus,Tata,Harrier,2.0TD Pure+,Diesel,549900,Service,10397,3373,1418,15188,False
+tata-osprey-1-2t-creative-plus-ps,Tata,Osprey,1.2T Creative+ PS,Petrol,329900,Service,6237,2806,1236,10279,False
+tata-osprey-1-2t-creative,Tata,Osprey,1.2T Creative,Petrol,309900,Service,5859,2806,1219,9884,False
+tata-osprey-1-2t-smart-plus-auto,Tata,Osprey,1.2T Smart+ auto,Petrol,279900,Service,5292,2806,1194,9292,False
+tata-osprey-1-2t-smart-plus-manual,Tata,Osprey,1.2T Smart+ manual,Petrol,249900,Service,4725,2851,1169,8745,False
+tata-punch-1-2-adventure,Tata,Punch,1.2 Adventure,Petrol,244900,Service,4630,2450,1165,8245,False
+tata-punch-1-2-pure-plus,Tata,Punch,1.2 Pure+,Petrol,224900,Service,4252,2450,1148,7850,False
+tata-punch-1-2-iturbo-accomplished-plus-s,Tata,Punch,1.2 iTurbo Accomplished +S,Petrol,269900,Service,5103,2717,1186,9006,False
+tata-tiago-1-2-xm,Tata,Tiago,1.2 XM,Petrol,189900,Service,3590,2227,1119,6937,False
+tata-tiago-1-2-xt-auto,Tata,Tiago,1.2 XT auto,Petrol,224900,Service,4252,2227,1148,7628,False
+tata-tiago-1-2-xt-manual,Tata,Tiago,1.2 XT manual,Petrol,209900,Service,3968,2227,1136,7332,False
+toyota-corolla-cross-1-8-gr-sport,Toyota,Corolla Cross,1.8 GR-Sport,Petrol,537600,Service,10164,2984,1408,14556,False
+toyota-corolla-cross-1-8-hev-gr-sport,Toyota,Corolla Cross,1.8 HEV GR-Sport,Hybrid,581200,Service,10988,1915,1444,14347,False
+toyota-corolla-cross-1-8-hev-xr,Toyota,Corolla Cross,1.8 HEV XR,Hybrid,563500,Service,10654,1915,1429,13998,False
+toyota-corolla-cross-1-8-hev-xs,Toyota,Corolla Cross,1.8 HEV XS,Hybrid,511200,Service,9665,1915,1386,12966,False
+toyota-corolla-cross-1-8-xr,Toyota,Corolla Cross,1.8 XR,Petrol,518400,Service,9801,2984,1392,14177,False
+toyota-corolla-cross-1-8-xs-60th-anniversary,Toyota,Corolla Cross,1.8 XS 60th anniversary,Petrol,499900,Service,9451,2984,1376,13812,False
+toyota-corolla-cross-1-8-xs,Toyota,Corolla Cross,1.8 XS,Petrol,467600,Service,8841,2984,1350,13175,False
+toyota-corolla-cross-1-8-xi,Toyota,Corolla Cross,1.8 Xi,Petrol,429100,Service,8113,2984,1318,12415,False
+toyota-corolla-1-8-hev-xr-60th-anniversary,Toyota,Corolla,1.8 HEV XR 60th anniversary,Hybrid,596300,Service,11274,1737,1456,14467,False
+toyota-corolla-hatch-1-8-hev-xr-60th-anniversary,Toyota,Corolla,hatch 1.8 HEV XR 60th anniversary,Hybrid,618900,Service,11701,1782,1475,14958,False
+toyota-fortuner-2-4gd-6-4x4,Toyota,Fortuner,2.4GD-6 4x4,Diesel,754000,Service,14255,3884,1587,19727,True
+toyota-fortuner-2-4gd-6-auto,Toyota,Fortuner,2.4GD-6 auto,Diesel,720000,Service,13613,3680,1559,18851,False
+toyota-fortuner-2-4gd-6-manual,Toyota,Fortuner,2.4GD-6 manual,Diesel,692800,Service,13098,3475,1536,18110,False
+toyota-fortuner-2-8gd-6-48v-4x4-vx,Toyota,Fortuner,2.8GD-6 48V 4x4 VX,Diesel mild hybrid,981100,Service,18549,3884,1775,24209,True
+toyota-fortuner-2-8gd-6-48v-4x4,Toyota,Fortuner,2.8GD-6 48V 4x4,Diesel mild hybrid,937100,Service,17717,3884,1739,23340,True
+toyota-fortuner-2-8gd-6-48v-vx,Toyota,Fortuner,2.8GD-6 48V VX,Diesel mild hybrid,897000,Service,16959,3731,1706,22396,True
+toyota-fortuner-2-8gd-6-48v,Toyota,Fortuner,2.8GD-6 48V,Diesel mild hybrid,851500,Service,16099,3731,1668,21498,True
+toyota-fortuner-2-8gd-6-4x4-gr-sport,Toyota,Fortuner,2.8GD-6 4x4 GR-Sport,Diesel,1019100,Service,19267,4293,1807,25367,True
+toyota-fortuner-2-8gd-6-4x4-vx,Toyota,Fortuner,2.8GD-6 4x4 VX,Diesel,970000,Service,18339,4038,1766,24143,True
+toyota-fortuner-2-8gd-6-4x4,Toyota,Fortuner,2.8GD-6 4x4,Diesel,926000,Service,17507,4038,1730,23275,True
+toyota-fortuner-2-8gd-6-vx,Toyota,Fortuner,2.8GD-6 VX,Diesel,888400,Service,16796,3884,1698,22379,True
+toyota-fortuner-2-8gd-6,Toyota,Fortuner,2.8GD-6,Diesel,843000,Service,15938,3884,1661,21483,True
+toyota-gr-corolla-1-6t-gr-four-circuit-auto,Toyota,GR Corolla,1.6T GR-Four Circuit auto,Petrol,1031000,Service,19492,4232,1817,25541,True
+toyota-gr-corolla-1-6t-gr-four-circuit-manual,Toyota,GR Corolla,1.6T GR-Four Circuit manual,Petrol,1005100,Service,19003,3742,1795,24539,True
+toyota-gr-yaris-1-6t-gr-four-rally-auto,Toyota,GR Yaris,1.6T GR-Four Rally auto,Petrol,999000,Service,18887,4053,1790,24731,True
+toyota-gr-yaris-1-6t-gr-four-rally-manual,Toyota,GR Yaris,1.6T GR-Four Rally manual,Petrol,969600,Service,18332,3652,1766,23750,True
+toyota-gr86-2-4-auto,Toyota,GR86,2.4 auto,Petrol,927300,Service,17532,3920,1731,23182,True
+toyota-gr86-2-4-manual,Toyota,GR86,2.4 manual,Petrol,900700,Service,17029,4232,1709,22969,True
+toyota-hiace-2-5d-4d-ses-fikile-16-seater,Toyota,Hiace,2.5D-4D Ses-fikile 16-seater,Diesel,583600,Service,11034,5060,1446,17539,False
+toyota-hiace-2-5d-4d-bus-14-seater-gl,Toyota,Hiace,2.5D-4D bus 14-seater GL,Diesel,763100,Service,14427,5060,1595,21082,True
+toyota-hiace-2-7-ses-fikile-16-seater,Toyota,Hiace,2.7 Ses-fikile 16-seater,Petrol,549300,Service,10385,6370,1417,18172,False
+toyota-hilux-2-0-single-cab-s-aircon,Toyota,Hilux,2.0 single cab S (aircon),Petrol,379700,Service,7179,,1277,,False
+toyota-hilux-2-4gd-6-xtra-cab-raider-manual,Toyota,Hilux,2.4GD-6 Xtra cab Raider manual,Diesel,574500,Service,10862,,1438,,False
+toyota-hilux-2-4gd-6-double-cab-4x4-raider-auto,Toyota,Hilux,2.4GD-6 double cab 4x4 Raider auto,Diesel,730700,Service,13815,3935,1568,19318,False
+toyota-hilux-2-4gd-6-double-cab-4x4-raider-manual,Toyota,Hilux,2.4GD-6 double cab 4x4 Raider manual,Diesel,698500,Service,13206,3884,1541,18631,False
+toyota-hilux-2-4gd-6-double-cab-4x4-sr,Toyota,Hilux,2.4GD-6 double cab 4x4 SR,Diesel,671100,Service,12688,3884,1518,18091,False
+toyota-hilux-2-4gd-6-double-cab-raider-manual,Toyota,Hilux,2.4GD-6 double cab Raider manual,Diesel,624900,Service,11815,3629,1480,16923,False
+toyota-hilux-2-4gd-6-double-cab-sr,Toyota,Hilux,2.4GD-6 double cab SR,Diesel,583500,Service,11032,3629,1446,16106,False
+toyota-hilux-2-4gd-6-single-cab-4x4-raider-manual,Toyota,Hilux,2.4GD-6 single cab 4x4 Raider manual,Diesel,636300,Service,12030,,1490,,False
+toyota-hilux-2-4gd-6-single-cab-4x4-sr,Toyota,Hilux,2.4GD-6 single cab 4x4 SR,Diesel,589600,Service,11147,,1451,,False
+toyota-hilux-2-4gd-6-single-cab-raider-manual,Toyota,Hilux,2.4GD-6 single cab Raider manual,Diesel,553800,Service,10470,,1421,,False
+toyota-hilux-2-4gd-6-single-cab-sr,Toyota,Hilux,2.4GD-6 single cab SR,Diesel,513000,Service,9699,,1387,,False
+toyota-hilux-2-4gd-6-single-cab-chassis-cab-4x4,Toyota,Hilux,2.4GD-6 single cab chassis cab 4x4,Diesel,569200,Service,10761,,1434,,False
+toyota-hilux-2-4gd-6-single-cab-flat-deck-4x4,Toyota,Hilux,2.4GD-6 single cab flat deck 4x4,Diesel,607600,Service,11487,,1466,,False
+toyota-hilux-2-4gd-single-cab-s-aircon,Toyota,Hilux,2.4GD single cab S (aircon),Diesel,426300,Service,8060,,1315,,False
+toyota-hilux-2-4gd-single-cab-chassis-cab,Toyota,Hilux,2.4GD single cab chassis cab,Diesel,400000,Service,7563,,1294,,False
+toyota-hilux-2-4gd-single-cab-flat-deck,Toyota,Hilux,2.4GD single cab flat deck,Diesel,440100,Service,8321,,1327,,False
+toyota-hilux-2-8gd-6-xtra-cab-raider-x-4x4,Toyota,Hilux,2.8GD-6 Xtra cab Raider X 4x4,Diesel,844200,Service,15961,3884,1662,21507,True
+toyota-hilux-2-8gd-6-xtra-cab-raider-x,Toyota,Hilux,2.8GD-6 Xtra cab Raider X,Diesel,753800,Service,14252,3884,1587,19723,True
+toyota-hilux-2-8gd-6-double-cab-legend-4x4,Toyota,Hilux,2.8GD-6 double cab Legend 4x4,Diesel mild hybrid,1001900,Service,18942,3833,1793,24568,True
+toyota-hilux-2-8gd-6-double-cab-legend,Toyota,Hilux,2.8GD-6 double cab Legend,Diesel mild hybrid,947500,Service,17914,3833,1747,23494,True
+toyota-hilux-2-8gd-6-double-cab-raider-4x4,Toyota,Hilux,2.8GD-6 double cab Raider 4x4,Diesel,892900,Service,16881,3884,1702,22468,True
+toyota-hilux-2-8gd-6-double-cab-raider,Toyota,Hilux,2.8GD-6 double cab Raider,Diesel,799900,Service,15123,3884,1625,20633,True
+toyota-hilux-2-8gd-6-double-cab-srx-4x4,Toyota,Hilux,2.8GD-6 double cab SRX 4x4,Diesel,752900,Service,14235,3884,1586,19705,True
+toyota-hilux-2-8gd-6-double-cab-srx,Toyota,Hilux,2.8GD-6 double cab SRX,Diesel,665300,Service,12578,3884,1514,17976,False
+toyota-hilux-2-8gd-6-single-cab-srx-4x4,Toyota,Hilux,2.8GD-6 single cab SRX 4x4,Diesel,663800,Service,12550,3884,1512,17947,False
+toyota-hilux-2-8gd-6-single-cab-srx,Toyota,Hilux,2.8GD-6 single cab SRX,Diesel,587200,Service,11102,3884,1449,16435,False
+toyota-land-cruiser-300-3-3d-gr-sport,Toyota,Land Cruiser 300,3.3D GR-Sport,Diesel,2217200,Service,41919,4549,2800,49268,True
+toyota-land-cruiser-300-3-3d-gx-r,Toyota,Land Cruiser 300,3.3D GX-R,Diesel,1599300,Service,30237,4549,2288,37073,True
+toyota-land-cruiser-300-3-3d-zx,Toyota,Land Cruiser 300,3.3D ZX,Diesel,2157500,Service,40790,4549,2750,48090,True
+toyota-land-cruiser-300-3-5t-hev-gr-sport,Toyota,Land Cruiser 300,3.5T HEV GR-Sport,Hybrid,2350900,Service,44447,4454,2911,51812,True
+toyota-land-cruiser-300-3-5t-hev-zx,Toyota,Land Cruiser 300,3.5T HEV ZX,Hybrid,2294800,Service,43386,4454,2864,50705,True
+toyota-land-cruiser-76-2-8gd-6-station-wagon-lx-auto,Toyota,Land Cruiser 76,2.8GD-6 station wagon LX auto,Diesel,1109400,Service,20975,5009,1882,27865,True
+toyota-land-cruiser-76-2-8gd-6-station-wagon-lx-manual,Toyota,Land Cruiser 76,2.8GD-6 station wagon LX manual,Diesel,1076000,Service,20343,3935,1854,26133,True
+toyota-land-cruiser-76-2-8gd-6-station-wagon-vx,Toyota,Land Cruiser 76,2.8GD-6 station wagon VX,Diesel,1211000,Service,22896,5009,1966,29870,True
+toyota-land-cruiser-78-4-2d-wagon,Toyota,Land Cruiser 78,4.2D wagon,Diesel,998700,Service,18882,6082,1790,26754,True
+toyota-land-cruiser-79-2-8gd-6-double-cab-auto,Toyota,Land Cruiser 79,2.8GD-6 double cab auto,Diesel,1119500,Service,21166,4958,1890,28013,True
+toyota-land-cruiser-79-2-8gd-6-double-cab-manual,Toyota,Land Cruiser 79,2.8GD-6 double cab manual,Diesel,1088800,Service,20585,3884,1865,26334,True
+toyota-land-cruiser-79-2-8gd-6-single-cab-auto,Toyota,Land Cruiser 79,2.8GD-6 single cab auto,Diesel,1017700,Service,19241,4958,1806,26004,True
+toyota-land-cruiser-79-2-8gd-6-single-cab-manual,Toyota,Land Cruiser 79,2.8GD-6 single cab manual,Diesel,984000,Service,18604,3884,1778,24266,True
+toyota-land-cruiser-79-4-0-v6-double-cab,Toyota,Land Cruiser 79,4.0 V6 double cab,Petrol,959300,Service,18137,6414,1757,26308,True
+toyota-land-cruiser-79-4-0-v6-single-cab,Toyota,Land Cruiser 79,4.0 V6 single cab,Petrol,849300,Service,16057,6414,1666,24137,True
+toyota-land-cruiser-79-4-2d-double-cab,Toyota,Land Cruiser 79,4.2D double cab,Diesel,1021600,Service,19315,6235,1809,27359,True
+toyota-land-cruiser-79-4-2d-single-cab,Toyota,Land Cruiser 79,4.2D single cab,Diesel,919700,Service,17388,6235,1724,25348,True
+toyota-land-cruiser-fj-2-7-4x4-gx,Toyota,Land Cruiser FJ,2.7 4x4 GX,Petrol,714000,Service,13499,4766,1554,19819,False
+toyota-land-cruiser-fj-2-7-4x4-vx,Toyota,Land Cruiser FJ,2.7 4x4 VX,Petrol,761400,Service,14395,4766,1593,20754,True
+toyota-land-cruiser-prado-2-8gd-tx,Toyota,Land Cruiser Prado,2.8GD TX,Diesel,1369200,Service,25886,4038,2097,32021,True
+toyota-land-cruiser-prado-2-8gd-vx-l,Toyota,Land Cruiser Prado,2.8GD VX-L,Diesel,1543700,Service,29186,4038,2242,35465,True
+toyota-land-cruiser-prado-2-8gd-vx-r,Toyota,Land Cruiser Prado,2.8GD VX-R,Diesel,1530400,Service,28934,4038,2231,35203,True
+toyota-quantum-2-8-lwb-bus-11-seater-gl,Toyota,Quantum,2.8 LWB bus 11-seater GL,Diesel,862700,Service,16310,,1677,,True
+toyota-quantum-2-8-lwb-bus-6-seater-vx-premium,Toyota,Quantum,2.8 LWB bus 6-seater VX Premium,Diesel,1277700,Service,24157,4447,2021,30624,True
+toyota-quantum-2-8-lwb-bus-9-seater-vx-premium,Toyota,Quantum,2.8 LWB bus 9-seater VX Premium,Diesel,1282400,Service,24245,4447,2025,30717,True
+toyota-quantum-2-8-lwb-crew-cab-auto,Toyota,Quantum,2.8 LWB crew cab auto,Diesel,771300,Service,14582,,1601,,True
+toyota-quantum-2-8-lwb-panel-van-auto,Toyota,Quantum,2.8 LWB panel van auto,Diesel,754400,Service,14263,,1587,,True
+toyota-quantum-2-8-slwb-bus-14-seater-gl-auto,Toyota,Quantum,2.8 SLWB bus 14-seater GL auto,Diesel,902600,Service,17065,,1710,,True
+toyota-quantum-2-8-slwb-bus-14-seater-gl-manual,Toyota,Quantum,2.8 SLWB bus 14-seater GL manual,Diesel,882100,Service,16677,,1693,,True
+toyota-quantum-2-8-slwb-panel-van,Toyota,Quantum,2.8 SLWB panel van,Diesel,793500,Service,15002,,1620,,True
+toyota-rav4-2-0-vx,Toyota,RAV4,2.0 VX,Petrol,799900,Service,15123,2806,1625,19554,True
+toyota-rav4-2-5-hev-gr-sport-e-four,Toyota,RAV4,2.5 HEV GR-Sport E-Four,Hybrid,941800,Service,17806,2093,1743,21642,True
+toyota-rav4-2-5-hev-gx-e-four,Toyota,RAV4,2.5 HEV GX E-Four,Hybrid,770500,Service,14567,2004,1601,18172,True
+toyota-rav4-2-5-hev-vx-e-four,Toyota,RAV4,2.5 HEV VX E-Four,Hybrid,927800,Service,17541,2004,1731,21277,True
+toyota-rav4-2-5-phev-e-four,Toyota,RAV4,2.5 PHEV E-Four,Plug-in hybrid,1043900,Service,19736,,1827,,True
+toyota-rumion-1-5-s,Toyota,Rumion,1.5 S,Petrol,314100,Service,5938,2762,1222,9922,False
+toyota-rumion-1-5-sx-auto,Toyota,Rumion,1.5 SX auto,Petrol,380900,Service,7201,2762,1278,11241,False
+toyota-rumion-1-5-sx-manual,Toyota,Rumion,1.5 SX manual,Petrol,360900,Service,6823,2762,1261,10846,False
+toyota-rumion-1-5-tx-auto,Toyota,Rumion,1.5 TX auto,Petrol,411700,Service,7784,2762,1303,11849,False
+toyota-rumion-1-5-tx-manual,Toyota,Rumion,1.5 TX manual,Petrol,390700,Service,7387,2762,1286,11434,False
+toyota-starlet-cross-1-5-xr-auto,Toyota,Starlet Cross,1.5 XR auto,Petrol,387600,Service,7328,2583,1283,11195,False
+toyota-starlet-cross-1-5-xr-manual,Toyota,Starlet Cross,1.5 XR manual,Petrol,366400,Service,6927,2494,1266,10687,False
+toyota-starlet-cross-1-5-xs-auto,Toyota,Starlet Cross,1.5 XS auto,Petrol,346300,Service,6547,2583,1249,10380,False
+toyota-starlet-cross-1-5-xs-manual,Toyota,Starlet Cross,1.5 XS manual,Petrol,311000,Service,5880,2494,1220,9594,False
+toyota-starlet-1-5-neo-xr-auto,Toyota,Starlet,1.5 Neo XR auto,Petrol,359000,Service,6787,2316,1260,10363,False
+toyota-starlet-1-5-neo-xr-manual,Toyota,Starlet,1.5 Neo XR manual,Petrol,333000,Service,6296,2227,1238,9761,False
+toyota-starlet-1-5-neo-xs-auto,Toyota,Starlet,1.5 Neo XS auto,Petrol,322000,Service,6088,2316,1229,9633,False
+toyota-starlet-1-5-neo-xs-manual,Toyota,Starlet,1.5 Neo XS manual,Petrol,289000,Service,5464,2227,1202,8893,False
+toyota-urban-cruiser-1-5-xr-auto,Toyota,Urban Cruiser,1.5 XR auto,Petrol,373800,Service,7067,2717,1272,11056,False
+toyota-urban-cruiser-1-5-xr-manual,Toyota,Urban Cruiser,1.5 XR manual,Petrol,360200,Service,6810,2717,1261,10788,False
+toyota-urban-cruiser-1-5-xs,Toyota,Urban Cruiser,1.5 XS,Petrol,342700,Service,6479,2717,1246,10442,False
+toyota-vitz-1-0-xr-auto,Toyota,Vitz,1.0 XR auto,Petrol,229400,Service,4337,1871,1152,7360,False
+toyota-vitz-1-0-xr-manual,Toyota,Vitz,1.0 XR manual,Petrol,214100,Service,4048,1960,1140,7147,False
+toyota-vitz-1-0,Toyota,Vitz,1.0,Petrol,182400,Service,3449,1960,1113,6522,False
+toyota-bz4x-bev-awd,Toyota,bZ4X,BEV AWD,Electric,1182800,Service,22362,885,1943,25190,True
+toyota-bz4x-touring-bev-awd,Toyota,bZ4X,Touring BEV AWD,Electric,1317700,Service,24913,,2054,,True
+volkswagen-amarok-2-0tdi-double-cab-4motion-auto,Volkswagen,Amarok,2.0TDI double cab 4Motion auto,Diesel,772100,Maintenance,14598,3935,1602,20135,True
+volkswagen-amarok-2-0tdi-double-cab-4motion-manual,Volkswagen,Amarok,2.0TDI double cab 4Motion manual,Diesel,747000,Maintenance,14123,3629,1581,19333,True
+volkswagen-amarok-2-0tdi-double-cab-dark-label-4motion,Volkswagen,Amarok,2.0TDI double cab Dark Label 4Motion,Diesel,937200,Maintenance,17719,3935,1739,23393,True
+volkswagen-amarok-2-0tdi-double-cab-life-4motion,Volkswagen,Amarok,2.0TDI double cab Life 4Motion,Diesel,805800,Maintenance,15235,3935,1630,20800,True
+volkswagen-amarok-2-0tdi-double-cab-life,Volkswagen,Amarok,2.0TDI double cab Life,Diesel,708900,Maintenance,13403,3935,1550,18888,False
+volkswagen-amarok-2-0tdi-double-cab-style-4motion,Volkswagen,Amarok,2.0TDI double cab Style 4Motion,Diesel,902000,Maintenance,17053,3935,1710,22699,True
+volkswagen-amarok-2-0tdi-double-cab-auto,Volkswagen,Amarok,2.0TDI double cab auto,Diesel,693800,Maintenance,13117,3935,1537,18590,False
+volkswagen-amarok-2-0tdi-double-cab-manual,Volkswagen,Amarok,2.0TDI double cab manual,Diesel,673700,Maintenance,12737,3629,1521,17886,False
+volkswagen-amarok-2-0tdi-single-cab-4motion,Volkswagen,Amarok,2.0TDI single cab 4Motion,Diesel,669800,Service (opt Maintenance),12663,3629,1517,17810,False
+volkswagen-amarok-2-0tdi-single-cab,Volkswagen,Amarok,2.0TDI single cab,Diesel,596800,Service (opt Maintenance),11283,3629,1457,16369,False
+volkswagen-amarok-2-3tsi-double-cab-aventura-4motion,Volkswagen,Amarok,2.3TSI double cab Aventura 4Motion,Petrol,1178900,Maintenance,22289,4321,1939,28548,True
+volkswagen-amarok-2-3tsi-double-cab-panamericana-4motion,Volkswagen,Amarok,2.3TSI double cab PanAmericana 4Motion,Petrol,1105600,Maintenance,20903,4321,1879,27102,True
+volkswagen-amarok-3-0tdi-v6-double-cab-aventura-4motion,Volkswagen,Amarok,3.0TDI V6 double cab Aventura 4Motion,Diesel,1259700,Maintenance,23816,4293,2006,30116,True
+volkswagen-amarok-3-0tdi-v6-double-cab-dark-label-4motion,Volkswagen,Amarok,3.0TDI V6 double cab Dark Label 4Motion,Diesel,1118200,Maintenance,21141,4293,1889,27323,True
+volkswagen-amarok-3-0tdi-v6-double-cab-panamericana-4motion,Volkswagen,Amarok,3.0TDI V6 double cab PanAmericana 4Motion,Diesel,1198000,Maintenance,22650,4293,1955,28898,True
+volkswagen-amarok-3-0tdi-v6-double-cab-style-4motion,Volkswagen,Amarok,3.0TDI V6 double cab Style 4Motion,Diesel,1083000,Maintenance,20475,4293,1860,26629,True
+volkswagen-caddy-1-6,Volkswagen,Caddy,1.6,Petrol,578900,Service,10945,3252,1442,15638,False
+volkswagen-caddy-2-0tdi,Volkswagen,Caddy,2.0TDI,Diesel,692200,Service,13087,2709,1536,17332,False
+volkswagen-caddy-cargo-1-6-panel-van,Volkswagen,Caddy,Cargo 1.6 panel van,Petrol,471400,Service,8912,3207,1353,13472,False
+volkswagen-caddy-cargo-2-0tdi-panel-van,Volkswagen,Caddy,Cargo 2.0TDI panel van,Diesel,604000,Service,11419,2709,1463,15591,False
+volkswagen-caddy-maxi-2-0tdi,Volkswagen,Caddy,Maxi 2.0TDI,Diesel,729900,Service,13800,2709,1567,18076,False
+volkswagen-caddy-maxi-cargo-2-0tdi-panel-van,Volkswagen,Caddy,Maxi Cargo 2.0TDI panel van,Diesel,653100,Service,12348,2709,1503,16560,False
+volkswagen-caravelle-1-5tsi-ehybrid-style-4motion,Volkswagen,Caravelle,1.5TSI eHybrid Style 4Motion,Plug-in hybrid,1794000,Maintenance,33918,,2449,,True
+volkswagen-golf-1-4tsi-life-plus,Volkswagen,Golf,1.4TSI Life Plus,Petrol,604500,Service (opt Maintenance),11429,2806,1463,15698,False
+volkswagen-golf-1-4tsi-life,Volkswagen,Golf,1.4TSI Life,Petrol,580900,Service (opt Maintenance),10983,2806,1444,15232,False
+volkswagen-golf-1-4tsi-r-line-plus,Volkswagen,Golf,1.4TSI R-Line Plus,Petrol,688100,Service (opt Maintenance),13009,2806,1532,17348,False
+volkswagen-golf-1-4tsi-r-line,Volkswagen,Golf,1.4TSI R-Line,Petrol,660000,Service (opt Maintenance),12478,2806,1509,16793,False
+volkswagen-golf-gti,Volkswagen,Golf,GTI,Petrol,908000,Service (opt Maintenance),17167,3162,1715,22044,True
+volkswagen-id-buzz-cargo-swb,Volkswagen,ID. Buzz,Cargo SWB,Electric,1392000,Service,26318,1137,2116,29570,True
+volkswagen-id-buzz-pro-lwb,Volkswagen,ID. Buzz,Pro LWB,Electric,1959300,Maintenance,37043,1154,2586,40783,True
+volkswagen-polo-vivo-1-4-xpress-panel-van,Volkswagen,Polo Vivo,1.4 Xpress panel van,Petrol,279990,Opt Service / Opt Maintenance,5294,2628,1194,9116,False
+volkswagen-polo-vivo-hatch-1-0tsi-gt,Volkswagen,Polo Vivo,hatch 1.0TSI GT,Petrol,363300,Service,6869,2138,1263,10270,False
+volkswagen-polo-vivo-hatch-1-4-life,Volkswagen,Polo Vivo,hatch 1.4 Life,Petrol,294500,Service,5568,2628,1206,9402,False
+volkswagen-polo-vivo-hatch-1-4,Volkswagen,Polo Vivo,hatch 1.4,Petrol,271900,,5141,2450,1187,8778,False
+volkswagen-polo-vivo-hatch-1-6-life,Volkswagen,Polo Vivo,hatch 1.6 Life,Petrol,326800,Service,6179,2895,1233,10307,False
+volkswagen-polo-vivo-hatch-1-6-style,Volkswagen,Polo Vivo,hatch 1.6 Style,Petrol,324600,Service,6137,2762,1231,10130,False
+volkswagen-polo-gti-20,Volkswagen,Polo,GTI 20,Petrol,605700,Service,11452,2851,1464,15766,False
+volkswagen-polo-gti,Volkswagen,Polo,GTI,Petrol,585800,Service,11075,2851,1448,15374,False
+volkswagen-polo-hatch-1-0tsi-life-auto,Volkswagen,Polo,hatch 1.0TSI Life auto,Petrol,445400,Service,8421,2405,1331,12157,False
+volkswagen-polo-hatch-1-0tsi-life-manual,Volkswagen,Polo,hatch 1.0TSI Life manual,Petrol,420800,Service,7956,2405,1311,11672,False
+volkswagen-polo-hatch-1-0tsi-r-line,Volkswagen,Polo,hatch 1.0TSI R-Line,Petrol,499100,Service,9436,2405,1376,13217,False
+volkswagen-polo-hatch-1-0tsi,Volkswagen,Polo,hatch 1.0TSI,Petrol,373800,Service,7067,2361,1272,10700,False
+volkswagen-polo-sedan-1-0tsi-life,Volkswagen,Polo Sedan,1.0TSI Life,Petrol,447800,Service,8466,2806,1333,12606,False
+volkswagen-polo-sedan-1-0tsi-style,Volkswagen,Polo Sedan,1.0TSI Style,Petrol,483700,Service,9145,2806,1363,13314,False
+volkswagen-polo-sedan-1-6-life,Volkswagen,Polo Sedan,1.6 Life,Petrol,416700,Service,7878,2762,1307,11947,False
+volkswagen-polo-sedan-1-6-auto,Volkswagen,Polo Sedan,1.6 auto,Petrol,406400,Service,7684,2895,1299,11878,False
+volkswagen-polo-sedan-1-6-manual,Volkswagen,Polo Sedan,1.6 manual,Petrol,382600,Service,7234,2762,1279,11274,False
+volkswagen-t-cross-1-0tsi-life,Volkswagen,T-Cross,1.0TSI Life,Petrol,471400,Service (opt Maintenance),8912,2494,1353,12760,False
+volkswagen-t-cross-1-0tsi-r-line,Volkswagen,T-Cross,1.0TSI R-Line,Petrol,548400,Service (opt Maintenance),10368,2494,1417,14279,False
+volkswagen-t-cross-1-0tsi-style,Volkswagen,T-Cross,1.0TSI Style,Petrol,511300,Service (opt Maintenance),9667,2494,1386,13547,False
+volkswagen-t-cross-1-0tsi-auto,Volkswagen,T-Cross,1.0TSI auto,Petrol,418200,Service (opt Maintenance),7907,2494,1309,11710,False
+volkswagen-t-cross-1-0tsi-manual,Volkswagen,T-Cross,1.0TSI manual,Petrol,399900,Service (opt Maintenance),7561,2628,1294,11482,False
+volkswagen-t-roc-1-4tsi-life,Volkswagen,T-Roc,1.4TSI Life,Petrol,599900,Service,11342,2940,1459,15741,False
+volkswagen-t-roc-1-4tsi-r-line-black-style,Volkswagen,T-Roc,1.4TSI R-Line Black Style,Petrol,709900,Service,13422,2940,1551,17912,False
+volkswagen-t-roc-1-4tsi-r-line-plus,Volkswagen,T-Roc,1.4TSI R-Line Plus,Petrol,689900,Service,13043,2940,1534,17517,False
+volkswagen-taigo-1-0tsi-life,Volkswagen,Taigo,1.0TSI Life,Petrol,514500,Service,9727,2405,1389,13521,False
+volkswagen-taigo-1-0tsi-r-line,Volkswagen,Taigo,1.0TSI R-Line,Petrol,581500,Service,10994,2405,1444,14843,False
+volkswagen-taigo-1-0tsi-style,Volkswagen,Taigo,1.0TSI Style,Petrol,555300,Service,10499,2405,1422,14326,False
+volkswagen-tayron-1-4tsi-life,Volkswagen,Tayron,1.4TSI Life,Petrol,853800,Service,16142,3385,1670,21197,True
+volkswagen-tayron-1-4tsi-r-line,Volkswagen,Tayron,1.4TSI R-Line,Petrol,899900,Service,17014,3385,1708,22107,True
+volkswagen-tayron-1-4tsi,Volkswagen,Tayron,1.4TSI,Petrol,811800,Service,15348,3385,1635,20368,True
+volkswagen-tiguan-1-4tsi-life,Volkswagen,Tiguan,1.4TSI Life,Petrol,720500,Service,13622,3385,1559,18566,False
+volkswagen-tiguan-1-4tsi-r-line,Volkswagen,Tiguan,1.4TSI R-Line,Petrol,785200,Service,14845,3385,1613,19843,True
+volkswagen-tiguan-1-4tsi,Volkswagen,Tiguan,1.4TSI,Petrol,664500,Service,12563,3385,1513,17461,False
+volkswagen-tiguan-2-0tdi-r-line-4motion,Volkswagen,Tiguan,2.0TDI R-Line 4Motion,Diesel,855100,Service,16167,3373,1671,21211,True
+volkswagen-tiguan-2-0tsi-r-line-4motion,Volkswagen,Tiguan,2.0TSI R-Line 4Motion,Petrol,856200,Service,16188,3697,1672,21556,True
+volkswagen-transporter-2-0tdi-kombi-swb-commerce,Volkswagen,Transporter,2.0TDI Kombi SWB Commerce,Diesel,1102800,Maintenance,20850,4089,1876,26815,True
+volkswagen-transporter-2-0tdi-kombi-swb-edition,Volkswagen,Transporter,2.0TDI Kombi SWB Edition,Diesel,1227800,Maintenance,23213,4089,1980,29282,True
+volkswagen-transporter-2-0tdi-kombi-swb-life,Volkswagen,Transporter,2.0TDI Kombi SWB Life,Diesel,1174600,Maintenance,22207,4089,1936,28232,True
+volkswagen-transporter-2-0tdi-kombi-swb-style-4motion,Volkswagen,Transporter,2.0TDI Kombi SWB Style 4Motion,Diesel,1342400,Maintenance,25380,4447,2075,31901,True
+volkswagen-transporter-2-0tdi-crew-bus-lwb-8-seater-4motion,Volkswagen,Transporter,2.0TDI crew bus LWB 8-seater 4Motion,Diesel,1147800,Service,21701,4344,1914,27958,True
+volkswagen-transporter-2-0tdi-crew-bus-lwb-8-seater-auto,Volkswagen,Transporter,2.0TDI crew bus LWB 8-seater auto,Diesel,967000,Service,18282,4038,1764,24084,True
+volkswagen-transporter-2-0tdi-crew-bus-lwb-8-seater-manual,Volkswagen,Transporter,2.0TDI crew bus LWB 8-seater manual,Diesel,933500,Service,17649,3680,1736,23065,True
+volkswagen-transporter-2-0tdi-crew-bus-swb-5-seater-4motion,Volkswagen,Transporter,2.0TDI crew bus SWB 5-seater 4Motion,Diesel,1064800,Service,20131,4293,1845,26269,True
+volkswagen-transporter-2-0tdi-panel-van-lwb-auto,Volkswagen,Transporter,2.0TDI panel van LWB auto,Diesel,887000,Service,16770,3884,1697,22352,True
+volkswagen-transporter-2-0tdi-panel-van-lwb-manual,Volkswagen,Transporter,2.0TDI panel van LWB manual,Diesel,827000,Service,15635,3629,1648,20912,True
+volvo-ec40-twin-performance-ultra,Volvo,EC40,Twin Performance Ultra,Electric,1396800,Maintenance,26408,1071,2120,29599,True
+volvo-es90-single-motor-core,Volvo,ES90,Single Motor Core,Electric,1590000,Maintenance,30061,916,2280,33258,True
+volvo-es90-single-motor-plus,Volvo,ES90,Single Motor Plus,Electric,1655000,Maintenance,31290,916,2334,34540,True
+volvo-es90-single-motor-ultra,Volvo,ES90,Single Motor Ultra,Electric,1795000,Maintenance,33937,916,2450,37303,True
+volvo-ex30-cross-country-p8-awd-ultra,Volvo,EX30,Cross Country P8 AWD Ultra,Electric,1085000,Maintenance,20513,859,1861,23234,True
+volvo-ex30-p5-core,Volvo,EX30,P5 Core,Electric,755000,Maintenance,14274,894,1588,16756,True
+volvo-ex30-p5-long-range-plus,Volvo,EX30,P5 Long Range Plus,Electric,858000,Maintenance,16222,831,1673,18725,True
+volvo-ex30-p5-long-range-ultra,Volvo,EX30,P5 Long Range Ultra,Electric,951100,Maintenance,17982,831,1750,20563,True
+volvo-ex30-p8-awd-plus,Volvo,EX30,P8 AWD Plus,Electric,1002100,Maintenance,18946,859,1793,21598,True
+volvo-ex30-p8-awd-ultra,Volvo,EX30,P8 AWD Ultra,Electric,1034000,Maintenance,19549,859,1819,22227,True
+volvo-ex90-single-motor-plus,Volvo,EX90,Single Motor Plus,Electric,1855000,Maintenance,35071,848,2500,38419,True
+volvo-ex90-twin-motor-performance-ultra,Volvo,EX90,Twin Motor Performance Ultra,Electric,2240000,Maintenance,42350,934,2819,46103,True
+volvo-ex90-twin-motor-plus,Volvo,EX90,Twin Motor Plus,Electric,1955000,Maintenance,36962,934,2583,40478,True
+volvo-xc40-b3-essential,Volvo,XC40,B3 Essential,Petrol,750000,Maintenance,14180,3162,1584,18926,True
+volvo-xc40-b4-plus-dark,Volvo,XC40,B4 Plus Dark,Petrol,842300,Maintenance,15925,3252,1660,20837,True
+volvo-xc40-recharge-single-motor-plus,Volvo,XC40,Recharge Single Motor Plus,Electric,1108000,Maintenance,20948,1048,1881,23877,True
+volvo-xc40-recharge-twin-motor-ultimate,Volvo,XC40,Recharge Twin Motor Ultimate,Electric,1298000,Maintenance,24540,1111,2038,27690,True
+volvo-xc60-b5-awd-core-bright,Volvo,XC60,B5 AWD Core Bright,Petrol,1058400,Maintenance,20010,3385,1839,25235,True
+volvo-xc60-b5-awd-plus-dark,Volvo,XC60,B5 AWD Plus Dark,Petrol,1116300,Maintenance,21105,3385,1887,26378,True
+volvo-xc60-t8-plug-in-hybrid-awd-core-bright,Volvo,XC60,T8 Plug-In Hybrid AWD Core Bright,Plug-in hybrid,1280000,Maintenance,24200,,2023,,True
+volvo-xc60-t8-plug-in-hybrid-awd-plus-black-edition,Volvo,XC60,T8 Plug-In Hybrid AWD Plus Black Edition,Plug-in hybrid,1490800,Maintenance,28185,,2198,,True
+volvo-xc60-t8-plug-in-hybrid-awd-plus-bright,Volvo,XC60,T8 Plug-In Hybrid AWD Plus Bright,Plug-in hybrid,1460800,Maintenance,27618,,2173,,True
+volvo-xc60-t8-plug-in-hybrid-awd-ultra-black-edition,Volvo,XC60,T8 Plug-In Hybrid AWD Ultra Black Edition,Plug-in hybrid,1530700,Maintenance,28940,,2231,,True
+volvo-xc60-t8-plug-in-hybrid-awd-ultra-dark,Volvo,XC60,T8 Plug-In Hybrid AWD Ultra Dark,Plug-in hybrid,1500700,Maintenance,28373,,2206,,True
+volvo-xc90-b5-awd-plus-dark,Volvo,XC90,B5 AWD Plus Dark,Petrol,1555500,Maintenance,29409,3608,2251,35268,True
+volvo-xc90-b5-awd-ultra-dark,Volvo,XC90,B5 AWD Ultra Dark,Petrol,1657500,Maintenance,31337,3608,2336,37281,True
+volvo-xc90-t8-plug-in-hybrid-awd-core-bright,Volvo,XC90,T8 Plug-In Hybrid AWD Core Bright,Plug-in hybrid,1585000,Maintenance,29966,,2276,,True
+volvo-xc90-t8-plug-in-hybrid-awd-plus-bright,Volvo,XC90,T8 Plug-In Hybrid AWD Plus Bright,Plug-in hybrid,1834500,Maintenance,34684,,2483,,True
+volvo-xc90-t8-plug-in-hybrid-awd-ultra-black-edition,Volvo,XC90,T8 Plug-In Hybrid AWD Ultra Black Edition,Plug-in hybrid,1966500,Maintenance,37179,,2592,,True
+volvo-xc90-t8-plug-in-hybrid-awd-ultra-dark,Volvo,XC90,T8 Plug-In Hybrid AWD Ultra Dark,Plug-in hybrid,1936500,Maintenance,36612,,2567,,True
+icaur-03t-2wd,iCaur,03T,2WD,Electric,639900,Service,12098,1048,1492,14639,False
+icaur-03t-reev,iCaur,03T,REEV,Plug-in hybrid,729900,Service,13800,,1567,,False
+icaur-03t-iwd,iCaur,03T,iWD,Electric,699900,Service,13233,1140,1542,15915,False
+icaur-v23-2wd,iCaur,V23,2WD,Electric,519900,Service,9829,1146,1393,12368,False
+icaur-v23-iwd,iCaur,V23,iWD,Electric,669900,Service,12665,1260,1517,15443,False
+icaur-v27-reev-awd,iCaur,V27,REEV AWD,Plug-in hybrid,929900,Service,17581,,1733,,True

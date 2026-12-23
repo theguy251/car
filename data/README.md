@@ -80,6 +80,30 @@ Looked up on 22 and 23 December 2026. They only fill cells the Excel table leave
 - Population: [Stats SA mid-year estimates 2026](https://www.statssa.gov.za/publications/P0302/P03022026.pdf), Appendix 1.
 - This is carjacking only. Vehicle theft by province is still missing.
 
+## What a car costs a month
+
+`src/monthly_cost.py` adds up three parts for every variant and saves them in market_monthly_cost.csv. Servicing is left out for now: set `INCLUDE_MAINTENANCE` to True in the script to add it again.
+
+| Part | Calculation | Source |
+|---|---|---|
+| instalment | Loan for the full price over 72 months at the prime rate. No deposit, balloon payment or bank fees | SARB |
+| fuel | Litres per 100 km × distance × fuel price. For electric cars, kWh × the home electricity price | Department of Mineral and Petroleum Resources prices, Eskom |
+| maintenance (switched off) | SARS's maintenance rate per km for the car's price × distance. Covers repairs, servicing, lubrication and tyres | Government Gazette 54228, Notice 7182, 27 February 2026, under section 8(1)(b)(ii) and (iii) of the Income Tax Act |
+| insurance | A straight line through Hippo's average premiums for six models, by price | Hippo |
+
+| File | What it is | Edited by hand? |
+|---|---|---|
+| cost_rates.csv | Prime rate, loan period, distance, fuel and electricity prices, each with its unit, date and source | Yes |
+| sars_cost_scale.csv | The [SARS cost scale](https://www.sars.gov.za/wp-content/uploads/IncomeTaxNotices/Legal-LSec-IT-GN-2026-03-Notice-7182-GG-54228-Vehicle-Rate-Table-Budget-2026-27-February-2026.pdf), for tax years starting on or after 1 March 2026. Only the maintenance column is used: its fixed cost and fuel would count things twice | Yes |
+| insurance_examples.csv | Hippo's average and lowest premium per model | Yes |
+| market_monthly_cost.csv | The monthly cost of each variant, in rand | No, made by `src/monthly_cost.py` |
+
+- **When to update:** fuel on the first Wednesday of each month, prime after each SARB meeting, the SARS scale every March.
+- **Diesel** is the wholesale price, because the pump price is not regulated. Real costs are a little higher.
+- **Maintenance**, if switched on, is too high in the first years of a car with a service or maintenance plan (see `plan_type`).
+- **Insurance** is an average and not a quote: age, area and claims change it a lot. Hippo's averages may include used cars. `insurance_is_a_guess` is True for cars that cost more than the dearest example (about R740,000).
+- **Blank totals:** plug-in hybrids, because their official litres assume a full battery, and cars with no known fuel or energy use.
+
 ## The whole new-car market
 
 The files above cover 70 cars from the top 50. These cover every new car listed for sale in South Africa on 22 December 2026: 1,440 variants from 59 makes.
