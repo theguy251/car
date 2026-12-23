@@ -45,6 +45,15 @@ The **screen** column says what the picker could see about crime. The first 129 
 
 The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the first 15 buyers). A model given both can't tell well which one matters.
 
+## Features tried on the picks
+
+`src/try_features.py` tests a new feature on buyers the model hasn't seen, by a rule set before the first run: lower error in at least 16 of 20 runs, and a weight clearly not 0.
+
+| Feature | Tested | Result |
+|---|---|---|
+| Popularity (November 2026 sales) | 23 December 2026, 276 picks | Left out: lower error in 0 of 20 runs. Sales are known for only 50 models |
+| Own service plan weight for city families | 23 December 2026, 54 city family picks | Not kept yet: 4 of 20 runs. Run again after about 100 more picks from `make_picks.py --city-families` |
+
 ## area_theft_training.csv
 
 - **period_end** is the last month of a 12-month period. `split` is `train` for the years to September 2023 and 2024, and `test` for the year to September 2025.
