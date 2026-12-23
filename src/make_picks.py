@@ -2,6 +2,7 @@
 
 Run:  python3 src/make_picks.py
       python3 src/make_picks.py --city-families     only families who drive in the city
+      python3 src/make_picks.py --commuters         only commuters, e-hailing and highway drivers
 Every answer is added to data/picks.csv straight away, so you can stop any time.
 Then run prepare_data.py to turn the picks into training_pairs.csv.
 """
@@ -65,12 +66,21 @@ def possible_cars(cars, buyer):
     return cars[(cars["price"] <= buyer["budget"]) & (cars["seats"] >= buyer["seats"])]
 
 
-def choose_pair(choices):
+def city_families(buyers):
+    return (buyers["area"] == "City") & (buyers["use"] == "Family")
+
+
+def commuters(buyers):
+    """City and highway drivers who aren't families and don't work with the car."""
+    return buyers["area"].isin(["City", "Highway"]) & ~buyers["use"].isin(["Family", "Work/towing"])
+
+
+def choose_pair(choices, mixed_pairs=MIXED_PAIRS):
     """Two different models, then one variant of each, so a model with 30 variants doesn't
     come up more. Bakkies are hijacked more, so bakkie against car comes up more often."""
     bakkies = list(choices.loc[choices["bakkie"], "name"].unique())
     others = list(choices.loc[~choices["bakkie"], "name"].unique())
-    if bakkies and others and random.random() < MIXED_PAIRS:
+    if bakkies and others and random.random() < mixed_pairs:
         pair = [random.choice(bakkies), random.choice(others)]
         random.shuffle(pair)        # so the bakkie isn't always car A
     else:
@@ -107,15 +117,20 @@ def show(value):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--city-families", action="store_true",
-                        help="only show families who drive in the city")
-    only_families = parser.parse_args().city_families
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--city-families", action="store_true",
+                       help="only show families who drive in the city")
+    group.add_argument("--commuters", action="store_true",
+                       help="only show commuters, e-hailing and highway drivers")
+    only = parser.parse_args()
 
     cars = good_for_picks(pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)).copy()
     cars["name"] = cars["make"] + " " + cars["model"]
     buyers = pd.read_csv(DATA / "buyers.csv")
-    if only_families:
-        buyers = buyers[(buyers["area"] == "City") & (buyers["use"] == "Family")]
+    if only.city_families:
+        buyers = buyers[city_families(buyers)]
+    elif only.commuters:
+        buyers = buyers[commuters(buyers)]
     cars["bakkie"] = cars["body_type"].str.contains("Bakkie")
     risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
 
@@ -140,8 +155,12 @@ def main():
             choices = possible_cars(cars, buyer)
             if choices["name"].nunique() < 2:
                 continue
-            if only_families and random.random() < PLAN_PAIRS:
+            if only.city_families and random.random() < PLAN_PAIRS:
                 a, b = choose_plan_pair(choices)
+            elif only.commuters:
+                # Commuters turned the bakkie down in 16 of the first 17 bakkie-against-car picks,
+                # so don't ask for extra ones
+                a, b = choose_pair(choices, mixed_pairs=0)
             else:
                 a, b = choose_pair(choices)
 
