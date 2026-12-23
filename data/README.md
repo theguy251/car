@@ -95,14 +95,17 @@ Looked up on 22 and 23 December 2026. They only fill cells the Excel table leave
 |---|---|---|
 | cost_rates.csv | Prime rate, loan period, distance, fuel and electricity prices, each with its unit, date and source | Yes |
 | sars_cost_scale.csv | The [SARS cost scale](https://www.sars.gov.za/wp-content/uploads/IncomeTaxNotices/Legal-LSec-IT-GN-2026-03-Notice-7182-GG-54228-Vehicle-Rate-Table-Budget-2026-27-February-2026.pdf), for tax years starting on or after 1 March 2026. Only the maintenance column is used: its fixed cost and fuel would count things twice | Yes |
+| fuel_fills.csv | Fuel or energy use missing from the market table, each with its source. Only used for the monthly cost | Yes |
 | insurance_examples.csv | Hippo's average and lowest premium per model | Yes |
 | market_monthly_cost.csv | The monthly cost of each variant, in rand | No, made by `src/monthly_cost.py` |
 
 - **When to update:** fuel on the first Wednesday of each month, prime after each SARB meeting, the SARS scale every March.
 - **Diesel** is the wholesale price, because the pump price is not regulated. Real costs are a little higher.
 - **Maintenance**, if switched on, is too high in the first years of a car with a service or maintenance plan (see `plan_type`).
-- **Insurance** is an average and not a quote: age, area and claims change it a lot. Hippo's averages may include used cars. `insurance_is_a_guess` is True for cars that cost more than the dearest example (about R740,000).
-- **Blank totals:** plug-in hybrids, because their official litres assume a full battery, and cars with no known fuel or energy use.
+- **Insurance** is an average and not a quote: age, area and claims change it a lot. The low end is what drivers over 70 pay and the high end what drivers of 18 to 25 pay, from Savvy Insurance's averages by age. Show buyers `total_low` to `total_high`, not one figure. Hippo's averages may include used cars. `insurance_is_a_guess` is True for cars that cost more than the dearest example (about R740,000).
+- **Blank totals:** plug-in hybrids, because their official litres assume a full battery, and cars with no known fuel or energy use. The Mahindra XUV700 stays blank because sources say anything from 6.6 to 8.7 litres.
+- **Coast or inland:** Cape Town, Durban, Gqeberha and East London get the coastal fuel price, everywhere else the inland one.
+- **Tests:** `python3 -m unittest discover tests`
 
 ## The whole new-car market
 

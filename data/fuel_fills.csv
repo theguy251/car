@@ -1,0 +1,22 @@
+make,model,variant_pattern,fuel_l_100km,kwh_100km,source_type,source,note
+Mahindra,Scorpio-N,.*,6.9,,dealer,https://www.group1mahindra.co.za/mahindra-fuel-consumption/,
+Suzuki,Super Carry,.*,5.9,,dealer,https://www.suzukihelderberg.co.za/new-cars/super-carry.html,"Listed as ""from 5.9"""
+BAIC,B40 Plus,2.0T.*,10.1,,dealer,https://www.group1baic.co.za/baic-b40-plus/,"Figure for the 2.0 petrol engine, not for the Honor grade itself"
+Toyota,Hilux,2.4GD-6 single cab SR,7.4,,listing,https://newcars.changecars.co.za/buy/toyota/hilux-24-gd-6-sr-s-cab/2089,
+Toyota,Hilux,2.4GD-6 single cab 4x4 SR,7.4,,listing,https://newcars.changecars.co.za/buy/toyota/hilux-24-gd-6-4x4-sr-s-cab/2090,
+Toyota,Quantum,2.8 SLWB bus 14-seater GL auto,8.7,,listing,https://newcars.changecars.co.za/buy/toyota/quantum-28-gl-14-seater-slwb-at/1614,
+Toyota,Quantum,2.8 SLWB bus 14-seater GL manual,8.7,,listing,https://newcars.changecars.co.za/buy/toyota/quantum-28-gl-14-seater-slwb/1613,
+BYD,Atto 2,Dynamic EV,,14.9,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+BYD,Atto 3,Extended Range EV,,16,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+BYD,Dolphin Surf,Comfort EV,,13,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+BYD,Dolphin Surf,Dynamic EV,,12.9,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+BYD,Seal,Performance AWD 3.8S,,16.5,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+BYD,Seal,Premium Extended Range,,15.9,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+Dongfeng,Box,E2 330,,13,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,"Listed as Box Standard, 330 km"
+Dongfeng,Box,E[23] 430,,13.5,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,"Listed as Box Long Range, 430 km"
+Dongfeng,Vigo,E1 400,,13.4,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+Dongfeng,Vigo,E3 470,,14.8,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+Geely,Riddara,double cab Aspire Econ,,17.1,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+JAC,X200,EV 1.9-ton single cab chassis cab,,31.9,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+Jaecoo,J5,EV,,14.7,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
+Toyota,bZ4X,Touring BEV AWD,,15.8,spec site,https://www.evcostcalculator.co.za/compare-ev-vehicles,
