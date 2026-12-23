@@ -51,6 +51,14 @@ The **screen** column says what the picker could see about crime. The first 129 
 
 The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the first 15 buyers). A model given both can't tell well which one matters.
 
+## Price in the ranking model
+
+Within the budget, a higher price may earn a car a few points, but not many: a car that costs a quarter of the budget more gains about 2 points at most on its chance of beating a typical car (`MAX_PRICE_BONUS` in `src/train.py`). Trained on the 535 picks without this limit, the bonus was four times as big and pushed buyers to the top of their budget. EJ and CJ disagree here: the cheaper car won 43% of EJ's city family picks and 84% of CJ's (only 31). The limit hardly changes the error on new buyers. Cheaper cars can still earn points, if later picks say so.
+
+The app shows one version of each model. If versions score within 2 points of each other, it shows the cheapest (`one_version_per_model` in `src/predict.py`). The ranking model doesn't score airbags or crash stars, so a dearer version can still be safer.
+
+Every pick counts the same. EJ and CJ do not get equal weight as people: whoever makes more picks has more say.
+
 ## Features tried on the picks
 
 `src/try_features.py` tests a new feature on buyers the model hasn't seen, by a rule set before the first run: lower error in at least 16 of 20 runs, and a weight clearly not 0.
@@ -58,6 +66,8 @@ The hijacking and car theft columns move almost together, because areas with a l
 | Feature | Tested | Result |
 |---|---|---|
 | Popularity (November 2026 sales) | 23 December 2026, 276 picks | Left out: lower error in 0 of 20 runs. Sales are known for only 50 models |
+| Popularity, again | 23 December 2026, 535 picks, with the price left out | Passes now: 20 of 20 runs, weight 0.29 (0.03 to 0.54). Not in the model yet: sales are known for only 50 models |
+| Hijack target × area risk, again | 23 December 2026, 535 picks, with the price left out | Left out: 0 of 20 runs |
 | Hijack target × area risk | 23 December 2026, 377 picks | Passes, but only just: 18 of 20 runs, weight -0.23 (-0.54 to -0.01). Learned from the first version of the levels. Tested again after the city family weight went in: 15 of 20 runs, so left out |
 | Body type's hijack rate × area risk | 23 December 2026, 377 picks | Left out: 0 of 20 runs |
 | Own service plan weight for city families, again | 23 December 2026, 155 city family picks | Passes now: 20 of 20 runs, weight -0.39 (-0.70 to -0.04). In the model since that day, so `try_features.py` no longer tests it |

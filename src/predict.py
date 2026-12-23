@@ -29,6 +29,9 @@ REASONS = [
 # Leave out reasons that move the chance by less than about 2 points
 MIN_EFFECT = 0.1
 
+# Versions of one model whose chances are this close count as equally good
+SAME_CHANCE = 0.02
+
 CAN_BE_BLANK = {"clearance": "clearance", "service_plan": "service plan", "warranty": "warranty",
                 "fuel": "fuel use"}
 
@@ -104,13 +107,23 @@ def score_cars(cars, user):
     return out.sort_values("score", ascending=False, kind="stable").reset_index(drop=True)
 
 
+def one_version_per_model(scored):
+    """One row per model, best first. If versions of a model score about the same, take the cheapest:
+    a tiny difference in score is no reason to spend more."""
+    chance = 1 / (1 + np.exp(-scored["score"]))
+    best = chance.groupby([scored["make"], scored["model"]]).transform("max")
+    close = scored[best - chance <= SAME_CHANCE]
+    cheapest = close.sort_values("price", kind="stable").drop_duplicates(["make", "model"])
+    return cheapest.sort_values("score", ascending=False, kind="stable")
+
+
 def recommend(user, top_n=5):
-    """The best variant of each of the top_n models."""
+    """One version of each of the top_n models (see one_version_per_model)."""
     cars = pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)
     eligible = hard_filter(cars, user)
     if eligible.empty:
         raise ValueError("No cars found within your budget/constraints.")
-    return score_cars(eligible, user).drop_duplicates(["make", "model"]).head(top_n)
+    return one_version_per_model(score_cars(eligible, user)).head(top_n)
 
 
 if __name__ == "__main__":

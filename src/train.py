@@ -19,6 +19,9 @@ from sklearn.preprocessing import StandardScaler
 from features import FEATURE_COLS, build_training_pairs, clean_cars
 
 DATA = Path(__file__).resolve().parent.parent / "data"
+# How much a higher price may add. The score moves by 0.1 at most when a car costs a quarter of the
+# budget more: about 2 points on the chance of beating a typical car, too little to change much
+MAX_PRICE_BONUS = 0.1 / 0.25
 C_VALUES = [0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0]
 
 
@@ -58,23 +61,48 @@ def choose_C(X, y, groups):
     return min(losses, key=losses.get), losses
 
 
+def raw_weights(pipe):
+    """The weights for the features as they are. Dividing by the scale means that whoever uses them
+    can skip the scaling step."""
+    weights = pipe.named_steps["model"].coef_[0] / pipe.named_steps["scaler"].scale_
+    return pd.Series(weights, index=FEATURE_COLS)
+
+
+def limit_price_bonus(weights, X, y, C):
+    """Our rule: a higher price may earn a car points, but only a few (see MAX_PRICE_BONUS).
+
+    If the picks ask for more, mix this model with one that never saw the price, just enough to
+    bring the bonus down to the limit. The other weights then move along with it.
+    """
+    bonus = -weights["budget_margin"]
+    if bonus <= MAX_PRICE_BONUS:
+        return weights
+    no_price = raw_weights(make_pipeline(C).fit(X.assign(budget_margin=0.0), y))
+    share = MAX_PRICE_BONUS / bonus
+    return share * weights + (1 - share) * no_price
+
+
+def fit_picks(X, y, groups):
+    """Choose C, fit and apply the price rule. Returns the weights and the loss of every C."""
+    best_C, losses = choose_C(X, y, groups)
+    weights = raw_weights(make_pipeline(best_C).fit(X, y))
+    return limit_price_bonus(weights, X, y, best_C), losses
+
+
 def predict_new_buyers(X, y, groups):
     """Chance that A wins, for each buyer in turn, from a model that never saw that buyer.
     C is chosen without them too: otherwise the score comes out too good."""
     chance = np.zeros(len(y))
     for train_rows, test_rows in LeaveOneGroupOut().split(X, y, groups):
-        X_train, y_train, g_train = X.iloc[train_rows], y.iloc[train_rows], groups.iloc[train_rows]
-        best_C, _ = choose_C(X_train, y_train, g_train)
-        pipe = make_pipeline(best_C).fit(X_train, y_train)
-        chance[test_rows] = pipe.predict_proba(X.iloc[test_rows])[:, 1]
+        weights, _ = fit_picks(X.iloc[train_rows], y.iloc[train_rows], groups.iloc[train_rows])
+        chance[test_rows] = 1 / (1 + np.exp(-(X.iloc[test_rows].fillna(0) @ weights)))
     return chance
 
 
-def save_weights(pipe, path=DATA / "model.json"):
+def save_weights(weights, path=DATA / "model.json"):
     """Save the weights as plain numbers. A saved scikit-learn model only opens in the version
-    that made it. Dividing by the scale here means predict.py can skip the scaling step."""
-    weights = pipe.named_steps["model"].coef_[0] / pipe.named_steps["scaler"].scale_
-    path.write_text(json.dumps(dict(zip(FEATURE_COLS, weights.tolist())), indent=2) + "\n")
+    that made it."""
+    path.write_text(json.dumps(weights.to_dict(), indent=2) + "\n")
 
 
 def train():
@@ -92,18 +120,17 @@ def train():
     print(pd.DataFrame({"model": model_right, "cheaper": cheaper_right})
           .groupby(merged["picker"]).mean().map("{:.0%}".format).to_string())
 
-    best_C, losses = choose_C(X, y, groups)
+    weights, losses = fit_picks(X, y, groups)
+    best_C = min(losses, key=losses.get)
     print(f"\n{'C':>6} | {'CV Log-Loss':>11}")
     print("-" * 20)
     for C, loss in losses.items():
         print(f"{C:>6} | {loss:>11.4f}{'  <- best' if C == best_C else ''}")
 
-    final_pipe = make_pipeline(best_C).fit(X, y)
-    weights = pd.Series(final_pipe.named_steps["model"].coef_[0], index=FEATURE_COLS)
-    print("\nLearned weights (standardized):")
-    print(weights.sort_values(ascending=False).round(3).to_string())
+    print("\nLearned weights (times the usual size of each difference):")
+    print((weights * X.fillna(0).std()).sort_values(ascending=False).round(3).to_string())
 
-    save_weights(final_pipe)
+    save_weights(weights)
     print("\nSaved final model to data/model.json")
 
 
