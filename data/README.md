@@ -14,7 +14,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | marks.csv | The same cars scaled 0 to 1, where 1 is best | No |
 | practice_pairs.csv | Made-up picks with known weights (price 6, fuel 4) | No |
 | training_pairs.csv | Real picks, ready for the model | No |
-| model.joblib | The trained pairs model. Its weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
+| model.json | The trained pairs model, as plain numbers so it works with any scikit-learn version. Its weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
 | police_stations.csv | 1,167 police districts with Census 2022 population and area | No, downloaded |
 | vehicle_crime_monthly.csv | Carjackings and vehicle thefts per station per month, January 2020 to September 2025 | No, made by `src/prepare_crime.py` |
 | area_theft_training.csv | One row per station per 12 months, ready for the area risk model | No, made by `src/prepare_crime.py` |

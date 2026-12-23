@@ -1,4 +1,4 @@
-"""The answers that rule cars out. Needs scikit-learn, like the app itself."""
+"""The answers that rule cars out."""
 import sys
 import unittest
 from pathlib import Path
