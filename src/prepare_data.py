@@ -29,6 +29,8 @@ SECRET_WEIGHTS = {"price": 6.0, "fuel": 4.0}
 
 # Models named in the two hijack lists quoted in the research notes (2025 top 10,
 # early 2026 list). Lists follow popularity, so False does NOT mean safe.
+# Kept as it was, because it is what the screen showed for the first 377 picks. The labels that
+# buyers see now come from car_risk.py.
 HIJACK_LIST = {
     ("Toyota", "Hilux"), ("Volkswagen", "Polo Vivo"), ("Toyota", "Fortuner"),
     ("Ford", "Ranger"), ("Toyota", "Corolla Cross"), ("Isuzu", "D-Max"),
@@ -44,6 +46,16 @@ LISTED_UNDER_OTHER_NAME = {
     ("Toyota", "HiAce"), ("Toyota", "Hiace"), ("Volkswagen", "Polo Sedan"),
     ("Isuzu", "D-Max Gen 6"),
 }
+
+# Models that the top-50 table names differently from car_risk.csv
+OTHER_SPELLINGS = {
+    "toyota land cruiser 70 series": "toyota land cruiser 79", "gwm p-series": "gwm p300",
+    "chery tiggo 4 / tiggo cross": "chery tiggo cross", "chery q (ev)": "chery q",
+    "gwm haval jolion": "haval jolion",
+}
+
+# What picks.csv says in "screen" since the levels come from car_risk.py
+NEW_SCREEN = "sourced levels"
 
 # Selling at least this many a month without being on a list is a (weak) good sign.
 # Our own cut-off: below it, a car may just be too rare to show up.
@@ -117,7 +129,19 @@ def gearbox(variant, fuel_type):
 
 
 def hijack_target(cars):
-    """How much we know about hijackers going for this model. A clue, not a measured risk."""
+    """The level and the reason for each car, from car_risk.py. A clue, not a measured risk."""
+    risk = pd.read_csv(DATA / "car_risk.csv")
+    risk.index = (risk["make"] + " " + risk["model"]).str.lower()
+    names = (cars["make"] + " " + cars["model"]).str.lower()        # HiAce here, Hiace there
+    names = names.replace(OTHER_SPELLINGS)
+    missing = set(names) - set(risk.index)
+    if missing:
+        raise ValueError(f"not in car_risk.csv, so run car_risk.py first: {missing}")
+    return [names.map(risk[column]) for column in ["hijack_target", "hijack_reason"]]
+
+
+def first_hijack_target(cars):
+    """The level that the screen showed for the first 377 picks. Only for learning from those."""
     listed = HIJACK_LIST | LISTED_UNDER_OTHER_NAME
     targeted = [name in listed for name in zip(cars["make"], cars["model"])]
     return np.select([targeted, cars["units_sold_model"] >= SELLS_WELL],
@@ -179,7 +203,8 @@ def clean_cars(raw):
     cars.loc[service.str.contains("^None standard|^Optional"), "service_plan_km"] = 0
 
     cars["on_hijack_list"] = [pair in HIJACK_LIST for pair in zip(raw["Make"], raw["Model"])]
-    cars["hijack_target"] = hijack_target(cars)
+    cars["hijack_target"], cars["hijack_reason"] = hijack_target(cars)
+    cars["hijack_body_rate"] = cars["body_type"].map(body_risk).round(2)
     cars["date_checked"] = raw["Date checked"]
     cars["notes"] = raw["Notes / caveats"]
     return cars
@@ -282,9 +307,14 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     listed = cars.set_index("car_id")["on_hijack_list"].astype(int)
     pairs["hijack_list_diff"] = (listed.loc[picks["car_a"]].to_numpy()
                                  - listed.loc[picks["car_b"]].to_numpy())
-    pairs = pairs.merge(buyers.drop(columns="description"), on="buyer_id", validate="many_to_one")
-    pairs = pairs.merge(provinces[["province", "carjackings_per_100k"]], on="province",
+    # how="left" keeps the picks in order. Some versions of pandas sort them otherwise, and then
+    # the columns filled in from picks below, such as who won, land on the wrong rows
+    pairs = pairs.merge(buyers.drop(columns="description"), on="buyer_id", how="left",
                         validate="many_to_one")
+    pairs = pairs.merge(provinces[["province", "carjackings_per_100k"]], on="province",
+                        how="left", validate="many_to_one")
+    assert (pairs["car_a"].to_numpy() == picks["car_a"].to_numpy()).all(), "the picks changed order"
+    assert pairs["budget"].notna().all(), "a pick has a buyer who is not in buyers.csv"
     pairs = add_interactions(pairs, provinces)
 
     # Area risk is the same for both cars, so it only counts multiplied by the car's risk
@@ -297,9 +327,13 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     theft_area = pairs["buyer_id"].map({buyer: risk["Car theft"] for buyer, risk in risks.items()})
     pairs["hijack_risk_diff"] = hijack_area * (
         car_risk.loc[picks["car_a"]].to_numpy() - car_risk.loc[picks["car_b"]].to_numpy())
-    targeted = (cars.set_index("car_id")["hijack_target"] == "targeted more").astype(int)
-    pairs["targeted_diff"] = (targeted.loc[picks["car_a"]].to_numpy()
-                              - targeted.loc[picks["car_b"]].to_numpy())
+    # People can only react to what they saw, so each pick keeps the levels of its own screen
+    now = pd.Series((cars["hijack_target"] == "targeted more").astype(int).to_numpy(), cars["car_id"])
+    first = pd.Series((first_hijack_target(cars) == "targeted more").astype(int), cars["car_id"])
+    pairs["targeted_diff"] = np.where(
+        picks["screen"] == NEW_SCREEN,
+        now.loc[picks["car_a"]].to_numpy() - now.loc[picks["car_b"]].to_numpy(),
+        first.loc[picks["car_a"]].to_numpy() - first.loc[picks["car_b"]].to_numpy())
     pairs["area_x_targeted_diff"] = hijack_area * pairs["targeted_diff"]
     # Nobody publishes how often bakkies are stolen compared with cars, so this is bakkie or
     # not, without a size: the model learns how much it matters to buyers

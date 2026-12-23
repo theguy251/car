@@ -6,7 +6,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 |---|---|---|
 | provinces.csv | Population and reported carjackings per province | Yes |
 | spec_fills.csv | Figures missing from the Excel table, each with its source | Yes |
-| buyers.csv | 15 made-up buyers to judge cars for | Yes |
+| buyers.csv | 18 made-up buyers to judge cars for | Yes |
 | picks.csv | Real picks saved by `src/make_picks.py` | Only by the script |
 | picks_trial.csv | The first 34 picks, made before `spec_fills.csv` filled the missing figures. Also in picks.csv, with the picker `CJ-trial` | No |
 | README.md | This file | Yes |
@@ -14,11 +14,17 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | marks.csv | The same cars scaled 0 to 1, where 1 is best | No |
 | practice_pairs.csv | Made-up picks with known weights (price 6, fuel 4) | No |
 | training_pairs.csv | Real picks, ready for the model | No |
-| model.joblib | The trained pairs model. Its weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
+| model.json | The trained pairs model, as plain numbers so it works with any scikit-learn version. Its weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
 | police_stations.csv | 1,167 police districts with Census 2022 population and area | No, downloaded |
-| vehicle_crime_monthly.csv | Carjackings and vehicle thefts per station per month, January 2020 to September 2025 | No, made by `src/prepare_crime.py` |
+| vehicle_crime_monthly.csv | Carjackings and vehicle thefts per station per month, January 2020 to September 2026 | No, made by `src/prepare_crime.py` |
 | area_theft_training.csv | One row per station per 12 months, ready for the area risk model | No, made by `src/prepare_crime.py` |
-| area_risk_carjackings.csv, area_risk_vehicle_thefts.csv | Relative risk per police district, where 1.0 is the average per resident. Appear once step 8 of `src/risk_model_finished.ipynb` has run | No |
+| saps_months.csv | The months from October 2025, from the SAPS quarterly workbooks. `src/prepare_crime.py` adds them to vehicle_crime_monthly.csv | Yes, when SAPS publishes a quarter |
+| area_risk_carjackings.csv, area_risk_vehicle_thefts.csv | Relative risk per police district, where 1.0 is the average per resident, with a range that should hold next year's figure 8 times out of 10 | No, made by `src/risk_pipeline.py` |
+| risk_model_report.json | Every area model that was tried, with its scores | No, made by `src/risk_pipeline.py` |
+| hijack_evidence.csv, hijack_lists.csv | Every published mention of a model being stolen or hijacked that we found, and how far each list can be trusted | Yes |
+| model_sales.csv, model_launch.csv | Units sold per model and month or year since 2015, and launch years, each with its source | Yes |
+| carjackings_by_vehicle_type.csv, registered_vehicles.csv | Carjackings per kind of vehicle per quarter (SAPS), and vehicles registered (NaTIS) | Yes |
+| car_risk.csv, car_risk_report.json | The hijack label of each model with its reason, and how the car model scored | No, made by `src/car_risk.py` |
 | raw/ | The full 212 MB crime file. Ignored by git, only needed to rebuild vehicle_crime_monthly.csv | No, downloaded |
 | similar_cars.csv | The cars with no blanks, for clustering and nearest neighbours. The `filled` column names figures that are only a typical value for that kind of car: never show those to a customer | No |
 
@@ -41,9 +47,21 @@ Every `_diff` column is car A minus car B. Buyer details are the same for both c
 
 An interaction is blank only when it applies to the buyer and the car's figure is not known.
 
-The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The newest show that plus each model's `hijack_target` level (`levels`). Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels`.
+The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The next ones show that plus the first version of each model's `hijack_target` level (`levels`). New picks show the levels of car_risk.csv (`sourced levels`). Each pick keeps the levels its own screen showed. Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels` and `sourced levels`.
 
-The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the 15 buyers). A model given both can't tell well which one matters.
+The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the first 15 buyers). A model given both can't tell well which one matters.
+
+## Features tried on the picks
+
+`src/try_features.py` tests a new feature on buyers the model hasn't seen, by a rule set before the first run: lower error in at least 16 of 20 runs, and a weight clearly not 0.
+
+| Feature | Tested | Result |
+|---|---|---|
+| Popularity (November 2026 sales) | 23 December 2026, 276 picks | Left out: lower error in 0 of 20 runs. Sales are known for only 50 models |
+| Hijack target × area risk | 23 December 2026, 377 picks | Passes, but only just: 18 of 20 runs, weight -0.23 (-0.54 to -0.01). Learned from the first version of the levels. Tested again after the city family weight went in: 15 of 20 runs, so left out |
+| Body type's hijack rate × area risk | 23 December 2026, 377 picks | Left out: 0 of 20 runs |
+| Own service plan weight for city families, again | 23 December 2026, 155 city family picks | Passes now: 20 of 20 runs, weight -0.39 (-0.70 to -0.04). In the model since that day, so `try_features.py` no longer tests it |
+| Own service plan weight for city families | 23 December 2026, 54 city family picks | Not kept yet: 4 of 20 runs. Run again after about 100 more picks from `make_picks.py --city-families` |
 
 ## area_theft_training.csv
 
@@ -53,6 +71,7 @@ The hijacking and car theft columns move almost together, because areas with a l
 - **metro** is 1 for the eight metropolitan municipalities. **log_density** is log(people per km²).
 - **Dwarsberg** (North West) is missing from the two training years, because it only reported 6 of the 12 months.
 - Carjackings and vehicle thefts are separate columns and need separate models. Vehicle thefts include motorcycles.
+- Months after September 2025 come from the [SAPS quarterly workbooks](https://www.saps.gov.za/services/crimestats.php). They are 6 carjackings and 4 thefts below the national totals, because two new stations in the Free State are not in police_stations.csv.
 - Source: [afrith/crime-stats](https://github.com/afrith/crime-stats), taken from SAPS quarterly spreadsheets and Stats SA. National totals for October 2024 to June 2025 were checked against published SAPS figures.
 
 ## Figures in spec_fills.csv
@@ -77,7 +96,45 @@ Looked up on 22 and 23 December 2026. They only fill cells the Excel table leave
 - **Boot** is with every seat in use, so the 153 litres of the Rumion and 84 of the Triber are with the third row up. The Excel table gives them folded, and that figure is ignored.
 - **stability_control** and **gearbox** are blank when the table doesn't say. Blank does not mean "no".
 - **on_hijack_list** follows published lists of targeted models, which mostly reflect what sells most. False does not mean safe.
-- **hijack_target** is a clue about the model, not a measured risk. `targeted more`: on a published list, including the HiAce Ses'fikile (the older Quantum) and the Polo Sedan (the lists only say "Polo"). `fewer signs`: sells 1,250 or more a month but is on neither list. `not enough info`: everything else. The 1,250 is our own cut-off. Sales are for one month, so they don't show how many older cars are on the road.
+- **hijack_target**, **hijack_reason** and **hijack_body_rate** come from the [crime risk section](#crime-risk).
+
+## Crime risk
+
+Two separate questions: how risky is the **area** (`src/risk_pipeline.py`), and how much do thieves want the **car** (`src/car_risk.py`)?
+
+### Area
+
+The model of `risk_model_finished.ipynb`, run for both crimes at once. The change that helped most: it looks at all months since July 2020, and a month counts half as much for every 12 months it is older. For thefts, small trees correct the result. A refinement only stays if it wins on the validation years by a clear margin.
+
+Error on the year to September 2026 (Poisson deviance, lower is better). None of the choices used that year:
+
+| | Same as last year | Notebook | Now |
+|---|---|---|---|
+| Carjackings | 2.72 | 2.56 | 2.41 |
+| Vehicle thefts | 3.30 | 3.51 | 2.82 |
+
+- The gain over "same as last year" is clear for both. The gain over the notebook is clear for thefts, but for carjackings it could still be luck (+0.15, range -0.06 to +0.37).
+- Don't show the figure of a district with under 5,000 residents. OR Tambo has 291 residents and many cars.
+- It is still risk per resident, not per car.
+
+### Car
+
+| hijack_target | Meaning |
+|---|---|
+| targeted more | At least two independent companies name the model (insurers that demand a tracker, trackers, security firms) |
+| some signs | One company names it |
+| fewer signs | Nobody names it, though a typical model with as many on the road would probably be in Cartrack's top 20. No model qualifies at the moment |
+| not enough info | We can't tell. `hijack_reason` says why. It doesn't mean safe |
+
+- **hijack_body_rate** is measured: carjackings per registered vehicle over the newest four quarters, for bakkies and panel vans, cars and SUVs, and minibuses. 1.0 is the three together. It is about the kind of car, so every SUV has the same figure.
+- **Several lists from one company count once**, and copies of a list don't count. Lists from before 2022 don't count either.
+- **MoneyToday's November 2025 top 10 is not used any more.** Its publisher took the figures down and calls it an editorial guide. The first version of the levels relied on it, most of all for the Picanto.
+- **crime_rate** in car_risk.csv is an experiment: is the model on Cartrack's list more than its number on the road explains? It failed its check against the insurers' lists (right in 57% of pairs, and fleet size alone in 73%), so no label and no buyer sees it.
+- **fleet_estimate** is rough: sales we found since 2015, with gaps filled in. Blank if more than half would be guesswork.
+- **Polo** in most lists may or may not include the Polo Vivo and the Polo Sedan.
+- **What would help most:** theft counts per model from Tracker, Cartrack or an insurer. Nobody publishes them, so they have to be asked for.
+
+Order to rebuild: `prepare_crime.py`, `risk_pipeline.py`, `car_risk.py`, `prepare_data.py`, `prepare_market.py`, `prepare_data.py`.
 
 ## Sources for provinces.csv
 
@@ -119,7 +176,7 @@ The files above cover 70 cars from the top 50. These cover every new car listed 
 | File | What it is | Rebuilt by |
 |---|---|---|
 | market_variants_raw.csv | Every variant on TopAuto's new-car price list, as the site shows it | `src/scrape_topauto.py` |
-| market_spec_sheets.csv | 2,194 figures from makers, ANCAP, motoring articles and spec sites, each with its source | Edited by hand |
+| market_spec_sheets.csv | 2,573 figures from makers, ANCAP, motoring articles and spec sites, each with its source | Edited by hand |
 | market_african_crash.csv | Global NCAP Africa results that are not in the 70-car table. These do count in the marks | Edited by hand |
 | market_overseas_crash.csv | 191 star ratings from Euro NCAP, ANCAP, ASEAN NCAP, Bharat NCAP and Global NCAP India, each with its source | Edited by hand |
 | market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv and some extra | `src/prepare_market.py` |
@@ -156,11 +213,11 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 
   | source_type | Figures | What it is used for |
   |---|---|---|
-  | maker | 804 | The maker's South African site or brochure |
-  | maker overseas | 304 | The maker's documents for other countries: seats, boot and clearance only. Airbags, warranty and plans can differ here, so those are never taken from abroad |
+  | maker | 931 | The maker's South African site or brochure |
+  | maker overseas | 345 | The maker's documents for other countries: seats, boot and clearance only. Airbags, warranty and plans can differ here, so those are never taken from abroad |
   | crash test | 48 | ANCAP's seat count, where it lists only one for the model |
-  | article | 593 | The Citizen and TopAuto, reporting what is sold in South Africa |
-  | spec site | 445 | Used last. sportutilityvehicles.co.za (South African specs per variant), and the car catalogue of the German motoring club ADAC for boot, clearance, seats and electric range only. Airbags are never taken from ADAC, because German cars can have more |
+  | article | 645 | The Citizen and TopAuto, reporting what is sold in South Africa |
+  | spec site | 604 | Used last. sportutilityvehicles.co.za (South African specs per variant), and the car catalogue of the German motoring club ADAC for boot, clearance, seats and electric range only. Airbags are never taken from ADAC, because German cars can have more |
 
 - **Overseas crash ratings** are in their own columns and give no marks, because cars sold here can be built differently. This includes tests of Indian and ASEAN cars, even where the car sold here comes from the same factory. The Haval Jolion Pro has 5 stars from ANCAP and 2 from Global NCAP Africa, and the Corolla Cross has 5 from Euro NCAP and 2 from Global NCAP Africa. `crash_stars` still means what it means in cars_clean.csv.
 - **Boot of a sports car:** Porsche 911 figures are the front boot. For the Taycan and RS e-tron GT they are the rear boot only.
@@ -175,11 +232,13 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 
 ### What is missing
 
-- **How much is known**, out of 1,440 variants: warranty 93%, service plan 92%, seats 84%, clearance 71%, airbags 70%, boot 66% (86% without bakkies and panel vans), African/Latin/Indian crash stars 9%, crash stars from abroad 53%. 40 variants have none of airbags, boot, clearance or warranty.
+- **How much is known**, out of 1,440 variants: warranty 97%, service plan 94%, seats 97%, clearance 76%, airbags 73%, boot 73% (95% without bakkies and panel vans), African/Latin/Indian crash stars 9%, crash stars from abroad 54%. 14 variants have none of airbags, boot, clearance or warranty.
 - **Airbags** are still the weakest for Porsche, Mercedes-Benz, Bentley, Lexus, Volvo and some Ford Rangers and BMWs. No South African source with a clear total was found, or the sources disagree (BMW X7, Discovery, Sorento, Lexus NX).
-- **Seats** of many single and extended cab bakkies are blank, because some have two seats and others a bench for three.
+- **Seats** are blank for 37 variants, mostly single cabs where the makers do not say if there are two seats or a bench for three (Ranger, 1.9 D-Max, Kia K2500 and K2700), and a few supercars.
+- **Second search, 23 December 2026:** about 370 figures were added and 13 wrong ones corrected. The main corrections: the Hyundai i20 Executive has 6 airbags, not 2; BYD service plans now follow its own website; the LDV T60 Utility has no service plan. Left out on purpose: figures that sources disagree about, and power figures that had to be added up by hand.
+- **Mazda service plans** have no km limit, so they are blank and the model treats them as typical. That may be unfair to Mazda.
 - **Nothing or almost nothing found:** Ashok Leyland, DFSK, Dongfeng Vigo and 007, Changan Star, Foton Truckmate, Fiat Doblo and Maxus eDeliver.
-- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za and one Toyota file server bar AI crawlers, so nothing from them is in the table.
+- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za one Toyota file server, Kia's document server, TimesLIVE, Business Day, Sowetan and Cape Argus bar AI crawlers, so nothing from them is in the table. **The Citizen** now bars them too. Nothing new was taken from it, but 289 older lines are from there: decide whether to replace them.
 - **Sources that disagree:** The Citizen gives the Santa Fe and the MG ZS Pro 1.5T a 7-year warranty, but the makers' pages say 5, so 5 is used. One article gives the Mercedes-Benz G450d a 5-year warranty, but others say all Mercedes-Benz cars have 2 years, so 2 is used (except the GLS, quoted with 5).
 - **Prices** are TopAuto's list prices. Against the makers' own lists, all 20 Mazda prices and 69 of 76 Volkswagen prices were the same. Kia's site had a different price for some cars, by up to R100,000 for the Tasman (its site was lower).
 - **Before publishing:** TopAuto credits its data to duoporta, a company that sells car data. Get permission or a licence before putting this table on a public or commercial site. Euro NCAP also asks for permission before commercial use of its ratings. cars.co.za, AutoTrader and CAR Magazine were not used, because they block scripts or their terms don't allow it.

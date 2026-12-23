@@ -1,0 +1,74 @@
+{
+  "families_in_the_model": 102,
+  "in_cartracks_top_20": 17,
+  "candidates": [
+    {
+      "features": "none",
+      "error": 0.716
+    },
+    {
+      "features": "log_fleet",
+      "error": 0.4377,
+      "against": "none",
+      "gain": 0.2783,
+      "low": 0.1501,
+      "high": 0.4203
+    },
+    {
+      "features": "log_fleet + bakkie",
+      "error": 0.4402,
+      "against": "log_fleet",
+      "gain": -0.0025,
+      "low": -0.0193,
+      "high": 0.0117,
+      "kept": false
+    },
+    {
+      "features": "log_fleet + toyota",
+      "error": 0.4177,
+      "against": "log_fleet",
+      "gain": 0.0199,
+      "low": -0.072,
+      "high": 0.0974,
+      "kept": false
+    }
+  ],
+  "chosen": [
+    "log_fleet"
+  ],
+  "parameters": {
+    "cut_4": 1.181,
+    "cut_3": 1.932,
+    "cut_2": 2.594,
+    "cut_1": 3.358,
+    "log_fleet": 1.431
+  },
+  "check_with_insurers": {
+    "models": 102,
+    "need_a_tracker": 14,
+    "auc_fleet": 0.725,
+    "auc_rate": 0.57,
+    "big_fleets": 48,
+    "big_need_a_tracker": 10,
+    "auc_fleet_big": 0.861,
+    "auc_rate_big": 0.524
+  },
+  "body_type_rates": {
+    "bakkie": 1.449,
+    "car or SUV": 0.798,
+    "minibus": 2.199
+  },
+  "labels": {
+    "not enough info": 293,
+    "targeted more": 22,
+    "some signs": 18
+  },
+  "reasons": {
+    "no list names it, and we don't know how many are on the road": 224,
+    "no list names it, but too few are on the road to be sure": 54,
+    "named": 40,
+    "only named in weak or unverified sources": 7,
+    "Chery is named as a targeted make, but not this model": 5,
+    "Haval is named as a targeted make, but not this model": 3
+  }
+}

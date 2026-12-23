@@ -1,0 +1,1158 @@
+{
+  "carjackings": {
+    "notebook_check": {
+      "same_risk_everywhere": 24.89,
+      "same_as_last_year": 3.38,
+      "notebook_model": 3.26,
+      "weights": [
+        0.0122,
+        0.9807
+      ]
+    },
+    "validation_years_end": [
+      "2024-09",
+      "2025-09"
+    ],
+    "test_year_ends": "2026-09",
+    "stations_that_look_newly_opened": {
+      "Chatty": "2023-07",
+      "Mohlakeng": "2023-07",
+      "Doornkop": "2020-04",
+      "Cosmo City": "2022-10",
+      "Moletlane": "2021-04",
+      "Moeka Vuma": "2022-04",
+      "Mabeskraal": "2022-07",
+      "Nietverdiend": "2022-04",
+      "Makhaza": "2024-06"
+    },
+    "candidates": [
+      {
+        "candidate": "same as last year",
+        "settings": null,
+        "deviance": 3.263,
+        "small_districts": 1.059,
+        "other_districts": 3.564,
+        "rank_correlation": 0.589,
+        "test": {
+          "deviance": 2.721,
+          "small_districts": 0.875,
+          "other_districts": 2.973,
+          "rank_correlation": 0.533
+        }
+      },
+      {
+        "candidate": "notebook model",
+        "settings": {
+          "half_life": null,
+          "K": 3000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 3.126,
+        "small_districts": 0.636,
+        "other_districts": 3.467,
+        "rank_correlation": 0.719,
+        "against": "same as last year",
+        "gain": 0.1366,
+        "low": 0.0948,
+        "high": 0.1735,
+        "kept": "starting point",
+        "test": {
+          "deviance": 2.561,
+          "small_districts": 0.342,
+          "other_districts": 2.864,
+          "rank_correlation": 0.701,
+          "gain": 0.1596,
+          "low": 0.1013,
+          "high": 0.2286
+        }
+      },
+      {
+        "candidate": "more training periods",
+        "settings": {
+          "half_life": null,
+          "K": 3000,
+          "similar": "metro",
+          "months_between": 3,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 3.128,
+        "small_districts": 0.634,
+        "other_districts": 3.469,
+        "rank_correlation": 0.719,
+        "against": "notebook model",
+        "gain": -0.0014,
+        "low": -0.0044,
+        "high": 0.0015,
+        "kept": false,
+        "test": {
+          "deviance": 2.562,
+          "small_districts": 0.341,
+          "other_districts": 2.865,
+          "rank_correlation": 0.701,
+          "gain": -0.0004,
+          "low": -0.002,
+          "high": 0.0012
+        }
+      },
+      {
+        "candidate": "several years of history",
+        "settings": {
+          "half_life": 12,
+          "K": 1000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.705,
+        "small_districts": 0.483,
+        "other_districts": 3.009,
+        "rank_correlation": 0.777,
+        "against": "notebook model",
+        "gain": 0.421,
+        "low": 0.2882,
+        "high": 0.5572,
+        "kept": true,
+        "test": {
+          "deviance": 2.411,
+          "small_districts": 0.27,
+          "other_districts": 2.703,
+          "rank_correlation": 0.78,
+          "gain": 0.1501,
+          "low": -0.0628,
+          "high": 0.366
+        }
+      },
+      {
+        "candidate": "similar = province",
+        "settings": {
+          "half_life": 12,
+          "K": 3000,
+          "similar": "province",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.695,
+        "small_districts": 0.495,
+        "other_districts": 2.996,
+        "rank_correlation": 0.793,
+        "against": "several years of history",
+        "gain": 0.0102,
+        "low": -0.0103,
+        "high": 0.0311,
+        "kept": false,
+        "test": {
+          "deviance": 2.398,
+          "small_districts": 0.279,
+          "other_districts": 2.687,
+          "rank_correlation": 0.787,
+          "gain": 0.0132,
+          "low": -0.0073,
+          "high": 0.0336
+        }
+      },
+      {
+        "candidate": "similar = municipality",
+        "settings": {
+          "half_life": 12,
+          "K": 6000,
+          "similar": "municipality",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.679,
+        "small_districts": 0.517,
+        "other_districts": 2.975,
+        "rank_correlation": 0.808,
+        "against": "several years of history",
+        "gain": 0.0263,
+        "low": -0.0086,
+        "high": 0.0634,
+        "kept": false,
+        "test": {
+          "deviance": 2.384,
+          "small_districts": 0.28,
+          "other_districts": 2.671,
+          "rank_correlation": 0.801,
+          "gain": 0.0276,
+          "low": -0.007,
+          "high": 0.0649
+        }
+      },
+      {
+        "candidate": "other crime's rate",
+        "settings": {
+          "half_life": 12,
+          "K": 1000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [
+            "other_crime"
+          ],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.69,
+        "small_districts": 0.476,
+        "other_districts": 2.993,
+        "rank_correlation": 0.777,
+        "against": "several years of history",
+        "gain": 0.0152,
+        "low": -0.0139,
+        "high": 0.0446,
+        "kept": false,
+        "test": {
+          "deviance": 2.371,
+          "small_districts": 0.271,
+          "other_districts": 2.657,
+          "rank_correlation": 0.78,
+          "gain": 0.0401,
+          "low": 0.0056,
+          "high": 0.0761
+        }
+      },
+      {
+        "candidate": "population density",
+        "settings": {
+          "half_life": 12,
+          "K": 1000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [
+            "log_density"
+          ],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.695,
+        "small_districts": 0.474,
+        "other_districts": 2.998,
+        "rank_correlation": 0.782,
+        "against": "several years of history",
+        "gain": 0.0106,
+        "low": -0.0117,
+        "high": 0.0334,
+        "kept": false,
+        "test": {
+          "deviance": 2.399,
+          "small_districts": 0.26,
+          "other_districts": 2.69,
+          "rank_correlation": 0.785,
+          "gain": 0.0124,
+          "low": -0.0206,
+          "high": 0.0478
+        }
+      },
+      {
+        "candidate": "negative binomial",
+        "settings": {
+          "half_life": 12,
+          "K": 1000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "negative_binomial",
+          "trees": 0
+        },
+        "deviance": 2.724,
+        "small_districts": 0.494,
+        "other_districts": 3.029,
+        "rank_correlation": 0.777,
+        "against": "several years of history",
+        "gain": -0.0191,
+        "low": -0.0413,
+        "high": 0.0029,
+        "kept": false,
+        "test": {
+          "deviance": 2.425,
+          "small_districts": 0.276,
+          "other_districts": 2.718,
+          "rank_correlation": 0.78,
+          "gain": -0.0136,
+          "low": -0.0341,
+          "high": 0.0046
+        }
+      },
+      {
+        "candidate": "tree correction",
+        "settings": {
+          "half_life": 12,
+          "K": 1000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 100
+        },
+        "deviance": 2.667,
+        "small_districts": 0.469,
+        "other_districts": 2.967,
+        "rank_correlation": 0.782,
+        "against": "several years of history",
+        "gain": 0.0386,
+        "low": -0.0057,
+        "high": 0.0844,
+        "kept": false,
+        "test": {
+          "deviance": 2.349,
+          "small_districts": 0.254,
+          "other_districts": 2.634,
+          "rank_correlation": 0.79,
+          "gain": 0.0625,
+          "low": 0.0258,
+          "high": 0.1041
+        }
+      }
+    ],
+    "chosen": {
+      "half_life": 12,
+      "K": 1000,
+      "similar": "metro",
+      "months_between": 12,
+      "extra": [],
+      "family": "poisson",
+      "trees": 0
+    },
+    "chosen_on_validation": {
+      "deviance": 2.705,
+      "small_districts": 0.483,
+      "other_districts": 3.009,
+      "rank_correlation": 0.777,
+      "against_same_as_last_year": {
+        "gain": 0.5576,
+        "low": 0.4242,
+        "high": 0.6924
+      }
+    },
+    "chosen_on_test": {
+      "deviance": 2.411,
+      "small_districts": 0.27,
+      "other_districts": 2.703,
+      "rank_correlation": 0.78,
+      "against_same_as_last_year": {
+        "gain": 0.3097,
+        "low": 0.0948,
+        "high": 0.5343
+      },
+      "against_notebook": {
+        "gain": 0.1501,
+        "low": -0.0628,
+        "high": 0.366
+      },
+      "risk_deciles": [
+        {
+          "decile": 1,
+          "predicted_risk": 0.014,
+          "actual_risk": 0.024
+        },
+        {
+          "decile": 2,
+          "predicted_risk": 0.035,
+          "actual_risk": 0.041
+        },
+        {
+          "decile": 3,
+          "predicted_risk": 0.061,
+          "actual_risk": 0.047
+        },
+        {
+          "decile": 4,
+          "predicted_risk": 0.101,
+          "actual_risk": 0.097
+        },
+        {
+          "decile": 5,
+          "predicted_risk": 0.156,
+          "actual_risk": 0.143
+        },
+        {
+          "decile": 6,
+          "predicted_risk": 0.237,
+          "actual_risk": 0.214
+        },
+        {
+          "decile": 7,
+          "predicted_risk": 0.389,
+          "actual_risk": 0.344
+        },
+        {
+          "decile": 8,
+          "predicted_risk": 0.735,
+          "actual_risk": 0.674
+        },
+        {
+          "decile": 9,
+          "predicted_risk": 1.471,
+          "actual_risk": 1.547
+        },
+        {
+          "decile": 10,
+          "predicted_risk": 3.541,
+          "actual_risk": 3.556
+        }
+      ],
+      "inside_80_percent_range": 0.913,
+      "inside_80_percent_range_small": 0.993
+    },
+    "final_weights": {
+      "const": 0.0029,
+      "this_crime": 0.9923
+    },
+    "compared_with_notebook": {
+      "rank_correlation": 0.9,
+      "biggest_changes_over_20000_residents": [
+        {
+          "station_name": "Bramley",
+          "province": "GP",
+          "before": 14.805,
+          "relative_risk": 20.585
+        },
+        {
+          "station_name": "Erasmia",
+          "province": "GP",
+          "before": 7.341,
+          "relative_risk": 3.948
+        },
+        {
+          "station_name": "Westonaria",
+          "province": "GP",
+          "before": 4.066,
+          "relative_risk": 7.004
+        },
+        {
+          "station_name": "Kempton Park",
+          "province": "GP",
+          "before": 7.606,
+          "relative_risk": 9.845
+        },
+        {
+          "station_name": "Sandton",
+          "province": "GP",
+          "before": 7.844,
+          "relative_risk": 5.886
+        },
+        {
+          "station_name": "Yeoville",
+          "province": "GP",
+          "before": 2.631,
+          "relative_risk": 4.297
+        },
+        {
+          "station_name": "Kliprivier",
+          "province": "GP",
+          "before": 3.465,
+          "relative_risk": 5.022
+        },
+        {
+          "station_name": "Langlaagte",
+          "province": "GP",
+          "before": 2.496,
+          "relative_risk": 4.001
+        }
+      ],
+      "bands": [
+        {
+          "province": "EC",
+          "metro": 0,
+          "before": 0.31,
+          "after": 0.27,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "EC",
+          "metro": 1,
+          "before": 1.57,
+          "after": 1.45,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "FS",
+          "metro": 0,
+          "before": 0.18,
+          "after": 0.16,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "FS",
+          "metro": 1,
+          "before": 0.37,
+          "after": 0.32,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "GP",
+          "metro": 0,
+          "before": 1.38,
+          "after": 1.54,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "GP",
+          "metro": 1,
+          "before": 2.37,
+          "after": 2.35,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "KZN",
+          "metro": 0,
+          "before": 0.22,
+          "after": 0.24,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "KZN",
+          "metro": 1,
+          "before": 1.47,
+          "after": 1.49,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "LP",
+          "metro": 0,
+          "before": 0.19,
+          "after": 0.18,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "MP",
+          "metro": 0,
+          "before": 0.58,
+          "after": 0.63,
+          "band_before": "medium",
+          "band_after": "medium"
+        },
+        {
+          "province": "NC",
+          "metro": 0,
+          "before": 0.14,
+          "after": 0.1,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "NW",
+          "metro": 0,
+          "before": 0.55,
+          "after": 0.52,
+          "band_before": "medium",
+          "band_after": "medium"
+        },
+        {
+          "province": "WC",
+          "metro": 0,
+          "before": 0.12,
+          "after": 0.11,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "WC",
+          "metro": 1,
+          "before": 1.77,
+          "after": 1.83,
+          "band_before": "high",
+          "band_after": "high"
+        }
+      ]
+    }
+  },
+  "vehicle_thefts": {
+    "notebook_check": {
+      "same_risk_everywhere": 53.08,
+      "same_as_last_year": 3.26,
+      "notebook_model": 3.37,
+      "weights": [
+        -0.0018,
+        1.0178
+      ]
+    },
+    "validation_years_end": [
+      "2024-09",
+      "2025-09"
+    ],
+    "test_year_ends": "2026-09",
+    "stations_that_look_newly_opened": {
+      "Chatty": "2023-07",
+      "Mohlakeng": "2023-07",
+      "Doornkop": "2020-04",
+      "Cosmo City": "2022-10",
+      "Moletlane": "2021-04",
+      "Moeka Vuma": "2022-04",
+      "Mabeskraal": "2022-07",
+      "Nietverdiend": "2022-04",
+      "Makhaza": "2024-06"
+    },
+    "candidates": [
+      {
+        "candidate": "same as last year",
+        "settings": null,
+        "deviance": 3.343,
+        "small_districts": 1.396,
+        "other_districts": 3.609,
+        "rank_correlation": 0.639,
+        "test": {
+          "deviance": 3.296,
+          "small_districts": 1.579,
+          "other_districts": 3.53,
+          "rank_correlation": 0.597
+        }
+      },
+      {
+        "candidate": "notebook model",
+        "settings": {
+          "half_life": null,
+          "K": 3000,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 3.447,
+        "small_districts": 2.529,
+        "other_districts": 3.573,
+        "rank_correlation": 0.715,
+        "against": "same as last year",
+        "gain": -0.1043,
+        "low": -0.3319,
+        "high": 0.06,
+        "kept": "starting point",
+        "test": {
+          "deviance": 3.508,
+          "small_districts": 3.631,
+          "other_districts": 3.491,
+          "rank_correlation": 0.679,
+          "gain": -0.2118,
+          "low": -0.5829,
+          "high": 0.0371
+        }
+      },
+      {
+        "candidate": "more training periods",
+        "settings": {
+          "half_life": null,
+          "K": 3000,
+          "similar": "metro",
+          "months_between": 3,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 3.45,
+        "small_districts": 2.528,
+        "other_districts": 3.576,
+        "rank_correlation": 0.715,
+        "against": "notebook model",
+        "gain": -0.0029,
+        "low": -0.0082,
+        "high": 0.0016,
+        "kept": false,
+        "test": {
+          "deviance": 3.508,
+          "small_districts": 3.629,
+          "other_districts": 3.492,
+          "rank_correlation": 0.679,
+          "gain": -0.0004,
+          "low": -0.004,
+          "high": 0.0027
+        }
+      },
+      {
+        "candidate": "several years of history",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.922,
+        "small_districts": 1.289,
+        "other_districts": 3.145,
+        "rank_correlation": 0.771,
+        "against": "notebook model",
+        "gain": 0.5257,
+        "low": 0.3093,
+        "high": 0.7856,
+        "kept": true,
+        "test": {
+          "deviance": 2.949,
+          "small_districts": 2.201,
+          "other_districts": 3.051,
+          "rank_correlation": 0.748,
+          "gain": 0.5591,
+          "low": 0.2842,
+          "high": 0.8852
+        }
+      },
+      {
+        "candidate": "similar = province",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "province",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.933,
+        "small_districts": 1.319,
+        "other_districts": 3.153,
+        "rank_correlation": 0.778,
+        "against": "several years of history",
+        "gain": -0.0111,
+        "low": -0.0182,
+        "high": -0.0045,
+        "kept": false,
+        "test": {
+          "deviance": 2.956,
+          "small_districts": 2.231,
+          "other_districts": 3.055,
+          "rank_correlation": 0.755,
+          "gain": -0.0069,
+          "low": -0.0219,
+          "high": 0.0078
+        }
+      },
+      {
+        "candidate": "similar = municipality",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "municipality",
+          "months_between": 12,
+          "extra": [],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.946,
+        "small_districts": 1.374,
+        "other_districts": 3.161,
+        "rank_correlation": 0.779,
+        "against": "several years of history",
+        "gain": -0.0247,
+        "low": -0.0379,
+        "high": -0.0123,
+        "kept": false,
+        "test": {
+          "deviance": 2.989,
+          "small_districts": 2.341,
+          "other_districts": 3.078,
+          "rank_correlation": 0.755,
+          "gain": -0.0403,
+          "low": -0.0746,
+          "high": -0.0082
+        }
+      },
+      {
+        "candidate": "other crime's rate",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [
+            "other_crime"
+          ],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.919,
+        "small_districts": 1.284,
+        "other_districts": 3.143,
+        "rank_correlation": 0.773,
+        "against": "several years of history",
+        "gain": 0.0024,
+        "low": -0.0116,
+        "high": 0.0174,
+        "kept": false,
+        "test": {
+          "deviance": 2.937,
+          "small_districts": 2.208,
+          "other_districts": 3.036,
+          "rank_correlation": 0.749,
+          "gain": 0.0123,
+          "low": -0.0144,
+          "high": 0.0414
+        }
+      },
+      {
+        "candidate": "population density",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [
+            "log_density"
+          ],
+          "family": "poisson",
+          "trees": 0
+        },
+        "deviance": 2.923,
+        "small_districts": 1.29,
+        "other_districts": 3.146,
+        "rank_correlation": 0.772,
+        "against": "several years of history",
+        "gain": -0.0014,
+        "low": -0.0056,
+        "high": 0.0028,
+        "kept": false,
+        "test": {
+          "deviance": 2.934,
+          "small_districts": 2.231,
+          "other_districts": 3.03,
+          "rank_correlation": 0.749,
+          "gain": 0.015,
+          "low": 0.0029,
+          "high": 0.0282
+        }
+      },
+      {
+        "candidate": "negative binomial",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "metro",
+          "months_between": 12,
+          "extra": [],
+          "family": "negative_binomial",
+          "trees": 0
+        },
+        "deviance": 2.892,
+        "small_districts": 1.307,
+        "other_districts": 3.109,
+        "rank_correlation": 0.772,
+        "against": "several years of history",
+        "gain": 0.0296,
+        "low": 0.0001,
+        "high": 0.0595,
+        "kept": true,
+        "test": {
+          "deviance": 2.949,
+          "small_districts": 2.216,
+          "other_districts": 3.049,
+          "rank_correlation": 0.748,
+          "gain": 0.0001,
+          "low": -0.0243,
+          "high": 0.0275
+        }
+      },
+      {
+        "candidate": "tree correction",
+        "settings": {
+          "half_life": 12,
+          "K": 300,
+          "similar": "metro",
+          "months_between": 3,
+          "extra": [],
+          "family": "negative_binomial",
+          "trees": 100
+        },
+        "deviance": 2.821,
+        "small_districts": 1.092,
+        "other_districts": 3.057,
+        "rank_correlation": 0.771,
+        "against": "negative binomial",
+        "gain": 0.0714,
+        "low": 0.0141,
+        "high": 0.1335,
+        "kept": true,
+        "test": {
+          "deviance": 2.815,
+          "small_districts": 1.668,
+          "other_districts": 2.971,
+          "rank_correlation": 0.744,
+          "gain": 0.1343,
+          "low": 0.04,
+          "high": 0.2512
+        }
+      }
+    ],
+    "chosen": {
+      "half_life": 12,
+      "K": 300,
+      "similar": "metro",
+      "months_between": 3,
+      "extra": [],
+      "family": "negative_binomial",
+      "trees": 100
+    },
+    "chosen_on_validation": {
+      "deviance": 2.821,
+      "small_districts": 1.092,
+      "other_districts": 3.057,
+      "rank_correlation": 0.771,
+      "against_same_as_last_year": {
+        "gain": 0.5224,
+        "low": 0.3939,
+        "high": 0.6563
+      }
+    },
+    "chosen_on_test": {
+      "deviance": 2.815,
+      "small_districts": 1.668,
+      "other_districts": 2.971,
+      "rank_correlation": 0.744,
+      "against_same_as_last_year": {
+        "gain": 0.4817,
+        "low": 0.2868,
+        "high": 0.6742
+      },
+      "against_notebook": {
+        "gain": 0.6935,
+        "low": 0.3998,
+        "high": 1.0574
+      },
+      "risk_deciles": [
+        {
+          "decile": 1,
+          "predicted_risk": 0.05,
+          "actual_risk": 0.045
+        },
+        {
+          "decile": 2,
+          "predicted_risk": 0.067,
+          "actual_risk": 0.066
+        },
+        {
+          "decile": 3,
+          "predicted_risk": 0.09,
+          "actual_risk": 0.093
+        },
+        {
+          "decile": 4,
+          "predicted_risk": 0.128,
+          "actual_risk": 0.121
+        },
+        {
+          "decile": 5,
+          "predicted_risk": 0.184,
+          "actual_risk": 0.18
+        },
+        {
+          "decile": 6,
+          "predicted_risk": 0.268,
+          "actual_risk": 0.25
+        },
+        {
+          "decile": 7,
+          "predicted_risk": 0.405,
+          "actual_risk": 0.383
+        },
+        {
+          "decile": 8,
+          "predicted_risk": 0.687,
+          "actual_risk": 0.759
+        },
+        {
+          "decile": 9,
+          "predicted_risk": 1.636,
+          "actual_risk": 1.645
+        },
+        {
+          "decile": 10,
+          "predicted_risk": 6.037,
+          "actual_risk": 5.974
+        }
+      ],
+      "inside_80_percent_range": 0.857,
+      "inside_80_percent_range_small": 0.893
+    },
+    "final_weights": {
+      "const": -0.0092,
+      "this_crime": 0.9933
+    },
+    "compared_with_notebook": {
+      "rank_correlation": 0.878,
+      "biggest_changes_over_20000_residents": [
+        {
+          "station_name": "Parkview",
+          "province": "GP",
+          "before": 11.494,
+          "relative_risk": 16.253
+        },
+        {
+          "station_name": "Humewood",
+          "province": "EC",
+          "before": 11.644,
+          "relative_risk": 7.398
+        },
+        {
+          "station_name": "Brooklyn",
+          "province": "GP",
+          "before": 29.599,
+          "relative_risk": 26.067
+        },
+        {
+          "station_name": "Randburg",
+          "province": "GP",
+          "before": 8.145,
+          "relative_risk": 10.925
+        },
+        {
+          "station_name": "Woodstock",
+          "province": "WC",
+          "before": 10.688,
+          "relative_risk": 13.023
+        },
+        {
+          "station_name": "Moffatview",
+          "province": "GP",
+          "before": 10.435,
+          "relative_risk": 8.233
+        },
+        {
+          "station_name": "Westville",
+          "province": "KZN",
+          "before": 8.919,
+          "relative_risk": 7.018
+        },
+        {
+          "station_name": "Villieria",
+          "province": "GP",
+          "before": 6.675,
+          "relative_risk": 8.396
+        }
+      ],
+      "bands": [
+        {
+          "province": "EC",
+          "metro": 0,
+          "before": 0.22,
+          "after": 0.19,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "EC",
+          "metro": 1,
+          "before": 0.77,
+          "after": 0.6,
+          "band_before": "medium",
+          "band_after": "medium"
+        },
+        {
+          "province": "FS",
+          "metro": 0,
+          "before": 0.44,
+          "after": 0.39,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "FS",
+          "metro": 1,
+          "before": 0.59,
+          "after": 0.52,
+          "band_before": "medium",
+          "band_after": "medium"
+        },
+        {
+          "province": "GP",
+          "metro": 0,
+          "before": 1.45,
+          "after": 1.55,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "GP",
+          "metro": 1,
+          "before": 2.29,
+          "after": 2.31,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "KZN",
+          "metro": 0,
+          "before": 0.24,
+          "after": 0.23,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "KZN",
+          "metro": 1,
+          "before": 2.17,
+          "after": 2.17,
+          "band_before": "high",
+          "band_after": "high"
+        },
+        {
+          "province": "LP",
+          "metro": 0,
+          "before": 0.18,
+          "after": 0.16,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "MP",
+          "metro": 0,
+          "before": 0.48,
+          "after": 0.45,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "NC",
+          "metro": 0,
+          "before": 0.21,
+          "after": 0.18,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "NW",
+          "metro": 0,
+          "before": 0.67,
+          "after": 0.7,
+          "band_before": "medium",
+          "band_after": "medium"
+        },
+        {
+          "province": "WC",
+          "metro": 0,
+          "before": 0.41,
+          "after": 0.43,
+          "band_before": "low",
+          "band_after": "low"
+        },
+        {
+          "province": "WC",
+          "metro": 1,
+          "before": 1.45,
+          "after": 1.53,
+          "band_before": "high",
+          "band_after": "high"
+        }
+      ]
+    }
+  }
+}

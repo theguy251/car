@@ -1,0 +1,252 @@
+quarter,category,count,total_carjackings,source_url,read_level,note
+2020Q3,Sedan/ Hatch back,1920,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q3,Bakkie/ Panel Van,1069,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q3,SUV/ Station wagon,289,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q3,Mini bus,241,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q3,Truck not over 3500 ton.,72,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q3,Motorcycle,44,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q3,Bus,4,4803,https://www.saps.gov.za/services/july_to_september_2020_21_crime_situation.pdf,opened,"slide 40; chart sums to 3639; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Sedan/ Hatch back,1559,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Bakkie/ Panel Van,844,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,SUV/ Station wagon,175,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Mini bus,161,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Truck not over 3500 ton.,56,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Multi Purpose Vehicle (MPV),45,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Motorcycle,25,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2020Q4,Trailer,1,4794,https://www.saps.gov.za/services/october_to_december_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 2866; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q1,Sedan/ Hatch back,2122,4513,https://www.saps.gov.za/services/fourth_quarter_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 4008; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q1,Bakkie/ Panel Van,1225,4513,https://www.saps.gov.za/services/fourth_quarter_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 4008; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q1,SUV/ Station wagon,274,4513,https://www.saps.gov.za/services/fourth_quarter_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 4008; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q1,Mini bus,241,4513,https://www.saps.gov.za/services/fourth_quarter_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 4008; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q1,Truck not over 3500 ton.,106,4513,https://www.saps.gov.za/services/fourth_quarter_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 4008; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q1,Motorcycle,40,4513,https://www.saps.gov.za/services/fourth_quarter_2020_21_crimestats.pdf,opened,"slide 44; chart sums to 4008; total is the sum of the repo's station months, not read from a SAPS table"
+2021Q2,Sedan/Hatch back,1839,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q2,Bakkie/Panel Van,1003,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q2,SUV/Station wagon,239,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q2,Mini bus,186,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q2,Truck not over 3500 ton.,88,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q2,Motorcycle,35,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q2,Bus,10,5146,https://www.saps.gov.za/services/downloads/april_june_2021_22_quarter1_presentation.pdf,opened,slide 44; chart sums to 3400
+2021Q3,Sedan/ Hatch back,2365,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q3,Bakkie/ Panel Van,1291,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q3,SUV/ Station wagon,92,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q3,Mini bus,214,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q3,Motorcycle,61,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q3,Truck not over 3500 ton.,41,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q3,Bus,11,4973,https://www.saps.gov.za/services/downloads/july_to_september_2021_22_quarter2_presentation.pdf,opened,slide 38; chart sums to 4075
+2021Q4,Sedan/ Hatch back,3320,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Bakkie/ Panel Van,760,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,SUV/ Station wagon,314,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Truck not over 3500 ton.,176,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Mini bus,142,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Microbus,75,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Multi-purpose vehicle (MPV),73,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Motorcycle,59,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2021Q4,Bus,6,5455,https://www.saps.gov.za/services/downloads/third_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 4925; bakkie share is far below the quarters either side
+2022Q1,Sedan/ Hatchback,2798,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,Bakkie/ Panel Van,1442,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,SUV/ Station wagon,387,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,Microbus/ Minibus,217,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,Truck not over 3500 ton.,157,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,Motorcycle,114,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,Trailer,4,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q1,Bus,2,5402,https://www.saps.gov.za/services/downloads/fourth_quarter_presentation_2021_2022.pdf,opened,slide 52; chart sums to 5121
+2022Q2,Sedan/ Hatch back/ Coupe,2771,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,Bakkie/ Panel van,1691,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,SUV/ Station wagon,461,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,Microbus/ Mini bus,338,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,Motorcycle,201,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,Truck not over 3500 ton.,151,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,Bus,8,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q2,Multi-purpose vehicle (MPV),1,5866,https://www.saps.gov.za/services/downloads/April-2022_23-presentation.pdf,opened,slide 54; chart sums to 5622
+2022Q3,Sedan/ Hatch back/ Coupe,2771,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,Bakkie/ Panel van,1691,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,SUV/ Station wagon,461,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,Microbus/ Mini bus,338,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,Motorcycle,201,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,Truck not over 3500 ton.,151,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,Bus,8,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q3,Multi-purpose vehicle (MPV),1,6149,https://www.saps.gov.za/services/downloads/July-to-September-2022-Presentation.pdf,opened,"slide 51; chart sums to 5622; SUSPECT: every value is identical to the April-June 2022 slide, so SAPS seems to have reused the old chart. Do not use as this quarter"
+2022Q4,Sedan/ Hatch back/ Coupe,2814,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Bakkie/ Panel Van,1697,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,SUV/ Station wagon,390,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Mini bus/ Micro bus,257,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Motorcycle,199,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Truck not over 3500 ton.,136,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Industrial Machinery,9,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Multi-purpose vehicle (MPV),8,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2022Q4,Bus,5,5608,https://www.saps.gov.za/services/downloads/October-2022-to-December-2022.pdf,opened,slide 52; chart sums to 5515
+2023Q1,Sedan/ Hatchback/ Coupe,2480,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Bakkie,1493,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Stationwagon/ SUV,350,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Mini-Bus,257,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Truck not over 3 500 ton,200,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Motorcycle,191,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Panelvan,111,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Industrial Machinery,7,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Bus,6,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q1,Trailer,2,5119,https://www.saps.gov.za/services/downloads/4th-Quarter-January%202023-March%202023.pdf,opened,slide 55; chart sums to 5097
+2023Q2,Sedan/ Hatchback/ Coupe,2591,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Bakkie,1582,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Stationwagon,335,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Mini-Bus,280,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Motorbike,225,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Truck,168,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Panelvan,88,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Bus,13,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Industrial Machinery,7,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q2,Trailer,1,5488,https://www.saps.gov.za/services/downloads/april_june_2023_24_quarter1_presentation.pdf,opened,"slide 67; chart sums to 5290, stated sample 5522 (differs from the sum)"
+2023Q3,Sedan/ Hatchback/ Coupe,2841,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Bakkie/ Panel Van,1878,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,SUV / Station Wagon,396,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Motorcycle,318,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Micro Bus/ Mini Bus,308,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Truck not over 3500kg,184,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Trailer,18,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Bus,15,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Industrial Machinery,4,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Truck over 3500 kg,2,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q3,Agricultural Machinery,2,6009,https://www.saps.gov.za/services/downloads/2023-2024_-_2nd_Quarter_WEB.pdf,opened,slide 68; chart sums to 5966
+2023Q4,Sedan/ Hatchback/ Coupe,2754,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Bakkie/ Panel Van,1824,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Motorcycle,402,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,SUV / Station Wagon,387,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Micro Bus/ Mini Bus,314,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Truck not over 3500kg,163,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Trailer,18,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Bus,14,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Truck over 3500 kg,7,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Industrial Machinery,4,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2023Q4,Agricultural Machinery,1,5973,https://www.saps.gov.za/services/downloads/2023-2024_-_3nd_Quarter_WEB.pdf,opened,slide 69; chart sums to 5888
+2024Q1,Sedan/ Hatchback/ Coupe,2432,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Bakkie/ Panel Van,1693,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,SUV/ Station Wagon,397,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Micro Bus/ Mini Bus,301,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Motorcycle,246,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Truck not over 3500kg,174,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Trailer,16,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Bus,5,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Truck over 3500 kg,4,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Industrial Machinery,3,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Ambulance,2,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q1,Motorhome/ Caravan,1,5338,https://web.archive.org/web/20240831074209/https://www.saps.gov.za/services/downloads/2024/2023-2024_-_4th_Quarter_WEB.pdf,opened,slide 67; chart sums to 5274
+2024Q2,Sedan/ Hatchback/ Coupe,2511,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Bakkie/ Panel Van,1695,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,SUV/ Station Wagon,404,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Micro Bus/ Mini Bus,345,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Motorcycle,265,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Truck not over 3500kg,96,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Truck over 3500 kg,51,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Bus,13,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Trailer,5,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Industrial Machinery,3,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q2,Ambulance,1,5438,https://web.archive.org/web/20240831141545/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5389, stated sample 5427 (differs from the sum)"
+2024Q3,Sedan/ Hatchback/ Coupe,2501,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Bakkie/ Panel Van,1830,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,SUV/ Station Wagon,385,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Micro Bus/ Mini Bus,337,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Motorcycle,265,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Truck over 3500 kg,40,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Trailer,33,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Industrial Machinery,9,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Bus,8,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q3,Ambulance,1,5447,https://web.archive.org/web/20241203025248/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 5409, stated sample 5409"
+2024Q4,Sedan/ Hatchback/ Coupe,2339,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Bakkie/ Panel Van,1500,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,SUV/ Station Wagon,326,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Micro Bus/ Mini Bus,303,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Motorcycle,242,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Truck over 3500 kg,37,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Trailer,25,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Bus,15,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2024Q4,Industrial Machinery,10,4807,https://web.archive.org/web/20250221100410/https://www.saps.gov.za/services/downloads/2024/2024_2025_3rd_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4797, stated sample 4797"
+2025Q1,Sedan/ Hatchback/ Coupe,2016,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Bakkie/ Panel Van,1503,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,SUV/ Station Wagon,341,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Micro Bus/ Mini Bus,292,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Motorcycle,291,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Truck over 3500 kg,58,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Trailer,30,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Bus,7,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Industrial Machinery,5,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Truck and Trailer over 3500 kg,1,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Ambulance,1,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q1,Agricultural Machinery,1,4533,https://web.archive.org/web/20250525114415/https://www.saps.gov.za/services/downloads/2024/2024-2025_-_4th_Quarter_WEB.pdf,opened,"slide 69; chart sums to 4546, stated sample 4546"
+2025Q2,Sedan/ Hatchback/ Coupe,2083,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Bakkie/ Panel Van,1581,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,SUV/ Station Wagon,339,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Motorcycle,317,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Micro Bus/ Mini Bus,260,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Truck over 3500 kg,46,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Trailer,27,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Bus,11,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Industrial Machinery,4,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Truck and Trailer over 3500 kg,1,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Agricultural Machinery,1,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q2,Motorhome/ Caravan,1,4657,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_1st_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4671, stated sample 4671"
+2025Q3,Sedan/ Hatchback/ Coupe,2040,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Bakkie/ Panel Van,1632,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Motorcycle,364,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,SUV/ Station Wagon,353,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Micro Bus/ Mini Bus,280,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Truck over 3500 kg,58,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Trailer,33,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Bus,10,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Industrial Machinery,7,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Agricultural Machinery,3,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q3,Truck and Trailer over 3500 kg,1,4778,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4781, stated sample 4784 (differs from the sum)"
+2025Q4,Sedan/ Hatchback/ Coupe,1883,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Bakkie/ Panel Van,1533,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Motorcycle,333,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,SUV/ Station Wagon,319,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Micro Bus/ Mini Bus,248,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Truck over 3500 kg,44,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Trailer,27,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Industrial Machinery,6,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Truck and Trailer over 3500 kg,5,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Bus,2,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Agricultural Machinery,1,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2025Q4,Motorhome/ Caravan,1,4420,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_3rd_Quarter_WEB.pdf,opened,"slide 68; chart sums to 4402, stated sample 4402"
+2026Q1,Sedan/ Hatchback/ Coupe,1595,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Bakkie/ Panel Van,1168,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Motorcycle,297,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,SUV/ Station Wagon,268,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Micro Bus/ Mini Bus,187,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Truck over 3500 kg,39,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Trailer,23,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Industrial Machinery,7,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Bus,6,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Truck and Trailer over 3500 kg,1,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q1,Agricultural Machinery,1,3609,https://www.saps.gov.za/services/downloads/2025/2025-2026_-_4th_Quarter_WEB.pdf,opened,"slide 68; chart sums to 3592, stated sample 3592"
+2026Q2,Sedan/ Hatchback/ Coupe,1552,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Bakkie/ Panel Van,1083,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,SUV/ Station Wagon,386,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Motorcycle,360,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Micro Bus/ Mini Bus,268,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Truck not over 3500kg,116,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Truck over 3500 kg,7,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Industrial Machinery,6,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Trailer and Cargo,5,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Bus,4,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q2,Trailer,1,3811,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx,opened,"slide 66; chart sums to 3788, stated sample 3788"
+2026Q3,Sedan/ Hatchback/ Coupe,1752,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Bakkie/ Panel Van,1165,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Motorcycle,349,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,SUV/ Station Wagon,343,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Micro Bus/ Mini Bus,246,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Truck not over 3500kg,92,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Truck over 3500 kg,6,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Trailer,3,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Industrial Machinery,2,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2026Q3,Trailer and Cargo,1,3977,https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf,opened,"slide 72; chart sums to 3959, stated sample 3959"
+2019Q2-2020Q1,Sedan/Hatchback,5245,18162,https://www.saps.gov.za/services/april_to_march_2019_20_presentation.pdf,opened,slide 52; FULL YEAR 2019/20; SAPS says it is a 50% sample; conflicts with the annual report below (SUV 57 against 1147)
+2019Q2-2020Q1,Bakkie,2200,18162,https://www.saps.gov.za/services/april_to_march_2019_20_presentation.pdf,opened,slide 52; FULL YEAR 2019/20; SAPS says it is a 50% sample; conflicts with the annual report below (SUV 57 against 1147)
+2019Q2-2020Q1,Taxi,945,18162,https://www.saps.gov.za/services/april_to_march_2019_20_presentation.pdf,opened,slide 52; FULL YEAR 2019/20; SAPS says it is a 50% sample; conflicts with the annual report below (SUV 57 against 1147)
+2019Q2-2020Q1,Truck,161,18162,https://www.saps.gov.za/services/april_to_march_2019_20_presentation.pdf,opened,slide 52; FULL YEAR 2019/20; SAPS says it is a 50% sample; conflicts with the annual report below (SUV 57 against 1147)
+2019Q2-2020Q1,SUV,57,18162,https://www.saps.gov.za/services/april_to_march_2019_20_presentation.pdf,opened,slide 52; FULL YEAR 2019/20; SAPS says it is a 50% sample; conflicts with the annual report below (SUV 57 against 1147)
+2019Q2-2020Q1,Motorbike,37,18162,https://www.saps.gov.za/services/april_to_march_2019_20_presentation.pdf,opened,slide 52; FULL YEAR 2019/20; SAPS says it is a 50% sample; conflicts with the annual report below (SUV 57 against 1147)
+2019Q2-2020Q1,sedans,9020,18162,https://www.saps.gov.za/services/downloads/annual_crime_report/annual_crime_report_2019_2020.pdf,opened,report p73; FULL YEAR 2019/20; sample of 15242 cases
+2019Q2-2020Q1,bakkie/panel vans,3643,18162,https://www.saps.gov.za/services/downloads/annual_crime_report/annual_crime_report_2019_2020.pdf,opened,report p73; FULL YEAR 2019/20; sample of 15242 cases
+2019Q2-2020Q1,SUV/ station wagons,1147,18162,https://www.saps.gov.za/services/downloads/annual_crime_report/annual_crime_report_2019_2020.pdf,opened,report p73; FULL YEAR 2019/20; sample of 15242 cases
+2019Q2-2020Q1,mini buses,902,18162,https://www.saps.gov.za/services/downloads/annual_crime_report/annual_crime_report_2019_2020.pdf,opened,report p73; FULL YEAR 2019/20; sample of 15242 cases
+2019Q2-2020Q1,"trucks, buses, motorcycles and trailers",530,18162,https://www.saps.gov.za/services/downloads/annual_crime_report/annual_crime_report_2019_2020.pdf,opened,report p73; FULL YEAR 2019/20; sample of 15242 cases

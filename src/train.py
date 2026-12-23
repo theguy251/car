@@ -2,11 +2,11 @@
 
 Run from anywhere:  python3 src/train.py
 Reads data/training_pairs.csv and both car tables, prints how well the model does on buyers
-it hasn't seen, and saves it to data/model.joblib.
+it hasn't seen, and saves its weights to data/model.json.
 """
+import json
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
@@ -70,6 +70,13 @@ def predict_new_buyers(X, y, groups):
     return chance
 
 
+def save_weights(pipe, path=DATA / "model.json"):
+    """Save the weights as plain numbers. A saved scikit-learn model only opens in the version
+    that made it. Dividing by the scale here means predict.py can skip the scaling step."""
+    weights = pipe.named_steps["model"].coef_[0] / pipe.named_steps["scaler"].scale_
+    path.write_text(json.dumps(dict(zip(FEATURE_COLS, weights.tolist())), indent=2) + "\n")
+
+
 def train():
     merged = load_pairs()
     X, y = build_training_pairs(merged)
@@ -96,8 +103,8 @@ def train():
     print("\nLearned weights (standardized):")
     print(weights.sort_values(ascending=False).round(3).to_string())
 
-    joblib.dump(final_pipe, DATA / "model.joblib")
-    print("\nSaved final model to data/model.joblib")
+    save_weights(final_pipe)
+    print("\nSaved final model to data/model.json")
 
 
 if __name__ == "__main__":

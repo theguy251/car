@@ -1,19 +1,23 @@
 """Collect real picks: which of two cars suits this buyer better?
 
 Run:  python3 src/make_picks.py
+      python3 src/make_picks.py --city-families     only families who drive in the city
 Every answer is added to data/picks.csv straight away, so you can stop any time.
 Then run prepare_data.py to turn the picks into training_pairs.csv.
 """
+import argparse
 import csv
 import random
 from datetime import datetime
 
 import pandas as pd
 
+from prepare_data import NEW_SCREEN
 from risk import DATA, area_risk, body_risk, risk_band
 
 # screen says what the picker could see about crime: "hijack list" (first 129 picks),
-# "risk" (area risk, and bakkies against other cars) or "levels" (the same plus hijack_target)
+# "risk" (area risk, and bakkies against other cars), "levels" (the same plus the first version of
+# hijack_target) or "sourced levels" (the same with the hijack_target of car_risk.py)
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -30,6 +34,11 @@ MIXED_PAIRS = 0.5
 # "always the cheaper car" (src/train.py on the first 276 picks)
 EVERYDAY_BUYERS = 3
 
+# With --city-families, this share of the pairs has service plans at least this many km apart.
+# The picks so far can't tell whether these buyers care about service plans
+PLAN_PAIRS = 0.5
+PLAN_GAP = 30_000
+
 SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Price (R)", "price"), ("L/100 km", "fuel_l_100km"), ("Seats", "seats"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
@@ -39,9 +48,9 @@ SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
 
 KEY = """
 Hijack target is about the model, for hijackings and not crashes:
-- targeted more: on a published list of the models hijackers go for
-- fewer signs: sells a lot but isn't on those lists
-- not enough info: isn't on the lists, but may be too rare to show up. It doesn't mean safe
+- targeted more: at least two companies (insurers, trackers, security) name it
+- some signs: one company names it
+- not enough info: nobody names it, but it may be too rare to show up. It doesn't mean safe
 It matters most when "Where they live" says hijacking HIGH."""
 
 
@@ -70,6 +79,15 @@ def choose_pair(choices):
     return [group.iloc[random.randrange(len(group))] for group in variants]
 
 
+def choose_plan_pair(choices):
+    """A pair like choose_pair, but with clearly different service plans if there is one."""
+    for _ in range(200):
+        a, b = choose_pair(choices)
+        if abs(a["service_plan_km"] - b["service_plan_km"]) >= PLAN_GAP:
+            break
+    return a, b
+
+
 def bakkie_text(a, b):
     """What to show under each car if one is a bakkie and the other a car or SUV, else None."""
     risk_a, risk_b = body_risk(a["body_type"]), body_risk(b["body_type"])
@@ -88,9 +106,16 @@ def show(value):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--city-families", action="store_true",
+                        help="only show families who drive in the city")
+    only_families = parser.parse_args().city_families
+
     cars = good_for_picks(pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)).copy()
     cars["name"] = cars["make"] + " " + cars["model"]
     buyers = pd.read_csv(DATA / "buyers.csv")
+    if only_families:
+        buyers = buyers[(buyers["area"] == "City") & (buyers["use"] == "Family")]
     cars["bakkie"] = cars["body_type"].str.contains("Bakkie")
     risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
 
@@ -115,7 +140,10 @@ def main():
             choices = possible_cars(cars, buyer)
             if choices["name"].nunique() < 2:
                 continue
-            a, b = choose_pair(choices)
+            if only_families and random.random() < PLAN_PAIRS:
+                a, b = choose_plan_pair(choices)
+            else:
+                a, b = choose_pair(choices)
 
             print(f"\n=== {buyer['description']} ===")
             print(f"Budget R{buyer['budget']:,}, {buyer['seats']} seats, {buyer['area']}, "
@@ -137,7 +165,7 @@ def main():
             if answer == "s":
                 continue
             writer.writerow([datetime.now().isoformat(timespec="seconds"), picker,
-                             buyer["buyer_id"], a["car_id"], b["car_id"], answer.upper(), "levels"])
+                             buyer["buyer_id"], a["car_id"], b["car_id"], answer.upper(), NEW_SCREEN])
             f.flush()
             done += 1
     print(f"Saved {done} picks to {picks_file}")

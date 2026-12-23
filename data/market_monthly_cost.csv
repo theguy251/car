@@ -170,14 +170,14 @@ bmw-ix3-50-xdrive-m-sport,BMW,iX3,50 xDrive M Sport,Electric,1690000,Maintenance
 byd-atto-2-comfort-dm-i,BYD,Atto 2,Comfort DM-i,Plug-in hybrid,449900,Service,8506,,1335,,741,,1725,,,False
 byd-atto-2-dynamic-dm-i,BYD,Atto 2,Dynamic DM-i,Plug-in hybrid,489900,Service,9262,,1368,,759,,1768,,,False
 byd-atto-2-dynamic-ev,BYD,Atto 2,Dynamic EV,Electric,529900,Service,10018,853,1401,12273,778,11650,1810,12682,spec site,False
-byd-atto-3-extended-range-ev,BYD,Atto 3,Extended Range EV,Electric,746900,Maintenance,14121,916,1581,16619,878,15915,2043,17080,spec site,True
+byd-atto-3-extended-range-ev,BYD,Atto 3,Extended Range EV,Electric,746900,Maintenance,14121,894,1581,16596,878,15892,2043,17058,,True
 byd-atto-8-performance-dm-p-awd,BYD,Atto 8,Performance DM-P AWD,Plug-in hybrid,1265900,Maintenance,23933,,2011,,1116,,2599,,,True
 byd-atto-8-premium-dm-i,BYD,Atto 8,Premium DM-i,Plug-in hybrid,1064900,Maintenance,20133,,1845,,1024,,2383,,,True
 byd-dolphin-surf-comfort-ev,BYD,Dolphin Surf,Comfort EV,Electric,341900,Service,6464,745,1245,8454,691,7900,1609,8818,spec site,False
 byd-dolphin-surf-dynamic-ev,BYD,Dolphin Surf,Dynamic EV,Electric,395900,Service,7485,739,1290,9514,716,8940,1667,9891,spec site,False
 byd-dolphin-extended-range-ev,BYD,Dolphin,Extended Range EV,Electric,605900,Maintenance,11455,911,1464,13830,813,13179,1892,14258,,False
-byd-seal-performance-awd-3-8s,BYD,Seal,Performance AWD 3.8S,Electric,1223900,Maintenance,23139,945,1977,26061,1097,25182,2554,26638,spec site,True
-byd-seal-premium-extended-range,BYD,Seal,Premium Extended Range,Electric,1017900,Maintenance,19245,911,1806,21961,1002,21158,2333,22489,spec site,True
+byd-seal-performance-awd-3-8s,BYD,Seal,Performance AWD 3.8S,Electric,1223900,Maintenance,23139,1042,1977,26158,1097,25279,2554,26736,,True
+byd-seal-premium-extended-range,BYD,Seal,Premium Extended Range,Electric,1017900,Maintenance,19245,951,1806,22001,1002,21198,2333,22529,,True
 byd-sealion-5-comfort-dm-i,BYD,Sealion 5,Comfort DM-i,Plug-in hybrid,512900,Maintenance,9697,,1387,,770,,1792,,,False
 byd-sealion-5-dynamic-dm-i,BYD,Sealion 5,Dynamic DM-i,Plug-in hybrid,573900,Maintenance,10850,,1438,,798,,1858,,,False
 byd-sealion-6-comfort-dm-i,BYD,Sealion 6,Comfort DM-i,Plug-in hybrid,641900,Maintenance,12136,,1494,,829,,1930,,,False
@@ -571,7 +571,7 @@ jaecoo-j5-1-5t-glacier,Jaecoo,J5,1.5T Glacier,Petrol,439900,Service,8317,3341,13
 jaecoo-j5-1-5t-hybrid,Jaecoo,J5,1.5T Hybrid,Hybrid,459900,Service,8695,2428,1343,12466,746,11868,1736,12858,,False
 jaecoo-j5-1-5t-inferno,Jaecoo,J5,1.5T Inferno,Petrol,479900,Service,9073,3341,1360,13774,755,13169,1757,14171,,False
 jaecoo-j5-1-5t-vortex,Jaecoo,J5,1.5T Vortex,Petrol,379900,Service,7182,3341,1277,11800,709,11232,1650,12173,,False
-jaecoo-j5-ev,Jaecoo,J5,EV,Electric,549900,Service,10397,842,1418,12656,787,12025,1832,13070,spec site,False
+jaecoo-j5-ev,Jaecoo,J5,EV,Electric,549900,Service,10397,819,1418,12634,787,12003,1832,13048,,False
 jaecoo-j7-1-5t-shs-phev,Jaecoo,J7,1.5T SHS PHEV,Plug-in hybrid,689900,Service,13043,,1534,,851,,1982,,,False
 jaecoo-j7-1-6t-glacier,Jaecoo,J7,1.6T Glacier,Petrol,579900,Service,10964,3118,1443,15524,801,14882,1864,15946,,False
 jaecoo-j7-1-6t-inferno-awd,Jaecoo,J7,1.6T Inferno AWD,Petrol,679900,Service,12854,3474,1526,17854,847,17175,1971,18300,,False
@@ -814,7 +814,7 @@ mg-zs-pro-1-5t-luxury,MG,ZS Pro,1.5T Luxury,Petrol,431900,Service,8166,3073,1320
 mg-zs-1-5-comfort,MG,ZS,1.5 Comfort,Petrol,289900,Service,5481,3162,1202,9846,667,9311,1553,10197,,False
 mg-zs-1-5-luxury,MG,ZS,1.5 Luxury,Petrol,309900,Service,5859,3162,1219,10240,677,9698,1575,10596,,False
 mini-aceman-e,MINI,Aceman,E,Electric,805000,Maintenance,15220,825,1629,17674,904,16949,2105,18149,,True
-mini-aceman-john-cooper-works-daredevil-edition,MINI,Aceman,John Cooper Works Daredevil Edition,Electric,1098700,Maintenance,20772,,1873,,1039,,2420,,,True
+mini-aceman-john-cooper-works-daredevil-edition,MINI,Aceman,John Cooper Works Daredevil Edition,Electric,1098700,Maintenance,20772,916,1873,23562,1039,22728,2420,24108,,True
 mini-aceman-se,MINI,Aceman,SE,Electric,902000,Maintenance,17053,808,1710,19571,949,18810,2209,20070,,True
 mini-cooper-c-3-door,MINI,Cooper,C 3-door,Petrol,612051,Maintenance,11572,2673,1469,15714,816,15060,1898,16143,,False
 mini-cooper-c-5-door,MINI,Cooper,C 5-door,Petrol,632051,Maintenance,11950,2673,1486,16108,825,15447,1920,16542,,False
@@ -864,9 +864,9 @@ mahindra-pik-up-2-2crde-single-cab-chassis-cab-s4-aircon,Mahindra,Pik Up,2.2CRDe
 mahindra-pik-up-2-2crde-single-cab-chassis-cab-s4-no-aircon,Mahindra,Pik Up,2.2CRDe single cab chassis cab S4 (no aircon),Diesel,281699,Opt Service,5326,3935,1196,10457,664,9925,1545,10806,,False
 mahindra-pik-up-2-2crde-single-cab-dropside-s4-aircon,Mahindra,Pik Up,2.2CRDe single cab dropside S4 (aircon),Diesel,315749,Opt Service,5970,3935,1224,11129,679,10584,1581,11486,,False
 mahindra-pik-up-2-2crde-single-cab-dropside-s4-no-aircon,Mahindra,Pik Up,2.2CRDe single cab dropside S4 (no aircon),Diesel,301599,Opt Service,5702,3935,1212,10850,673,10310,1566,11204,,False
-mahindra-scorpio-n-2-2d-z4,Mahindra,Scorpio-N,2.2D Z4,Diesel,489999,Service,9264,3527,1368,14159,759,13550,1768,14558,dealer,False
+mahindra-scorpio-n-2-2d-z4,Mahindra,Scorpio-N,2.2D Z4,Diesel,489999,Service,9264,3527,1368,14159,759,13550,1768,14558,,False
 mahindra-scorpio-n-2-2d-z8-4xplor,Mahindra,Scorpio-N,2.2D Z8 4XPlor,Diesel,594599,Service,11242,3527,1455,16223,807,15576,1880,16648,dealer,False
-mahindra-scorpio-n-2-2d-z8,Mahindra,Scorpio-N,2.2D Z8,Diesel,543099,Service,10268,3527,1412,15207,784,14578,1825,15619,dealer,False
+mahindra-scorpio-n-2-2d-z8,Mahindra,Scorpio-N,2.2D Z8,Diesel,543099,Service,10268,3527,1412,15207,784,14578,1825,15619,,False
 mahindra-scorpio-n-2-2d-z8l-4xplor,Mahindra,Scorpio-N,2.2D Z8L 4XPlor,Diesel,629899,Service,11909,3527,1484,16920,824,16259,1918,17353,dealer,False
 mahindra-xuv-3xo-1-2t-ax5-auto,Mahindra,XUV 3XO,1.2T AX5 auto,Petrol,349099,Service,6600,2494,1251,10346,695,9789,1617,10711,,False
 mahindra-xuv-3xo-1-2t-ax5-manual,Mahindra,XUV 3XO,1.2T AX5 manual,Petrol,323899,Service,6124,2361,1231,9715,683,9167,1590,10074,,False
@@ -877,10 +877,10 @@ mahindra-xuv-3xo-1-2t-mx2-manual,Mahindra,XUV 3XO,1.2T MX2 manual,Petrol,259999,
 mahindra-xuv-3xo-1-2t-mx3-auto,Mahindra,XUV 3XO,1.2T MX3 auto,Petrol,304599,Service,5759,2494,1215,9468,674,8927,1569,9822,,False
 mahindra-xuv-3xo-1-2t-mx3-manual,Mahindra,XUV 3XO,1.2T MX3 manual,Petrol,283499,Service,5360,2361,1197,8918,664,8385,1547,9267,,False
 mahindra-xuv-3xo-1-2t-mx4,Mahindra,XUV 3XO,1.2T MX4,Petrol,324999,Service,6145,2494,1231,9870,683,9322,1591,10230,,False
-mahindra-xuv700-2-0t-ax5,Mahindra,XUV700,2.0T AX5,Petrol,495199,Service,9362,,1373,,762,,1773,,,False
-mahindra-xuv700-2-0t-ax7,Mahindra,XUV700,2.0T AX7,Petrol,551399,Service,10425,,1419,,788,,1834,,,False
-mahindra-xuv700-2-0t-ax7l-black-edition,Mahindra,XUV700,2.0T AX7L Black Edition,Petrol,627899,Service,11871,,1483,,823,,1915,,,False
-mahindra-xuv700-2-0t-ax7l,Mahindra,XUV700,2.0T AX7L,Petrol,599999,Service,11344,,1459,,810,,1886,,,False
+mahindra-xuv700-2-0t-ax5,Mahindra,XUV700,2.0T AX5,Petrol,495199,Service,9362,3875,1373,14610,762,13999,1773,15011,,False
+mahindra-xuv700-2-0t-ax7,Mahindra,XUV700,2.0T AX7,Petrol,551399,Service,10425,3875,1419,15719,788,15088,1834,16134,,False
+mahindra-xuv700-2-0t-ax7l-black-edition,Mahindra,XUV700,2.0T AX7L Black Edition,Petrol,627899,Service,11871,3875,1483,17229,823,16569,1915,17662,,False
+mahindra-xuv700-2-0t-ax7l,Mahindra,XUV700,2.0T AX7L,Petrol,599999,Service,11344,3875,1459,16678,810,16029,1886,17104,,False
 maxus-edeliver-3-cab-chassis-cab,Maxus,eDeliver 3,Cab chassis cab,Electric,729100,,13785,,1566,,869,,2024,,,False
 maxus-edeliver-3-panel-van,Maxus,eDeliver 3,panel van,Electric,729100,,13785,1283,1566,16634,869,15937,2024,17091,,False
 maxus-edeliver-5-crew-cab,Maxus,eDeliver 5,crew cab,Electric,849950,,16069,1369,1667,19105,925,18363,2153,19592,,True
@@ -1189,7 +1189,7 @@ suzuki-s-presso-1-0-gl-plus-auto,Suzuki,S-Presso,1.0 GL+ auto,Petrol,203900,Serv
 suzuki-s-presso-1-0-gl-plus,Suzuki,S-Presso,1.0 GL+,Petrol,189900,Service,3590,2049,1119,6759,621,6261,1446,7086,,False
 suzuki-s-presso-1-0-gl-auto,Suzuki,S-Presso,1.0 GL auto,Petrol,192900,Service,3647,1960,1122,6729,623,6230,1450,7056,,False
 suzuki-s-presso-1-0-gl-manual,Suzuki,S-Presso,1.0 GL manual,Petrol,178900,Service,3382,2049,1110,6542,616,6048,1435,6866,,False
-suzuki-super-carry-1-2,Suzuki,Super Carry,1.2,Petrol,197900,,3742,2628,1126,7496,625,6995,1455,7824,dealer,False
+suzuki-super-carry-1-2,Suzuki,Super Carry,1.2,Petrol,197900,,3742,2628,1126,7496,625,6995,1455,7824,,False
 suzuki-swift-1-2-gl-plus-auto,Suzuki,Swift,1.2 GL+ auto,Petrol,270900,Service,5122,2049,1187,8357,659,7829,1533,8704,,False
 suzuki-swift-1-2-gl-plus-manual,Suzuki,Swift,1.2 GL+ manual,Petrol,250900,Service,4744,1960,1170,7873,649,7353,1512,8215,,False
 suzuki-swift-1-2-gl,Suzuki,Swift,1.2 GL,Petrol,228900,Service,4328,1960,1152,7439,639,6927,1488,7776,,False
@@ -1326,7 +1326,7 @@ toyota-vitz-1-0-xr-auto,Toyota,Vitz,1.0 XR auto,Petrol,229400,Service,4337,1871,
 toyota-vitz-1-0-xr-manual,Toyota,Vitz,1.0 XR manual,Petrol,214100,Service,4048,1960,1140,7147,632,6640,1472,7480,,False
 toyota-vitz-1-0,Toyota,Vitz,1.0,Petrol,182400,Service,3449,1960,1113,6522,618,6026,1438,6847,,False
 toyota-bz4x-bev-awd,Toyota,bZ4X,BEV AWD,Electric,1182800,Service,22362,885,1943,25190,1078,24325,2510,25757,,True
-toyota-bz4x-touring-bev-awd,Toyota,bZ4X,Touring BEV AWD,Electric,1317700,Service,24913,905,2054,27872,1140,26958,2654,28472,spec site,True
+toyota-bz4x-touring-bev-awd,Toyota,bZ4X,Touring BEV AWD,Electric,1317700,Service,24913,951,2054,27918,1140,27004,2654,28518,,True
 volkswagen-amarok-2-0tdi-double-cab-4motion-auto,Volkswagen,Amarok,2.0TDI double cab 4Motion auto,Diesel,772100,Maintenance,14598,3935,1602,20135,889,19422,2070,20603,,True
 volkswagen-amarok-2-0tdi-double-cab-4motion-manual,Volkswagen,Amarok,2.0TDI double cab 4Motion manual,Diesel,747000,Maintenance,14123,3629,1581,19333,878,18629,2043,19795,,True
 volkswagen-amarok-2-0tdi-double-cab-dark-label-4motion,Volkswagen,Amarok,2.0TDI double cab Dark Label 4Motion,Diesel,937200,Maintenance,17719,3935,1739,23393,965,22620,2247,23901,,True

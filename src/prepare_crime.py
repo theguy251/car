@@ -5,8 +5,10 @@ First time (takes the full 212 MB crime file and keeps only vehicle crime):
 After that:
     python3 src/prepare_crime.py
 
-Source: https://github.com/afrith/crime-stats (SAPS counts, Census 2022 population)
+Source: https://github.com/afrith/crime-stats (SAPS counts, Census 2022 population). It stops at
+September 2025. Later months come from the SAPS quarterly workbooks and are kept in saps_months.csv.
 Reads  data/police_stations.csv      one row per police district
+       data/saps_months.csv          the same columns as vehicle_crime_monthly.csv, newer months
 Writes data/vehicle_crime_monthly.csv  carjackings and thefts per station per month
        data/area_theft_training.csv    one row per station per 12 months, for the model
 """
@@ -22,8 +24,8 @@ MONTHLY = DATA / "vehicle_crime_monthly.csv"
 CRIMES = {"Carjacking": "carjackings",
           "Theft of motor vehicle and motorcycle": "vehicle_thefts"}
 
-# 12-month periods, named by the month they end in. The data stops at September
-# 2025. 2020 and 2021 are left out because lockdowns changed crime patterns.
+# 12-month periods for the two notebooks, named by the month they end in. risk_pipeline.py makes its
+# own periods from the monthly file, and also uses the newer months. 2020 and 2021 are left out because lockdowns changed crime patterns.
 PERIODS = {"2023-09": "train", "2024-09": "train", "2025-09": "test"}
 
 
@@ -38,6 +40,13 @@ def extract_vehicle_crime(crime_file):
                           values="crime_count").reset_index()
     monthly.columns.name = None
     return monthly
+
+
+def add_saps_months(monthly):
+    """Add the months in saps_months.csv that the big crime file doesn't have yet."""
+    both = pd.concat([monthly, pd.read_csv(DATA / "saps_months.csv")])
+    return (both.drop_duplicates(["station_code", "year", "month"])      # keeps the first
+            .sort_values(["station_code", "year", "month"], ignore_index=True))
 
 
 def last_year_counts(monthly, months, end):
@@ -88,9 +97,11 @@ def main():
     stations = pd.read_csv(DATA / "police_stations.csv")
     if len(sys.argv) > 1:
         monthly = extract_vehicle_crime(sys.argv[1])
-        monthly.to_csv(MONTHLY, index=False)
-        print(f"{len(monthly):,} station-months -> {MONTHLY.name}")
-    monthly = pd.read_csv(MONTHLY)
+    else:
+        monthly = pd.read_csv(MONTHLY)
+    monthly = add_saps_months(monthly)
+    monthly.to_csv(MONTHLY, index=False)
+    print(f"{len(monthly):,} station-months -> {MONTHLY.name}")
     missing = set(stations["code"]) ^ set(monthly["station_code"])
     if missing:
         raise ValueError(f"{len(missing)} stations are in only one of the two files")

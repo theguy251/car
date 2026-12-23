@@ -4,20 +4,22 @@ Run from anywhere:  python3 src/predict.py    (after python3 src/train.py)
 In other code: recommend(user), or score_cars(cars, user) if you have filtered the cars yourself.
 user needs budget, seats, province, metro, area, use and km_month, worded as in data/buyers.csv.
 """
-import joblib
+import json
+
+import numpy as np
 import pandas as pd
 
 from features import CAR_COL_MAP, FEATURE_COLS, build_car_features
 from make_picks import NOT_PRIVATE, possible_cars
 from risk import DATA, area_risk, risk_band
 
-MODEL_PATH = DATA / "model.joblib"
+MODEL_PATH = DATA / "model.json"
 
 # Features about the same thing are added up, so one reason isn't given twice, and a bakkie's plus
 # for work is set off against its minus: features, words if it helps, words if it hurts
 REASONS = [
     (["budget_margin"], "cheaper than most you can afford", "pricier than most you can afford"),
-    (["service_plan"], "long service plan", "short or no service plan"),
+    (["service_plan", "city_family_x_service_plan"], "long service plan", "short or no service plan"),
     (["warranty"], "long warranty", "short warranty"),
     (["clearance", "gravel_x_clearance"], "high ground clearance", "low ground clearance"),
     (["fuel", "km_x_fuel"], "low fuel use for your km", "high fuel use for your km"),
@@ -75,7 +77,7 @@ def missing_figures(car):
 
 def score_cars(cars, user):
     """Every car in the table with its score, grade and reasons, best first."""
-    pipe = joblib.load(MODEL_PATH)
+    weights = pd.Series(json.loads(MODEL_PATH.read_text()))
     cars = cars.reset_index(drop=True)
     buyer_df = pd.DataFrame([user] * len(cars))
     X = build_car_features(cars, buyer_df)[FEATURE_COLS]
@@ -85,16 +87,19 @@ def score_cars(cars, user):
     diff = X - X.median()
 
     # How much each feature adds to the score. Together they are exactly the score
-    scaled = pipe[:-1].transform(diff)
-    contribs = pd.DataFrame(scaled * pipe[-1].coef_[0], columns=FEATURE_COLS)
-    chance = pd.Series(pipe.predict_proba(diff)[:, 1]).round(2)    # so 75% is always an A
+    contribs = diff.fillna(0) * weights[FEATURE_COLS]
+    chance = (1 / (1 + np.exp(-contribs.sum(axis=1)))).round(2)    # so 75% is always an A
+
+    # If the picks leaned towards dearer cars, a high price adds to the score. The words for a plus are
+    # "cheaper than most", which would then be false, so leave the price out of the reasons
+    to_explain = contribs.drop(columns="budget_margin") if weights["budget_margin"] < 0 else contribs
 
     out = cars.copy()
     out["score"] = contribs.sum(axis=1)
     out["grade"] = chance.map(score_to_grade)
     # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right just under 9 times in 10
     out["beats_typical_pct"] = (chance * 100).round().clip(upper=95).astype(int)
-    out[["why", "watch_out"]] = [explain_car(row) for _, row in contribs.iterrows()]
+    out[["why", "watch_out"]] = [explain_car(row) for _, row in to_explain.iterrows()]
     out["not_known"] = [missing_figures(car) for _, car in cars.iterrows()]
     return out.sort_values("score", ascending=False, kind="stable").reset_index(drop=True)
 
