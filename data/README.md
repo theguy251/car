@@ -6,7 +6,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 |---|---|---|
 | provinces.csv | Population and reported carjackings per province | Yes |
 | spec_fills.csv | Figures missing from the Excel table, each with its source | Yes |
-| buyers.csv | 15 made-up buyers to judge cars for | Yes |
+| buyers.csv | 18 made-up buyers to judge cars for | Yes |
 | picks.csv | Real picks saved by `src/make_picks.py` | Only by the script |
 | picks_trial.csv | The first 34 picks, made before `spec_fills.csv` filled the missing figures. Also in picks.csv, with the picker `CJ-trial` | No |
 | README.md | This file | Yes |
@@ -43,7 +43,7 @@ An interaction is blank only when it applies to the buyer and the car's figure i
 
 The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The newest show that plus each model's `hijack_target` level (`levels`). Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels`.
 
-The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the 15 buyers). A model given both can't tell well which one matters.
+The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the first 15 buyers). A model given both can't tell well which one matters.
 
 ## area_theft_training.csv
 
