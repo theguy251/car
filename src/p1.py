@@ -2,14 +2,12 @@ import numpy as np
 import pandas as pd
 import sqlite3
 
+from predict import score_cars
 from prepare_data import DATA
 #Questions for users -simple
 
 # Not cars that a private buyer looks for
 NOT_PRIVATE = ["Panel van", "Minibus"]
-
-# How much each mark counts
-WEIGHTS = {"price_score": 0.6, "fuel_score": 0.4}
 
 FUEL_TYPES = {
     "Petrol": ["Petrol"],
@@ -47,15 +45,6 @@ def load_cars():
     return cars[~cars["body_type"].isin(NOT_PRIVATE)]
 
 
-def lower_is_better(column):
-    """Mark from 0 to 1: the lowest value gets 1, the highest gets 0."""
-    spread = column.max() - column.min()
-    if spread == 0:
-        # Only one value to compare (e.g. a single car): avoid dividing by zero
-        spread = 1
-    return 1 - (column - column.min()) / spread
-
-
 def not_ruled_out(df, answers):
     """True for cars that pass budget, fuel type and safety, as far as we know."""
     ok = df["price"] <= answers["budget"]
@@ -65,32 +54,18 @@ def not_ruled_out(df, answers):
     return ok & ~(df["crash_stars"] < answers["min_safety"])
 
 
-def score_car(df, answers, weights):
+def score_car(df, answers):
     """Return the cars that fit the buyer, best first. Does not change df.
 
+    The score, grade and reasons come from the trained model (see predict.py).
     safety_ok is False for cars with no usable crash rating, if the buyer set a minimum.
     """
     # Keep only the cars that are possible for this buyer
     cars = df.loc[not_ruled_out(df, answers) & (df["seats"] >= answers["seats"])].copy()
     cars["safety_ok"] = cars["crash_stars"].notna() | (answers["min_safety"] == 0)
-
-    # Mark each feature from 0 to 1, where 1 is best
-    cars["price_score"] = lower_is_better(cars["price"])
-    cars["fuel_score"] = lower_is_better(cars["fuel_l_100km"])
-
-    # Weighted score, using only the marks each car has
-    weights = pd.Series(weights)
-    marks = cars[weights.index]
-    total = (marks * weights).sum(axis=1)          # sum() skips blanks
-    used = (marks.notna() * weights).sum(axis=1)   # weight of the marks it has
-    cars["score"] = total / used
-
-    # Be honest about what we could not score
-    cars["note"] = ""
-    cars.loc[cars["fuel_status"] == "electric or plug-in", "note"] = "fuel can't be compared (plugs in)"
-    cars.loc[cars["fuel_status"] == "not verified", "note"] = "fuel use not verified"
-
-    return cars.sort_values("score", ascending=False)
+    if cars.empty:
+        return cars
+    return score_cars(cars, answers)
 
 
 def one_per_model(cars):
@@ -140,13 +115,14 @@ def show_area_risk(answers):
 
 
 def show_top(cars):
-    top = cars.head(5)
-    table = pd.DataFrame({
-        "Car": top["make"] + " " + top["model"], "Variant": top["variant"].str[:28],
-        "Fuel": top["fuel_type"], "Price (R)": top["price"].map("{:,}".format),
-        "Crash stars": top["crash_stars"], "Hijack target": top["hijack_target"],
-        "Score": top["score"].round(2), "Note": top["note"]})
-    print(table.to_string(index=False, na_rep="none"))
+    for car in cars.head(5).itertuples():
+        stars = "not known" if pd.isna(car.crash_stars) else f"{car.crash_stars:.0f}"
+        print(f"\n{car.grade:3}{car.make} {car.model} {car.variant} ({car.fuel_type}), R{car.price:,}")
+        print(f"   Beats a typical car that fits your answers: {car.beats_typical_pct}%")
+        print(f"   Why: {car.why}")
+        print(f"   Watch out: {car.watch_out}")
+        print(f"   Crash stars: {stars}. Hijack target: {car.hijack_target}")
+        print(f"   Not known: {car.not_known}")
 
 
 def explain_hijack_levels(shown):
@@ -214,7 +190,7 @@ def main():
     print(answers)
     show_area_risk(answers)
 
-    cars = score_car(df, answers, WEIGHTS)
+    cars = score_car(df, answers)
     confirmed = one_per_model(cars[cars["safety_ok"]])
     unrated = one_per_model(cars[~cars["safety_ok"]])
     if confirmed.empty:

@@ -290,13 +290,19 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     bakkie = body.str.contains("Bakkie").astype(int)
     pairs["bakkie_diff"] = bakkie.loc[picks["car_a"]].to_numpy() - bakkie.loc[picks["car_b"]].to_numpy()
     car_risk = body.map(body_risk)
-    area = {b.buyer_id: area_risk(b.province, b.metro)["Hijacking"] for b in buyers.itertuples()}
-    pairs["hijack_risk_diff"] = pairs["buyer_id"].map(area) * (
+    risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
+    hijack_area = pairs["buyer_id"].map({buyer: risk["Hijacking"] for buyer, risk in risks.items()})
+    theft_area = pairs["buyer_id"].map({buyer: risk["Car theft"] for buyer, risk in risks.items()})
+    pairs["hijack_risk_diff"] = hijack_area * (
         car_risk.loc[picks["car_a"]].to_numpy() - car_risk.loc[picks["car_b"]].to_numpy())
     targeted = (cars.set_index("car_id")["hijack_target"] == "targeted more").astype(int)
     pairs["targeted_diff"] = (targeted.loc[picks["car_a"]].to_numpy()
                               - targeted.loc[picks["car_b"]].to_numpy())
-    pairs["area_x_targeted_diff"] = pairs["buyer_id"].map(area) * pairs["targeted_diff"]
+    pairs["area_x_targeted_diff"] = hijack_area * pairs["targeted_diff"]
+    # Nobody publishes how often bakkies are stolen compared with cars, so this is bakkie or
+    # not, without a size: the model learns how much it matters to buyers
+    pairs["theft_x_bakkie_diff"] = theft_area * pairs["bakkie_diff"]
+    pairs["theft_x_targeted_diff"] = theft_area * pairs["targeted_diff"]
     pairs["a_won"] = (picks["winner"] == "A").astype(int).to_numpy()
     return pairs
 

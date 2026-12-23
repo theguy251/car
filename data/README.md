@@ -14,6 +14,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | marks.csv | The same cars scaled 0 to 1, where 1 is best | No |
 | practice_pairs.csv | Made-up picks with known weights (price 6, fuel 4) | No |
 | training_pairs.csv | Real picks, ready for the model | No |
+| model.joblib | The trained pairs model. Its weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
 | police_stations.csv | 1,167 police districts with Census 2022 population and area | No, downloaded |
 | vehicle_crime_monthly.csv | Carjackings and vehicle thefts per station per month, January 2020 to September 2025 | No, made by `src/prepare_crime.py` |
 | area_theft_training.csv | One row per station per 12 months, ready for the area risk model | No, made by `src/prepare_crime.py` |
@@ -35,10 +36,14 @@ Every `_diff` column is car A minus car B. Buyer details are the same for both c
 | hijack_risk_diff | Hijacking risk where the buyer lives × (A's body type risk - B's). Above 0 means A is riskier |
 | targeted_diff | 1 if only A has the `hijack_target` level `targeted more`, -1 if only B has, otherwise 0. Like hijack_list_diff, but also counts the HiAce and the Polo Sedan |
 | area_x_targeted_diff | Hijacking risk where the buyer lives × targeted_diff |
+| theft_x_bakkie_diff | Car theft risk where the buyer lives × bakkie_diff. There are no figures for how often bakkies are stolen compared with cars, so this doesn't say that they are |
+| theft_x_targeted_diff | Car theft risk where the buyer lives × targeted_diff. The lists are about hijacking, so for theft they are only a clue |
 
 An interaction is blank only when it applies to the buyer and the car's figure is not known.
 
-The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The newest show that plus each model's `hijack_target` level (`levels`). Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` from `risk` and `levels`, and `targeted_diff` and `area_x_targeted_diff` from `levels`.
+The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The newest show that plus each model's `hijack_target` level (`levels`). Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels`.
+
+The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the 15 buyers). A model given both can't tell well which one matters.
 
 ## area_theft_training.csv
 

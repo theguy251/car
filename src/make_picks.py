@@ -25,6 +25,11 @@ MUST_KNOW = ["seats", "airbags", "clearance_mm", "warranty_years", "service_plan
 # How often a pair is one bakkie and one other car, if the buyer can afford both
 MIXED_PAIRS = 0.5
 
+# How many times as often city, family and commuting buyers come up as gravel and work buyers.
+# The model already does well for gravel and work, but for the others it is no better than
+# "always the cheaper car" (src/train.py on the first 276 picks)
+EVERYDAY_BUYERS = 3
+
 SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Price (R)", "price"), ("L/100 km", "fuel_l_100km"), ("Seats", "seats"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
@@ -89,12 +94,8 @@ def main():
     cars["bakkie"] = cars["body_type"].str.contains("Bakkie")
     risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
 
-    # These buyers come up twice as often, so their interactions get enough picks:
-    # families, gravel drivers, and people in high-risk areas who can afford a bakkie
-    tempted = pd.Series([risks[buyer["buyer_id"]]["Hijacking"] > 1
-                         and possible_cars(cars, buyer)["bakkie"].any()
-                         for _, buyer in buyers.iterrows()])
-    often = (buyers["who_for"] == "Family") | (buyers["area"] == "Gravel/farm") | tempted
+    gravel_or_work = (buyers["area"] == "Gravel/farm") | (buyers["use"] == "Work/towing")
+    how_often = [1 if known else EVERYDAY_BUYERS for known in gravel_or_work]
     picker = input("Your initials: ").strip().upper()
     print(KEY)
 
@@ -110,7 +111,7 @@ def main():
             writer.writerow(COLUMNS)
         done = 0
         while True:
-            buyer = buyers.iloc[random.choices(range(len(buyers)), weights=1 + often)[0]]
+            buyer = buyers.iloc[random.choices(range(len(buyers)), weights=how_often)[0]]
             choices = possible_cars(cars, buyer)
             if choices["name"].nunique() < 2:
                 continue
