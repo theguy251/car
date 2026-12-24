@@ -11,6 +11,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import predict
 from features import ENOUGH_PLAN_KM, MAKE_COLS
+from luxury import brand_tier
 from makers import MAKER_SALES, RELIABILITY, RESALE, percent_kept
 
 # What a car's figure must be, compared with the other cars this buyer can choose from
@@ -107,13 +108,14 @@ class Chargers(unittest.TestCase):
     def test_electric_cars_rank_much_lower_without_chargers(self):
         for use in ["Commuting", "Family"]:
             places = [("Gauteng", 1), ("Eastern Cape", 1), ("Eastern Cape", 0)]     # many, some, few
-            chance = []
+            score = []
             for place in places:
                 scored = self.scored(*place, use)
                 electric = scored["fuel_type"].eq("Electric")
-                chance.append(scored.loc[electric, "beats_typical_pct"].mean())
-            self.assertGreater(chance[0], chance[1] + 5)
-            self.assertGreater(chance[1], chance[2] + 5)
+                score.append(scored.loc[electric, "score"].mean())
+            # The score, not the percentage: from 5% it can't drop another 5 points. 0.7 lower halves the odds
+            self.assertGreater(score[0], score[1] + 0.7)
+            self.assertGreater(score[1], score[2] + 0.7)
             best = predict.one_version_per_model(scored).head(10)       # rural Eastern Cape
             self.assertFalse(best["fuel_type"].eq("Electric").any())
 
@@ -124,6 +126,24 @@ class Chargers(unittest.TestCase):
             self.assertEqual(warned.any(), few)
             self.assertTrue(scored.loc[warned, "fuel_type"].eq("Electric").all())
             self.assertFalse(scored["watch_out"].str.contains("CHARGERS").any())
+
+
+class Luxury(unittest.TestCase):
+    def test_premium_makes_rise_only_for_buyers_who_want_them(self):
+        cars = predict.load_cars()
+        buyer = {"budget": 900000, "seats": 5, "province": "Gauteng", "metro": 1, "area": "City",
+                 "use": "Commuting", "km_month": 1000}
+        share = {}
+        for luxury in [1, 2, 3]:
+            scored = predict.score_cars(predict.hard_filter(cars, buyer), {**buyer, "luxury": luxury})
+            share[luxury] = (brand_tier(predict.one_version_per_model(scored).head(10)) >= 2).mean()
+        self.assertLess(share[1], 0.2)
+        self.assertGreater(share[2], 0.5)
+        self.assertEqual(share[2], share[3])
+        # A buyer without the answer counts as level 1
+        plain = predict.score_cars(predict.hard_filter(cars, buyer), {**buyer, "luxury": 1})
+        unasked = predict.score_cars(predict.hard_filter(cars, buyer), buyer)
+        self.assertEqual(plain["score"].tolist(), unasked["score"].tolist())
 
 
 class SavedModel(unittest.TestCase):
