@@ -875,3 +875,29 @@ time,picker,buyer_id,car_a,car_b,winner,screen
 2026-12-24T09:38:58,CJ,b12,gwm-p300-2-0t-double-cab-sx-manual,toyota-corolla-cross-1-8-xi,B,fuel cost
 2026-12-24T09:39:02,CJ,b02,suzuki-swift-1-2-glx-auto,kia-pegas-1-4-lx-manual,A,fuel cost
 2026-12-24T09:39:49,CJ,b18,mitsubishi-xpander-1-5-manual,chery-tiggo-9-2-0t-vanguard-awd,B,fuel cost
+2026-12-24T12:35:28,BD,b15,toyota-corolla-hatch-1-8-hev-xr-60th-anniversary,mini-cooper-c-5-door,A,luxury
+2026-12-24T12:35:40,BD,b21,volvo-xc40-b3-essential,byd-atto-3-extended-range-ev,B,luxury
+2026-12-24T12:35:50,BD,b21,land-rover-range-rover-evoque-d200-autobiography,ford-everest-3-0td-v6-4wd-tremor,B,luxury
+2026-12-24T12:36:00,BD,b21,land-rover-range-rover-evoque-d200-hoxton-edition-black,hyundai-santa-fe-1-6t-hybrid-elite-awd,A,luxury
+2026-12-24T12:36:13,BD,b20,byd-atto-8-premium-dm-i,bmw-x3-20-pure-design,A,luxury
+2026-12-24T12:36:25,BD,b21,land-rover-range-rover-velar-d200-dynamic-s,toyota-land-cruiser-prado-2-8gd-tx,B,luxury
+2026-12-24T12:36:39,BD,b23,mini-countryman-c,chery-tiggo-7-1-5t-csh-plug-in-hybrid-ultra,B,luxury
+2026-12-24T12:36:44,BD,b21,jeep-wrangler-unlimited-2-0t-rubicon-jeep-85,ford-everest-3-0td-v6-4wd-tremor,B,luxury
+2026-12-24T12:36:56,BD,b05,toyota-corolla-hatch-1-8-hev-xr-60th-anniversary,mini-cooper-c-5-door,A,luxury
+2026-12-24T12:37:06,BD,b23,mini-countryman-c,jaecoo-j7-1-6t-inferno-awd,B,luxury
+2026-12-24T12:37:34,BD,b23,byd-atto-3-extended-range-ev,bmw-x1-sdrive18i-xline,A,luxury
+2026-12-24T12:37:49,BD,b23,subaru-crosstrek-2-0i-s,volvo-ex30-p5-core,A,luxury
+2026-12-24T12:37:56,BD,b20,volkswagen-polo-gti,mini-cooper-c-5-door,A,luxury
+2026-12-24T12:38:05,BD,b21,bmw-x3-20-m-sport,toyota-fortuner-2-8gd-6-4x4-gr-sport,A,luxury
+2026-12-24T12:38:23,BD,b21,volvo-xc40-b3-essential,omoda-c7-1-5t-shs-phev,A,luxury
+2026-12-24T12:38:28,BD,b23,subaru-crosstrek-2-0i-s,mini-countryman-c,A,luxury
+2026-12-24T12:38:37,BD,b13,toyota-corolla-hatch-1-8-hev-xr-60th-anniversary,mini-cooper-c-5-door,A,luxury
+2026-12-24T12:38:46,BD,b23,subaru-crosstrek-2-0i-s,volvo-xc40-b3-essential,A,luxury
+2026-12-24T12:39:03,BD,b20,land-rover-range-rover-evoque-p160-dynamic-s,subaru-outback-2-4t-wilderness-xt,B,luxury
+2026-12-24T12:39:28,BD,b23,volvo-xc40-b3-essential,jaecoo-j7-1-5t-shs-phev,B,luxury
+2026-12-24T12:39:36,BD,b20,land-rover-range-rover-evoque-p160-dynamic-s,toyota-rav4-2-5-phev-e-four,B,luxury
+2026-12-24T12:40:08,BD,b23,mini-countryman-c,byd-atto-3-extended-range-ev,B,luxury
+2026-12-24T12:40:19,BD,b20,volvo-xc40-b3-essential,chery-tiggo-7-1-5t-csh-plug-in-hybrid-ultra,A,luxury
+2026-12-24T12:40:29,BD,b22,mini-countryman-c,jaecoo-j7-1-6t-inferno-awd,B,luxury
+2026-12-24T12:40:55,BD,b23,omoda-c7-1-5t-shs-phev,volvo-xc40-b3-essential,B,luxury
+2026-12-24T12:41:21,BD,b23,byd-atto-3-extended-range-ev,volvo-ex30-p5-core,B,luxury
