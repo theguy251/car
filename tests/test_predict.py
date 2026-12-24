@@ -138,7 +138,9 @@ class Luxury(unittest.TestCase):
             scored = predict.score_cars(predict.hard_filter(cars, buyer), {**buyer, "luxury": luxury})
             share[luxury] = (brand_tier(predict.one_version_per_model(scored).head(10)) >= 2).mean()
         self.assertLess(share[1], 0.2)
-        self.assertGreater(share[2], 0.5)
+        # Was "more than half" on EJ's picks. BD mostly chose the mainstream car for the same kind of buyer,
+        # so until more people's picks settle how much more, only ask for more than at level 1
+        self.assertGreater(share[2], share[1])
         self.assertEqual(share[2], share[3])
         # A buyer without the answer counts as level 1
         plain = predict.score_cars(predict.hard_filter(cars, buyer), {**buyer, "luxury": 1})
