@@ -50,6 +50,35 @@ def bakkie_hijackings(merged):
     return pd.DataFrame({"hijack_risk": merged["hijack_risk_diff"] * showed})
 
 
+def reliability(merged):
+    """Reliability score of A's brand minus B's. No pick screen has shown it, so this only tests
+    what pickers already think of a brand."""
+    score = pd.read_csv(DATA / "brand_reliability.csv").set_index("make")["score"]
+    return pd.DataFrame({"reliability": merged["make_a"].map(score) - merged["make_b"].map(score)})
+
+
+def resale(merged):
+    """Percent of the price kept after 3 years, A minus B. Known for few models, and not for
+    electric cars: the figures are for the petrol and diesel ones."""
+    kept = pd.read_csv(DATA / "resale_values.csv").set_index(["make", "model"])["percent_kept_3_years"]
+    sides = []
+    for side in ["a", "b"]:
+        names = pd.MultiIndex.from_frame(merged[[f"make_{side}", f"model_{side}"]])
+        known = pd.Series(kept.reindex(names).to_numpy(), index=merged.index)
+        sides.append(known.where(merged[f"fuel_type_{side}"] != "Electric"))
+    return pd.DataFrame({"resale": sides[0] - sides[1]})
+
+
+def add_names(merged):
+    """The make, model and fuel type of both cars, which the model itself doesn't need."""
+    names = pd.concat([pd.read_csv(DATA / name, low_memory=False)[["car_id", "make", "model", "fuel_type"]]
+                       for name in ["cars_clean.csv", "market_cars_clean.csv"]]).set_index("car_id")
+    for side in ["a", "b"]:
+        for column in names:
+            merged[f"{column}_{side}"] = merged[f"car_{side}"].map(names[column])
+    return merged
+
+
 def error(X, y, buyers, C, seed):
     """Log-loss on buyers the model hasn't seen."""
     names = np.random.default_rng(seed).permutation(buyers.unique())
@@ -92,7 +121,7 @@ def judge(title, extra, X, y, buyers, C):
 
 
 def main():
-    merged = load_pairs()
+    merged = add_names(load_pairs())
     X, y = build_training_pairs(merged)
     buyers = merged["buyer_id"]
     C, _ = choose_C(X, y, buyers)
@@ -104,6 +133,8 @@ def main():
     judge("Popularity (November 2026 sales)", popularity(merged), X, y, buyers, C)
     judge("Hijack target times area risk", targeted_where_they_live(merged), X, y, buyers, C)
     judge("Body type's hijack rate times area risk", bakkie_hijackings(merged), X, y, buyers, C)
+    judge("Reliability of the brand", reliability(merged), X, y, buyers, C)
+    judge("Resale value after 3 years", resale(merged), X, y, buyers, C)
 
 
 if __name__ == "__main__":
