@@ -49,6 +49,13 @@ class BakkiesAndElectric(unittest.TestCase):
                 a, b = make_picks.choose_pair(bakkies)
                 self.assertTrue(a["bakkie"] and b["bakkie"] and a["name"] != b["name"])
 
+    def test_single_cabs_come_up(self):
+        """If every bakkie buyer needs 5 seats, the picks can never say anything about single cabs."""
+        bakkies = self.cars[self.cars["bakkie"]]
+        buyers = self.buyers[make_picks.bakkie_buyers(self.buyers)]
+        fewest = [possible_cars(bakkies, buyer)["seats"].min() for _, buyer in buyers.iterrows()]
+        self.assertLess(min(fewest), 5)
+
     def test_electric_pairs_are_alike_apart_from_the_plug(self):
         buyers = self.buyers[make_picks.can_go_electric(self.cars, self.buyers)]
         electric_is_a = set()
