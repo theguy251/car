@@ -47,13 +47,13 @@ SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Fuel (R a month)", "fuel_month"), ("Seats", "seats"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
-        ("Crash stars", "crash_stars"), ("Warranty (years)", "warranty_years"),
+        ("Warranty (years)", "warranty_years"),
         ("Service plan (km)", "service_plan_km"), ("Hijack target", "hijack_target")]
 
 KEY = """
 Fuel (R a month) is petrol, diesel or electricity for this buyer's distance. Electricity is at the
 home price. Plug-in hybrids are counted as driving 45% of the way on electricity.
-Hijack target is about the model, for hijackings and not crashes:
+Hijack target is about the model, for hijackings:
 - targeted more: at least two companies (insurers, trackers, security) name it
 - some signs: one company names it
 - not enough info: nobody names it, but it may be too rare to show up. It doesn't mean safe
@@ -61,7 +61,7 @@ It matters most when "Where they live" says hijacking HIGH."""
 
 
 def good_for_picks(cars):
-    """Private cars with their main figures known. Crash stars and boot may still be blank."""
+    """Private cars with their main figures known. Boot may still be blank."""
     known = cars[MUST_KNOW].notna().all(axis=1) & (cars["fuel_status"] != "not verified")
     return cars[known & ~cars["body_type"].isin(NOT_PRIVATE)]
 

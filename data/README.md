@@ -26,6 +26,8 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | carjackings_by_vehicle_type.csv, registered_vehicles.csv | Carjackings per kind of vehicle per quarter (SAPS), and vehicles registered (NaTIS) | Yes |
 | car_risk.csv, car_risk_report.json | The hijack label of each model with its reason, and how the car model scored | No, made by `src/car_risk.py` |
 | raw/ | The full 212 MB crime file. Ignored by git, only needed to rebuild vehicle_crime_monthly.csv | No, downloaded |
+| reliability_sources.csv, resale_sources.csv | Every published reliability and resale figure that was found, each with its source. Only rows with a `study`, or `used` = yes, count | Yes |
+| brand_reliability.csv, resale_values.csv | One reliability score per brand, and the percent of its price a model keeps after 3 years | No, made by `src/brand_data.py` |
 | similar_cars.csv | The cars with no blanks, for clustering and nearest neighbours. The `filled` column names figures that are only a typical value for that kind of car: never show those to a customer | No |
 
 ## Extra columns in training_pairs.csv
@@ -55,7 +57,18 @@ The hijacking and car theft columns move almost together, because areas with a l
 
 Within the budget, a higher price may earn a car a few points, but not many: a car that costs a quarter of the budget more gains about 2 points at most on its chance of beating a typical car (`MAX_PRICE_BONUS` in `src/train.py`). Trained on the 535 picks without this limit, the bonus was four times as big and pushed buyers to the top of their budget. EJ and CJ disagree here: the cheaper car won 43% of EJ's city family picks and 84% of CJ's (only 31). The limit hardly changes the error on new buyers. Cheaper cars can still earn points, if later picks say so.
 
-The app shows one version of each model. If versions score within 2 points of each other, it shows the cheapest (`one_version_per_model` in `src/predict.py`). The ranking model doesn't score airbags or crash stars, so a dearer version can still be safer.
+The app shows one version of each model. If versions score within 2 points of each other, it shows the cheapest (`one_version_per_model` in `src/predict.py`). The ranking model doesn't score airbags, so a dearer version can still be safer.
+
+## Reliability and resale value
+
+Collected on 24 December 2026. **Not in the ranking model yet.** `src/try_features.py` tests both on the picks. Each was better in 16 of 20 runs, exactly the minimum. For resale that means nothing yet: only 17 of the 876 picks have a figure for both cars. For reliability it is weak evidence: 510 picks have one, but an earlier version of the score got 14 of 20. No pick screen has shown either of them.
+
+- **Reliability** is per brand and from abroad: OCU (Europe), What Car? (UK), Consumer Reports and J.D. Power (USA), and J.D. Power (Mexico). No recent study compares brands in South Africa. The score is in standard deviations from average, pulled towards 0 for brands with few studies. The studies only partly agree: a score from four of them has a correlation of 0.39 with the fifth.
+- **Brands with no reliability figure** include Haval, Isuzu, Mahindra, Tata, Omoda, Jaecoo, Jetour and Changan. They stay blank. GWM's figure is not copied to Haval, nor Chery's to Omoda and Jaecoo.
+- **Left out of the reliability score:** customer service scores, complaints, recalls and parts prices, which measure something else, and tables that only published the best or worst brands.
+- **Resale** uses South African figures for 3-year-old cars from 2024 onwards, against the original price. Trade-in values, auctions, forecasts, electric cars, older generations and prices from the 2021 to 2023 car shortage are left out. The Cars.co.za and AutoTrader figures were only seen in search summaries, and some are rounded, such as "just over 20%". Check those first.
+- **Few models have a resale figure** (29, of which 26 are still on sale), and sources can be 10 to 20 points apart: the Haval H6 has 70 and 87.5. Filling the gaps from the brand was tried and predicted a left-out figure worse than no difference between cars at all.
+- **Permission:** the BakkiesSA figures are CC BY 4.0, so name them if you publish them. Ask the others before showing their figures on a public site.
 
 ## Fuel in the ranking model
 
@@ -90,11 +103,11 @@ Every pick counts the same. EJ and CJ do not get equal weight as people: whoever
 
 ## Figures in spec_fills.csv
 
-Looked up on 22 and 23 December 2026. They only fill cells the Excel table leaves blank ("Not verified", or "No ... found" for crash tests). `source_type` says how much to trust each one:
+Looked up on 22 and 23 December 2026. They only fill cells the Excel table leaves blank ("Not verified"). `source_type` says how much to trust each one:
 
 | source_type | Meaning |
 |---|---|
-| maker | Manufacturer brochure or website (for crash ratings, the testing body) |
+| maker | Manufacturer brochure or website |
 | article | Motoring article that was opened and read |
 | listing | TopAuto price-list page for the variant |
 | spec site | sportutilityvehicles.co.za, a South African site that lists specs per variant |
@@ -105,8 +118,6 @@ Looked up on 22 and 23 December 2026. They only fill cells the Excel table leave
 - **Price** is for the variant whose specs are shown, not the starting price.
 - **Fuel** is blank for electric cars and plug-in hybrids, because their figures can't be compared with L/100 km. `fuel_status` says why it is blank.
 - **Airbags** given as a list are added up: front 2, side 2, curtain 2, knee 1.
-- **Crash stars** are blank if the test was on an older version (Ertiga, Triber) or on a twin model (Vitz, Rumion). The Polo Vivo has 2 stars, because its 4-star result needs side airbags that this variant doesn't have.
-- **Crash programmes differ.** Latin NCAP, Global NCAP Africa and Global NCAP India stars, and stars from different years, are not strictly the same scale. See `crash_programme` and `crash_year`.
 - **Boot** is with every seat in use, so the 153 litres of the Rumion and 84 of the Triber are with the third row up. The Excel table gives them folded, and that figure is ignored.
 - **stability_control** and **gearbox** are blank when the table doesn't say. Blank does not mean "no".
 - **on_hijack_list** follows published lists of targeted models, which mostly reflect what sells most. False does not mean safe.
@@ -192,8 +203,6 @@ The files above cover 70 cars from the top 50. These cover every new car listed 
 |---|---|---|
 | market_variants_raw.csv | Every variant on TopAuto's new-car price list, as the site shows it | `src/scrape_topauto.py` |
 | market_spec_sheets.csv | 2,573 figures from makers, ANCAP, motoring articles and spec sites, each with its source | Edited by hand |
-| market_african_crash.csv | Global NCAP Africa results that are not in the 70-car table. These do count in the marks | Edited by hand |
-| market_overseas_crash.csv | 191 star ratings from Euro NCAP, ANCAP, ASEAN NCAP, Bharat NCAP and Global NCAP India, each with its source | Edited by hand |
 | market_cars_clean.csv | One row per variant in real units, with the same columns as cars_clean.csv and some extra | `src/prepare_market.py` |
 | market_marks.csv | The same cars, on the same scale as marks.csv | `src/prepare_market.py` |
 
@@ -235,20 +244,18 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
   | article | 645 | The Citizen and TopAuto, reporting what is sold in South Africa |
   | spec site | 604 | Used last. sportutilityvehicles.co.za (South African specs per variant), and the car catalogue of the German motoring club ADAC for boot, clearance, seats and electric range only. Airbags are never taken from ADAC, because German cars can have more |
 
-- **Overseas crash ratings** are in their own columns and give no marks, because cars sold here can be built differently. This includes tests of Indian and ASEAN cars, even where the car sold here comes from the same factory. The Haval Jolion Pro has 5 stars from ANCAP and 2 from Global NCAP Africa, and the Corolla Cross has 5 from Euro NCAP and 2 from Global NCAP Africa. `crash_stars` still means what it means in cars_clean.csv.
 - **Boot of a sports car:** Porsche 911 figures are the front boot. For the Taycan and RS e-tron GT they are the rear boot only.
 - **Plug-in hybrids:** TopAuto calls every hybrid "Petrol-electric Hybrid". The plug-ins were picked out by name (`PLUG_IN` in prepare_market.py) and checked by eye. A new model needs checking.
 - **Service plan:** 0 km means no plan is included in the price. That is also used where TopAuto lists the plan with an option to leave it out and the maker says it costs extra (Ford). It is blank if TopAuto and the maker disagree in any other way.
 - **Airbags marked "not confirmed"** in the note are a count the spec site itself could not confirm, mostly Audi, BMW and Range Rover. Check these first.
 - **Mercedes-Benz clearance** is blank for the A-Class, C-Class, CLA, CLE, E-Class and GLA. ADAC gives 85 to 143 mm, which looks like a loaded car and can't be compared with the others.
-- **Crash stars** come only from cars_clean.csv and market_african_crash.csv. Where a rating depends on the airbags, only grades with that many airbags have it.
 - **body_type** is broader than in cars_clean.csv ("SUV", not "Compact SUV" or "Midsize SUV"), because TopAuto does not give sizes.
 - **units_sold_model** is for the whole model, so don't add it up over the variants.
 - Five cars that TopAuto lists twice, with nothing different but the web address, are kept once.
 
 ### What is missing
 
-- **How much is known**, out of 1,440 variants: warranty 97%, service plan 94%, seats 97%, clearance 76%, airbags 73%, boot 73% (95% without bakkies and panel vans), African/Latin/Indian crash stars 9%, crash stars from abroad 54%. 14 variants have none of airbags, boot, clearance or warranty.
+- **How much is known**, out of 1,440 variants: warranty 97%, service plan 94%, seats 97%, clearance 76%, airbags 73%, boot 73% (95% without bakkies and panel vans). 14 variants have none of airbags, boot, clearance or warranty.
 - **Airbags** are still the weakest for Porsche, Mercedes-Benz, Bentley, Lexus, Volvo and some Ford Rangers and BMWs. No South African source with a clear total was found, or the sources disagree (BMW X7, Discovery, Sorento, Lexus NX).
 - **Seats** are blank for 37 variants, mostly single cabs where the makers do not say if there are two seats or a bench for three (Ranger, 1.9 D-Max, Kia K2500 and K2700), and a few supercars.
 - **Second search, 23 December 2026:** about 370 figures were added and 13 wrong ones corrected. The main corrections: the Hyundai i20 Executive has 6 airbags, not 2; BYD service plans now follow its own website; the LDV T60 Utility has no service plan. Left out on purpose: figures that sources disagree about, and power figures that had to be added up by hand.
@@ -257,4 +264,4 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 - **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za one Toyota file server, Kia's document server, TimesLIVE, Business Day, Sowetan and Cape Argus bar AI crawlers, so nothing from them is in the table. **The Citizen** now bars them too. Nothing new was taken from it, but 289 older lines are from there: decide whether to replace them.
 - **Sources that disagree:** The Citizen gives the Santa Fe and the MG ZS Pro 1.5T a 7-year warranty, but the makers' pages say 5, so 5 is used. One article gives the Mercedes-Benz G450d a 5-year warranty, but others say all Mercedes-Benz cars have 2 years, so 2 is used (except the GLS, quoted with 5).
 - **Prices** are TopAuto's list prices. Against the makers' own lists, all 20 Mazda prices and 69 of 76 Volkswagen prices were the same. Kia's site had a different price for some cars, by up to R100,000 for the Tasman (its site was lower).
-- **Before publishing:** TopAuto credits its data to duoporta, a company that sells car data. Get permission or a licence before putting this table on a public or commercial site. Euro NCAP also asks for permission before commercial use of its ratings. cars.co.za, AutoTrader and CAR Magazine were not used, because they block scripts or their terms don't allow it.
+- **Before publishing:** TopAuto credits its data to duoporta, a company that sells car data. Get permission or a licence before putting this table on a public or commercial site. cars.co.za, AutoTrader and CAR Magazine were not used, because they block scripts or their terms don't allow it.

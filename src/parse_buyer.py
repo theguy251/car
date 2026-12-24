@@ -19,12 +19,14 @@ CHOICES = {
     "who_for": ["Self", "Student", "Child", "Family", "Business"],
     "fuel": ["Petrol", "Diesel", "Hybrid", "No preference"],
     "auto": ["Yes", "No"],
+    "four_by_four": ["Yes", "No"],
+    "bakkie": ["No preference", "Any bakkie", "Double cab", "Extended cab", "Single cab", "Not a bakkie"],
     "province": ["Gauteng", "Western Cape", "KZN", "Eastern Cape", "Free State",
                  "Limpopo", "Mpumalanga", "Northern Cape", "North West"],
 }
 # lowest and highest answer we accept
 NUMBERS = {"budget": (50_000, 10_000_000), "seats": (1, 16),
-           "km_month": (0, 20_000), "min_safety": (0, 5)}
+           "km_month": (0, 20_000)}
 
 INSTRUCTIONS = """Fill in a car buyer form from the text. Use null for anything the text
 does not say: never guess. budget is the full purchase price in rand (R200k = 200000);

@@ -17,6 +17,10 @@ FUEL_TYPES = {
     "Hybrid": ["Hybrid", "Plug-in hybrid"],
 }
 
+# The answers to the bakkie question that ask for one kind of cab
+CABS = ["Double cab", "Extended cab", "Single cab"]
+BAKKIES = ["No preference", "Any bakkie", *CABS, "Not a bakkie"]
+
 # Each province's code in the risk files
 PROVINCES = {
     "Gauteng": "GP", "Western Cape": "WC", "KZN": "KZN", "Eastern Cape": "EC",
@@ -49,26 +53,32 @@ def load_cars():
 
 
 def not_ruled_out(df, answers):
-    """True for cars that pass budget, fuel type, gearbox and safety, as far as we know."""
+    """True for cars that pass budget, fuel type, gearbox, driven wheels and body, as far as we know."""
     ok = df["price"] <= answers["budget"]
     if answers["fuel"] != "No preference":
         ok &= df["fuel_type"].isin(FUEL_TYPES[answers["fuel"]])
     # "No" means an automatic isn't needed, so it keeps both
     if answers.get("auto") == "Yes":
         ok &= df["gearbox"] == "automatic"
-    # Only a rating we know can rule a car out. A blank is not zero stars.
-    return ok & ~(df["crash_stars"] < answers["min_safety"])
+    if answers.get("four_by_four") == "Yes":
+        ok &= df["driven_wheels"] == "all"
+    bakkie = answers.get("bakkie")
+    if bakkie == "Not a bakkie":
+        ok &= df["body_type"] != "Bakkie"
+    elif bakkie == "Any bakkie":
+        ok &= df["body_type"] == "Bakkie"
+    elif bakkie in CABS:
+        ok &= df["body_detail"].str.contains(bakkie, case=False)
+    return ok
 
 
 def score_car(df, answers):
     """Return the cars that fit the buyer, best first. Does not change df.
 
     The score, grade and reasons come from the trained model (see predict.py).
-    safety_ok is False for cars with no usable crash rating, if the buyer set a minimum.
     """
     # Keep only the cars that are possible for this buyer
     cars = df.loc[not_ruled_out(df, answers) & (df["seats"] >= answers["seats"])].copy()
-    cars["safety_ok"] = cars["crash_stars"].notna() | (answers["min_safety"] == 0)
     if cars.empty:
         return cars
     return score_cars(cars, answers)
@@ -122,12 +132,11 @@ def show_area_risk(answers):
 
 def show_top(cars):
     for car in cars.head(5).itertuples():
-        stars = "not known" if pd.isna(car.crash_stars) else f"{car.crash_stars:.0f}"
         print(f"\n{car.grade:3}{car.make} {car.model} {car.variant} ({car.fuel_type}), R{car.price:,}")
         print(f"   Beats a typical car that fits your answers: {car.beats_typical_pct}%")
         print(f"   Why: {car.why}")
         print(f"   Watch out: {car.watch_out}")
-        print(f"   Crash stars: {stars}. Hijack target: {car.hijack_target} "
+        print(f"   Hijack target: {car.hijack_target} "
               f"({car.hijack_reason})")
         print(f"   Not known: {car.not_known}")
 
@@ -176,8 +185,9 @@ def main():
         {"id": "fuel", "text": "Fuel preference?", "type": "choice",
         "options": ["Petrol", "Diesel", "Hybrid", "No preference"]},
         {"id": "auto", "text": "Need an automatic?", "type": "choice", "options": ["Yes", "No"]},
-        {"id": "min_safety", "text": "Minimum safety stars (0-5)?", "type": "number",
-        "highest": 5},
+        {"id": "four_by_four", "text": "Need a 4x4 or all-wheel drive?", "type": "choice",
+        "options": ["Yes", "No"]},
+        {"id": "bakkie", "text": "Do you want a bakkie?", "type": "choice", "options": BAKKIES},
         {"id": "province", "text": "Province?", "type": "choice",
         "options": list(PROVINCES)},
     ]
@@ -198,19 +208,13 @@ def main():
     show_area_risk(answers)
 
     cars = score_car(df, answers)
-    confirmed = one_version_per_model(cars[cars["safety_ok"]])
-    unrated = one_version_per_model(cars[~cars["safety_ok"]])
-    if confirmed.empty:
+    if cars.empty:
         print("\nNo car in the table is confirmed to fit all of those answers.")
+        shown = cars
     else:
         print("\nYour best matches:")
-        show_top(confirmed)
-    if not unrated.empty:
-        print(f"\nCars that otherwise fit, but have no crash rating we can use ({len(unrated)} models):")
-        show_top(unrated)
-
-    shown = pd.concat([confirmed.head(5), unrated.head(5)])
-    if not shown.empty:
+        shown = one_version_per_model(cars).head(5)
+        show_top(shown)
         explain_hijack_levels(shown)
     if shown["body_type"].eq("Bakkie").any():
         times = BODY_RISK["bakkie"] / BODY_RISK["car or SUV"]
