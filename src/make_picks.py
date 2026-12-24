@@ -5,6 +5,7 @@ Run:  python3 src/make_picks.py
       python3 src/make_picks.py --commuters         only commuters, e-hailing and highway drivers
       python3 src/make_picks.py --bakkies           two bakkies, for buyers who work or go camping
       python3 src/make_picks.py --electric          an electric car against a petrol or diesel one
+      python3 src/make_picks.py --luxury            a premium make against a mainstream one
 Every answer is added to data/picks.csv straight away, so you can stop any time.
 Then run prepare_data.py to turn the picks into training_pairs.csv.
 """
@@ -16,6 +17,7 @@ from datetime import datetime
 import pandas as pd
 
 from charging import charging_access, charging_band
+from luxury import TIER_NAMES, brand_tier, class_prices, luxury_text, price_above_class
 from makers import reliability_text, resale_text, sales_text
 from monthly_cost import PLUGS_IN, fuel_area, fuel_cost, load_cars, load_rates
 from prepare_data import NEW_SCREEN
@@ -27,7 +29,8 @@ from risk import DATA, area_risk, body_risk, risk_band
 # fuel or electricity costs this buyer a month), "brand facts" (the same plus how many the maker
 # sells, how reliable the make is, the resale value and the public chargers near the buyer) or "range
 # and power" (the same plus the range of cars that plug in, and for two bakkies the gearbox, power
-# and torque). The screens before "brand facts" also had crash stars
+# and torque) or "luxury" (the same plus how luxurious each car is, and the luxury level the buyer
+# asked for). The screens before "brand facts" also had crash stars
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -49,8 +52,13 @@ EVERYDAY_BUYERS = 3
 PLAN_PAIRS = 0.5
 PLAN_GAP = 30_000
 
-# With --electric, both cars cost about the same: at most this share more or less than the electric one
+# With --electric and --luxury, both cars cost about the same: at most this share more or less
 SAME_PRICE = 0.1
+
+# With --luxury, the premium car is from a tier-2 make. Tier 3 (Porsche, Ferrari, AMG and the
+# rest) can't come up: not one of those 110 cars has an airbag count, so MUST_KNOW drops them all,
+# and only two cost less than the highest budget in buyers.csv
+PREMIUM_TIER = 2
 
 SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Price (R)", "price"), ("L/100 km", "litres_shown"),
@@ -60,7 +68,8 @@ SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
         ("Warranty (years)", "warranty_years"), ("Service plan (km)", "service_plan_km"),
         ("Make sold a month", "sold_a_month"), ("Make reliability", "reliability"),
-        ("Resale (3 years)", "resale"), ("Hijack target", "hijack_target")]
+        ("Resale (3 years)", "resale"), ("Luxury", "luxury_shown"),
+        ("Hijack target", "hijack_target")]
 # Rows that only some pairs need
 IF_ONE_PLUGS_IN = ["range_shown"]
 FOR_TWO_BAKKIES = ["gearbox", "power_kw", "torque_nm"]
@@ -74,6 +83,8 @@ Public chargers are for electric cars: FEW means that most people there don't ha
 within 25 km, so the buyer would depend on charging at home.
 Make sold a month is every car and bakkie the maker sells in South Africa. Make reliability comes from
 studies abroad. Resale is the share of its price that a car still fetches after 3 years.
+Luxury is the make's tier and how dear the car is for its body type, where 1.0x is the middle
+model of its kind. A premium badge and a dear car are not the same thing.
 Torque is pulling power, for heavy loads and towing.
 Hijack target is about the model, for hijackings:
 - targeted more: at least two companies (insurers, trackers, security) name it
@@ -88,9 +99,18 @@ def good_for_picks(cars):
     return cars[known & ~cars["body_type"].isin(NOT_PRIVATE)]
 
 
+def add_luxury(cars, middle):
+    """The make's tier, how dear the car is for its body type, and both of them as words."""
+    cars = cars.assign(tier=brand_tier(cars), price_above_class=price_above_class(cars, middle))
+    return cars.assign(luxury_shown=[luxury_text(car) for _, car in cars.iterrows()])
+
+
 def load_choices():
     """Every car that can come up, with the facts that are the same for all buyers."""
-    cars = add_make_facts(good_for_picks(load_cars()))
+    whole_market = load_cars()
+    # the class middles come from the whole market, not from the cars that are good for picks,
+    # so that "1.5x its class" means the same thing here as it does in data/market_cars_clean.csv
+    cars = add_luxury(add_make_facts(good_for_picks(whole_market)), class_prices(whole_market))
     return cars.assign(name=cars["make"] + " " + cars["model"],
                        bakkie=cars["body_type"].str.contains("Bakkie"))
 
@@ -140,6 +160,23 @@ def can_go_electric(cars, buyers):
     return [len(electric_cars(possible_cars(cars, buyer))) > 0 for _, buyer in buyers.iterrows()]
 
 
+def premium_cars(cars):
+    """Cars from a premium make. Only tier 2: see PREMIUM_TIER."""
+    return cars[cars["tier"].eq(PREMIUM_TIER)]
+
+
+def can_go_premium(cars, buyers):
+    """The buyers who can afford a premium car that has enough seats."""
+    return [len(premium_cars(possible_cars(cars, buyer))) > 0 for _, buyer in buyers.iterrows()]
+
+
+def even_over_luxury(buyers):
+    """How often each buyer comes up, so that every luxury level gets about the same number of
+    picks. Otherwise the level the model is meant to learn barely varies."""
+    levels = buyers["luxury"].reset_index(drop=True)
+    return (1 / levels.map(levels.value_counts())).tolist()
+
+
 def even_over_chargers(buyers):
     """How often each buyer comes up, so that places with many, some and few chargers each get a
     third of the picks. The picks can then tell how much the chargers matter."""
@@ -177,6 +214,31 @@ def choose_electric_pair(choices):
     return pair
 
 
+def alike_cars(car, others):
+    """The cars of the same body type that cost about the same as this one."""
+    same_price = (others["price"] - car["price"]).abs() <= SAME_PRICE * car["price"]
+    return others[same_price & (others["body_type"] == car["body_type"])]
+
+
+def choose_luxury_pair(choices):
+    """A premium car against a mainstream one of the same kind and about the same price, so the
+    pick is about the badge and not about getting a bigger or dearer car.
+
+    The premium car is drawn only from those that have such a match. Picking one first and then
+    looking for a match leaves 44% of pairs with a different body type or price, which are the very
+    things this mode is meant to hold still."""
+    others = choices[choices["tier"].lt(PREMIUM_TIER)]
+    premium = premium_cars(choices)
+    has_match = premium.apply(lambda car: not alike_cars(car, others).empty, axis=1)
+    if has_match.any():
+        premium = premium[has_match]
+    car = random_car(premium)
+    matches = alike_cars(car, others)
+    pair = [car, random_car(matches if not matches.empty else others)]
+    random.shuffle(pair)            # so the premium car isn't always car A
+    return pair
+
+
 def choose_plan_pair(choices):
     """A pair like choose_pair, but with clearly different service plans if there is one."""
     for _ in range(200):
@@ -190,6 +252,8 @@ def draw_pair(choices, only):
     """Two cars, chosen in the way that fits the mode."""
     if only.electric:
         return choose_electric_pair(choices)
+    if only.luxury:
+        return choose_luxury_pair(choices)
     if only.city_families and random.random() < PLAN_PAIRS:
         return choose_plan_pair(choices)
     # Commuters turned the bakkie down in 16 of the first 17 bakkie-against-car picks, so don't ask
@@ -251,6 +315,8 @@ def main():
                        help="always show two bakkies, for buyers who work or go camping")
     group.add_argument("--electric", action="store_true",
                        help="always show an electric car against a petrol or diesel one")
+    group.add_argument("--luxury", action="store_true",
+                       help="always show a premium make against a mainstream one of the same price")
     only = parser.parse_args()
 
     cars, rates = load_choices(), load_rates()
@@ -264,6 +330,8 @@ def main():
         cars = cars[cars["bakkie"]]
     elif only.electric:
         buyers = buyers[can_go_electric(cars, buyers)]
+    elif only.luxury:
+        buyers = buyers[can_go_premium(cars, buyers)]
     risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
 
     gravel_or_work = (buyers["area"] == "Gravel/farm") | (buyers["use"] == "Work/towing")
@@ -272,6 +340,8 @@ def main():
         how_often = [1] * len(buyers)
     elif only.electric:
         how_often = even_over_chargers(buyers)
+    elif only.luxury:
+        how_often = even_over_luxury(buyers)
     picker = input("Your initials: ").strip().upper()
     print(KEY)
 
@@ -297,7 +367,8 @@ def main():
 
             print(f"\n=== {buyer['description']} ===")
             print(f"Budget R{buyer['budget']:,}, {buyer['seats']} seats, {buyer['area']}, "
-                  f"{buyer['use']}, {buyer['km_month']:,} km a month")
+                  f"{buyer['use']}, {buyer['km_month']:,} km a month, "
+                  f"wants {TIER_NAMES[buyer['luxury']]}")
             chargers = charging_band(charging_access(buyer["province"], buyer["metro"]))
             print("Where they live: " + ", ".join(f"{crime.lower()} {risk_band(risk).upper()}"
                   for crime, risk in risks[buyer["buyer_id"]].items())

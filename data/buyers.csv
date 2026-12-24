@@ -1,19 +1,23 @@
-buyer_id,description,budget,seats,province,metro,area,use,who_for,km_month
-b01,Student buying a first car in Johannesburg,220000,4,Gauteng,1,City,Commuting,Student,800
-b02,Young professional commuting Pretoria to Johannesburg,350000,5,Gauteng,1,Highway,Commuting,Self,2200
-b03,Couple with a new baby in Cape Town,400000,5,Western Cape,1,City,Family,Family,1000
-b04,Family with four children in Durban,450000,7,KZN,1,City,Family,Family,1300
-b05,Livestock farmer near Makhanda,700000,5,Eastern Cape,0,Gravel/farm,Work/towing,Self,2500
-b06,E-hailing driver in Soweto,280000,5,Gauteng,1,City,E-hailing,Self,4500
-b07,Retired couple in George,380000,5,Western Cape,0,City,Commuting,Self,500
-b08,Builder with a small team in Polokwane,600000,5,Limpopo,0,Gravel/farm,Work/towing,Business,2000
-b09,Family that camps most weekends from Bloemfontein,650000,5,Free State,1,Gravel/farm,Adventure,Family,1800
-b10,Parent buying a first car for a teenager in Durban,260000,5,KZN,1,City,Commuting,Child,600
-b11,Nurse driving long gravel roads near Kuruman,420000,5,Northern Cape,0,Gravel/farm,Commuting,Self,2400
-b12,Sales rep covering all of Mpumalanga,450000,5,Mpumalanga,0,Highway,Commuting,Business,4000
-b13,Plumber with a small team in Johannesburg,700000,5,Gauteng,1,City,Work/towing,Business,2200
-b14,Couple in Durban who go fishing most weekends,750000,5,KZN,1,Highway,Adventure,Self,1500
-b15,Family with two teenagers in Cape Town,660000,5,Western Cape,1,City,Family,Family,1400
-b16,Grandparents raising two grandchildren in Bloemfontein,330000,5,Free State,1,City,Family,Family,900
-b17,Family with two toddlers in East London,550000,5,Eastern Cape,1,City,Family,Family,1100
-b18,Family with three school children and a lift club in Mbombela,800000,7,Mpumalanga,0,City,Family,Family,1500
+buyer_id,description,budget,seats,luxury,province,metro,area,use,who_for,km_month
+b01,Student buying a first car in Johannesburg,220000,4,1,Gauteng,1,City,Commuting,Student,800
+b02,Young professional commuting Pretoria to Johannesburg,350000,5,1,Gauteng,1,Highway,Commuting,Self,2200
+b03,Couple with a new baby in Cape Town,400000,5,1,Western Cape,1,City,Family,Family,1000
+b04,Family with four children in Durban,450000,7,1,KZN,1,City,Family,Family,1300
+b05,Livestock farmer near Makhanda,700000,5,1,Eastern Cape,0,Gravel/farm,Work/towing,Self,2500
+b06,E-hailing driver in Soweto,280000,5,1,Gauteng,1,City,E-hailing,Self,4500
+b07,Retired couple in George,380000,5,1,Western Cape,0,City,Commuting,Self,500
+b08,Builder with a small team in Polokwane,600000,5,1,Limpopo,0,Gravel/farm,Work/towing,Business,2000
+b09,Family that camps most weekends from Bloemfontein,650000,5,1,Free State,1,Gravel/farm,Adventure,Family,1800
+b10,Parent buying a first car for a teenager in Durban,260000,5,1,KZN,1,City,Commuting,Child,600
+b11,Nurse driving long gravel roads near Kuruman,420000,5,1,Northern Cape,0,Gravel/farm,Commuting,Self,2400
+b12,Sales rep covering all of Mpumalanga,450000,5,1,Mpumalanga,0,Highway,Commuting,Business,4000
+b13,Plumber with a small team in Johannesburg,700000,5,1,Gauteng,1,City,Work/towing,Business,2200
+b14,Couple in Durban who go fishing most weekends,750000,5,1,KZN,1,Highway,Adventure,Self,1500
+b15,Family with two teenagers in Cape Town,660000,5,1,Western Cape,1,City,Family,Family,1400
+b16,Grandparents raising two grandchildren in Bloemfontein,330000,5,1,Free State,1,City,Family,Family,900
+b17,Family with two toddlers in East London,550000,5,1,Eastern Cape,1,City,Family,Family,1100
+b18,Family with three school children and a lift club in Mbombela,800000,7,1,Mpumalanga,0,City,Family,Family,1500
+b20,Specialist doctor commuting in Sandton,1200000,5,3,Gauteng,1,City,Commuting,Self,1200
+b21,Tech executive with two children in Cape Town,1500000,5,2,Western Cape,1,City,Family,Family,1300
+b22,Business owner in Umhlanga who thinks badges are a waste,1100000,5,1,KZN,1,City,Commuting,Self,1500
+b23,Partner at a Pretoria law firm replacing a 12-year-old car,900000,5,2,Gauteng,1,City,Commuting,Self,1000

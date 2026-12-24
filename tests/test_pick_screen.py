@@ -54,8 +54,8 @@ class MakeFacts(unittest.TestCase):
         self.assertEqual(cars["resale"][2], "not known")
 
     def test_every_row_exists(self):
-        cars = make_picks.add_make_facts(make_picks.good_for_picks(mc.load_cars()))
-        cars = make_picks.add_fuel_cost(cars, BUYER, mc.load_rates())
+        # load_choices is what the screen is really built from, so the rows must exist there
+        cars = make_picks.add_fuel_cost(make_picks.load_choices(), BUYER, mc.load_rates())
         self.assertEqual([column for _, column in make_picks.SHOW if column not in cars], [])
         self.assertLess(max(len(label) for label, _ in make_picks.SHOW), 18)     # the width of that column
 
