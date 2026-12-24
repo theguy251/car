@@ -1541,7 +1541,7 @@ BMW,iX,xDrive60,electric_range_km,701,article,https://www.citizen.co.za/motoring
 BMW,iX2,,electric_range_km,470,article,https://www.citizen.co.za/motoring/bmw-ix2-south-africa-price/,
 BYD,Atto-2,EV,electric_range_km,345,article,https://topauto.co.za/new-models/164755/new-byd-atto-2-ev-in-south-africa-pricing-revealed/,
 Chery,Q,EV400,electric_range_km,400,article,https://www.citizen.co.za/motoring/chery-q-south-africa-price/,
-GWM,Ora-5,EV,electric_range_km,520,article,https://www.citizen.co.za/motoring/gwm-ora-5-is-compact-but-has-much-to-offer/,
+GWM,Ora-5,\bEV,electric_range_km,520,article,https://www.citizen.co.za/motoring/gwm-ora-5-is-compact-but-has-much-to-offer/,
 Geely,E5,Apex Plus,electric_range_km,450,article,https://topauto.co.za/new-models/153207/new-flagship-geely-e5-launched-in-south-africa-pricing-and-features/,
 Geely,Riddara,Aspire Econ$,electric_range_km,369,article,https://www.citizen.co.za/motoring/riddara-electric-bakkie-south-africa-price/,
 Geely,Riddara,Aspire Econ 4WD,electric_range_km,390,article,https://www.citizen.co.za/motoring/riddara-electric-bakkie-south-africa-price/,
