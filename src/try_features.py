@@ -13,6 +13,7 @@ import pandas as pd
 from sklearn.metrics import log_loss
 
 from features import build_training_pairs
+from prepare_data import SOURCED_LEVELS
 from train import DATA, choose_C, load_pairs, make_pipeline, raw_weights, MAX_PRICE_BONUS
 
 RUNS = 20
@@ -39,7 +40,7 @@ def popularity(merged):
 def targeted_where_they_live(merged):
     """Hijack target of A minus B, times the hijacking risk where the buyer lives. Only the picks
     whose screen showed the level can say anything about it."""
-    showed = merged["screen"].isin(["levels", "sourced levels"])
+    showed = merged["screen"].isin(["levels", *SOURCED_LEVELS])
     return pd.DataFrame({"area_x_targeted": merged["area_x_targeted_diff"] * showed})
 
 

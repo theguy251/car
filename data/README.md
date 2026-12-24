@@ -47,7 +47,7 @@ Every `_diff` column is car A minus car B. Buyer details are the same for both c
 
 An interaction is blank only when it applies to the buyer and the car's figure is not known.
 
-The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The next ones show that plus the first version of each model's `hijack_target` level (`levels`). New picks show the levels of car_risk.csv (`sourced levels`). Each pick keeps the levels its own screen showed. Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels` and `sourced levels`.
+The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The next ones show that plus the first version of each model's `hijack_target` level (`levels`). The next ones show the levels of car_risk.csv (`sourced levels`). New picks show that plus what fuel or electricity costs the buyer a month (`fuel cost`). Each pick keeps the levels its own screen showed. Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels`, `sourced levels` and `fuel cost`.
 
 The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the first 15 buyers). A model given both can't tell well which one matters.
 
@@ -56,6 +56,10 @@ The hijacking and car theft columns move almost together, because areas with a l
 Within the budget, a higher price may earn a car a few points, but not many: a car that costs a quarter of the budget more gains about 2 points at most on its chance of beating a typical car (`MAX_PRICE_BONUS` in `src/train.py`). Trained on the 535 picks without this limit, the bonus was four times as big and pushed buyers to the top of their budget. EJ and CJ disagree here: the cheaper car won 43% of EJ's city family picks and 84% of CJ's (only 31). The limit hardly changes the error on new buyers. Cheaper cars can still earn points, if later picks say so.
 
 The app shows one version of each model. If versions score within 2 points of each other, it shows the cheapest (`one_version_per_model` in `src/predict.py`). The ranking model doesn't score airbags or crash stars, so a dearer version can still be safer.
+
+## Fuel in the ranking model
+
+Cars that plug in are scored on what their energy costs, turned into litres of petrol (`comparable_litres` in `src/monthly_cost.py`): an electric car of 15 kWh costs as much as one of about 2 litres. Other cars keep their own litres. This is done when ranking cars, and in training for picks whose screen showed the fuel cost (`fuel cost`). For older picks these figures stay blank, because the screen showed "not known" for them. Trained with them on all 677 older picks, the fuel weight fell to almost 0 and the error on new buyers did not go down.
 
 Every pick counts the same. EJ and CJ do not get equal weight as people: whoever makes more picks has more say.
 
@@ -159,7 +163,7 @@ Order to rebuild: `prepare_crime.py`, `risk_pipeline.py`, `car_risk.py`, `prepar
 | Part | Calculation | Source |
 |---|---|---|
 | instalment | Loan for the full price over 72 months at the prime rate. No deposit, balloon payment or bank fees | SARB |
-| fuel | Litres per 100 km × distance × fuel price. For electric cars, kWh × the home electricity price | Department of Mineral and Petroleum Resources prices, Eskom |
+| fuel | Litres per 100 km × distance × fuel price. For electric cars, kWh × the home electricity price. Plug-in hybrids: 45% of the distance on electricity and the rest on petrol with an empty battery | Department of Mineral and Petroleum Resources prices, Eskom |
 | maintenance (switched off) | SARS's maintenance rate per km for the car's price × distance. Covers repairs, servicing, lubrication and tyres | Government Gazette 54228, Notice 7182, 27 February 2026, under section 8(1)(b)(ii) and (iii) of the Income Tax Act |
 | insurance | A straight line through Hippo's average premiums for six models, by price | Hippo |
 
@@ -167,7 +171,7 @@ Order to rebuild: `prepare_crime.py`, `risk_pipeline.py`, `car_risk.py`, `prepar
 |---|---|---|
 | cost_rates.csv | Prime rate, loan period, distance, fuel and electricity prices, each with its unit, date and source | Yes |
 | sars_cost_scale.csv | The [SARS cost scale](https://www.sars.gov.za/wp-content/uploads/IncomeTaxNotices/Legal-LSec-IT-GN-2026-03-Notice-7182-GG-54228-Vehicle-Rate-Table-Budget-2026-27-February-2026.pdf), for tax years starting on or after 1 March 2026. Only the maintenance column is used: its fixed cost and fuel would count things twice | Yes |
-| fuel_fills.csv | Fuel or energy use missing from the market table, each with its source. Only used for the monthly cost | Yes |
+| fuel_fills.csv | Fuel or energy use missing from the market table, each with its source. Used for the monthly cost and for ranking cars, and in training for picks whose screen showed the fuel cost | Yes |
 | insurance_examples.csv | Hippo's average and lowest premium per model | Yes |
 | market_monthly_cost.csv | The monthly cost of each variant, in rand | No, made by `src/monthly_cost.py` |
 
@@ -175,7 +179,8 @@ Order to rebuild: `prepare_crime.py`, `risk_pipeline.py`, `car_risk.py`, `prepar
 - **Diesel** is the wholesale price, because the pump price is not regulated. Real costs are a little higher.
 - **Maintenance**, if switched on, is too high in the first years of a car with a service or maintenance plan (see `plan_type`).
 - **Insurance** is an average and not a quote: age, area and claims change it a lot. The low end is what drivers over 70 pay and the high end what drivers of 18 to 25 pay, from Savvy Insurance's averages by age. Show buyers `total_low` to `total_high`, not one figure. Hippo's averages may include used cars. `insurance_is_a_guess` is True for cars that cost more than the dearest example (about R740,000).
-- **Blank totals:** plug-in hybrids, because their official litres assume a full battery, and cars with no known fuel or energy use. The Mahindra XUV700 stays blank because sources say anything from 6.6 to 8.7 litres.
+- **Plug-in hybrids:** the official litres (often under 2) assume a full battery, so they are never used. The 45% (`phev_electric_share`) is what private owners in Europe do. Someone who charges every night pays less, and someone who never charges pays more. All electricity is at the home price, and public chargers cost more.
+- **Blank totals:** plug-in hybrids with no known litres for an empty battery, and cars with no known fuel or energy use. The Mahindra XUV700 stays blank because sources say anything from 6.6 to 8.7 litres.
 - **Coast or inland:** Cape Town, Durban, Gqeberha and East London get the coastal fuel price, everywhere else the inland one.
 - **Tests:** `python3 -m unittest discover tests`
 
@@ -205,7 +210,8 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 | Column | Meaning |
 |---|---|
 | body_detail | Body shape as TopAuto lists it, such as "Pick-up - Double Cab" |
-| kwh_100km | Energy use of electric cars |
+| kwh_100km | Energy use of electric cars, and of plug-in hybrids where TopAuto lists it |
+| battery_empty_l_100km | Petrol use of plug-in hybrids once the battery is empty. Blank where only the figure with a charged battery is listed |
 | fuel_as_listed | The original fuel or energy text, including plug-in hybrids |
 | engine, power_kw, torque_nm, doors, date_introduced | From TopAuto |
 | plan_type | Service or maintenance plan, as TopAuto lists it |

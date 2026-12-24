@@ -23,6 +23,9 @@ PLUG_IN = re.compile(
     r"PHEV|Plug-In|REEV|\bDM-[ip]\b|\bDMO\b|i-DM|EM-i|e-?hybrid|\bxDrive30e|\b30e\b|M760e|BMW M5|BMW XM"
     r"|\bP\d{3}e\b|450h\+|\bT8\b|S580e|AMG E53|AMG GT63|Bentley|Lamborghini|Ferrari|Audi RS5", re.I)
 
+# Plug-in hybrids whose "Combined" litres count on a charged battery, though TopAuto doesn't say so
+FLATTERING_LITRES = re.compile(r"Audi RS5|M760e", re.I)
+
 # Fields that are the same for every grade of a model, so the top-50 table can fill them
 SAME_FOR_MODEL = ["seats", "boot_litres", "warranty_years", "service_plan_km"]
 # Fields that change between grades, so they are only copied to the very same variant
@@ -85,6 +88,20 @@ def middle(text, pattern):
     """'5.3-5.6 Combined' -> 5.45. Blank if the pattern isn't there."""
     found = text.fillna("").str.extract(pattern)
     return found.apply(pd.to_numeric, errors="coerce").mean(axis=1)
+
+
+def plug_in_hybrid_use(use, titles):
+    """Litres per 100 km with an empty battery, and kWh per 100 km on electricity.
+
+    "Combined" means two things on TopAuto: petrol only (4.8) or mostly electric (1.4). No plug-in
+    hybrid uses under 4 litres on petrol, so lower figures are the second kind and stay blank.
+    """
+    litres = r"(\d+\.?\d*)(?:-(\d+\.?\d*))?(?: L/100km)?"
+    combined = middle(use, litres + " Combined")
+    combined = combined.where(combined.ge(4) & ~titles.str.contains(FLATTERING_LITRES))
+    empty = middle(use, litres + r" When (?:Hybrid Battery )?Discharged").fillna(combined)
+    kwh = middle(use, r"(\d+\.?\d*) ?[Kk]Wh")
+    return empty, kwh.where(kwh < 100, kwh / 10)        # Chery's 163 is a typing error for 16.3
 
 
 def matching(cars, line, file):
@@ -207,6 +224,10 @@ def clean_market(raw, sheets, table, african, overseas):
     cars["fuel_status"] = np.where(plug, "electric or plug-in",
                                    np.where(cars["fuel_l_100km"].notna(), "ok", "not verified"))
     cars["kwh_100km"] = middle(use, r"^(\d+\.?\d*)(?:\s*-\s*(\d+\.?\d*))? KWh").where(cars["fuel_type"].eq("Electric"))
+    empty, plug_in_kwh = plug_in_hybrid_use(use, raw["title"])
+    hybrid = cars["fuel_type"].eq("Plug-in hybrid")
+    cars["kwh_100km"] = cars["kwh_100km"].fillna(plug_in_kwh.where(hybrid))
+    cars["battery_empty_l_100km"] = empty.where(hybrid)
     cars["fuel_as_listed"] = use
     cars["electric_range_km"] = np.nan
 

@@ -11,6 +11,7 @@ import pandas as pd
 
 from features import CAR_COL_MAP, FEATURE_COLS, build_car_features
 from make_picks import NOT_PRIVATE, possible_cars
+from monthly_cost import comparable_litres, fuel_area, load_cars, load_rates
 from risk import DATA, area_risk, risk_band
 
 MODEL_PATH = DATA / "model.json"
@@ -22,7 +23,7 @@ REASONS = [
     (["service_plan", "city_family_x_service_plan"], "long service plan", "short or no service plan"),
     (["warranty"], "long warranty", "short warranty"),
     (["clearance", "gravel_x_clearance"], "high ground clearance", "low ground clearance"),
-    (["fuel", "km_x_fuel"], "low fuel use for your km", "high fuel use for your km"),
+    (["fuel", "km_x_fuel"], "low fuel or power use for your km", "high fuel or power use for your km"),
     (["is_bakkie", "work_x_bakkie"], "body type suits you", "body type suits you less"),
     (["hijack_exposure"], "hijacked less often", "hijacked more often"),
 ]
@@ -73,17 +74,23 @@ def explain_car(contrib_row):
 def missing_figures(car):
     """What we couldn't score, so the buyer can check it."""
     names = [name for key, name in CAN_BE_BLANK.items() if pd.isna(car[CAR_COL_MAP[key]])]
-    if car["fuel_status"] == "electric or plug-in":
+    if car["fuel_status"] == "electric or plug-in" and "fuel use" in names:
         names[names.index("fuel use")] = "running cost (it plugs in)"
     return ", ".join(names) or "-"
 
 
 def score_cars(cars, user):
-    """Every car in the table with its score, grade and reasons, best first."""
+    """Every car in the table with its score, grade and reasons, best first.
+
+    cars is from monthly_cost.load_cars(). Cars that plug in are scored on what their energy costs,
+    in litres of petrol. The model only learns from that where the pick screen showed the cost.
+    """
     weights = pd.Series(json.loads(MODEL_PATH.read_text()))
     cars = cars.reset_index(drop=True)
     buyer_df = pd.DataFrame([user] * len(cars))
-    X = build_car_features(cars, buyer_df)[FEATURE_COLS]
+    fuel = comparable_litres(cars, load_rates(), fuel_area(user["province"], user["metro"]))
+    to_score = cars.assign(**{CAR_COL_MAP["fuel"]: fuel})
+    X = build_car_features(to_score, buyer_df)[FEATURE_COLS]
 
     # The model learned from differences between two cars, so compare each car with a typical one:
     # the median of the cars this buyer can choose from. A blank then counts as typical, not as 0 mm
@@ -103,7 +110,7 @@ def score_cars(cars, user):
     # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right just under 9 times in 10
     out["beats_typical_pct"] = (chance * 100).round().clip(upper=95).astype(int)
     out[["why", "watch_out"]] = [explain_car(row) for _, row in to_explain.iterrows()]
-    out["not_known"] = [missing_figures(car) for _, car in cars.iterrows()]
+    out["not_known"] = [missing_figures(car) for _, car in to_score.iterrows()]
     return out.sort_values("score", ascending=False, kind="stable").reset_index(drop=True)
 
 
@@ -119,7 +126,7 @@ def one_version_per_model(scored):
 
 def recommend(user, top_n=5):
     """One version of each of the top_n models (see one_version_per_model)."""
-    cars = pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)
+    cars = load_cars()
     eligible = hard_filter(cars, user)
     if eligible.empty:
         raise ValueError("No cars found within your budget/constraints.")

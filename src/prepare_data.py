@@ -54,8 +54,10 @@ OTHER_SPELLINGS = {
     "gwm haval jolion": "haval jolion",
 }
 
-# What picks.csv says in "screen" since the levels come from car_risk.py
-NEW_SCREEN = "sourced levels"
+# What picks.csv says in "screen" since the levels come from car_risk.py, and what it says now
+# that the screen also shows what fuel or electricity costs this buyer a month
+NEW_SCREEN = "fuel cost"
+SOURCED_LEVELS = ["sourced levels", NEW_SCREEN]
 
 # Selling at least this many a month without being on a list is a (weak) good sign.
 # Our own cut-off: below it, a car may just be too rare to show up.
@@ -331,7 +333,7 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     now = pd.Series((cars["hijack_target"] == "targeted more").astype(int).to_numpy(), cars["car_id"])
     first = pd.Series((first_hijack_target(cars) == "targeted more").astype(int), cars["car_id"])
     pairs["targeted_diff"] = np.where(
-        picks["screen"] == NEW_SCREEN,
+        picks["screen"].isin(SOURCED_LEVELS),
         now.loc[picks["car_a"]].to_numpy() - now.loc[picks["car_b"]].to_numpy(),
         first.loc[picks["car_a"]].to_numpy() - first.loc[picks["car_b"]].to_numpy())
     pairs["area_x_targeted_diff"] = hijack_area * pairs["targeted_diff"]

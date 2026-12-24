@@ -1,11 +1,11 @@
 {
-  "budget_margin": -0.4,
-  "warranty": 0.10971026186831731,
-  "service_plan": 1.9563326128075966e-05,
-  "clearance": 0.007971087067965763,
-  "is_bakkie": -2.0772622771239155,
-  "km_x_fuel": -0.03624150904106466,
-  "gravel_x_clearance": 0.052087250541238916,
-  "work_x_bakkie": 3.7515291464774294,
-  "city_family_x_service_plan": -1.0315077029486412e-05
+  "budget_margin": -0.4000000000000001,
+  "warranty": 0.1490080279984821,
+  "service_plan": 2.184188888688253e-05,
+  "clearance": 0.007549080283190347,
+  "is_bakkie": -2.3965698693517083,
+  "km_x_fuel": -0.03851955879384342,
+  "gravel_x_clearance": 0.05597386322553399,
+  "work_x_bakkie": 4.104999315497981,
+  "city_family_x_service_plan": -1.2605403444196686e-05
 }

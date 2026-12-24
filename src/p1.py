@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import sqlite3
 
+import monthly_cost
 from predict import one_version_per_model, score_cars
 from prepare_data import DATA
 from risk import BODY_RISK
@@ -43,7 +44,7 @@ HIJACK_LEVELS = {
 
 def load_cars():
     """Every new car on sale that a private buyer might want, one row per variant."""
-    cars = pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)
+    cars = monthly_cost.load_cars()
     return cars[~cars["body_type"].isin(NOT_PRIVATE)]
 
 
