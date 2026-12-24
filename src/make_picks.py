@@ -13,14 +13,17 @@ from datetime import datetime
 
 import pandas as pd
 
+from charging import charging_access, charging_band
+from makers import reliability_text, sales_text
 from monthly_cost import PLUGS_IN, fuel_area, fuel_cost, load_cars, load_rates
-from prepare_data import NEW_SCREEN
+from prepare_data import NEW_SCREEN, SHOW_CRASH_STARS
 from risk import DATA, area_risk, body_risk, risk_band
 
-# screen says what the picker could see about crime: "hijack list" (first 129 picks),
-# "risk" (area risk, and bakkies against other cars), "levels" (the same plus the first version of
-# hijack_target), "sourced levels" (the same with the hijack_target of car_risk.py) or "fuel cost"
-# (the same plus what fuel or electricity costs this buyer a month)
+# screen says what the picker could see: "hijack list" (first 129 picks), "risk" (area risk, and
+# bakkies against other cars), "levels" (the same plus the first version of hijack_target),
+# "sourced levels" (the same with the hijack_target of car_risk.py), "fuel cost" (the same plus what
+# fuel or electricity costs this buyer a month) or "brand facts" (the same plus how many the maker
+# sells, how reliable the make is and the public chargers near the buyer, but no crash stars)
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -48,11 +51,18 @@ SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
         ("Crash stars", "crash_stars"), ("Warranty (years)", "warranty_years"),
-        ("Service plan (km)", "service_plan_km"), ("Hijack target", "hijack_target")]
+        ("Service plan (km)", "service_plan_km"), ("Make sold a month", "sold_a_month"),
+        ("Make reliability", "reliability"), ("Hijack target", "hijack_target")]
+if not SHOW_CRASH_STARS:
+    SHOW.remove(("Crash stars", "crash_stars"))
 
 KEY = """
 Fuel (R a month) is petrol, diesel or electricity for this buyer's distance. Electricity is at the
 home price. Plug-in hybrids are counted as driving 45% of the way on electricity.
+Public chargers are for electric cars: FEW means that most people there don't have 3 charging places
+within 25 km, so the buyer would depend on charging at home.
+Make sold a month is every car and bakkie the maker sells in South Africa. Popular makes are easier
+to sell again. Make reliability is what owners in the UK say. Many Chinese and Indian makes aren't in it.
 Hijack target is about the model, for hijackings and not crashes:
 - targeted more: at least two companies (insurers, trackers, security) name it
 - some signs: one company names it
@@ -72,6 +82,10 @@ def add_fuel_cost(choices, buyer, rates):
     litres = choices["fuel_l_100km"].astype(object).mask(choices["fuel_type"].isin(PLUGS_IN), "plugs in")
     return choices.assign(fuel_month=fuel_cost(choices, rates, buyer["km_month"], area).round(-1),
                           litres_shown=litres)
+
+
+def add_make_facts(cars):
+    return cars.assign(sold_a_month=cars["make"].map(sales_text), reliability=cars["make"].map(reliability_text))
 
 
 def possible_cars(cars, buyer):
@@ -137,7 +151,7 @@ def main():
                        help="only show commuters, e-hailing and highway drivers")
     only = parser.parse_args()
 
-    cars = good_for_picks(load_cars()).copy()
+    cars = add_make_facts(good_for_picks(load_cars()))
     rates = load_rates()
     cars["name"] = cars["make"] + " " + cars["model"]
     buyers = pd.read_csv(DATA / "buyers.csv")
@@ -181,8 +195,10 @@ def main():
             print(f"\n=== {buyer['description']} ===")
             print(f"Budget R{buyer['budget']:,}, {buyer['seats']} seats, {buyer['area']}, "
                   f"{buyer['use']}, {buyer['km_month']:,} km a month")
+            chargers = charging_band(charging_access(buyer["province"], buyer["metro"]))
             print("Where they live: " + ", ".join(f"{crime.lower()} {risk_band(risk).upper()}"
-                  for crime, risk in risks[buyer["buyer_id"]].items()) + "\n")
+                  for crime, risk in risks[buyer["buyer_id"]].items())
+                  + f", public chargers {chargers.upper()}\n")
             print(f"{'':18}{'A: ' + a['name']:38}B: {b['name']}")
             for label, column in SHOW:
                 print(f"{label:18}{show(a[column])[:36]:38}{show(b[column])[:36]}")

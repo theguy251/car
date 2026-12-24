@@ -3,8 +3,10 @@ import pandas as pd
 import sqlite3
 
 import monthly_cost
+from charging import charging_access, charging_band
+from makers import reliability_text, sales_text
 from predict import one_version_per_model, score_cars
-from prepare_data import DATA
+from prepare_data import DATA, SHOW_CRASH_STARS
 from risk import BODY_RISK
 #Questions for users -simple
 
@@ -57,7 +59,7 @@ def not_ruled_out(df, answers):
     if answers.get("auto") == "Yes":
         ok &= df["gearbox"] == "automatic"
     # Only a rating we know can rule a car out. A blank is not zero stars.
-    return ok & ~(df["crash_stars"] < answers["min_safety"])
+    return ok & ~(df["crash_stars"] < answers.get("min_safety", 0))
 
 
 def score_car(df, answers):
@@ -68,7 +70,7 @@ def score_car(df, answers):
     """
     # Keep only the cars that are possible for this buyer
     cars = df.loc[not_ruled_out(df, answers) & (df["seats"] >= answers["seats"])].copy()
-    cars["safety_ok"] = cars["crash_stars"].notna() | (answers["min_safety"] == 0)
+    cars["safety_ok"] = cars["crash_stars"].notna() | (answers.get("min_safety", 0) == 0)
     if cars.empty:
         return cars
     return score_cars(cars, answers)
@@ -120,16 +122,35 @@ def show_area_risk(answers):
               "before you buy.")
 
 
+def show_charging(answers):
+    access = charging_access(answers["province"], answers["metro"])
+    people = "Almost nobody there has" if access < 0.01 else f"About {access:.0%} of people there have"
+    print(f"\nPublic chargers for electric cars where you live: {charging_band(access)}. {people}\n"
+          "at least 3 charging places within 25 km.")
+    if charging_band(access) == "few":
+        print("So electric cars score lower here. If you can always charge at home, look at them anyway.")
+
+
 def show_top(cars):
     for car in cars.head(5).itertuples():
-        stars = "not known" if pd.isna(car.crash_stars) else f"{car.crash_stars:.0f}"
         print(f"\n{car.grade:3}{car.make} {car.model} {car.variant} ({car.fuel_type}), R{car.price:,}")
         print(f"   Beats a typical car that fits your answers: {car.beats_typical_pct}%")
         print(f"   Why: {car.why}")
         print(f"   Watch out: {car.watch_out}")
-        print(f"   Crash stars: {stars}. Hijack target: {car.hijack_target} "
-              f"({car.hijack_reason})")
+        print(f"   {car.make} sales a month: {sales_text(car.make)}. "
+              f"Reliability: {reliability_text(car.make)}")
+        print(f"   Hijack target: {car.hijack_target} ({car.hijack_reason})")
+        if SHOW_CRASH_STARS:
+            print("   Crash stars: " + ("not known" if pd.isna(car.crash_stars) else f"{car.crash_stars:.0f}"))
         print(f"   Not known: {car.not_known}")
+
+
+def explain_make_figures():
+    print("\nSales a month are all the cars and bakkies the maker sells in South Africa. Popular makes are\n"
+          "easier to sell again. Reliability is what owners in the UK say about the make's cars of up to\n"
+          "5 years old (What Car?, 2026). South Africa has no such survey, and the cars can differ.\n"
+          "Our pickers are the people who compared cars for us. They chose some makes more or less\n"
+          "often than the figures explain.")
 
 
 def explain_hijack_levels(shown):
@@ -184,6 +205,8 @@ def main():
 
     answers = {}
     for q in QUESTIONS:
+        if q["id"] == "min_safety" and not SHOW_CRASH_STARS:
+            continue
         if q["type"] == "choice":
             answers[q["id"]] = ask_choice(q["text"], q["options"])
         else:
@@ -196,6 +219,7 @@ def main():
 
     print(answers)
     show_area_risk(answers)
+    show_charging(answers)
 
     cars = score_car(df, answers)
     confirmed = one_version_per_model(cars[cars["safety_ok"]])
@@ -211,6 +235,7 @@ def main():
 
     shown = pd.concat([confirmed.head(5), unrated.head(5)])
     if not shown.empty:
+        explain_make_figures()
         explain_hijack_levels(shown)
     if shown["body_type"].eq("Bakkie").any():
         times = BODY_RISK["bakkie"] / BODY_RISK["car or SUV"]

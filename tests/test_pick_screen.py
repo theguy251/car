@@ -1,4 +1,4 @@
-"""What the pick screen shows about fuel, and that only picks who saw it teach the model."""
+"""What the pick screen shows, and that only picks who saw the fuel cost teach the model about it."""
 import sys
 import unittest
 from pathlib import Path
@@ -31,14 +31,30 @@ class FuelCost(unittest.TestCase):
                         < shown.loc["byd-sealion-5-comfort-dm-i", "fuel_month"] < petrol["fuel_month"])
 
     def test_only_picks_that_saw_the_cost_use_it(self):
-        blank = [float("nan")] * 2
-        picks = pd.DataFrame({"screen": ["sourced levels", "fuel cost"], "province": "Gauteng", "metro": 1,
+        picks = pd.DataFrame({"screen": ["sourced levels", "fuel cost", make_picks.NEW_SCREEN],
+                              "province": "Gauteng", "metro": 1,
                               "car_a": "jaecoo-j5-ev", "car_b": "suzuki-fronx-1-5-gl-auto",
-                              "fuel_l_100km_a": blank, "fuel_l_100km_b": [5.0, 5.0]})
+                              "fuel_l_100km_a": float("nan"), "fuel_l_100km_b": 5.0})
         after = train.add_fuel_costs_shown(picks)["fuel_l_100km_a"]
         self.assertTrue(pd.isna(after[0]))
-        self.assertGreater(after[1], 1)
-        self.assertLess(after[1], 3)
+        self.assertTrue(after[1:].between(1, 3).all())
+
+
+class MakeFacts(unittest.TestCase):
+    def test_shown_for_every_make(self):
+        cars = make_picks.add_make_facts(pd.DataFrame({"make": ["Toyota", "Haval", "Geely"]}))
+        self.assertRegex(cars["sold_a_month"][0], r"^\d+,\d+$")
+        self.assertIn("all of GWM", cars["sold_a_month"][1])
+        self.assertEqual(cars["sold_a_month"][2], "not known")
+        self.assertRegex(cars["reliability"][0], "out of 100")
+        self.assertEqual(cars["reliability"][1], "not known")
+
+    def test_every_row_exists_and_crash_stars_are_off(self):
+        cars = make_picks.add_make_facts(make_picks.good_for_picks(mc.load_cars()))
+        cars = make_picks.add_fuel_cost(cars, BUYER, mc.load_rates())
+        self.assertEqual([column for _, column in make_picks.SHOW if column not in cars], [])
+        if not make_picks.SHOW_CRASH_STARS:
+            self.assertNotIn("crash_stars", dict(make_picks.SHOW).values())
 
 
 if __name__ == "__main__":

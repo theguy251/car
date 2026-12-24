@@ -1,0 +1,99 @@
+"""What a buyer and a car turn into, and the figures about chargers and makers behind it."""
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import charging
+import features
+import makers
+import p1
+from risk import DATA
+
+BUYER = {"budget": 400000, "province": "Gauteng", "metro": 1, "area": "City", "use": "Commuting",
+         "km_month": 1000}
+CAR = {"make": "Toyota", "price": 300000, "fuel_l_100km": 5.0, "fuel_type": "Petrol",
+       "service_plan_km": 90000, "clearance_mm": 200, "airbags": 6, "boot_litres": 400, "body_type": "SUV"}
+
+
+def build(car=None, **buyer):
+    """The features of one car for one buyer, as a Series."""
+    cars, buyers = pd.DataFrame([{**CAR, **(car or {})}]), pd.DataFrame([{**BUYER, **buyer}])
+    return features.build_car_features(cars, buyers).iloc[0]
+
+
+class Features(unittest.TestCase):
+    def test_chargers_only_matter_for_electric_cars(self):
+        electric = {"fuel_type": "Electric"}
+        without = [build(electric, province=province, metro=metro)["electric_x_no_chargers"]
+                   for province, metro in [("Western Cape", 1), ("Gauteng", 1), ("Eastern Cape", 1),
+                                           ("Limpopo", 0)]]
+        self.assertEqual(without, sorted(without))
+        self.assertEqual(without[-1], 1)
+        for kind in ["Petrol", "Diesel", "Hybrid", "Plug-in hybrid"]:
+            self.assertEqual(build({"fuel_type": kind}, province="Limpopo", metro=0)["electric_x_no_chargers"], 0)
+
+    def test_each_feature_is_only_for_its_buyers(self):
+        for use, area, on, off in [
+                ("Commuting", "City", ["commuter_x_fuel_cost", "commuter_x_maker_sales"], ["family_x_suv"]),
+                ("Family", "City", ["family_x_suv", "family_x_airbags", "city_family_x_service_plan",
+                                    "family_x_maker_sales"], ["commuter_x_fuel_cost", "gravel_x_clearance"]),
+                ("Family", "Highway", ["family_x_suv"], ["city_family_x_service_plan"]),
+                ("Commuting", "Gravel/farm", ["gravel_x_clearance"], ["commuter_x_fuel_cost"])]:
+            row = build(use=use, area=area)
+            self.assertTrue((row[on] > 0).all() and (row[off] == 0).all(), (use, area))
+
+    def test_limits(self):
+        self.assertEqual(build()["service_plan"], 60000)
+        self.assertEqual(build()["high_clearance"], 0)
+        self.assertEqual(build({"clearance_mm": 230})["high_clearance"], 20)
+        self.assertEqual(build()["near_budget_limit"], 0)
+        self.assertAlmostEqual(build({"price": 400000})["near_budget_limit"], 0.1)
+
+    def test_a_bakkie_is_not_an_suv(self):
+        row = build({"body_type": "Bakkie / SUV"}, use="Family")
+        self.assertEqual((row["is_bakkie"], row["family_x_suv"]), (1, 0))
+
+    def test_a_car_belongs_to_one_make(self):
+        row = build({"make": "Kia"})[features.MAKE_COLS]
+        self.assertEqual(row[row != 0].to_dict(), {"likes_Kia": 1})
+
+    def test_not_known_stays_blank(self):
+        row = build({"make": "Geely", "airbags": np.nan})
+        self.assertTrue(row[["airbags", "reliability"]].isna().all())
+
+
+class ChargingAndMakers(unittest.TestCase):
+    def test_every_place_the_app_asks_about(self):
+        for province in p1.PROVINCES:
+            for metro in [0, 1] if province in p1.METROS else [0]:
+                self.assertTrue(0 <= charging.charging_access(province, metro) <= 1)
+
+    def test_every_make_has_a_row(self):
+        cars = pd.concat([pd.read_csv(DATA / name, low_memory=False)
+                          for name in ["cars_clean.csv", "market_cars_clean.csv"]])
+        self.assertEqual(set(cars["make"]) - set(makers.MAKER_SALES.index), set())
+        self.assertTrue(makers.RELIABILITY.between(50, 100).all())
+        # A make without a figure gets a low guess for its score, but buyers only see "not known"
+        guessed = makers.MAKER_SALES[makers.MAKER_SALES["a_month"].isna()]
+        self.assertTrue(guessed["for_score"].between(1, 500).all())
+        self.assertEqual({makers.sales_text(make) for make in guessed.index}, {"not known"})
+        self.assertTrue(makers.MAKER_SALES.index.is_unique and makers.RELIABILITY.index.is_unique)
+
+    def test_models_never_sell_more_than_their_maker(self):
+        table = pd.read_csv(DATA / "maker_sales.csv").set_index("make")
+        models = pd.read_csv(DATA / "model_sales.csv", dtype={"period": str})
+        models = models.groupby(["make", "model", "period"], as_index=False)["units"].max()
+        models["sold_by"] = models["make"].map(table["sold_by"])
+        for month in [column for column in table if column.startswith("20")]:
+            total = table.groupby("sold_by")[month].first()
+            found = models[models["period"] == month].groupby("sold_by")["units"].sum()
+            too_many = found[found > total.reindex(found.index) * 1.02]
+            self.assertEqual(too_many.to_dict(), {}, month)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -10,6 +10,8 @@ import sys
 import urllib.error
 import urllib.request
 
+from prepare_data import SHOW_CRASH_STARS
+
 URL = "http://localhost:11434/api/chat"
 MODEL = "gemma4:latest"
 
@@ -23,8 +25,9 @@ CHOICES = {
                  "Limpopo", "Mpumalanga", "Northern Cape", "North West"],
 }
 # lowest and highest answer we accept
-NUMBERS = {"budget": (50_000, 10_000_000), "seats": (1, 16),
-           "km_month": (0, 20_000), "min_safety": (0, 5)}
+NUMBERS = {"budget": (50_000, 10_000_000), "seats": (1, 16), "km_month": (0, 20_000)}
+if SHOW_CRASH_STARS:
+    NUMBERS["min_safety"] = (0, 5)
 
 INSTRUCTIONS = """Fill in a car buyer form from the text. Use null for anything the text
 does not say: never guess. budget is the full purchase price in rand (R200k = 200000);

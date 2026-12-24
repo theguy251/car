@@ -14,7 +14,10 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | marks.csv | The same cars scaled 0 to 1, where 1 is best | No |
 | practice_pairs.csv | Made-up picks with known weights (price 6, fuel 4) | No |
 | training_pairs.csv | Real picks, ready for the model | No |
-| model.json | The trained pairs model, as plain numbers so it works with any scikit-learn version. Its weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
+| model.json | The trained pairs model: how many picks it learned from and its weights, as plain numbers so it works with any scikit-learn version. The weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
+| maker_sales.csv | Cars and bakkies each maker sells in South Africa a month. See [the make](#the-make-popularity-reliability-and-resale-value) | Yes |
+| brand_reliability.csv | How reliable owners in the UK say each make is | Yes |
+| ev_charging.csv | How many people have public chargers nearby, per province. See [public chargers](#public-chargers) | No, made by `src/prepare_charging.py` |
 | police_stations.csv | 1,167 police districts with Census 2022 population and area | No, downloaded |
 | vehicle_crime_monthly.csv | Carjackings and vehicle thefts per station per month, January 2020 to September 2026 | No, made by `src/prepare_crime.py` |
 | area_theft_training.csv | One row per station per 12 months, ready for the area risk model | No, made by `src/prepare_crime.py` |
@@ -25,7 +28,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | model_sales.csv, model_launch.csv | Units sold per model and month or year since 2015, and launch years, each with its source | Yes |
 | carjackings_by_vehicle_type.csv, registered_vehicles.csv | Carjackings per kind of vehicle per quarter (SAPS), and vehicles registered (NaTIS) | Yes |
 | car_risk.csv, car_risk_report.json | The hijack label of each model with its reason, and how the car model scored | No, made by `src/car_risk.py` |
-| raw/ | The full 212 MB crime file. Ignored by git, only needed to rebuild vehicle_crime_monthly.csv | No, downloaded |
+| raw/ | The full 212 MB crime file and the files behind ev_charging.csv. Ignored by git, only needed to rebuild vehicle_crime_monthly.csv and ev_charging.csv | No, downloaded |
 | similar_cars.csv | The cars with no blanks, for clustering and nearest neighbours. The `filled` column names figures that are only a typical value for that kind of car: never show those to a customer | No |
 
 ## Extra columns in training_pairs.csv
@@ -47,17 +50,104 @@ Every `_diff` column is car A minus car B. Buyer details are the same for both c
 
 An interaction is blank only when it applies to the buyer and the car's figure is not known.
 
-The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The next ones show that plus the first version of each model's `hijack_target` level (`levels`). The next ones show the levels of car_risk.csv (`sourced levels`). New picks show that plus what fuel or electricity costs the buyer a month (`fuel cost`). Each pick keeps the levels its own screen showed. Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels`, `sourced levels` and `fuel cost`.
+The **screen** column says what the picker could see about crime. The first 129 picks showed a hijack list (`hijack list`). The next ones showed the area's risk and how often that body type is hijacked (`risk`). The next ones show that plus the first version of each model's `hijack_target` level (`levels`). The next ones show the levels of car_risk.csv (`sourced levels`). The next ones show that plus what fuel or electricity costs the buyer a month (`fuel cost`). New picks also show how many cars the maker sells, how reliable the make is and how many public chargers there are, but no crash stars (`brand facts`). Each pick keeps the levels its own screen showed. Learn a weight only from picks whose screen showed that information: `hijack_list_diff` from `hijack list`, `hijack_risk_diff` and `theft_x_bakkie_diff` from `risk` and `levels`, and `targeted_diff`, `area_x_targeted_diff` and `theft_x_targeted_diff` from `levels`, `sourced levels`, `fuel cost` and `brand facts`.
 
 The hijacking and car theft columns move almost together, because areas with a lot of one have a lot of the other (correlation 0.93 over the first 15 buyers). A model given both can't tell well which one matters.
+
+## The ranking model
+
+`src/train.py` learns from the picks how much each of these counts, except for the one marked "set by hand":
+
+| What counts | For whom |
+|---|---|
+| Service plan (up to 60,000 km), airbags, boot, clearance above 210 mm, reliability of the make | Everyone |
+| A price above 90% of the budget loses points | Everyone |
+| Airbags and SUVs count extra. In the city, the service plan counts less | Families |
+| Fuel cost and a popular make | Commuters and e-hailing |
+| A popular make, less than for commuters (set by hand) | Families |
+| Every mm of clearance | Gravel and farm roads |
+| A bakkie is a big plus for work and a small one for adventure, and a minus for everyone else | |
+| Few public chargers nearby | Electric cars only |
+| How much the pickers like the make, beyond its figures | Everyone |
+
+How good it is, compared with the 9 features before 24 December 2026:
+
+| | Before | Now |
+|---|---|---|
+| 876 picks, each buyer predicted by a model that never saw that buyer | 70.1% right, log-loss 0.570 | 77.6% right, log-loss 0.476 |
+| Commuters / families / farm, work and adventure | 66% / 70% / 75% | 79% / 77% / 79% |
+| EJ's 20 test buyers: cars EJ chose in the app's top 5 (24 by luck) | 25 of 100 | 37 of 100 |
+| EJ's first choice in the top 5 | 6 of 20 | 11 of 20 |
+
+- **Expect about 75% on new picks, not 78%.** About 90 ideas were tried on these same picks, so some of the gain is luck. When the computer chose the features again without the buyers it was tested on, it was right 74.9% of the time. That is for picks by EJ and CJ. For other people, expect less.
+- **EJ's test buyers** were not used to choose anything. They were looked at three times: with the new features (36 of 100, first choice for 12), after makes without a sales figure got a guess (37 and 12), and after the likings went in (37 and 11). So the likings didn't help there. Their "before" is the app as it was, trained on 677 picks.
+- **Log-loss can go up while the model gets better.** It also depends on which buyers the picks are about. It went from 0.564 with 677 picks to 0.570 with 876, because half of the new picks were for commuters, the buyers it knew least, and because it was very sure and wrong about one buyer (b14, who goes fishing). On the same 876 picks, learning from the new ones raised the share it got right from 67.5% to 70.1%.
+- **After a merge, retrain.** A merge can put an old model.json back. `predict.py` and `p1.py` warn when the number of picks doesn't match.
+- **What the picks can't tell yet:** only 1 of the 876 puts two bakkies against each other, so the order among bakkies is mostly guesswork. Only 33 have exactly one electric car.
+
+## Public chargers
+
+An electric car loses points where few people have public chargers nearby. `src/prepare_charging.py` works out the share of people with at least 3 public charging places within 25 km of home (one can be broken or taken):
+
+| Province | Big cities | Rest |
+|---|---|---|
+| Western Cape | 98% | 50% |
+| Gauteng | 89% | 47% |
+| KZN | 84% | 17% |
+| Free State | 65% | 5% |
+| Eastern Cape | 49% | 0% |
+| Mpumalanga | | 8% |
+| North West | | 2% |
+| Northern Cape | | 1% |
+| Limpopo | | 0% |
+
+Over the whole province, Gauteng comes first (83%), just ahead of the Western Cape (81%).
+
+- **What it does:** for a commuter with R450,000, the best electric car comes 1st in Cape Town, 2nd in Gauteng's big cities, 6th in Durban, 35th in Gqeberha and East London, and 72nd of 85 models in Limpopo and the rest of the Eastern Cape.
+- **How sure:** the weight is learned from the picks, but from few. The electric car won 2 of 11 picks in places with few or some chargers, and 11 of 21 in Cape Town, Gauteng and Durban.
+- **Plug-in hybrids** lose nothing, because they also run on petrol.
+- **Charging at home** isn't counted. The app says so where chargers are scarce.
+- **The list is not complete.** Volunteers keep Open Charge Map up to date. This is the export of 22 April 2026 with 305 places, probably around two thirds of all, and more open every month. Two other lists put the provinces in nearly the same order.
+
+To update it, download these into `data/raw/charging/` and run the script:
+
+| File | From | Licence |
+|---|---|---|
+| ocm/ZA/ and ocm/referencedata.json | `data/` of the [Open Charge Map export](https://github.com/openchargemap/ocm-export) | CC BY 4.0 |
+| people.tif | [WorldPop 2026, 1 km](https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/ZAF/v1/1km_ua/constrained/zaf_pop_2026_CN_1km_R2025A_UA_v1.tif) | CC BY 4.0 |
+| provinces.geojson, districts.geojson | geoBoundaries, the simplified files of [ADM1](https://www.geoboundaries.org/api/current/gbOpen/ZAF/ADM1/) and [ADM2](https://www.geoboundaries.org/api/current/gbOpen/ZAF/ADM2/) | CC BY 3.0 IGO |
+
+These licences ask for a credit, so name Open Charge Map, WorldPop and geoBoundaries in a public app.
+
+## The make: popularity, reliability and resale value
+
+- **Popularity** is how many cars and bakkies the maker sells here a month (maker_sales.csv): the average of naamsa's reports for [April](https://naamsa.net/wp-content/uploads/2026/05/FLASH_STD_202604.pdf), [July](https://naamsa.net/wp-content/uploads/2026/08/FLASH_STD_202607.pdf), [October](https://naamsa.net/wp-content/uploads/2026/11/FLASH_STD_202610.pdf) and [November 2026](https://naamsa.net/wp-content/uploads/2026/12/FLASH_STD_202611.pdf). To update it, add a column for the new month.
+- **Groups:** some companies only report all their makes together, such as Haval with GWM. `sold_by` and `note` say so.
+- **Guesses:** makes that aren't in naamsa's list count as 200 a month in the score (Audi as 400), because they are new or small. The picks allow this but can't prove it. Buyers see "not known", never the guess.
+- **For families the weight is set by hand** (`FIXED_WEIGHTS` in `src/train.py`): a make that sells ten times as many gains about 6 points. The popular make won 64% of the family picks where one sells at least twice as many, but airbags, boot and the rest already explain most of that. 0.1 is the highest weight that doesn't raise the error. At 0.2 more Toyotas and Suzukis reach the top 5, but about 1 family pick in 100 more goes wrong.
+- **For work, adventure and gravel** popularity doesn't count. The picks seem to say that less popular makes win there, but nearly all of those picks are a bakkie against a car, and the small cars come from popular makes. So it says something about the kind of car, not about the make.
+- **Reliability** (brand_reliability.csv) is the [What Car? Reliability Survey 2026](https://www.whatcar.com/news/reliability-survey-most-reliable-cars-brands/n26159): what owners in the UK say about cars of up to 5 years old. There is no such survey for South Africa. 33 of our 59 makes are not in it, among them Haval, Chery, Isuzu and Mahindra. They count as typical. Cars sold here can come from other factories than those in the UK. A make that scores 10 points higher gains about 7 points.
+- **Likeability** is learned from the picks: how much more or less often a make wins than its figures explain. Nissan, Ford, Mitsubishi, MG and Kia gain 6 to 10 points this way, and Citroën loses 14. A make with few picks hardly gets a liking, and one without picks gets none.
+- **It is EJ's and CJ's taste**, not that of the whole country. Learned from one of them, it helped to predict the other's picks, but they agree only partly (correlation 0.35 between their likings). More pickers would fix that.
+- **Resale value is not in the model**, because no free source has it for more than a few models. AutoTrader measured five after three years (September 2026): Hilux 74%, Polo Vivo 72%, Swift 72%, Grand i10 71% and Ranger 70%. TransUnion and Lightstone sell figures. Future Car Worth has some per car, but its terms don't allow copying them, so ask first. Until then, popularity stands in for it a little.
+- **Being searched for a lot** (AutoTrader's ten most searched makes) didn't help to predict the picks.
+- **Before publishing:** ask What Car? for permission to use its scores. Their page with terms refused to open for us.
+
+## Crash ratings are switched off
+
+Only 9% of the cars have a crash rating we can use, so the app and the pick screen don't ask for or show them. The figures stay in the data files. Set `SHOW_CRASH_STARS` to True in `src/prepare_data.py` to bring back the question, the stars and the row on the pick screen. The ranking model never used them.
 
 ## Price in the ranking model
 
 Within the budget, a higher price may earn a car a few points, but not many: a car that costs a quarter of the budget more gains about 2 points at most on its chance of beating a typical car (`MAX_PRICE_BONUS` in `src/train.py`). Trained on the 535 picks without this limit, the bonus was four times as big and pushed buyers to the top of their budget. EJ and CJ disagree here: the cheaper car won 43% of EJ's city family picks and 84% of CJ's (only 31). The limit hardly changes the error on new buyers. Cheaper cars can still earn points, if later picks say so.
 
-The app shows one version of each model. If versions score within 2 points of each other, it shows the cheapest (`one_version_per_model` in `src/predict.py`). The ranking model doesn't score airbags or crash stars, so a dearer version can still be safer.
+The app shows one version of each model. If versions score within 2 points of each other, it shows the cheapest (`one_version_per_model` in `src/predict.py`). The ranking model counts airbags but not crash stars.
+
+Close to the limit it works the other way: above 90% of the budget, a car loses points for every rand more (about 17 points if it takes the whole budget).
 
 ## Fuel in the ranking model
+
+What fuel costs only counts for commuters and e-hailing drivers: litres a month for every R1,000 of the budget. The thriftier car won 95% of the picks for the student in Johannesburg, but only 25 to 50% for families, so for the others it made the model worse.
 
 Cars that plug in are scored on what their energy costs, turned into litres of petrol (`comparable_litres` in `src/monthly_cost.py`): an electric car of 15 kWh costs as much as one of about 2 litres. Other cars keep their own litres. This is done when ranking cars, and in training for picks whose screen showed the fuel cost (`fuel cost`). For older picks these figures stay blank, because the screen showed "not known" for them. Trained with them on all 677 older picks, the fuel weight fell to almost 0 and the error on new buyers did not go down.
 
@@ -69,6 +159,21 @@ Every pick counts the same. EJ and CJ do not get equal weight as people: whoever
 
 | Feature | Tested | Result |
 |---|---|---|
+| How much the pickers like each make | 24 December 2026, 876 picks | In the model: 20 of 20 runs. Learned from one picker, it also helped with the other's picks: 20 of 20 runs. Separate likings for families didn't help more |
+| Electric car × few public chargers | same day | In the model: 20 of 20 runs, weight -0.24 (-0.45 to -0.09) |
+| Popular make, for commuters | same day | In the model: 20 of 20 runs, weight 0.26 (0.09 to 0.47) |
+| Popular make, for families | same day | Not proven: 13 of 20 runs, weight 0.13 (-0.03 to 0.30). In the model with a weight set by hand |
+| Popular make, for work, adventure and gravel | same day | Passes the wrong way round: 20 of 20 runs, weight -0.25 (-0.42 to -0.09). Left out on purpose, see [the make](#the-make-popularity-reliability-and-resale-value) |
+| Reliability of the make | same day | Passed, but only just: 16 to 18 of 20 runs, weight 0.16 (0.01 to 0.31). With the likings in, it no longer does: 2 of 20 runs, weight 0.09 (-0.08 to 0.29). Both are one figure per make, so the picks can't tell them apart. Still in the model, because it matters to buyers and the model is right just as often with it |
+| Airbags (extra for families), boot, SUV for families, bakkie for adventure, price above 90% of the budget | same day | In the model: 20 of 20 runs each |
+| Service plan only up to 60,000 km, clearance only above 210 mm | same day | In the model instead of the straight lines: 20 of 20 runs each |
+| Fuel cost for commuters only | same day | In the model. With it, km × litres for everyone wins 0 of 20 runs, so that went out |
+| Warranty | same day | Taken out: 3 of 20 runs, weight 0.07 (-0.12 to 0.24) |
+| Crash stars | same day | Left out: 8 of 20 runs |
+| Chinese makes, AutoTrader's ten most searched makes | same day | Left out: 0 of 20 runs each |
+| Automatic, 4x4, plug-in hybrid, more seats than needed | same day | Left out |
+| Decision trees (LightGBM) on top of the model | same day | Left out: they lowered the error by only 0.01, and their reasons are harder to explain |
+| Hijack target × area risk, and body type's hijack rate × area risk, again | same day | Left out: 9 and 0 of 20 runs |
 | Popularity (November 2026 sales) | 23 December 2026, 276 picks | Left out: lower error in 0 of 20 runs. Sales are known for only 50 models |
 | Popularity, again | 23 December 2026, 535 picks, with the price left out | Passes now: 20 of 20 runs, weight 0.29 (0.03 to 0.54). Not in the model yet: sales are known for only 50 models |
 | Hijack target × area risk, again | 23 December 2026, 535 picks, with the price left out | Left out: 0 of 20 runs |
@@ -144,6 +249,7 @@ Error on the year to September 2026 (Poisson deviance, lower is better). None of
 - **Several lists from one company count once**, and copies of a list don't count. Lists from before 2022 don't count either.
 - **MoneyToday's November 2025 top 10 is not used any more.** Its publisher took the figures down and calls it an editorial guide. The first version of the levels relied on it, most of all for the Picanto.
 - **crime_rate** in car_risk.csv is an experiment: is the model on Cartrack's list more than its number on the road explains? It failed its check against the insurers' lists (right in 57% of pairs, and fleet size alone in 73%), so no label and no buyer sees it.
+- **Corrected on 24 December 2026:** six Mazda rows in model_sales.csv were dated July 2026 but are from February 2016, and the Omoda C5 sold 463 in November 2026, not 726. No label changed. A test now checks that models never sell more than their maker.
 - **fleet_estimate** is rough: sales we found since 2015, with gaps filled in. Blank if more than half would be guesswork.
 - **Polo** in most lists may or may not include the Polo Vivo and the Polo Sedan.
 - **What would help most:** theft counts per model from Tracker, Cartrack or an insurer. Nobody publishes them, so they have to be asked for.
@@ -254,7 +360,7 @@ Both marks files use one scale: 0 is the worst of the 70 cars and 1 is the best.
 - **Second search, 23 December 2026:** about 370 figures were added and 13 wrong ones corrected. The main corrections: the Hyundai i20 Executive has 6 airbags, not 2; BYD service plans now follow its own website; the LDV T60 Utility has no service plan. Left out on purpose: figures that sources disagree about, and power figures that had to be added up by hand.
 - **Mazda service plans** have no km limit, so they are blank and the model treats them as typical. That may be unfair to Mazda.
 - **Nothing or almost nothing found:** Ashok Leyland, DFSK, Dongfeng Vigo and 007, Changan Star, Foton Truckmate, Fiat Doblo and Maxus eDeliver.
-- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za one Toyota file server, Kia's document server, TimesLIVE, Business Day, Sowetan and Cape Argus bar AI crawlers, so nothing from them is in the table. **The Citizen** now bars them too. Nothing new was taken from it, but 289 older lines are from there: decide whether to replace them.
+- **Sites that do not allow this:** the South African sites of Audi, Mercedes-Benz, Ford, Peugeot, Citroën, Opel, Fiat, Alfa Romeo, LDV and GAC block scripts. The rules of tatacars.co.za, subaru.co.za, one Toyota file server, Kia's document server, TimesLIVE, Business Day, Sowetan and Cape Argus bar AI crawlers, so nothing from them is in the table. **The Citizen** now bars them too. Nothing new was taken from it, but 289 older lines are from there: decide whether to replace them.
 - **Sources that disagree:** The Citizen gives the Santa Fe and the MG ZS Pro 1.5T a 7-year warranty, but the makers' pages say 5, so 5 is used. One article gives the Mercedes-Benz G450d a 5-year warranty, but others say all Mercedes-Benz cars have 2 years, so 2 is used (except the GLS, quoted with 5).
 - **Prices** are TopAuto's list prices. Against the makers' own lists, all 20 Mazda prices and 69 of 76 Volkswagen prices were the same. Kia's site had a different price for some cars, by up to R100,000 for the Tasman (its site was lower).
 - **Before publishing:** TopAuto credits its data to duoporta, a company that sells car data. Get permission or a licence before putting this table on a public or commercial site. Euro NCAP also asks for permission before commercial use of its ratings. cars.co.za, AutoTrader and CAR Magazine were not used, because they block scripts or their terms don't allow it.

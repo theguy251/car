@@ -1,0 +1,15 @@
+province,metro,people,charging_places,fast_places,one_within_10km,access
+Western Cape,1,4995000,34,13,0.89,0.98
+Gauteng,1,13584000,102,47,0.72,0.89
+KZN,1,4466000,12,9,0.74,0.84
+Free State,1,853000,5,4,0.58,0.65
+Western Cape,0,2800000,56,24,0.55,0.5
+Eastern Cape,1,2277000,9,4,0.45,0.49
+Gauteng,0,2219000,3,2,0.4,0.47
+KZN,0,8579000,20,9,0.15,0.17
+Mpumalanga,0,5422000,14,4,0.16,0.08
+Free State,0,2278000,10,5,0.2,0.05
+North West,0,3989000,8,3,0.22,0.02
+Northern Cape,0,1432000,6,6,0.18,0.01
+Eastern Cape,0,5308000,18,12,0.13,0.0
+Limpopo,0,6904000,8,3,0.05,0.0

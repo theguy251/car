@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, log_loss
@@ -16,23 +17,33 @@ from sklearn.model_selection import GroupKFold, LeaveOneGroupOut, cross_val_pred
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from features import FEATURE_COLS, build_training_pairs, clean_cars
+from features import MAKE_COLS, build_training_pairs, clean_cars
 from monthly_cost import comparable_litres, fuel_area, load_cars, load_rates
-from prepare_data import NEW_SCREEN
+from prepare_data import SHOWED_FUEL_COST
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 # How much a higher price may add. The score moves by 0.1 at most when a car costs a quarter of the
 # budget more: about 2 points on the chance of beating a typical car, too little to change much
 MAX_PRICE_BONUS = 0.1 / 0.25
+# Weights we set by hand. With 0.1, a make that sells ten times as many gains about 6 points with
+# families. The picks prove that commuters want popular makes (they get about 0.3), but for families
+# they only allow it: at 0.1 the error stays the same, above that it rises. A popular car is also
+# easier to sell again
+FIXED_WEIGHTS = {"family_x_maker_sales": 0.1}
 C_VALUES = [0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0]
 
 
 def make_pipeline(C):
-    return Pipeline([
+    figures = Pipeline([
         # A figure that isn't known for one of the cars counts as no difference
         ("imputer", SimpleImputer(strategy="constant", fill_value=0.0)),
         # No centring and no intercept, so swapping A and B always gives the opposite answer
         ("scaler", StandardScaler(with_mean=False)),
+    ])
+    return Pipeline([
+        # The make columns stay 1 or 0. Then a make with few picks hardly gets a weight. Scaled, it
+        # would get as much as a make with many
+        ("prepare", ColumnTransformer([("makes", "passthrough", MAKE_COLS)], remainder=figures)),
         ("model", LogisticRegression(fit_intercept=False, C=C, max_iter=1000)),
     ])
 
@@ -41,7 +52,7 @@ def add_fuel_costs_shown(merged):
     """Picks made with the fuel cost on the screen get the same fuel figures as the app's ranking,
     also for cars that plug in. For older picks those stay blank: the picker saw "not known"."""
     cars, rates = load_cars(), load_rates()
-    showed = merged["screen"].eq(NEW_SCREEN)
+    showed = merged["screen"].isin(SHOWED_FUEL_COST)
     areas = pd.Series([fuel_area(*place) for place in zip(merged["province"], merged["metro"])],
                       index=merged.index)
     for area in ["inland", "coast"]:
@@ -80,10 +91,12 @@ def choose_C(X, y, groups):
 
 
 def raw_weights(pipe):
-    """The weights for the features as they are. Dividing by the scale means that whoever uses them
-    can skip the scaling step."""
-    weights = pipe.named_steps["model"].coef_[0] / pipe.named_steps["scaler"].scale_
-    return pd.Series(weights, index=FEATURE_COLS)
+    """The weights for the features as they are, so that whoever uses them can skip the scaling step.
+    The score is a straight line through 0. So the weight of a feature is the score of a car that is
+    1 higher on that feature and the same on all the others."""
+    names = pipe.feature_names_in_
+    one_higher = pd.DataFrame(np.eye(len(names)), columns=names)
+    return pd.Series(pipe.decision_function(one_higher), index=names)
 
 
 def limit_price_bonus(weights, X, y, C):
@@ -101,10 +114,12 @@ def limit_price_bonus(weights, X, y, C):
 
 
 def fit_picks(X, y, groups):
-    """Choose C, fit and apply the price rule. Returns the weights and the loss of every C."""
-    best_C, losses = choose_C(X, y, groups)
-    weights = raw_weights(make_pipeline(best_C).fit(X, y))
-    return limit_price_bonus(weights, X, y, best_C), losses
+    """Choose C, fit and apply our own rules. Returns the weights and the loss of every C."""
+    to_learn = X.drop(columns=list(FIXED_WEIGHTS))
+    best_C, losses = choose_C(to_learn, y, groups)
+    weights = raw_weights(make_pipeline(best_C).fit(to_learn, y))
+    weights = limit_price_bonus(weights, to_learn, y, best_C)
+    return pd.concat([weights, pd.Series(FIXED_WEIGHTS)])[X.columns], losses
 
 
 def predict_new_buyers(X, y, groups):
@@ -117,10 +132,11 @@ def predict_new_buyers(X, y, groups):
     return chance
 
 
-def save_weights(weights, path=DATA / "model.json"):
+def save_weights(weights, picks, path=DATA / "model.json"):
     """Save the weights as plain numbers. A saved scikit-learn model only opens in the version
-    that made it."""
-    path.write_text(json.dumps(weights.to_dict(), indent=2) + "\n")
+    that made it. The number of picks lets predict.py notice an old model."""
+    model = {"trained_on_picks": picks, "weights": weights.to_dict()}
+    path.write_text(json.dumps(model, indent=2) + "\n")
 
 
 def train():
@@ -134,7 +150,8 @@ def train():
     print(f"{len(y)} picks, {groups.nunique()} buyers. Each buyer predicted without seeing them:")
     print(f"  Model              {accuracy_score(y, chance > 0.5):.1%} right, "
           f"log-loss {log_loss(y, chance):.4f} (guessing = {np.log(2):.4f})")
-    print(f"  Always the cheaper {cheaper_right.mean():.1%} right\n")
+    print(f"  Always the cheaper {cheaper_right.mean():.1%} right")
+    print("The features were chosen with these same picks, so expect 2 or 3 points less on new ones.\n")
     print(pd.DataFrame({"model": model_right, "cheaper": cheaper_right})
           .groupby(merged["picker"]).mean().map("{:.0%}".format).to_string())
 
@@ -145,10 +162,13 @@ def train():
     for C, loss in losses.items():
         print(f"{C:>6} | {loss:>11.4f}{'  <- best' if C == best_C else ''}")
 
-    print("\nLearned weights (times the usual size of each difference):")
-    print((weights * X.fillna(0).std()).sort_values(ascending=False).round(3).to_string())
+    print("\nWeights (times the usual size of each difference):")
+    print((weights * X.fillna(0).std()).drop(MAKE_COLS).sort_values(ascending=False).round(3).to_string())
+    print("\nHow much the pickers like each make beyond its figures (makes with 10 picks or more):")
+    enough = [column for column in MAKE_COLS if (X[column] != 0).sum() >= 10]
+    print(weights[enough].sort_values(ascending=False).round(2).to_string())
 
-    save_weights(weights)
+    save_weights(weights, len(y))
     print("\nSaved final model to data/model.json")
 
 

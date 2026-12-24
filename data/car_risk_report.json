@@ -8,28 +8,28 @@
     },
     {
       "features": "log_fleet",
-      "error": 0.4377,
+      "error": 0.4371,
       "against": "none",
-      "gain": 0.2783,
-      "low": 0.1501,
-      "high": 0.4203
+      "gain": 0.2789,
+      "low": 0.1508,
+      "high": 0.4208
     },
     {
       "features": "log_fleet + bakkie",
-      "error": 0.4402,
+      "error": 0.4395,
       "against": "log_fleet",
       "gain": -0.0025,
-      "low": -0.0193,
-      "high": 0.0117,
+      "low": -0.0194,
+      "high": 0.0119,
       "kept": false
     },
     {
       "features": "log_fleet + toyota",
-      "error": 0.4177,
+      "error": 0.4173,
       "against": "log_fleet",
-      "gain": 0.0199,
+      "gain": 0.0197,
       "low": -0.072,
-      "high": 0.0974,
+      "high": 0.0968,
       "kept": false
     }
   ],
@@ -37,10 +37,10 @@
     "log_fleet"
   ],
   "parameters": {
-    "cut_4": 1.181,
-    "cut_3": 1.932,
-    "cut_2": 2.594,
-    "cut_1": 3.358,
+    "cut_4": 1.177,
+    "cut_3": 1.93,
+    "cut_2": 2.593,
+    "cut_1": 3.357,
     "log_fleet": 1.431
   },
   "check_with_insurers": {

@@ -54,10 +54,15 @@ OTHER_SPELLINGS = {
     "gwm haval jolion": "haval jolion",
 }
 
-# What picks.csv says in "screen" since the levels come from car_risk.py, and what it says now
-# that the screen also shows what fuel or electricity costs this buyer a month
-NEW_SCREEN = "fuel cost"
-SOURCED_LEVELS = ["sourced levels", NEW_SCREEN]
+# What picks.csv says in "screen" now. The lists say since when the screen shows the levels of
+# car_risk.py, and what fuel or electricity costs this buyer a month
+NEW_SCREEN = "brand facts"
+SHOWED_FUEL_COST = ["fuel cost", NEW_SCREEN]
+SOURCED_LEVELS = ["sourced levels", *SHOWED_FUEL_COST]
+
+# Crash ratings are known for few cars, so they are out of the app and the pick screen for now.
+# True brings back the question, the rating of each car and the row on the pick screen
+SHOW_CRASH_STARS = False
 
 # Selling at least this many a month without being on a list is a (weak) good sign.
 # Our own cut-off: below it, a car may just be too rare to show up.
