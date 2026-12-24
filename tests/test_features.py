@@ -57,6 +57,11 @@ class Features(unittest.TestCase):
         row = build({"body_type": "Bakkie / SUV"}, use="Family")
         self.assertEqual((row["is_bakkie"], row["family_x_suv"]), (1, 0))
 
+    def test_luxury_match(self):
+        for make, luxury, expected in [("BMW", 1, -1), ("BMW", 2, 1), ("BMW", 3, 1), ("Porsche", 3, 1),
+                                       ("Toyota", 1, 0), ("Toyota", 3, 0)]:
+            self.assertEqual(build({"make": make}, luxury=luxury)["luxury_match"], expected, (make, luxury))
+
     def test_a_car_belongs_to_one_make(self):
         row = build({"make": "Kia"})[features.MAKE_COLS]
         self.assertEqual(row[row != 0].to_dict(), {"likes_Kia": 1})

@@ -3,6 +3,7 @@
 Run from anywhere:  python3 src/predict.py    (after python3 src/train.py)
 In other code: recommend(user), or score_cars(cars, user) if you have filtered the cars yourself.
 user needs budget, seats, province, metro, area, use and km_month, worded as in data/buyers.csv.
+luxury (1 to 3) is optional: without it the buyer counts as not wanting a premium make.
 """
 import json
 import warnings
@@ -36,6 +37,7 @@ REASONS = [
     (["reliability"], "more reliable make than most", "less reliable make than most"),
     (["resale"], "keeps its value better than most", "loses value faster than most"),
     (["electric_x_no_chargers"], "doesn't need public chargers", "CHARGERS"),      # see score_cars
+    (["luxury_match"], "make is as luxurious as you want", "make is not as luxurious or plain as you want"),
     (["hijack_exposure"], "hijacked less often", "hijacked more often"),
 ]
 # Leave out reasons that move the chance by less than about 2 points
@@ -167,6 +169,7 @@ if __name__ == "__main__":
     sample_user = {
         "budget": 400000,
         "seats": 5,
+        "luxury": 1,
         "province": "Western Cape",
         "metro": 1,
         "area": "City",

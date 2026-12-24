@@ -31,6 +31,9 @@ MAX_PRICE_BONUS = 0.1 / 0.25
 # value: at 0.02, a model that keeps 10% more of its price after 3 years gains about 5 points
 FIXED_WEIGHTS = {"family_x_maker_sales": 0.1, "resale": 0.02}
 C_VALUES = [0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0]
+# A lower C keeps the weights smaller. Losses this close to the lowest are a tie, and then the lowest C
+# wins: otherwise a make with a handful of picks can get a bigger weight than any other
+SAME_LOSS = 0.005
 
 
 def make_pipeline(C):
@@ -81,13 +84,17 @@ def load_pairs():
 
 
 def choose_C(X, y, groups):
-    """The C with the lowest log-loss on held-out buyers, and the loss of every C."""
+    """The lowest C whose log-loss on held-out buyers is about the lowest, and the loss of every C."""
     losses = {}
     for C in C_VALUES:
         chance = cross_val_predict(make_pipeline(C), X, y, groups=groups, cv=GroupKFold(n_splits=5),
                                    method="predict_proba")[:, 1]
         losses[C] = log_loss(y, chance)
-    return min(losses, key=losses.get), losses
+    return cautious_C(losses), losses
+
+
+def cautious_C(losses):
+    return min(C for C, loss in losses.items() if loss <= min(losses.values()) + SAME_LOSS)
 
 
 def raw_weights(pipe):
@@ -156,11 +163,11 @@ def train():
           .groupby(merged["picker"]).mean().map("{:.0%}".format).to_string())
 
     weights, losses = fit_picks(X, y, groups)
-    best_C = min(losses, key=losses.get)
+    best_C = cautious_C(losses)
     print(f"\n{'C':>6} | {'CV Log-Loss':>11}")
     print("-" * 20)
     for C, loss in losses.items():
-        print(f"{C:>6} | {loss:>11.4f}{'  <- best' if C == best_C else ''}")
+        print(f"{C:>6} | {loss:>11.4f}{'  <- used' if C == best_C else ''}")
 
     print("\nWeights (times the usual size of each difference):")
     print((weights * X.fillna(0).std()).drop(MAKE_COLS).sort_values(ascending=False).round(3).to_string())

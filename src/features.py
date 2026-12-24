@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 
 from charging import charging_access
+from luxury import brand_tier
 from makers import MAKER_SALES, RELIABILITY, RESALE, percent_kept
 from risk import area_risk, body_risk
 
@@ -53,6 +54,7 @@ FEATURE_COLS = [
     "reliability",
     "resale",
     "electric_x_no_chargers",
+    "luxury_match",
     *MAKE_COLS,
 ]
 
@@ -114,6 +116,10 @@ def build_car_features(cars_df, buyer_df):
     # Points above the average of the models we know. A model without a figure counts as average
     feats["resale"] = (percent_kept(car) - RESALE.mean()).fillna(0)
     feats["electric_x_no_chargers"] = is_electric * (1 - for_each_buyer(buyer, charging_access))
+    # A premium make is a plus for buyers who want luxury (level 2 or 3) and a minus for those who don't.
+    # The picks have no tier 3 makes yet, so those count the same as tier 2
+    wants_luxury = buyer["luxury"] >= 2 if "luxury" in buyer else pd.Series(False, index=buyer.index)
+    feats["luxury_match"] = (brand_tier(car) >= 2).astype(float) * np.where(wants_luxury, 1.0, -1.0)
     feats["hijack_exposure"] = (for_each_buyer(buyer, lambda *place: area_risk(*place)["Hijacking"])
                                 * car["body_type"].map(body_risk))
     likes = {f"likes_{make}": (car["make"] == make).astype(float) for make in MAKER_SALES.index}
