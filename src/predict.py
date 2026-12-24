@@ -16,8 +16,6 @@ from risk import DATA, area_risk, risk_band
 
 MODEL_PATH = DATA / "model.json"
 
-# Features about the same thing are added up, so one reason isn't given twice, and a bakkie's plus
-# for work is set off against its minus: features, words if it helps, words if it hurts
 REASONS = [
     (["budget_margin"], "cheaper than most you can afford", "pricier than most you can afford"),
     (["service_plan", "city_family_x_service_plan"], "long service plan", "short or no service plan"),
@@ -99,9 +97,6 @@ def score_cars(cars, user):
     # How much each feature adds to the score. Together they are exactly the score
     contribs = diff.fillna(0) * weights[FEATURE_COLS]
     chance = (1 / (1 + np.exp(-contribs.sum(axis=1)))).round(2)    # so 75% is always an A
-
-    # If the picks leaned towards dearer cars, a high price adds to the score. The words for a plus are
-    # "cheaper than most", which would then be false, so leave the price out of the reasons
     to_explain = contribs.drop(columns="budget_margin") if weights["budget_margin"] < 0 else contribs
 
     out = cars.copy()
