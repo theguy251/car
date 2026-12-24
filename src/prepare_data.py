@@ -60,21 +60,13 @@ NEW_SCREEN = "brand facts"
 SHOWED_FUEL_COST = ["fuel cost", NEW_SCREEN]
 SOURCED_LEVELS = ["sourced levels", *SHOWED_FUEL_COST]
 
-# Crash ratings are known for few cars, so they are out of the app and the pick screen for now.
-# True brings back the question, the rating of each car and the row on the pick screen
-SHOW_CRASH_STARS = False
-
 # Selling at least this many a month without being on a list is a (weak) good sign.
 # Our own cut-off: below it, a car may just be too rare to show up.
 SELLS_WELL = 1250
 
-# Crash tests done on an older version of the car than the one in the table
-OLD_SPEC_TESTS = r"earlier 2-airbag car|earlier spec"
-
-
 # Field names used in spec_fills.csv
 FILL_COLUMNS = {"fuel": FUEL, "airbags": "Airbags", "clearance": "Ground clearance (mm)",
-                "boot": "Boot (litres)", "crash": "Crash-test rating (model)",
+                "boot": "Boot (litres)",
                 "seats": "Seats", "warranty": "Warranty", "service_plan": "Service plan"}
 
 
@@ -98,9 +90,7 @@ def load_raw():
         if len(row) != 1:
             raise ValueError(f"spec_fills.csv: no car called {fill.car_id}")
         # Never overwrite a figure the table already has
-        # (the crash column writes its blanks as "No ... found")
-        current = str(raw.at[row[0], column])
-        if current == "Not verified" or (current.startswith("No ") and current.endswith("found")):
+        if str(raw.at[row[0], column]) == "Not verified":
             raw.at[row[0], column] = fill.value
     return raw
 
@@ -191,19 +181,6 @@ def clean_cars(raw):
     # Safety
     cars["airbags"] = text["Airbags"].map(count_airbags)
     cars["stability_control"] = np.where(text["Airbags"].str.contains("ESC|ESP"), "yes", "")
-    crash = text["Crash-test rating (model)"]
-    cars["crash_stars"] = number(crash, r"^(\d) star")
-    old = crash.str.contains(OLD_SPEC_TESTS)
-    cars.loc[old, "crash_stars"] = np.nan
-    # The Polo Vivo's 4 stars need side airbags; this variant has 2 airbags
-    vivo = raw["Model"].eq("Polo Vivo") & cars["airbags"].eq(2)
-    cars.loc[vivo, "crash_stars"] = 2
-    tested = cars["crash_stars"].notna()
-    programme = crash.str.extract(r"(Latin NCAP|Global NCAP Africa|Global NCAP India|Global NCAP)")[0]
-    cars["crash_programme"] = programme.where(tested)
-    cars["crash_year"] = number(crash, r"\((?:[A-Z][a-z]{2} )?(20\d\d)").where(tested)
-    cars["crash_detail"] = crash
-
     cars["warranty_years"] = number(text["Warranty"], r"^(\d+) yr")
     service = text["Service plan"]
     cars["service_plan_km"] = number(service, r"([\d,]+) km")
@@ -232,7 +209,6 @@ def make_marks(cars, top50=None):
     marks["price"] = scale(np.log(cars["price"]), np.log(top50["price"]), higher_is_better=False)
     marks["fuel"] = scale(cars["fuel_l_100km"], top50["fuel_l_100km"], higher_is_better=False)
     marks["airbags"] = scale(cars["airbags"], top50["airbags"])
-    marks["crash_stars"] = cars["crash_stars"] / 5
     marks["clearance"] = scale(cars["clearance_mm"], top50["clearance_mm"])
     marks["boot"] = scale(cars["boot_litres"], top50["boot_litres"])
     marks["warranty"] = scale(cars["warranty_years"], top50["warranty_years"])

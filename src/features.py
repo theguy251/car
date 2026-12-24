@@ -3,12 +3,13 @@ import numpy as np
 import pandas as pd
 
 from charging import charging_access
-from makers import MAKER_SALES, RELIABILITY
+from makers import MAKER_SALES, RELIABILITY, RESALE, percent_kept
 from risk import area_risk, body_risk
 
 # Short name -> column in cars_clean.csv and market_cars_clean.csv
 CAR_COL_MAP = {
     "make": "make",
+    "model": "model",
     "price": "price",
     "fuel": "fuel_l_100km",
     "fuel_type": "fuel_type",
@@ -50,6 +51,7 @@ FEATURE_COLS = [
     "commuter_x_maker_sales",
     "family_x_maker_sales",
     "reliability",
+    "resale",
     "electric_x_no_chargers",
     *MAKE_COLS,
 ]
@@ -109,6 +111,8 @@ def build_car_features(cars_df, buyer_df):
     feats["commuter_x_maker_sales"] = commuter * maker_sales
     feats["family_x_maker_sales"] = family * maker_sales
     feats["reliability"] = car["make"].map(RELIABILITY)
+    # Points above the average of the models we know. A model without a figure counts as average
+    feats["resale"] = (percent_kept(car) - RESALE.mean()).fillna(0)
     feats["electric_x_no_chargers"] = is_electric * (1 - for_each_buyer(buyer, charging_access))
     feats["hijack_exposure"] = (for_each_buyer(buyer, lambda *place: area_risk(*place)["Hijacking"])
                                 * car["body_type"].map(body_risk))

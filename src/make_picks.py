@@ -14,16 +14,17 @@ from datetime import datetime
 import pandas as pd
 
 from charging import charging_access, charging_band
-from makers import reliability_text, sales_text
+from makers import reliability_text, resale_text, sales_text
 from monthly_cost import PLUGS_IN, fuel_area, fuel_cost, load_cars, load_rates
-from prepare_data import NEW_SCREEN, SHOW_CRASH_STARS
+from prepare_data import NEW_SCREEN
 from risk import DATA, area_risk, body_risk, risk_band
 
 # screen says what the picker could see: "hijack list" (first 129 picks), "risk" (area risk, and
 # bakkies against other cars), "levels" (the same plus the first version of hijack_target),
 # "sourced levels" (the same with the hijack_target of car_risk.py), "fuel cost" (the same plus what
 # fuel or electricity costs this buyer a month) or "brand facts" (the same plus how many the maker
-# sells, how reliable the make is and the public chargers near the buyer, but no crash stars)
+# sells, how reliable the make is, the resale value and the public chargers near the buyer). The
+# screens before "brand facts" also had crash stars
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -50,20 +51,18 @@ SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Fuel (R a month)", "fuel_month"), ("Seats", "seats"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
-        ("Crash stars", "crash_stars"), ("Warranty (years)", "warranty_years"),
-        ("Service plan (km)", "service_plan_km"), ("Make sold a month", "sold_a_month"),
-        ("Make reliability", "reliability"), ("Hijack target", "hijack_target")]
-if not SHOW_CRASH_STARS:
-    SHOW.remove(("Crash stars", "crash_stars"))
+        ("Warranty (years)", "warranty_years"), ("Service plan (km)", "service_plan_km"),
+        ("Make sold a month", "sold_a_month"), ("Make reliability", "reliability"),
+        ("Resale (3 years)", "resale"), ("Hijack target", "hijack_target")]
 
 KEY = """
 Fuel (R a month) is petrol, diesel or electricity for this buyer's distance. Electricity is at the
 home price. Plug-in hybrids are counted as driving 45% of the way on electricity.
 Public chargers are for electric cars: FEW means that most people there don't have 3 charging places
 within 25 km, so the buyer would depend on charging at home.
-Make sold a month is every car and bakkie the maker sells in South Africa. Popular makes are easier
-to sell again. Make reliability is what owners in the UK say. Many Chinese and Indian makes aren't in it.
-Hijack target is about the model, for hijackings and not crashes:
+Make sold a month is every car and bakkie the maker sells in South Africa. Make reliability comes from
+studies abroad. Resale is the share of its price that a car still fetches after 3 years.
+Hijack target is about the model, for hijackings:
 - targeted more: at least two companies (insurers, trackers, security) name it
 - some signs: one company names it
 - not enough info: nobody names it, but it may be too rare to show up. It doesn't mean safe
@@ -71,7 +70,7 @@ It matters most when "Where they live" says hijacking HIGH."""
 
 
 def good_for_picks(cars):
-    """Private cars with their main figures known. Crash stars and boot may still be blank."""
+    """Private cars with their main figures known. Boot may still be blank."""
     known = cars[MUST_KNOW].notna().all(axis=1) & (cars["fuel_status"] != "not verified")
     return cars[known & ~cars["body_type"].isin(NOT_PRIVATE)]
 
@@ -85,7 +84,9 @@ def add_fuel_cost(choices, buyer, rates):
 
 
 def add_make_facts(cars):
-    return cars.assign(sold_a_month=cars["make"].map(sales_text), reliability=cars["make"].map(reliability_text))
+    resale = [resale_text(*car) for car in zip(cars["make"], cars["model"], cars["fuel_type"])]
+    return cars.assign(sold_a_month=cars["make"].map(sales_text),
+                       reliability=cars["make"].map(reliability_text), resale=resale)
 
 
 def possible_cars(cars, buyer):

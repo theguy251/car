@@ -11,7 +11,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import predict
 from features import ENOUGH_PLAN_KM, MAKE_COLS
-from makers import MAKER_SALES, RELIABILITY
+from makers import MAKER_SALES, RELIABILITY, RESALE, percent_kept
 
 # What a car's figure must be, compared with the other cars this buyer can choose from
 ABOVE = {"long service plan": "plan", "more airbags than most": "airbags", "bigger boot than most": "boot_litres",
@@ -40,11 +40,27 @@ class Reasons(unittest.TestCase):
                     difference = sign * (scored.loc[told, column] - scored[column].median())
                     self.assertTrue((difference > 0).all(), (buyer["buyer_id"], text))
                     seen.update([text] if told.any() else [])
+            for text, sign in [("keeps its value better than most", 1), ("loses value faster than most", -1)]:
+                told = reasons.map(lambda all_of_it: text in all_of_it)
+                self.assertTrue((sign * (percent_kept(scored[told]) - RESALE.mean()) > 0).all(), text)
+                seen.update([text] if told.any() else [])
             for text, sign in [("a make our pickers like", 1), ("a make our pickers like less", -1)]:
                 told = reasons.map(lambda all_of_it: text in all_of_it)
                 self.assertTrue((sign * scored.loc[told, "make"].map(liking) > 0).all(), text)
                 seen.update([text] if told.any() else [])
-        self.assertGreaterEqual(len(seen), 12)      # so the test can't pass on texts that never come up
+        self.assertGreaterEqual(len(seen), 14)      # so the test can't pass on texts that never come up
+
+    def test_one_model_filling_the_list_does_not_make_the_others_look_bad(self):
+        cars = predict.load_cars()
+        cross = cars[cars["make"].eq("Toyota") & cars["model"].eq("Corolla Cross")]
+        citroen = cars[cars["make"].eq("Citroen")]
+        other = cars[cars["make"].eq("Toyota") & cars["model"].eq("Urban Cruiser")]
+        buyer = {"budget": 700000, "province": "Gauteng", "metro": 1, "area": "City", "use": "Family", "km_month": 1000}
+        for many in [cross, citroen]:
+            scored = predict.score_cars(pd.concat([many, other.head(1)]), buyer)
+            alone = scored[scored["model"].eq("Urban Cruiser")].iloc[0]
+            self.assertNotIn("value", alone["why"] + alone["watch_out"])        # its resale value is not known
+            self.assertNotIn("our pickers", alone["why"] + alone["watch_out"])  # Toyota's liking is about 0
 
     def test_price_reasons_match_the_price(self):
         cars = predict.load_cars()

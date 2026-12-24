@@ -9,7 +9,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import p1
 
-BUYER = {"budget": 300000, "seats": 5, "fuel": "No preference", "min_safety": 0, "area": "City",
+BUYER = {"budget": 300000, "seats": 5, "fuel": "No preference", "area": "City",
          "use": "Commuting", "km_month": 900, "province": "KZN", "metro": 1}
 
 
@@ -36,34 +36,44 @@ class Automatic(unittest.TestCase):
         self.assertEqual(set(self.cars["gearbox"]), {"automatic", "manual"})
 
 
-class CrashStars(unittest.TestCase):
-    def run_app(self, replies):
+class DrivenWheelsAndBody(unittest.TestCase):
+    def setUp(self):
+        self.cars = p1.load_cars()
+
+    def fits(self, **answer):
+        return p1.score_car(self.cars, {**BUYER, "budget": 900000, "seats": 2, **answer})
+
+    def test_four_by_four(self):
+        self.assertEqual(set(self.fits(four_by_four="Yes")["driven_wheels"]), {"all"})
+        self.assertGreater(len(set(self.fits(four_by_four="No")["driven_wheels"])), 1)
+
+    def test_every_cab_can_be_chosen(self):
+        for cab in p1.CABS:
+            found = self.fits(bakkie=cab)
+            self.assertGreater(len(found), 0)
+            self.assertTrue(found["body_detail"].str.contains(cab, case=False).all())
+
+    def test_bakkie_or_not(self):
+        self.assertEqual(set(self.fits(bakkie="Any bakkie")["body_type"]), {"Bakkie"})
+        self.assertNotIn("Bakkie", set(self.fits(bakkie="Not a bakkie")["body_type"]))
+        for answer in [{"bakkie": "No preference"}, {}]:
+            self.assertTrue({"Bakkie", "SUV"} <= set(self.fits(**answer)["body_type"]))
+
+    def test_no_car_fits(self):
+        self.assertTrue(self.fits(budget=100000, four_by_four="Yes").empty)
+
+
+class WholeConversation(unittest.TestCase):
+    def test_from_the_first_question_to_the_list(self):
+        # Budget, area, seats, luxury, use, km, fuel, automatic, 4x4, bakkie, province, big city
+        replies = ["R550 000", "1", "5", "1", "2", "1100", "4", "2", "2", "1", "4", "2"]
         text = io.StringIO()
         with mock.patch("builtins.input", side_effect=replies), contextlib.redirect_stdout(text):
             p1.main()
-        return text.getvalue()
-
-    def test_switched_off_the_app_never_mentions_them(self):
-        # Budget, area, seats, luxury, use, km, fuel, automatic, province, metro
-        replies = ["380000", "1", "5", "1", "2", "1100", "4", "2", "4", "2"]
-        with mock.patch.object(p1, "SHOW_CRASH_STARS", False):
-            shown = self.run_app(replies)
-        self.assertIn("Your best matches", shown)
+        shown = text.getvalue()
+        self.assertEqual(shown.count("Beats a typical car"), 5)
+        self.assertIn("Public chargers for electric cars where you live: few", shown)
         self.assertNotIn("crash", shown.lower())
-        self.assertNotIn("stars", shown.lower())
-
-    def test_switched_on_they_come_back(self):
-        replies = ["380000", "1", "5", "1", "2", "1100", "4", "2", "1", "4", "2"]    # at least 1 star
-        with mock.patch.object(p1, "SHOW_CRASH_STARS", True):
-            shown = self.run_app(replies)
-        self.assertIn("Crash stars: ", shown)
-        self.assertIn("no crash rating we can use", shown)
-
-    def test_no_answer_means_no_minimum(self):
-        cars = p1.load_cars()
-        without = {name: answer for name, answer in BUYER.items() if name != "min_safety"}
-        self.assertEqual(p1.score_car(cars, without)["car_id"].tolist(),
-                         p1.score_car(cars, BUYER)["car_id"].tolist())
 
 
 if __name__ == "__main__":

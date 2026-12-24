@@ -1,27 +1,31 @@
-make,score,note
-Suzuki,97.8,
-Honda,95.8,
-MINI,95.4,
-Alfa Romeo,94.0,
-Opel,93.6,As Vauxhall
-Kia,93.5,
-Peugeot,92.8,
-MG,92.0,
-Mazda,91.6,
-Lexus,90.7,
-Citroen,90.3,
-Hyundai,90.3,
-Porsche,89.9,
-Toyota,89.7,
-BMW,89.5,
-Volvo,88.7,
-Mercedes-Benz,88.6,
-Mercedes-AMG,88.6,As Mercedes
-Mercedes-Maybach,88.6,As Mercedes
-Ford,88.4,
-Renault,88.1,
-Nissan,87.8,
-Fiat,86.0,With Abarth
-Volkswagen,85.9,
-Audi,85.0,
-Land Rover,84.9,
+make,score,band,studies
+MINI,0.73,above average,5
+Suzuki,0.63,above average,3
+Honda,0.6,above average,4
+Lexus,0.6,above average,4
+Subaru,0.52,above average,3
+JAC,0.51,only one study,1
+Mitsubishi,0.4,above average,2
+GWM,0.33,only one study,1
+Toyota,0.29,above average,5
+Kia,0.22,average,5
+Nissan,0.11,average,5
+Porsche,0.09,average,3
+Alfa Romeo,0.08,average,2
+Opel,0.05,average,2
+Mazda,0.04,average,4
+Peugeot,0.01,average,3
+BMW,-0.02,average,5
+Volvo,-0.11,average,5
+BYD,-0.17,average,2
+Ford,-0.2,average,5
+Mercedes-Benz,-0.23,average,5
+Hyundai,-0.26,below average,5
+Jeep,-0.27,below average,4
+MG,-0.28,below average,3
+Chery,-0.3,only one study,1
+Citroen,-0.34,below average,2
+Renault,-0.51,below average,3
+Volkswagen,-0.59,below average,5
+Audi,-0.74,below average,5
+Land Rover,-1.21,below average,3

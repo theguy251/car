@@ -15,7 +15,7 @@ from risk import DATA
 
 BUYER = {"budget": 400000, "province": "Gauteng", "metro": 1, "area": "City", "use": "Commuting",
          "km_month": 1000}
-CAR = {"make": "Toyota", "price": 300000, "fuel_l_100km": 5.0, "fuel_type": "Petrol",
+CAR = {"make": "Toyota", "model": "Corolla Cross", "price": 300000, "fuel_l_100km": 5.0, "fuel_type": "Petrol",
        "service_plan_km": 90000, "clearance_mm": 200, "airbags": 6, "boot_litres": 400, "body_type": "SUV"}
 
 
@@ -65,6 +65,13 @@ class Features(unittest.TestCase):
         row = build({"make": "Geely", "airbags": np.nan})
         self.assertTrue(row[["airbags", "reliability"]].isna().all())
 
+    def test_resale_value(self):
+        self.assertGreater(build()["resale"], 5)
+        self.assertLess(build({"make": "Peugeot", "model": "2008"})["resale"], -5)
+        # No figure for this model, or only for its petrol version
+        self.assertEqual(build({"model": "Vitz"})["resale"], 0)
+        self.assertEqual(build({"fuel_type": "Electric"})["resale"], 0)
+
 
 class ChargingAndMakers(unittest.TestCase):
     def test_every_place_the_app_asks_about(self):
@@ -76,7 +83,7 @@ class ChargingAndMakers(unittest.TestCase):
         cars = pd.concat([pd.read_csv(DATA / name, low_memory=False)
                           for name in ["cars_clean.csv", "market_cars_clean.csv"]])
         self.assertEqual(set(cars["make"]) - set(makers.MAKER_SALES.index), set())
-        self.assertTrue(makers.RELIABILITY.between(50, 100).all())
+        self.assertTrue(makers.RELIABILITY.between(-3, 3).all() and makers.RESALE.between(40, 95).all())
         # A make without a figure gets a low guess for its score, but buyers only see "not known"
         guessed = makers.MAKER_SALES[makers.MAKER_SALES["a_month"].isna()]
         self.assertTrue(guessed["for_score"].between(1, 500).all())

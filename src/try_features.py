@@ -16,7 +16,7 @@ import pandas as pd
 from sklearn.metrics import log_loss
 
 from features import build_training_pairs
-from makers import MAKER_SALES
+from makers import MAKER_SALES, percent_kept
 from prepare_data import SOURCED_LEVELS
 from train import FIXED_WEIGHTS, MAX_PRICE_BONUS, choose_C, load_pairs, make_pipeline, raw_weights
 
@@ -43,6 +43,13 @@ def bakkie_hijackings(merged):
     """Hijacking risk of the area, times how often that kind of car is hijacked."""
     showed = merged["screen"] != "hijack list"
     return pd.DataFrame({"hijack_risk": merged["hijack_risk_diff"] * showed})
+
+
+def resale(merged):
+    """Percent of the price kept after 3 years, A minus B, for the picks where both are known."""
+    a, b = [percent_kept(merged[[f"make_{side}", f"model_{side}", f"fuel_type_{side}"]]
+                         .rename(columns=lambda name: name[:-2])) for side in ["a", "b"]]
+    return pd.DataFrame({"resale_known": a - b})
 
 
 def error(X, y, buyers, C, seed):
@@ -106,6 +113,7 @@ def main():
     judge("Warranty", merged[["warranty_diff"]], X, y, buyers, C)
     judge("Hijack target times area risk", targeted_where_they_live(merged), X, y, buyers, C)
     judge("Body type's hijack rate times area risk", bakkie_hijackings(merged), X, y, buyers, C)
+    judge("Resale value (a weight set by hand now)", resale(merged), X, y, buyers, C)
 
 
 if __name__ == "__main__":

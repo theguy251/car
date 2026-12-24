@@ -1,8 +1,8 @@
 """Clean the whole new-car market the same way prepare_data.py cleans the top-50 table.
 
 Run from anywhere:  python3 src/prepare_market.py
-Reads data/market_variants_raw.csv (from scrape_topauto.py), data/market_spec_sheets.csv,
-data/market_african_crash.csv, data/market_overseas_crash.csv and data/cars_clean.csv. Changes none of them.
+Reads data/market_variants_raw.csv (from scrape_topauto.py), data/market_spec_sheets.csv
+and data/cars_clean.csv. Changes none of them.
 Writes to data/:
   market_cars_clean.csv   one row per variant, real units, blank = not known
   market_marks.csv        the same cars, on the same scale as marks.csv
@@ -149,19 +149,6 @@ def fill_blanks(cars, sheets):
     return cars
 
 
-def add_crash_tests(cars, tests, prefix, file):
-    """Put crash results in the columns that start with prefix, where they are still blank.
-    Euro NCAP, ANCAP, ASEAN NCAP and Indian stars go in "overseas" columns and give no marks: the
-    cars sold here can be built differently. The Haval Jolion has 5 stars in Australia and 2 in
-    Africa. African results that are only for some grades of a model go in the "crash" columns."""
-    for line in tests.itertuples():
-        hit = matching(cars, line, file)
-        hit &= ~cars["body_type"].eq("Panel van") & cars[prefix + "_stars"].isna()
-        for field in ["stars", "programme", "year", "detail"]:
-            cars.loc[hit, prefix + "_" + field] = getattr(line, field)
-    return cars
-
-
 def add_table_figures(cars, table):
     """Copy what the checked top-50 table knows into cells that are still blank."""
     for known in table.itertuples():
@@ -182,24 +169,10 @@ def add_table_figures(cars, table):
                     if pd.notna(getattr(known, field)) and blank.any():
                         cars.loc[blank, field] = getattr(known, field)
                         cars.loc[blank, "from_top50_table"] += field + " "
-            # A crash test is for the model, but not for its panel van. Where the rating
-            # says it depends on the airbags, it only counts for grades with as many.
-            tested = same_model & ~cars["body_type"].eq("Panel van")
-            if "airbag" in known.crash_detail:
-                tested &= cars["airbags"].eq(known.airbags)
-            if pd.notna(known.crash_stars):
-                for field in ["crash_stars", "crash_programme", "crash_year", "crash_detail"]:
-                    cars.loc[tested, field] = getattr(known, field)
-    # The Polo Vivo's 4-star result is for the car with side airbags
-    vivo = cars["model"].eq("Polo Vivo") & cars["airbags"].gt(2)
-    cars.loc[vivo, "crash_stars"] = 4
-    cars.loc[vivo, "crash_detail"] = "4 stars adult / 3 child, Global NCAP Africa (Dec 2024), with side airbags"
-    cars.loc[vivo, "crash_programme"] = "Global NCAP Africa"
-    cars.loc[vivo, "crash_year"] = 2024
     return cars
 
 
-def clean_market(raw, sheets, table, african, overseas):
+def clean_market(raw, sheets, table):
     # A few cars are listed twice with nothing different but the web address
     raw["title"] = raw["title"].str.replace("slngle cab", "single cab")      # typo on the site
     raw = raw.drop_duplicates([c for c in raw.columns if c != "url"]).reset_index(drop=True)
@@ -244,14 +217,6 @@ def clean_market(raw, sheets, table, african, overseas):
 
     cars["airbags"] = np.nan
     cars["stability_control"] = ""
-    cars["crash_stars"] = np.nan
-    cars["crash_programme"] = ""
-    cars["crash_year"] = np.nan
-    cars["crash_detail"] = ""
-    cars["overseas_stars"] = np.nan
-    cars["overseas_programme"] = ""
-    cars["overseas_year"] = np.nan
-    cars["overseas_detail"] = ""
     cars["warranty_years"] = np.nan
     cars["service_plan_km"] = np.nan
     cars["plan_type"] = raw["Service Plan"]
@@ -271,8 +236,6 @@ def clean_market(raw, sheets, table, african, overseas):
     cars = add_maker_figures(pd.concat([cars, helpers], axis=1), sheets)
     cars = add_table_figures(cars, table)
     cars = fill_blanks(cars, sheets)
-    cars = add_crash_tests(cars, african, "crash", "market_african_crash.csv")
-    cars = add_crash_tests(cars, overseas, "overseas", "market_overseas_crash.csv")
 
     # The service plan: TopAuto says per variant whether one is included. 0 km = none included.
     plan = cars["plan_type"].fillna("")
@@ -291,10 +254,8 @@ def clean_market(raw, sheets, table, african, overseas):
 def main():
     raw = pd.read_csv(DATA / "market_variants_raw.csv")
     sheets = pd.read_csv(DATA / "market_spec_sheets.csv", dtype=str, keep_default_na=False)
-    african = pd.read_csv(DATA / "market_african_crash.csv", keep_default_na=False)
-    overseas = pd.read_csv(DATA / "market_overseas_crash.csv", keep_default_na=False)
     table = pd.read_csv(DATA / "cars_clean.csv")
-    cars = clean_market(raw, sheets, table, african, overseas)
+    cars = clean_market(raw, sheets, table)
     marks = make_marks(cars, table)
     cars.to_csv(DATA / "market_cars_clean.csv", index=False)
     marks.round(4).to_csv(DATA / "market_marks.csv", index=False)

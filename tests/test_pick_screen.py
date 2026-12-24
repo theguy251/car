@@ -42,19 +42,22 @@ class FuelCost(unittest.TestCase):
 
 class MakeFacts(unittest.TestCase):
     def test_shown_for_every_make(self):
-        cars = make_picks.add_make_facts(pd.DataFrame({"make": ["Toyota", "Haval", "Geely"]}))
+        cars = make_picks.add_make_facts(pd.DataFrame({
+            "make": ["Toyota", "Haval", "Geely"], "model": ["Corolla Cross", "Jolion", "E2"],
+            "fuel_type": ["Petrol", "Petrol", "Electric"]}))
         self.assertRegex(cars["sold_a_month"][0], r"^\d+,\d+$")
         self.assertIn("all of GWM", cars["sold_a_month"][1])
         self.assertEqual(cars["sold_a_month"][2], "not known")
-        self.assertRegex(cars["reliability"][0], "out of 100")
+        self.assertRegex(cars["reliability"][0], r"^above average \(\d studies\)$")
         self.assertEqual(cars["reliability"][1], "not known")
+        self.assertRegex(cars["resale"][0], r"^\d\d%$")
+        self.assertEqual(cars["resale"][2], "not known")
 
-    def test_every_row_exists_and_crash_stars_are_off(self):
+    def test_every_row_exists(self):
         cars = make_picks.add_make_facts(make_picks.good_for_picks(mc.load_cars()))
         cars = make_picks.add_fuel_cost(cars, BUYER, mc.load_rates())
         self.assertEqual([column for _, column in make_picks.SHOW if column not in cars], [])
-        if not make_picks.SHOW_CRASH_STARS:
-            self.assertNotIn("crash_stars", dict(make_picks.SHOW).values())
+        self.assertLess(max(len(label) for label, _ in make_picks.SHOW), 18)     # the width of that column
 
 
 if __name__ == "__main__":

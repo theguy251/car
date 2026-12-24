@@ -4,9 +4,9 @@ import sqlite3
 
 import monthly_cost
 from charging import charging_access, charging_band
-from makers import reliability_text, sales_text
+from makers import reliability_text, resale_text, sales_text
 from predict import one_version_per_model, score_cars
-from prepare_data import DATA, SHOW_CRASH_STARS
+from prepare_data import DATA
 from risk import BODY_RISK
 #Questions for users -simple
 
@@ -18,6 +18,10 @@ FUEL_TYPES = {
     "Diesel": ["Diesel", "Diesel mild hybrid"],
     "Hybrid": ["Hybrid", "Plug-in hybrid"],
 }
+
+# The answers to the bakkie question that ask for one kind of cab
+CABS = ["Double cab", "Extended cab", "Single cab"]
+BAKKIES = ["No preference", "Any bakkie", *CABS, "Not a bakkie"]
 
 # Each province's code in the risk files
 PROVINCES = {
@@ -51,26 +55,32 @@ def load_cars():
 
 
 def not_ruled_out(df, answers):
-    """True for cars that pass budget, fuel type, gearbox and safety, as far as we know."""
+    """True for cars that pass budget, fuel type, gearbox, driven wheels and body, as far as we know."""
     ok = df["price"] <= answers["budget"]
     if answers["fuel"] != "No preference":
         ok &= df["fuel_type"].isin(FUEL_TYPES[answers["fuel"]])
     # "No" means an automatic isn't needed, so it keeps both
     if answers.get("auto") == "Yes":
         ok &= df["gearbox"] == "automatic"
-    # Only a rating we know can rule a car out. A blank is not zero stars.
-    return ok & ~(df["crash_stars"] < answers.get("min_safety", 0))
+    if answers.get("four_by_four") == "Yes":
+        ok &= df["driven_wheels"] == "all"
+    bakkie = answers.get("bakkie")
+    if bakkie == "Not a bakkie":
+        ok &= df["body_type"] != "Bakkie"
+    elif bakkie == "Any bakkie":
+        ok &= df["body_type"] == "Bakkie"
+    elif bakkie in CABS:
+        ok &= df["body_detail"].str.contains(bakkie, case=False)
+    return ok
 
 
 def score_car(df, answers):
     """Return the cars that fit the buyer, best first. Does not change df.
 
     The score, grade and reasons come from the trained model (see predict.py).
-    safety_ok is False for cars with no usable crash rating, if the buyer set a minimum.
     """
     # Keep only the cars that are possible for this buyer
     cars = df.loc[not_ruled_out(df, answers) & (df["seats"] >= answers["seats"])].copy()
-    cars["safety_ok"] = cars["crash_stars"].notna() | (answers.get("min_safety", 0) == 0)
     if cars.empty:
         return cars
     return score_cars(cars, answers)
@@ -139,16 +149,17 @@ def show_top(cars):
         print(f"   Watch out: {car.watch_out}")
         print(f"   {car.make} sales a month: {sales_text(car.make)}. "
               f"Reliability: {reliability_text(car.make)}")
+        resale = resale_text(car.make, car.model, car.fuel_type)
+        if resale != "not known":
+            print(f"   Resale value: about {resale} of its price after 3 years")
         print(f"   Hijack target: {car.hijack_target} ({car.hijack_reason})")
-        if SHOW_CRASH_STARS:
-            print("   Crash stars: " + ("not known" if pd.isna(car.crash_stars) else f"{car.crash_stars:.0f}"))
         print(f"   Not known: {car.not_known}")
 
 
 def explain_make_figures():
-    print("\nSales a month are all the cars and bakkies the maker sells in South Africa. Popular makes are\n"
-          "easier to sell again. Reliability is what owners in the UK say about the make's cars of up to\n"
-          "5 years old (What Car?, 2026). South Africa has no such survey, and the cars can differ.\n"
+    print("\nSales a month are all the cars and bakkies the maker sells in South Africa. Reliability comes\n"
+          "from studies abroad, because no recent one compares makes here, and the cars can differ.\n"
+          "Resale value is only known for a few models: if you don't see it, we don't know it.\n"
           "Our pickers are the people who compared cars for us. They chose some makes more or less\n"
           "often than the figures explain.")
 
@@ -197,16 +208,15 @@ def main():
         {"id": "fuel", "text": "Fuel preference?", "type": "choice",
         "options": ["Petrol", "Diesel", "Hybrid", "No preference"]},
         {"id": "auto", "text": "Need an automatic?", "type": "choice", "options": ["Yes", "No"]},
-        {"id": "min_safety", "text": "Minimum safety stars (0-5)?", "type": "number",
-        "highest": 5},
+        {"id": "four_by_four", "text": "Need a 4x4 or all-wheel drive?", "type": "choice",
+        "options": ["Yes", "No"]},
+        {"id": "bakkie", "text": "Do you want a bakkie?", "type": "choice", "options": BAKKIES},
         {"id": "province", "text": "Province?", "type": "choice",
         "options": list(PROVINCES)},
     ]
 
     answers = {}
     for q in QUESTIONS:
-        if q["id"] == "min_safety" and not SHOW_CRASH_STARS:
-            continue
         if q["type"] == "choice":
             answers[q["id"]] = ask_choice(q["text"], q["options"])
         else:
@@ -222,19 +232,13 @@ def main():
     show_charging(answers)
 
     cars = score_car(df, answers)
-    confirmed = one_version_per_model(cars[cars["safety_ok"]])
-    unrated = one_version_per_model(cars[~cars["safety_ok"]])
-    if confirmed.empty:
+    if cars.empty:
         print("\nNo car in the table is confirmed to fit all of those answers.")
+        shown = cars
     else:
         print("\nYour best matches:")
-        show_top(confirmed)
-    if not unrated.empty:
-        print(f"\nCars that otherwise fit, but have no crash rating we can use ({len(unrated)} models):")
-        show_top(unrated)
-
-    shown = pd.concat([confirmed.head(5), unrated.head(5)])
-    if not shown.empty:
+        shown = one_version_per_model(cars).head(5)
+        show_top(shown)
         explain_make_figures()
         explain_hijack_levels(shown)
     if shown["body_type"].eq("Bakkie").any():

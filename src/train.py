@@ -27,9 +27,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 MAX_PRICE_BONUS = 0.1 / 0.25
 # Weights we set by hand. With 0.1, a make that sells ten times as many gains about 6 points with
 # families. The picks prove that commuters want popular makes (they get about 0.3), but for families
-# they only allow it: at 0.1 the error stays the same, above that it rises. A popular car is also
-# easier to sell again
-FIXED_WEIGHTS = {"family_x_maker_sales": 0.1}
+# they only allow it: at 0.1 the error stays the same, above that it rises. The same goes for resale
+# value: at 0.02, a model that keeps 10% more of its price after 3 years gains about 5 points
+FIXED_WEIGHTS = {"family_x_maker_sales": 0.1, "resale": 0.02}
 C_VALUES = [0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0]
 
 

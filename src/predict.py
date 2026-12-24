@@ -34,6 +34,7 @@ REASONS = [
      "popular make in South Africa", "make sells less than most here"),
     (MAKE_COLS, "a make our pickers like", "a make our pickers like less"),
     (["reliability"], "more reliable make than most", "less reliable make than most"),
+    (["resale"], "keeps its value better than most", "loses value faster than most"),
     (["electric_x_no_chargers"], "doesn't need public chargers", "CHARGERS"),      # see score_cars
     (["hijack_exposure"], "hijacked less often", "hijacked more often"),
 ]
@@ -120,7 +121,11 @@ def score_cars(cars, user):
 
     # The model learned from differences between two cars, so compare each car with a typical one:
     # the median of the cars this buyer can choose from. A blank then counts as typical, not as 0 mm
-    diff = X - X.median()
+    typical = X.median()
+    # For these, 0 is average already. If half of the cars were one model that keeps its value well,
+    # the median would make all the others look bad, also those whose resale value we don't know
+    typical[["resale", *MAKE_COLS]] = 0
+    diff = X - typical
 
     # How much each feature adds to the score. Together they are exactly the score
     contribs = diff.fillna(0) * weights[FEATURE_COLS]
@@ -130,7 +135,7 @@ def score_cars(cars, user):
     out = cars.copy()
     out["score"] = contribs.sum(axis=1)
     out["grade"] = chance.map(score_to_grade)
-    # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right 95% of the time
+    # At most 95: when the model was over 90% sure of a pick it hadn't seen, it was right 96% of the time
     out["beats_typical_pct"] = (chance * 100).round().clip(upper=95).astype(int)
     out[["why", "watch_out"]] = [explain_car(row) for _, row in to_explain.iterrows()]
     chargers = WARNINGS[charging_band(charging_access(user["province"], user["metro"]))]

@@ -1,9 +1,11 @@
-"""What we know about each make: how many it sells here, and how reliable its owners say it is.
+"""What we know about each make and model beyond its spec sheet: how many the make sells here, how
+reliable it is, and how much of its price the model keeps.
 
-Both can be blank, because nobody publishes a figure for every make. data/README.md has the sources.
+All of it can be blank, because nobody publishes a figure for every car. data/README.md has the sources.
 """
 import pandas as pd
 
+from brand_data import CLEAR
 from risk import DATA
 
 
@@ -20,9 +22,17 @@ def load_maker_sales():
 
 
 MAKER_SALES = load_maker_sales()
-# Out of 100, for cars up to 5 years old, from a survey of owners in the UK. There is none for
-# South Africa, and many Chinese and Indian makes are not in it
-RELIABILITY = pd.read_csv(DATA / "brand_reliability.csv").set_index("make")["score"]
+# Both are made by brand_data.py. A reliability of 0 is average, and above 0 is better
+STUDIES = pd.read_csv(DATA / "brand_reliability.csv").set_index("make")
+RELIABILITY = STUDIES["score"]
+# Percent of its price that a model keeps after 3 years. The figures are not for electric cars
+RESALE = pd.read_csv(DATA / "resale_values.csv").set_index(["make", "model"])["percent_kept_3_years"]
+
+
+def percent_kept(cars):
+    """The resale value of every car in the table, blank if not known."""
+    kept = RESALE.reindex(pd.MultiIndex.from_frame(cars[["make", "model"]])).to_numpy()
+    return pd.Series(kept, index=cars.index).where(cars["fuel_type"] != "Electric")
 
 
 def sales_text(make):
@@ -36,4 +46,15 @@ def sales_text(make):
 
 
 def reliability_text(make):
-    return f"{RELIABILITY[make]} out of 100" if make in RELIABILITY else "not known"
+    """For example "above average (3 studies)", or "not known"."""
+    if make not in RELIABILITY:
+        return "not known"
+    score, studies = RELIABILITY[make], STUDIES["studies"][make]
+    band = "above average" if score > CLEAR else "below average" if score < -CLEAR else "average"
+    return f"{band} ({studies} {'study' if studies == 1 else 'studies'})"
+
+
+def resale_text(make, model, fuel_type):
+    """For example "72%", or "not known"."""
+    kept = percent_kept(pd.DataFrame([{"make": make, "model": model, "fuel_type": fuel_type}]))[0]
+    return "not known" if pd.isna(kept) else f"{kept:.0f}%"
