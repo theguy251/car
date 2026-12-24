@@ -1,0 +1,8 @@
+/* Padkos: the canvas behind everything (js/scene.js). The scene sets --px and --horizon on :root as soon as it runs;
+   these are the values until then. The colour under it is the sky of the place where the trip starts. */
+:root { --px: 2px; --horizon: 36vh; }
+#scene {
+  position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; z-index: -1;
+  background: #8fc0e4; pointer-events: none; user-select: none; -webkit-user-select: none; contain: strict;
+}
+#scene .world { display: block; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }

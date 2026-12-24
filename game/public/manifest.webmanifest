@@ -1,0 +1,19 @@
+{
+  "name": "Padkos",
+  "short_name": "Padkos",
+  "description": "Pick the car that suits the buyer, guess what everyone else chose, and drive the N1 from Cape Town to Musina.",
+  "lang": "en-ZA",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#7db8d6",
+  "theme_color": "#7db8d6",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

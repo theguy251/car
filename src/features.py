@@ -135,5 +135,8 @@ def build_training_pairs(merged_df):
     diff = build_car_features(cars_a, merged_df) - build_car_features(cars_b, merged_df)
     not_shown = (merged_df["screen"] == "hijack list").to_numpy()
     diff.loc[not_shown, "hijack_exposure"] = 0.0
+    # The game doesn't show these two, so its picks can't say anything about them
+    in_game = (merged_df["screen"] == "game").to_numpy()
+    diff.loc[in_game, ["reliability", "resale"]] = 0.0
 
     return diff[FEATURE_COLS], merged_df["a_won"].astype(int)

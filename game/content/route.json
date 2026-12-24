@@ -1,0 +1,11 @@
+{
+  "note": "Distances are rounded road distances from Cape Town. Musina is the end of the daily; endless goes on to Cairo.",
+  "stops": [
+    {"name": "Cape Town", "km": 0}, {"name": "Worcester", "km": 110}, {"name": "Laingsburg", "km": 265},
+    {"name": "Beaufort West", "km": 465}, {"name": "Colesberg", "km": 780}, {"name": "Bloemfontein", "km": 1005},
+    {"name": "Kroonstad", "km": 1215}, {"name": "Johannesburg", "km": 1400}, {"name": "Polokwane", "km": 1720},
+    {"name": "Musina", "km": 1930},
+    {"name": "Harare", "km": 2510}, {"name": "Lusaka", "km": 3000}, {"name": "Dodoma", "km": 4650},
+    {"name": "Nairobi", "km": 5350}, {"name": "Addis Ababa", "km": 6950}, {"name": "Khartoum", "km": 8300}, {"name": "Cairo", "km": 10400}
+  ]
+}

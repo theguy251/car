@@ -57,7 +57,8 @@ OTHER_SPELLINGS = {
 # What picks.csv says in "screen" now. The lists say since when the screen shows the levels of
 # car_risk.py, and what fuel or electricity costs this buyer a month
 NEW_SCREEN = "luxury"
-SHOWED_FUEL_COST = ["fuel cost", "brand facts", "range and power", NEW_SCREEN]
+GAME_SCREEN = "game"            # picks from the public game, see game/tools/export_picks.py
+SHOWED_FUEL_COST = ["fuel cost", "brand facts", "range and power", NEW_SCREEN, GAME_SCREEN]
 SOURCED_LEVELS = ["sourced levels", *SHOWED_FUEL_COST]
 
 # Selling at least this many a month without being on a list is a (weak) good sign.

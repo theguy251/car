@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Padkos: pick the car, guess the crowd, drive the N1</title>
+  <meta name="description" content="Pick the car that suits the buyer, guess what the crowd would pick, and drive the N1 from Cape Town to Musina. A free daily game.">
+  <meta name="theme-color" content="#7db8d6">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <!-- the server fills in __ORIGIN__ from PUBLIC_URL -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Padkos">
+  <meta property="og:description" content="Pick the car. Guess the crowd. Drive the N1 to Musina.">
+  <meta property="og:url" content="__ORIGIN__/">
+  <meta property="og:image" content="__ORIGIN__/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An old cream hatchback with suitcases on the roof drives the N1 past baobabs, 65 km from Musina">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="modulepreload" href="/js/api.js">
+  <link rel="modulepreload" href="/js/views.js">
+  <link rel="modulepreload" href="/js/route.js">
+  <link rel="modulepreload" href="/js/scene.js">
+  <link rel="modulepreload" href="/js/sound.js">
+  <link rel="modulepreload" href="/js/share.js">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body class="home">
+  <div id="scene" aria-hidden="true"></div>
+  <header id="hud"></header>
+  <main id="view"></main>
+  <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" role="status"></div>
+  <noscript><p>Padkos needs JavaScript to run. Please switch it on and reload.</p></noscript>
+</body>
+</html>

@@ -78,6 +78,19 @@ class Features(unittest.TestCase):
         self.assertEqual(build({"fuel_type": "Electric"})["resale"], 0)
 
 
+class Pairs(unittest.TestCase):
+    def test_game_picks_say_nothing_about_what_the_game_hides(self):
+        rows = pd.DataFrame([{**BUYER, "luxury": 1, "a_won": 1, "screen": screen,
+                              **{f"{key}_a": value for key, value in CAR.items()},
+                              **{f"{key}_b": value for key, value in {**CAR, "make": "Peugeot", "model": "2008",
+                                                                      "airbags": 4}.items()}}
+                             for screen in ["luxury", "game"]])
+        X, _ = features.build_training_pairs(rows)
+        self.assertTrue((X.loc[0, ["reliability", "resale"]] != 0).all())
+        self.assertTrue((X.loc[1, ["reliability", "resale"]] == 0).all())
+        self.assertEqual(X.loc[1, "airbags"], 2)
+
+
 class ChargingAndMakers(unittest.TestCase):
     def test_every_place_the_app_asks_about(self):
         for province in p1.PROVINCES:
