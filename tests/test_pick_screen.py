@@ -31,7 +31,7 @@ class FuelCost(unittest.TestCase):
                         < shown.loc["byd-sealion-5-comfort-dm-i", "fuel_month"] < petrol["fuel_month"])
 
     def test_only_picks_that_saw_the_cost_use_it(self):
-        picks = pd.DataFrame({"screen": ["sourced levels", "fuel cost", make_picks.NEW_SCREEN],
+        picks = pd.DataFrame({"screen": ["sourced levels", "fuel cost", "brand facts", make_picks.NEW_SCREEN],
                               "province": "Gauteng", "metro": 1,
                               "car_a": "jaecoo-j5-ev", "car_b": "suzuki-fronx-1-5-gl-auto",
                               "fuel_l_100km_a": float("nan"), "fuel_l_100km_b": 5.0})

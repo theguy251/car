@@ -3,6 +3,8 @@
 Run:  python3 src/make_picks.py
       python3 src/make_picks.py --city-families     only families who drive in the city
       python3 src/make_picks.py --commuters         only commuters, e-hailing and highway drivers
+      python3 src/make_picks.py --bakkies           two bakkies, for buyers who work or go camping
+      python3 src/make_picks.py --electric          an electric car against a petrol or diesel one
 Every answer is added to data/picks.csv straight away, so you can stop any time.
 Then run prepare_data.py to turn the picks into training_pairs.csv.
 """
@@ -22,9 +24,10 @@ from risk import DATA, area_risk, body_risk, risk_band
 # screen says what the picker could see: "hijack list" (first 129 picks), "risk" (area risk, and
 # bakkies against other cars), "levels" (the same plus the first version of hijack_target),
 # "sourced levels" (the same with the hijack_target of car_risk.py), "fuel cost" (the same plus what
-# fuel or electricity costs this buyer a month) or "brand facts" (the same plus how many the maker
-# sells, how reliable the make is, the resale value and the public chargers near the buyer). The
-# screens before "brand facts" also had crash stars
+# fuel or electricity costs this buyer a month), "brand facts" (the same plus how many the maker
+# sells, how reliable the make is, the resale value and the public chargers near the buyer) or "range
+# and power" (the same plus the range of cars that plug in, and for two bakkies the gearbox, power
+# and torque). The screens before "brand facts" also had crash stars
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -46,22 +49,32 @@ EVERYDAY_BUYERS = 3
 PLAN_PAIRS = 0.5
 PLAN_GAP = 30_000
 
+# With --electric, both cars cost about the same: at most this share more or less than the electric one
+SAME_PRICE = 0.1
+
 SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
         ("Price (R)", "price"), ("L/100 km", "litres_shown"),
-        ("Fuel (R a month)", "fuel_month"), ("Seats", "seats"),
-        ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
+        ("Fuel (R a month)", "fuel_month"), ("Electric range", "range_shown"), ("Seats", "seats"),
+        ("Boot (litres)", "boot_litres"), ("Gearbox", "gearbox"), ("Power (kW)", "power_kw"),
+        ("Torque (Nm)", "torque_nm"), ("Clearance (mm)", "clearance_mm"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
         ("Warranty (years)", "warranty_years"), ("Service plan (km)", "service_plan_km"),
         ("Make sold a month", "sold_a_month"), ("Make reliability", "reliability"),
         ("Resale (3 years)", "resale"), ("Hijack target", "hijack_target")]
+# Rows that only some pairs need
+IF_ONE_PLUGS_IN = ["range_shown"]
+FOR_TWO_BAKKIES = ["gearbox", "power_kw", "torque_nm"]
+NOT_FOR_TWO_BAKKIES = ["boot_litres"]           # they have a load bin
 
 KEY = """
 Fuel (R a month) is petrol, diesel or electricity for this buyer's distance. Electricity is at the
 home price. Plug-in hybrids are counted as driving 45% of the way on electricity.
+Electric range is what the maker promises on a full battery. Expect less on the highway.
 Public chargers are for electric cars: FEW means that most people there don't have 3 charging places
 within 25 km, so the buyer would depend on charging at home.
 Make sold a month is every car and bakkie the maker sells in South Africa. Make reliability comes from
 studies abroad. Resale is the share of its price that a car still fetches after 3 years.
+Torque is pulling power, for heavy loads and towing.
 Hijack target is about the model, for hijackings:
 - targeted more: at least two companies (insurers, trackers, security) name it
 - some signs: one company names it
@@ -75,12 +88,21 @@ def good_for_picks(cars):
     return cars[known & ~cars["body_type"].isin(NOT_PRIVATE)]
 
 
+def load_choices():
+    """Every car that can come up, with the facts that are the same for all buyers."""
+    cars = add_make_facts(good_for_picks(load_cars()))
+    return cars.assign(name=cars["make"] + " " + cars["model"],
+                       bakkie=cars["body_type"].str.contains("Bakkie"))
+
+
 def add_fuel_cost(choices, buyer, rates):
     """What fuel or electricity costs this buyer a month, to the nearest R10."""
     area = fuel_area(buyer["province"], buyer["metro"])
-    litres = choices["fuel_l_100km"].astype(object).mask(choices["fuel_type"].isin(PLUGS_IN), "plugs in")
+    plugs_in = choices["fuel_type"].isin(PLUGS_IN)
+    range_text = choices["electric_range_km"].map(lambda km: f"{km:.0f} km", na_action="ignore")
     return choices.assign(fuel_month=fuel_cost(choices, rates, buyer["km_month"], area).round(-1),
-                          litres_shown=litres)
+                          litres_shown=choices["fuel_l_100km"].astype(object).mask(plugs_in, "plugs in"),
+                          range_shown=range_text.astype(object).where(plugs_in, "-"))
 
 
 def add_make_facts(cars):
@@ -103,18 +125,56 @@ def commuters(buyers):
     return buyers["area"].isin(["City", "Highway"]) & ~buyers["use"].isin(["Family", "Work/towing"])
 
 
+def bakkie_buyers(buyers):
+    """The buyers that the app recommends bakkies to."""
+    return buyers["use"].isin(["Work/towing", "Adventure"])
+
+
+def electric_cars(cars):
+    """Only those with a known range: nobody can judge an electric car without it."""
+    return cars[cars["fuel_type"].eq("Electric") & cars["electric_range_km"].notna()]
+
+
+def can_go_electric(cars, buyers):
+    """The buyers who can afford an electric car that has enough seats."""
+    return [len(electric_cars(possible_cars(cars, buyer))) > 0 for _, buyer in buyers.iterrows()]
+
+
+def even_over_chargers(buyers):
+    """How often each buyer comes up, so that places with many, some and few chargers each get a
+    third of the picks. The picks can then tell how much the chargers matter."""
+    bands = pd.Series([charging_band(charging_access(*place))
+                       for place in zip(buyers["province"], buyers["metro"])])
+    return (1 / bands.map(bands.value_counts())).tolist()
+
+
+def random_car(cars):
+    """A model first and then one of its variants, so a model with 30 variants doesn't come up more."""
+    variants = cars[cars["name"] == random.choice(list(cars["name"].unique()))]
+    return variants.iloc[random.randrange(len(variants))]
+
+
 def choose_pair(choices, mixed_pairs=MIXED_PAIRS):
-    """Two different models, then one variant of each, so a model with 30 variants doesn't
-    come up more. Bakkies are hijacked more, so bakkie against car comes up more often."""
-    bakkies = list(choices.loc[choices["bakkie"], "name"].unique())
-    others = list(choices.loc[~choices["bakkie"], "name"].unique())
-    if bakkies and others and random.random() < mixed_pairs:
-        pair = [random.choice(bakkies), random.choice(others)]
+    """Two different models. Bakkies are hijacked more, so bakkie against car comes up more often."""
+    bakkies, others = choices[choices["bakkie"]], choices[~choices["bakkie"]]
+    if len(bakkies) and len(others) and random.random() < mixed_pairs:
+        pair = [random_car(bakkies), random_car(others)]
         random.shuffle(pair)        # so the bakkie isn't always car A
-    else:
-        pair = random.sample(bakkies + others, 2)
-    variants = [choices[choices["name"] == name] for name in pair]
-    return [group.iloc[random.randrange(len(group))] for group in variants]
+        return pair
+    a = random_car(choices)
+    return [a, random_car(choices[choices["name"] != a["name"]])]
+
+
+def choose_electric_pair(choices):
+    """An electric car and one that doesn't plug in. Both are the same kind of car and cost about the
+    same, so the pick is about electric or not, and less about everything else."""
+    electric = random_car(electric_cars(choices))
+    others = choices[~choices["fuel_type"].isin(PLUGS_IN)]
+    same_price = (others["price"] - electric["price"]).abs() <= SAME_PRICE * electric["price"]
+    alike = others[same_price & (others["body_type"] == electric["body_type"])]
+    pair = [electric, random_car(others if alike.empty else alike)]
+    random.shuffle(pair)            # so the electric car isn't always car A
+    return pair
 
 
 def choose_plan_pair(choices):
@@ -126,6 +186,36 @@ def choose_plan_pair(choices):
     return a, b
 
 
+def draw_pair(choices, only):
+    """Two cars, chosen in the way that fits the mode."""
+    if only.electric:
+        return choose_electric_pair(choices)
+    if only.city_families and random.random() < PLAN_PAIRS:
+        return choose_plan_pair(choices)
+    # Commuters turned the bakkie down in 16 of the first 17 bakkie-against-car picks, so don't ask
+    # for extra ones
+    return choose_pair(choices, mixed_pairs=0 if only.commuters else MIXED_PAIRS)
+
+
+def judged_before(picks, picker, cars):
+    """What this picker has already judged: which two models, for which buyer."""
+    names = cars.set_index("car_id")["name"]
+    return {(pick.buyer_id, frozenset([names.get(pick.car_a), names.get(pick.car_b)]))
+            for pick in picks[picks["picker"] == picker].itertuples()}
+
+
+def new_pair(draw, buyer_id, seen):
+    """A pair this picker hasn't seen for this buyer. After 50 tries it may be an old one, because a
+    small budget leaves few pairs."""
+    for _ in range(50):
+        a, b = draw()
+        pair = (buyer_id, frozenset([a["name"], b["name"]]))
+        if pair not in seen:
+            break
+    seen.add(pair)
+    return a, b
+
+
 def bakkie_text(a, b):
     """What to show under each car if one is a bakkie and the other a car or SUV, else None."""
     risk_a, risk_b = body_risk(a["body_type"]), body_risk(b["body_type"])
@@ -133,6 +223,13 @@ def bakkie_text(a, b):
         return None
     higher = f"hijacked about {max(risk_a, risk_b) / min(risk_a, risk_b):.1f}x as often"
     return (higher, "less often") if risk_a > risk_b else ("less often", higher)
+
+
+def rows_for(a, b):
+    """The rows of SHOW that say something about this pair."""
+    hide = [] if {a["fuel_type"], b["fuel_type"]} & set(PLUGS_IN) else IF_ONE_PLUGS_IN
+    hide = hide + (NOT_FOR_TWO_BAKKIES if a["bakkie"] and b["bakkie"] else FOR_TWO_BAKKIES)
+    return [(label, column) for label, column in SHOW if column not in hide]
 
 
 def show(value):
@@ -150,28 +247,40 @@ def main():
                        help="only show families who drive in the city")
     group.add_argument("--commuters", action="store_true",
                        help="only show commuters, e-hailing and highway drivers")
+    group.add_argument("--bakkies", action="store_true",
+                       help="always show two bakkies, for buyers who work or go camping")
+    group.add_argument("--electric", action="store_true",
+                       help="always show an electric car against a petrol or diesel one")
     only = parser.parse_args()
 
-    cars = add_make_facts(good_for_picks(load_cars()))
-    rates = load_rates()
-    cars["name"] = cars["make"] + " " + cars["model"]
+    cars, rates = load_choices(), load_rates()
     buyers = pd.read_csv(DATA / "buyers.csv")
     if only.city_families:
         buyers = buyers[city_families(buyers)]
     elif only.commuters:
         buyers = buyers[commuters(buyers)]
-    cars["bakkie"] = cars["body_type"].str.contains("Bakkie")
+    elif only.bakkies:
+        buyers = buyers[bakkie_buyers(buyers)]
+        cars = cars[cars["bakkie"]]
+    elif only.electric:
+        buyers = buyers[can_go_electric(cars, buyers)]
     risks = {b.buyer_id: area_risk(b.province, b.metro) for b in buyers.itertuples()}
 
     gravel_or_work = (buyers["area"] == "Gravel/farm") | (buyers["use"] == "Work/towing")
     how_often = [1 if known else EVERYDAY_BUYERS for known in gravel_or_work]
+    if only.bakkies:
+        how_often = [1] * len(buyers)
+    elif only.electric:
+        how_often = even_over_chargers(buyers)
     picker = input("Your initials: ").strip().upper()
     print(KEY)
 
     picks_file = DATA / "picks.csv"
     is_new = not picks_file.exists()
+    seen = set()
     if not is_new:
         old = pd.read_csv(picks_file)
+        seen = judged_before(old, picker, cars)
         if "screen" not in old:         # made before this column existed
             old.assign(screen="hijack list").to_csv(picks_file, index=False)
     with open(picks_file, "a", newline="") as f:
@@ -184,14 +293,7 @@ def main():
             choices = add_fuel_cost(possible_cars(cars, buyer), buyer, rates)
             if choices["name"].nunique() < 2:
                 continue
-            if only.city_families and random.random() < PLAN_PAIRS:
-                a, b = choose_plan_pair(choices)
-            elif only.commuters:
-                # Commuters turned the bakkie down in 16 of the first 17 bakkie-against-car picks,
-                # so don't ask for extra ones
-                a, b = choose_pair(choices, mixed_pairs=0)
-            else:
-                a, b = choose_pair(choices)
+            a, b = new_pair(lambda: draw_pair(choices, only), buyer["buyer_id"], seen)
 
             print(f"\n=== {buyer['description']} ===")
             print(f"Budget R{buyer['budget']:,}, {buyer['seats']} seats, {buyer['area']}, "
@@ -201,7 +303,7 @@ def main():
                   for crime, risk in risks[buyer["buyer_id"]].items())
                   + f", public chargers {chargers.upper()}\n")
             print(f"{'':18}{'A: ' + a['name']:38}B: {b['name']}")
-            for label, column in SHOW:
+            for label, column in rows_for(a, b):
                 print(f"{label:18}{show(a[column])[:36]:38}{show(b[column])[:36]}")
             if bakkie_text(a, b):
                 risk_a, risk_b = bakkie_text(a, b)
