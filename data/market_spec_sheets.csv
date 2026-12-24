@@ -2538,9 +2538,9 @@ Lamborghini,Urus,SE$,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/aut
 Lamborghini,Urus,SE$,electric_range_km,60,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/335129/,WLTP
 Lamborghini,Urus,Performante,seats,5,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/353846/,
 Lamborghini,Urus,Performante,electric_range_km,60,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/urus/1generation-facelift/353846/,WLTP
-Bentley,Continental,GTC$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,
-Bentley,Continental,GTC$,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,
-Bentley,Continental,GTC$,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,WLTP
+Bentley,Continental,GTC( S)?$,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,
+Bentley,Continental,GTC( S)?$,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,
+Bentley,Continental,GTC( S)?$,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339903/,WLTP
 Bentley,Continental,GTC Speed,seats,4,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339904/,
 Bentley,Continental,GTC Speed,boot_litres,134,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339904/,
 Bentley,Continental,GTC Speed,electric_range_km,82,spec site,https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bentley/continental/5generation/339904/,WLTP
