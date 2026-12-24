@@ -12,13 +12,22 @@ import predict
 
 class Reasons(unittest.TestCase):
     def test_price_reasons_match_the_price(self):
-        cars = pd.read_csv(predict.DATA / "market_cars_clean.csv", low_memory=False)
+        cars = predict.load_cars()
         for buyer in pd.read_csv(predict.DATA / "buyers.csv").to_dict("records"):
             scored = predict.score_cars(predict.hard_filter(cars, buyer), buyer)
             typical = scored["price"].median()
             text = scored["why"] + " " + scored["watch_out"]
             self.assertTrue((scored.loc[text.str.contains("cheaper than"), "price"] <= typical).all())
             self.assertTrue((scored.loc[text.str.contains("pricier than"), "price"] >= typical).all())
+
+    def test_electric_cars_get_credit_for_cheap_energy(self):
+        cars = predict.load_cars()
+        buyer = pd.read_csv(predict.DATA / "buyers.csv").iloc[-1].to_dict()
+        electric = cars[cars["car_id"].eq("jaecoo-j5-ev")]
+        thirsty = electric.assign(car_id="thirsty", kwh_100km=60.0)
+        scored = predict.score_cars(pd.concat([electric, thirsty]), buyer).set_index("car_id")
+        self.assertGreater(scored.loc["jaecoo-j5-ev", "score"], scored.loc["thirsty", "score"])
+        self.assertNotIn("running cost", scored.loc["jaecoo-j5-ev", "not_known"])
 
     def test_a_higher_price_earns_few_points(self):
         weights = json.loads(predict.MODEL_PATH.read_text())

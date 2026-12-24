@@ -17,6 +17,7 @@ from prepare_data import DATA
 NOT_PRIVATE = ["Panel van", "Minibus"]
 PETROL = ["Petrol", "Hybrid"]
 DIESEL = ["Diesel", "Diesel mild hybrid"]
+PLUGS_IN = ["Electric", "Plug-in hybrid"]
 
 # True adds a maintenance column, from the SARS rates, and counts it in the total
 INCLUDE_MAINTENANCE = False
@@ -63,15 +64,25 @@ def instalment(price, yearly_rate, months, deposit=0):
 def fuel_cost(cars, rates, km_month, area="inland"):
     """Litres (or kWh) per 100 km x distance x price. area is "inland" or "coast".
 
-    Blank for plug-in hybrids: their official litres assume a full battery, so would mislead.
+    Plug-in hybrids drive part of the way on electricity (phev_electric_share) and the rest on
+    petrol with an empty battery. Their official litres assume a full battery, so would mislead.
     """
     kind = cars["fuel_type"]
+    share = rates["phev_electric_share"]
+    plug_in_hybrid = (share * cars["kwh_100km"].fillna(rates["phev_kwh_100km"]) * rates["electricity_home"]
+                      + (1 - share) * cars["battery_empty_l_100km"] * rates[f"petrol_95_{area}"])
     per_100km = np.select(
-        [kind.isin(PETROL), kind.isin(DIESEL), kind.eq("Electric")],
+        [kind.isin(PETROL), kind.isin(DIESEL), kind.eq("Electric"), kind.eq("Plug-in hybrid")],
         [cars["fuel_l_100km"] * rates[f"petrol_95_{area}"],
          cars["fuel_l_100km"] * rates[f"diesel_50ppm_{area}"],
-         cars["kwh_100km"] * rates["electricity_home"]], default=np.nan)
+         cars["kwh_100km"] * rates["electricity_home"], plug_in_hybrid], default=np.nan)
     return pd.Series(per_100km * km_month / 100, index=cars.index)
+
+
+def comparable_litres(cars, rates, area="inland"):
+    """L/100 km, and for cars that plug in the litres of petrol that cost as much as their energy."""
+    as_petrol = fuel_cost(cars, rates, 100, area) / rates[f"petrol_95_{area}"]
+    return cars["fuel_l_100km"].where(~cars["fuel_type"].isin(PLUGS_IN), as_petrol)
 
 
 def maintenance_cost(price, km_month):

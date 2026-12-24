@@ -13,12 +13,14 @@ from datetime import datetime
 
 import pandas as pd
 
+from monthly_cost import PLUGS_IN, fuel_area, fuel_cost, load_cars, load_rates
 from prepare_data import NEW_SCREEN
 from risk import DATA, area_risk, body_risk, risk_band
 
 # screen says what the picker could see about crime: "hijack list" (first 129 picks),
 # "risk" (area risk, and bakkies against other cars), "levels" (the same plus the first version of
-# hijack_target) or "sourced levels" (the same with the hijack_target of car_risk.py)
+# hijack_target), "sourced levels" (the same with the hijack_target of car_risk.py) or "fuel cost"
+# (the same plus what fuel or electricity costs this buyer a month)
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
 
 # Not cars that a private buyer looks for
@@ -41,13 +43,16 @@ PLAN_PAIRS = 0.5
 PLAN_GAP = 30_000
 
 SHOW = [("Variant", "variant"), ("Body", "body_type"), ("Fuel", "fuel_type"),
-        ("Price (R)", "price"), ("L/100 km", "fuel_l_100km"), ("Seats", "seats"),
+        ("Price (R)", "price"), ("L/100 km", "litres_shown"),
+        ("Fuel (R a month)", "fuel_month"), ("Seats", "seats"),
         ("Boot (litres)", "boot_litres"), ("Clearance (mm)", "clearance_mm"),
         ("Driven wheels", "driven_wheels"), ("Airbags", "airbags"),
         ("Crash stars", "crash_stars"), ("Warranty (years)", "warranty_years"),
         ("Service plan (km)", "service_plan_km"), ("Hijack target", "hijack_target")]
 
 KEY = """
+Fuel (R a month) is petrol, diesel or electricity for this buyer's distance. Electricity is at the
+home price. Plug-in hybrids are counted as driving 45% of the way on electricity.
 Hijack target is about the model, for hijackings and not crashes:
 - targeted more: at least two companies (insurers, trackers, security) name it
 - some signs: one company names it
@@ -59,6 +64,14 @@ def good_for_picks(cars):
     """Private cars with their main figures known. Crash stars and boot may still be blank."""
     known = cars[MUST_KNOW].notna().all(axis=1) & (cars["fuel_status"] != "not verified")
     return cars[known & ~cars["body_type"].isin(NOT_PRIVATE)]
+
+
+def add_fuel_cost(choices, buyer, rates):
+    """What fuel or electricity costs this buyer a month, to the nearest R10."""
+    area = fuel_area(buyer["province"], buyer["metro"])
+    litres = choices["fuel_l_100km"].astype(object).mask(choices["fuel_type"].isin(PLUGS_IN), "plugs in")
+    return choices.assign(fuel_month=fuel_cost(choices, rates, buyer["km_month"], area).round(-1),
+                          litres_shown=litres)
 
 
 def possible_cars(cars, buyer):
@@ -124,7 +137,8 @@ def main():
                        help="only show commuters, e-hailing and highway drivers")
     only = parser.parse_args()
 
-    cars = good_for_picks(pd.read_csv(DATA / "market_cars_clean.csv", low_memory=False)).copy()
+    cars = good_for_picks(load_cars()).copy()
+    rates = load_rates()
     cars["name"] = cars["make"] + " " + cars["model"]
     buyers = pd.read_csv(DATA / "buyers.csv")
     if only.city_families:
@@ -152,7 +166,7 @@ def main():
         done = 0
         while True:
             buyer = buyers.iloc[random.choices(range(len(buyers)), weights=how_often)[0]]
-            choices = possible_cars(cars, buyer)
+            choices = add_fuel_cost(possible_cars(cars, buyer), buyer, rates)
             if choices["name"].nunique() < 2:
                 continue
             if only.city_families and random.random() < PLAN_PAIRS:

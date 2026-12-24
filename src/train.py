@@ -17,6 +17,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from features import FEATURE_COLS, build_training_pairs, clean_cars
+from monthly_cost import comparable_litres, fuel_area, load_cars, load_rates
+from prepare_data import NEW_SCREEN
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 # How much a higher price may add. The score moves by 0.1 at most when a car costs a quarter of the
@@ -35,6 +37,22 @@ def make_pipeline(C):
     ])
 
 
+def add_fuel_costs_shown(merged):
+    """Picks made with the fuel cost on the screen get the same fuel figures as the app's ranking,
+    also for cars that plug in. For older picks those stay blank: the picker saw "not known"."""
+    cars, rates = load_cars(), load_rates()
+    showed = merged["screen"].eq(NEW_SCREEN)
+    areas = pd.Series([fuel_area(*place) for place in zip(merged["province"], merged["metro"])],
+                      index=merged.index)
+    for area in ["inland", "coast"]:
+        litres = pd.Series(comparable_litres(cars, rates, area).to_numpy(), index=cars["car_id"])
+        rows = showed & areas.eq(area)
+        for side in ["a", "b"]:
+            shown = merged[f"car_{side}"].map(litres)
+            merged[f"fuel_l_100km_{side}"] = merged[f"fuel_l_100km_{side}"].mask(rows, shown)
+    return merged
+
+
 def load_pairs():
     """Every pick with the buyer and the figures of both cars (ending in _a and _b)."""
     picks = pd.read_csv(DATA / "training_pairs.csv")
@@ -48,7 +66,7 @@ def load_pairs():
     lost = merged["car_id_a"].isna() | merged["car_id_b"].isna()
     if lost.any():
         raise ValueError(f"{lost.sum()} picks have a car that is in neither car table")
-    return merged
+    return add_fuel_costs_shown(merged)
 
 
 def choose_C(X, y, groups):

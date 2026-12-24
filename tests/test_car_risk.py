@@ -63,7 +63,7 @@ class CarRisk(unittest.TestCase):
         cars = pd.concat([pd.read_csv(prep.DATA / name, low_memory=False)
                           for name in ["cars_clean.csv", "market_cars_clean.csv"]])
         shown = pd.Series((prep.first_hijack_target(cars) == "targeted more").astype(int), cars["car_id"])
-        old = pairs[pairs["screen"] != prep.NEW_SCREEN]
+        old = pairs[~pairs["screen"].isin(prep.SOURCED_LEVELS)]
         right = old["car_a"].map(shown) - old["car_b"].map(shown)
         self.assertEqual(old["targeted_diff"].tolist(), right.tolist())
 
