@@ -3,7 +3,7 @@
 Run:  python3 game/tools/merge_pictures.py
 Reads content/cars-*.json (one file per batch of photographs) and content/places.json. Writes
   content/cars.json      which cars have a picture: tools/build_content.py uses only those
-  public/credits.json    what credits.html shows
+  public/credits.json    what photos.html shows
 Most licences ask for the photographer's name, a link, and that changes are mentioned, so a picture without
 those stops the script.
 """

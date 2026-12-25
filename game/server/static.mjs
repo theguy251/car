@@ -35,9 +35,13 @@ function pickEncoding(header = '') {
   return ['br', 'gzip'].find((name) => accepted.includes(name)) ?? null;
 }
 
-export function createStatic(folder, { publicUrl }) {
+export function createStatic(folder, { publicUrl, owner = {} }) {
   const cache = new Map(); // real path -> {stamp, body, etag, br, gzip}
-  const origin = escapeHtml(publicUrl);
+  // What the server fills in, per page.
+  const blanks = {
+    'index.html': { __ORIGIN__: publicUrl },
+    'privacy.html': { __OWNER__: owner.name || 'the makers of Padkos', __EMAIL__: owner.email || 'not-filled-in@localhost' },
+  };
 
   /** The real path of a file inside the folder, or null. Also stops symlinks that lead out of it. */
   async function locate(urlPath) {
@@ -46,19 +50,19 @@ export function createStatic(folder, { publicUrl }) {
     try {
       const root = await realpath(folder);
       const file = await realpath(join(root, urlPath.endsWith('/') ? `${urlPath}index.html` : urlPath));
-      return file.startsWith(root + sep) ? { file, isIndex: file === join(root, 'index.html') } : null;
+      return file.startsWith(root + sep) ? { file, blanks: blanks[file.slice(root.length + 1)] } : null;
     } catch {
       return null;
     }
   }
 
-  async function read({ file, isIndex }) {
+  async function read({ file, blanks: fill }) {
     const info = await stat(file);
     if (!info.isFile() || !TYPES[extname(file)]) return null;
     const stamp = `${info.mtimeMs}-${info.size}`;
     if (cache.get(file)?.stamp !== stamp) {
       let body = await readFile(file);
-      if (isIndex) body = Buffer.from(body.toString('utf8').replaceAll('__ORIGIN__', () => origin));
+      if (fill) body = Buffer.from(body.toString('utf8').replace(/__[A-Z]+__/g, (name) => (fill[name] === undefined ? name : escapeHtml(fill[name]))));
       cache.set(file, { stamp, body, etag: createHash('sha256').update(body).digest('base64url').slice(0, 22) });
     }
     return cache.get(file);

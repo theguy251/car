@@ -20,6 +20,9 @@
   --btn-hi: #e2ebf2;
   --btn-lo: #7e92a8;
   --soil: #a53d25;
+  --gold: #c8922a;       /* old gold, for a buyer who wants luxury: never on something you can press */
+  --gold-hi: #f6dd92;
+  --gold-lo: #8a5a12;
 
   /* Jersey 10 has one dot per CSS pixel at 18.667px. Only whole and half steps of that. */
   --t1: 1.16667rem;
@@ -33,6 +36,7 @@
   --gut: calc(var(--px) * 4);
   --hud: 50px;
   --o: 2px;              /* outline of text that stands on the scene */
+  --row: 28px;           /* a fact */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,7 +74,7 @@ a { color: inherit; }
     inset 0 var(--px) var(--hi), inset 0 calc(var(--px) * -1) var(--lo), var(--ring);
 }
 .win { animation: open 0.16s steps(4) backwards; }
-@keyframes open { from { clip-path: inset(50% calc(var(--px) * -1)); } to { clip-path: inset(calc(var(--px) * -1)); } }
+@keyframes open { from { clip-path: inset(50% calc(var(--px) * var(--rim, -1))); } to { clip-path: inset(calc(var(--px) * var(--rim, -1))); } }
 
 .btn, .icon-btn { --lift: calc(var(--px) * -2); display: grid; place-items: center; position: relative; }
 .btn {
@@ -102,7 +106,7 @@ kbd { display: none; font: inherit; }
   --ring: 0 0 0 calc(var(--px) * 4) var(--ink); outline: calc(var(--px) * 2) solid #fff; outline-offset: var(--px);
   box-shadow: 0 calc(var(--px) * -1) var(--ink), 0 var(--px) var(--ink), calc(var(--px) * -1) 0 var(--ink), var(--px) 0 var(--ink), inset 0 var(--px) var(--hi), inset 0 var(--lift, calc(var(--px) * -1)) var(--lo), var(--ring);
 }
-.scroll:focus-visible, .pop-body:focus-visible { box-shadow: none; outline-color: var(--ink); outline-offset: calc(var(--px) * -2); }
+.pop-body:focus-visible { box-shadow: none; outline-color: var(--ink); outline-offset: calc(var(--px) * -2); }
 h1:focus-visible, h2:focus-visible, .wait p:focus-visible { outline: none; box-shadow: none; }
 
 /* ---------- top bar */
@@ -125,7 +129,7 @@ h1:focus-visible, h2:focus-visible, .wait p:focus-visible { outline: none; box-s
 
 /* ---------- the two cars */
 .top { flex: none; display: flex; flex-direction: column; }
-.stage { --zoom: 1; margin: 0 calc(var(--gut) * -1); display: flex; justify-content: center; align-items: flex-start; padding-top: calc(var(--px) * var(--vista, 22)); }
+.stage { --zoom: 1; margin: 0 calc(var(--gut) * -1); display: flex; justify-content: center; align-items: flex-start; padding-top: calc(var(--px) * 6); }
 .car { position: relative; width: calc(var(--px) * 86 * var(--zoom)); flex: none; text-align: center; }
 .spr { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: calc(var(--px) * 52 * var(--zoom)); }
 .body { position: relative; flex: none; width: calc(var(--px) * var(--w, 86) * var(--zoom)); height: calc(var(--px) * var(--h, 46) * var(--zoom)); }
@@ -158,28 +162,35 @@ h1:focus-visible, h2:focus-visible, .wait p:focus-visible { outline: none; box-s
 .buyer h1, .trouble h1 { font-size: var(--t2); line-height: 0.9286; text-wrap: balance; }
 .needs { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 4px 0 0; padding: 0; list-style: none; line-height: 1.0714; color: var(--dim); }
 .needs b { color: var(--ink); }
-.recap, .note { color: var(--dim); }
 .question { margin-top: 5px; }
 .question span { color: var(--dim); }
 
-.facts { flex: 0 1 auto; min-height: 9.5rem; position: relative; display: flex; margin: calc(var(--px) * 3) 0 calc(var(--px) * 6); }
-.scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin: var(--px) 0; scrollbar-width: none; }
-.scroll::-webkit-scrollbar { display: none; }
-.facts table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
-.facts .mid { width: 34%; }
-.facts tbody tr { height: 32px; }
-.facts tbody tr:nth-child(odd) { background: var(--band); }
-.facts td, .facts th { padding: 4px 3px; font-weight: 400; overflow-wrap: break-word; }
-.facts th { color: var(--dim); }
-.facts td small { display: block; color: var(--dim); }
-.facts .unknown { color: var(--dim); }
-.same { padding: 8px 12px 0; }
-.same:last-child { padding-bottom: 12px; }
-.same b { color: var(--dim); }
-.more-mark { display: none; position: absolute; top: calc(100% - var(--px) * 2); left: 50%; margin-left: calc(var(--px) * -9); width: calc(var(--px) * 18); height: calc(var(--px) * 6); place-items: center; background: var(--win); box-shadow: 0 var(--px) var(--ink), calc(var(--px) * -1) 0 var(--ink), var(--px) 0 var(--ink); }
-.has-more .more-mark { display: grid; }
-.more-mark .sign { animation: nod 1s steps(1) infinite; }
-@keyframes nod { 50% { transform: translateY(var(--px)); } }
+/* The facts: a short table with a button under it, and the whole one in a window of its own. */
+.facts { margin: calc(var(--px) * 3) 0 calc(var(--px) * 6); }
+.table { container-type: inline-size; }
+.facts .table { margin-top: var(--px); }
+.table table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.table .mid { width: 28%; }
+.table tbody tr { height: var(--row); }
+.table tbody tr:nth-child(odd) { background: var(--band); }
+.table td, .table th { padding: 3px 1px; font-weight: 400; overflow-wrap: break-word; text-wrap: balance; }
+.table tbody th, .table .group, .table .unknown { color: var(--dim); }
+.table b, .table small { white-space: nowrap; }
+.table .group { display: block; white-space: normal; }
+.facts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the names are on the road */
+.all { width: 100%; min-height: 40px; font-size: var(--t1); line-height: 1; }
+@container (max-width: 21rem) { .table .mid { width: 32%; } } /* or the labels break in the middle of a word */
+@container (max-width: 14rem) { /* large text: the label goes above its two values */
+  .table table, .table tbody, .table thead { display: block; }
+  .table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table tbody tr { padding: 4px 0; height: auto; }
+  .table tbody th { grid-area: 1 / 1 / 2 / 3; }
+  .table thead td { display: none; }
+}
+.roomy { --row: 40px; }
+.roomy .stage { padding-top: calc(var(--px) * 22); }
+.roomy .table td { font-size: var(--t2); line-height: 0.857; }
+.roomy .table small { font-size: var(--t1); }
 
 .bar { display: grid; gap: calc(var(--px) * 5); }
 .choose { grid-template-columns: minmax(0, 1fr) minmax(68px, min-content) minmax(0, 1fr); }
@@ -187,14 +198,46 @@ h1:focus-visible, h2:focus-visible, .wait p:focus-visible { outline: none; box-s
 .skip { font-size: var(--t1); line-height: 1; padding-inline: 2px; }
 .choice.long { padding-inline: 4px; }
 @media (max-width: 22em) { .choice.wordy { font-size: var(--t1); } } /* "Destinator" stays in one piece */
-.snug .question-box h1 { font-size: var(--t1); }
+.snug :is(h1, .name) { font-size: var(--t1); line-height: 1; }
+.pick.snug { --row: 22px; }
+.pick.snug .stage { padding-top: calc(var(--px) * 2); }
+.pick.snug .spr { height: calc(var(--px) * var(--high, 46)); }
+.snug .table :is(td, th) { padding-block: 1px; }
+.snug .all { min-height: 32px; }
+.snug .choose .btn { min-height: 44px; padding-block: 4px calc(var(--px) * 3); }
 .make { display: none; }
+
+/* ---------- the buyer's light. The scene has it from scene.js; what stands on the scene gets the same, and both cars exactly alike.
+   Sepia is the warm light and takes from the paint what saturate gives back, so a blue car stays blue. */
+[data-mood="gold"] { --light: brightness(0.9) sepia(0.42) saturate(1.7); }
+[data-mood="goldsoft"] { --light: brightness(0.93) sepia(0.28) saturate(1.4); }
+[data-mood="dust"] { --light: contrast(0.92) brightness(0.97) sepia(0.34) saturate(1.3); }
+[data-mood="dusk"] { --light: brightness(0.77) saturate(0.92); }
+.body img, .lot canvas { filter: var(--light, none); transition: filter 0.48s steps(4); } /* as long as the scene takes */
+/* A frame of old gold around the buyer who wants luxury, light from the top left, with a stud in each corner. Premium: one line. */
+[data-mood="gold"] .buyer {
+  --rim: -3; position: relative; margin-top: calc(var(--px) * 2);
+  box-shadow: inset var(--px) var(--px) var(--gold-lo), inset calc(var(--px) * -1) calc(var(--px) * -1) var(--gold-hi), 0 0 0 var(--px) var(--gold),
+    calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--px) var(--gold-hi), var(--px) var(--px) 0 var(--px) var(--gold-lo), 0 0 0 calc(var(--px) * 2) var(--gold),
+    0 calc(var(--px) * -1) 0 calc(var(--px) * 2) var(--ink), 0 var(--px) 0 calc(var(--px) * 2) var(--ink), calc(var(--px) * -1) 0 0 calc(var(--px) * 2) var(--ink), var(--px) 0 0 calc(var(--px) * 2) var(--ink);
+}
+[data-mood="gold"] .buyer::before {
+  --stud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%231b1730' d='M1 0h5v1h1v5h-1v1h-5v-1h-1v-5h1z'/%3E%3Cpath fill='%23c8922a' d='M1 1h5v5h-5z'/%3E%3Cpath fill='%23f6dd92' d='M1 1h4v1h-3v3h-1zM3 3h1v1h-1z'/%3E%3Cpath fill='%238a5a12' d='M6 6h-4v-1h3v-3h1z'/%3E%3C/svg%3E");
+  content: ""; position: absolute; inset: calc(var(--px) * -3); pointer-events: none;
+  background: var(--stud) 0 0, var(--stud) 100% 0, var(--stud) 0 100%, var(--stud) 100% 100%; background-size: calc(var(--px) * 7) calc(var(--px) * 7); background-repeat: no-repeat;
+}
+[data-mood="goldsoft"] .buyer {
+  --rim: -2;
+  box-shadow: inset 0 var(--px) var(--hi), inset 0 calc(var(--px) * -1) var(--lo),
+    calc(var(--px) * -1) calc(var(--px) * -1) var(--gold-hi), var(--px) var(--px) var(--gold-lo), 0 0 0 var(--px) var(--gold),
+    0 calc(var(--px) * -1) 0 var(--px) var(--ink), 0 var(--px) 0 var(--px) var(--ink), calc(var(--px) * -1) 0 0 var(--px) var(--ink), var(--px) 0 0 var(--px) var(--ink);
+}
 
 /* ---------- guess: a question in a window, and a car park on the ground that fills up */
 .quiz { position: relative; z-index: 2; flex: none; }
 .question-box { padding: calc(var(--px) * 4) calc(var(--px) * 5); }
 .question-box h1 { font-size: var(--t2); line-height: 0.9286; text-wrap: balance; }
-.question-box p { color: var(--dim); margin-top: 4px; }
+.question-box p { color: var(--dim); margin-top: 4px; text-wrap: balance; }
 .question-box b { color: var(--ink); }
 .answer { padding: 0 calc(var(--px) * 5); margin: var(--px) 0; }
 .answer h2, .answer .verdict b { font-size: var(--t2); line-height: 1; }
@@ -213,6 +256,7 @@ h1:focus-visible, h2:focus-visible, .wait p:focus-visible { outline: none; box-s
 .flag { position: absolute; left: calc(100% + 1px); transform: translateY(-50%); line-height: 1; }
 .guess .stage { padding-top: calc(var(--px) * 9); padding-bottom: 1.8rem; }
 .spr .marker { margin-bottom: calc(var(--px) * 2); animation: nod 0.8s steps(1) infinite; position: relative; z-index: 1; flex: none; }
+@keyframes nod { 50% { transform: translateY(var(--px)); } }
 .guess-bar { grid-template-columns: 1fr 1fr; }
 .btn.big { min-height: 60px; font-size: min(var(--t3), 12vw); display: flex; justify-content: center; align-items: center; gap: 12px; }
 .jolt { animation: jolt 0.24s steps(1); }
@@ -264,7 +308,7 @@ h1:focus-visible, h2:focus-visible, .wait p:focus-visible { outline: none; box-s
 .trouble { padding: calc(var(--px) * 6); }
 .trouble p { margin-top: 6px; }
 
-/* ---------- choosing and guessing fill the screen exactly; the table scrolls inside its window */
+/* ---------- choosing and guessing fill the screen exactly; nothing scrolls */
 body.picking, body.guessing { height: 100vh; height: 100dvh; }
 #view, .pick, .guess { min-height: 0; }
 .pick .top { flex: 1 0 auto; }
@@ -272,20 +316,20 @@ body.picking, body.guessing { height: 100vh; height: 100dvh; }
 .screen { --shape: tall; width: 100%; max-width: 46rem; margin-inline: auto; }
 
 @media (max-height: 40em) and (orientation: portrait) { /* short phones: less air */
-  :root { --hud: 44px; }
-  .pick .stage { padding-top: calc(var(--px) * 6); }
+  :root { --hud: 44px; --row: 26px; }
   .guess .stage { padding-top: calc(var(--px) * 2); padding-bottom: 1.5rem; }
   .guess .spr { height: calc(var(--px) * 46); }
   .spr .marker { margin-bottom: calc(var(--px) * -5); }
   .lot { padding-top: calc(var(--px) * 2); }
-  .facts { min-height: 4.4rem; margin-bottom: calc(var(--px) * 5); }
-  .facts td, .facts th { padding-inline: 1px; }
-  .facts .mid { width: 36%; }
+  .pick .spr { height: calc(var(--px) * 46); }
+  .facts { margin-bottom: calc(var(--px) * 5); }
+  .table td, .table th { padding-block: 2px; }
+  .all { min-height: 36px; }
+  .choose .btn { min-height: 50px; }
   .buyer { padding: calc(var(--px) * 3) calc(var(--px) * 4); margin-bottom: calc(var(--px) * 2); }
   .question-box, .foot { padding-block: 4px; }
   .figure { min-height: 0; }
   .num { font-size: var(--t4); }
-  .figure p span + span { display: none; } /* the line is painted on the tar with its number */
   .question.again { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* read out, but the room goes to the facts */
   .needs { gap: 0 9px; }
   .btn.big { min-height: 52px; }
@@ -293,17 +337,7 @@ body.picking, body.guessing { height: 100vh; height: 100dvh; }
 
 /* ---------- whatever the reason, when it doesn't fit the page scrolls and nothing is fixed (main.js sets this) */
 body.tall { height: auto; }
-.tall .facts { flex: none; max-height: none; }
-.tall .scroll { overflow: visible; }
-.tall .stage { flex: none; }
-.tall .more-mark { display: none; }
 .tall .screen { max-width: 26rem; }
-.tall .facts { container-type: inline-size; }
-@container (max-width: 14rem) { /* large text: the label goes above its two values */
-  .tall .facts table, .tall .facts tbody { display: block; }
-  .tall .facts tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 4px 0; height: auto; }
-  .tall .facts tbody th { grid-area: 1 / 1 / 2 / 3; }
-}
 
 /* ---------- a phone on its side: the cars on the left, what you read and press on the right */
 @media (orientation: landscape) and (max-height: 35.9em) and (max-width: 44em) { .choice { font-size: var(--t1); } }
@@ -328,7 +362,7 @@ body.tall { height: auto; }
   .car { width: calc(50% - var(--px)); }
   .body { margin: 0 calc(var(--px) * -2); }
   .buyer { margin-bottom: 0; }
-  body:not(.tall) .facts { grid-area: 1 / 2; margin-top: 0; min-height: 0; align-self: start; max-height: calc(100% - var(--px) * 6); }
+  body:not(.tall) .facts { grid-area: 1 / 2; margin-top: 0; align-self: end; }
   body:not(.tall) .guess { grid-template-rows: auto minmax(0, 1fr) auto; }
   body:not(.tall) .quiz { grid-area: 1 / 1; margin-top: calc(var(--hud) - var(--px) * 4); }
   body:not(.tall) .guess .stage { grid-area: 2 / 1 / 4 / 2; align-self: end; padding-top: 0; }
@@ -349,21 +383,18 @@ body.tall { height: auto; }
   .hud-km .next { display: block; margin: 2px 0 0; font-size: var(--t1); }
   .icon-btn { width: 42px; min-height: 42px; }
   .screen, .tall .screen { --shape: wide; padding-inline: 20px; max-width: none; }
-  .pick { display: grid; grid-template: auto minmax(auto, 1fr) minmax(0, auto) auto / minmax(0, 1fr) minmax(0, 29rem) minmax(0, 1fr); column-gap: 24px; } /* what is left goes to the view above the cars */
+  .pick { display: grid; grid-template: auto minmax(auto, 1fr) auto auto / minmax(0, 1fr) minmax(0, 29rem) minmax(0, 1fr); column-gap: 24px; } /* what is left goes to the view above the cars */
   .guess { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 24px; }
   .pick .top, .choose { display: contents; }
-  .buyer, .quiz { grid-area: 1 / 1 / 2 / 4; justify-self: center; width: min(100% - 34rem, 44rem); min-width: min(100%, 30rem); margin: calc(var(--hud) * -1 + 14px) 0 0; }
+  .pick .buyer, .quiz { grid-area: 1 / 1 / 2 / 4; justify-self: center; width: min(100% - 34rem, 44rem); min-width: min(100%, 30rem); margin: calc(var(--hud) * -1 + 14px) 0 0; }
   .buyer { text-align: center; padding-block: calc(var(--px) * 2) calc(var(--px) * 3); }
-  .needs { justify-content: center; gap: 0 20px; }
+  .buyer .needs { justify-content: center; gap: 0 20px; }
   .question { margin-top: 2px; }
   .pick .stage { grid-area: 2 / 1 / 3 / 4; align-self: end; margin: 0; padding-top: 14px; gap: calc(var(--px) * 4); }
   .pick .spr { height: calc(var(--px) * var(--high, 50) * var(--zoom)); }
   .pick .name { display: none; } /* it is on the button right under the car */
-  .pick .facts { grid-area: 3 / 2; align-self: start; margin: calc(var(--px) * 5) 0 calc(var(--px) * 4); min-height: 0; max-height: calc(100% - var(--px) * 9); }
-  .facts tbody tr { height: 26px; }
-  .facts td, .facts th { padding-block: 2px; }
-  .same { padding: 4px 12px 0; }
-  .same:last-child { padding-bottom: 6px; }
+  .pick .facts { grid-area: 3 / 2; align-self: start; margin: calc(var(--px) * 5) 0 calc(var(--px) * 4); }
+  .roomy { --row: 44px; }
   .choice { grid-row: 3; align-self: start; margin-top: calc(var(--px) * 5); min-height: 76px; font-size: var(--t2); }
   .choice:first-child { grid-column: 1; } .choice:last-child { grid-column: 3; }
   .choice, .choice.long { padding-inline: 14px; }
@@ -390,7 +421,7 @@ body.tall { height: auto; }
   dialog.pop { width: min(46rem, 100vw - 40px); }
   .stuck .screen { max-width: 40rem; }
   @media (max-width: 70em) { /* no room for the window between the distance and the buttons */
-    .buyer, .quiz { margin-top: 2px; width: min(100%, 44rem); }
+    .pick .buyer, .quiz { margin-top: 2px; width: min(100%, 44rem); }
     :root { --hud: 56px; }
     #hud { padding-top: 6px; }
   }
@@ -398,10 +429,15 @@ body.tall { height: auto; }
   .btn:has(kbd) { display: flex; align-items: center; justify-content: center; gap: 14px; }
 }
 
-/* ---------- full HD and up: a game pixel is four CSS pixels there, so type gets two dots at least.
-   Only the facts keep the small size: all of them in view is worth more. */
+@media (min-width: 84em) and (min-height: 36em) { /* room for large labels too */
+  .pick { grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr); }
+  .roomy .table th { font-size: var(--t2); line-height: 0.857; }
+  .facts .mid { width: 32%; }
+}
+
+/* ---------- full HD and up: a game pixel is four CSS pixels there, so type gets two dots at least. */
 @media (min-width: 94em) and (min-height: 50em) {
-  .quiz, .start, .end, .wait, .stuck, .guess .name.long, .guess .bar, .mine, .flag { --t1: 2.33333rem; --t2: 3.5rem; --t3: 3.5rem; --t4: 4.66667rem; --t5: 7rem; font-size: var(--t1); }
+  .pick, .quiz, .start, .end, .wait, .stuck, .pop, .guess .name.long, .guess .bar, .mine, .flag { --t1: 2.33333rem; --t2: 3.5rem; --t3: 3.5rem; --t4: 4.66667rem; --t5: 7rem; font-size: var(--t1); }
   .start, .end, .flag, .mine { --o: 4px; }
   .start { --logo: 21rem; }
   #hud { padding: 18px 28px 0; font-size: 2.33333rem; }
@@ -410,30 +446,31 @@ body.tall { height: auto; }
   .icon-btn { width: 60px; min-height: 60px; }
   .icon-btn.text { padding: 0 20px; }
   .guess .name { font-size: 2.33333rem; }
-  .quiz { width: min(100% - 48rem, 76rem); }
+  .pick .buyer, .quiz { width: min(100% - 48rem, 76rem); }
+  .pick { grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr); }
+  .facts { --t2: 2.33333rem; } /* as large as the labels: the cars need the height */
+  .roomy { --row: 48px; }
+  .pick:not(.roomy) .facts { --t1: 1.16667rem; } /* rather small facts than small cars */
+  .choice { min-height: 100px; }
+  dialog.pop { width: 66rem; }
   .start .dock, .end .dock { width: min(100%, 84rem); }
   .btn.big, .mode, .main.mode { min-height: 100px; }
   .guess .stage, .guess .car { padding-bottom: 40px; }
   .lot { padding-right: 44px; }
 }
-@media (min-width: 120em) and (min-height: 75em) {
-  .pick { --t1: 2.33333rem; --t2: 3.5rem; font-size: var(--t1); grid-template-columns: minmax(0, 1fr) minmax(0, 54rem) minmax(0, 1fr); }
-  .buyer { width: min(100% - 48rem, 80rem); }
-  .facts tbody tr { height: 44px; }
-  .choice { min-height: 112px; }
-}
-
 /* ---------- credits */
 .credits .screen { max-width: 52rem; width: 100%; margin-inline: auto; gap: calc(var(--px) * 6); padding-block: 8px 24px; }
 .credits h1 { font-size: var(--t4); line-height: 1; }
 .credits .win { padding: calc(var(--px) * 6); font-family: "Jersey Long", "Courier New", sans-serif; font-size: 1.25rem; line-height: 1.2; }
 .credits h2 { font-family: Jersey, monospace; font-size: var(--t2); line-height: 1; margin-bottom: 6px; }
-.credits .win p + p { margin-top: 8px; }
+.credits .win a { text-underline-offset: 3px; }
+.credits .win a:focus-visible { outline-color: var(--ink); }
+.credits .win p + p, .credits ul + p { margin-top: 8px; }
+.credits ul { list-style: none; margin: 0; padding: 0; }
 .credits li { padding: 8px 6px; overflow-wrap: anywhere; }
 .credits li:nth-child(odd) { background: var(--band); }
 .credits .win ol { margin-top: 10px; }
-.credits .win a { text-underline-offset: 3px; }
-.credits .win a:focus-visible { outline-color: var(--ink); }
+.retry { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- windows on top, and the note at the bottom */
 .pop { border: 0; padding: calc(var(--px) * 6); width: min(30rem, calc(100vw - var(--gut) * 2)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; flex-direction: column; gap: 12px; }
@@ -441,8 +478,15 @@ body.tall { height: auto; }
 .pop::backdrop { background: rgb(27 23 48 / 0.55); }
 .pop h2 { font-size: var(--t3); line-height: 1; }
 .pop-body { overflow-y: auto; display: grid; gap: 12px; }
+.who { display: grid; gap: 2px; }
+.who .needs { margin: 0; }
+.pop thead { position: sticky; top: 0; background: var(--win); } /* the names stay while the facts scroll */
+.pop thead th { padding-block: 0 6px; vertical-align: bottom; }
+.pop .mid { width: 34%; }
+@media (max-width: 359px) { .pop { padding: calc(var(--px) * 4); } }
+.same b { color: var(--dim); }
 .how { display: grid; gap: 10px; counter-reset: n; }
-.how li { padding-left: 1.6em; position: relative; counter-increment: n; }
+.how li { padding-left: 1.6em; min-height: 1.9em; position: relative; counter-increment: n; } /* its number is taller than one line */
 .how li::before { content: counter(n); position: absolute; left: 0; top: 0; font-size: var(--t2); line-height: 0.8; }
 .log li { display: grid; grid-template-columns: calc(var(--px) * 9) 1fr auto; gap: 10px; padding: 6px 4px; align-items: start; }
 .log li:nth-child(odd) { background: var(--band); }
@@ -451,11 +495,10 @@ body.tall { height: auto; }
 noscript { padding: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   .gone .car, .gone .lot { visibility: hidden; }
 }
 @media (forced-colors: active) {
   .win, .btn, .icon-btn, .pips i { outline: 2px solid; }
   .btn[aria-disabled]:not(.chosen) { opacity: 0.6; }
 }
-.retry { text-decoration: underline; text-underline-offset: 3px; }

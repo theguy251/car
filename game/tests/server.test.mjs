@@ -550,6 +550,20 @@ test('rate limits per player, per address, and for new players', async (t) => {
     await viaProxy(proxied.port, '1.1.1.1'), await viaProxy(proxied.port, '2.2.2.2'), await viaProxy(proxied.port, '9.9.9.9, 1.1.1.1'),
     await viaProxy(proxied.port, '2001:db8:1:2::1'), await viaProxy(proxied.port, '2001:db8:1:2:3:4:5:6'), await viaProxy(proxied.port, '2001:db8:1:3::1'),
   ], [200, 200, 429, 200, 429, 200]);
+
+  // Fly.io: its own address is last in X-Forwarded-For, and the visitor's is in a header of its own.
+  const onFly = await setup(t, { trustProxy: 'fly-client-ip', limits: { player: big, ip: small(1), newPlayers: big } });
+  const viaFly = (ip) => raw(onFly.port, '/api/health', { headers: { 'Fly-Client-IP': ip, 'X-Forwarded-For': `${ip}, 66.241.0.1` } }).then((r) => r.status);
+  assert.deepEqual([await viaFly('1.1.1.1'), await viaFly('2.2.2.2'), await viaFly('1.1.1.1')], [200, 200, 429]);
+});
+
+test('the privacy page names who is responsible, as text', async (t) => {
+  const { port } = await setup(t, { owner: { name: 'Thandi <b>&', email: 'hi@padkos.example' } });
+  const page = (await raw(port, '/privacy.html')).body.toString();
+  assert.match(page, /Thandi &#60;b&#62;&#38; is responsible/);
+  assert.match(page, /href="mailto:hi@padkos\.example">hi@padkos\.example</);
+  assert.doesNotMatch(page, /__[A-Z]+__/);
+  assert.doesNotMatch((await raw((await setup(t)).port, '/privacy.html')).body.toString(), /__[A-Z]+__/);
 });
 
 test('static files: types, compression, ETag, and nothing outside public/', async (t) => {

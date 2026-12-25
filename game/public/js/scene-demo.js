@@ -1,4 +1,4 @@
-// Only for scene-demo.html: every place, mode and move of the scene. Players never download this.
+// Only for scene-demo.html: every place, mode, move and mood of the scene. Players never download this.
 // ?still turns reduced motion on. window.demo is for tests.
 import { STOPS } from "./route.js";
 import { createScene } from "./scene.js";
@@ -13,4 +13,5 @@ button("moves", "Right guess", () => { const d = [160, 200, 240, 280, 320, 350, 
 button("moves", "Flat tyre", () => { streak = 0; scene.setMode("guess"); scene.flat(); });
 button("moves", "Donkeys", () => { scene.setMode("guess"); scene.wait(); });
 for (const r of REGIONS) button("towns", r.id, () => { at = r.km + 5; scene.setKm(at); });
+for (const m of ["daylight", "gold", "goldsoft", "dust", "dusk"]) button("moods", m, () => scene.setMood(m)); // "daylight" is no mood, so none
 window.demo = { scene, REGIONS };

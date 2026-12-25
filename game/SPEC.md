@@ -36,9 +36,9 @@ estimate from our model plus N players so far, never "X% of players chose". Neve
 ## Files and owners (only touch your own)
 | Owner | Files |
 |---|---|
-| content | tools/build_content.py, tools/merge_pictures.py, tools/export_picks.py, content/pairs.json, content/cars.json, public/credits.json, tests/test_content.py, tests/test_export.py |
+| content | tools/build_content.py, tools/merge_pictures.py, tools/export_picks.py, tools/backup_picks.py, content/pairs.json, content/cars.json, public/credits.json, tests/test_content.py, tests/test_export.py, tests/test_backup.py |
 | server | server/*.mjs, tests/server*.test.mjs, package.json |
-| ui | public/js/route.js (a copy of content/route.json: keep them the same), public/index.html, public/styles.css, public/js/main.js, public/js/api.js, public/js/views.js, public/credits.html, public/js/credits.js, public/fonts/* |
+| ui | public/js/route.js (a copy of content/route.json: keep them the same), public/index.html, public/styles.css, public/js/main.js, public/js/api.js, public/js/views.js, public/credits.html, public/photos.html, public/privacy.html, public/js/photos.js, public/js/page.js, public/fonts/* |
 | scene | public/js/scene.js, public/scene.css, public/js/scene-demo.js, public/scene-demo.html, public/places/*, public/icons/*, content/places.json, tools/pixelate.py |
 | photos | public/cars/*.png, content/cars-*.json (one file per batch) |
 | share | public/js/share.js, public/js/sound.js, public/manifest.webmanifest, tests/share.test.mjs |
@@ -99,7 +99,7 @@ respects prefers-reduced-motion. [ART.md](ART.md) has the look: real photographs
 
 ## Photographs
 Every car and place is a photograph from Wikimedia Commons (CC0, public domain, CC BY or CC BY-SA only), cut out and
-turned into pixel art. credits.html names each photographer, licence and source, and passes CC BY-SA on. A car
+turned into pixel art. photos.html names each photographer, licence and source, and passes CC BY-SA on. A car
 without a photograph of the right generation doesn't take part: tools/build_content.py uses only the cars in content/cars.json.
 
 Photographs can sway a pick: a red car in the sun looks better than a grey one in the rain. The training data must not pay for
@@ -108,9 +108,13 @@ after launch, give `screen` a new name (now "game") so that the picks of the two
 
 The pick screen must not mark which figure is better: that would nudge the picks we train on.
 
+It shows at most five facts: price, fuel, and the three that matter most to this buyer. Which three depends on the buyer, on whether
+one of the cars plugs in, and on which facts are known and differ, never on which car they favour. "All facts" opens the rest.
+Players judge mostly on what they see first, so picks from the game say little about the facts behind that button.
+
 ## Browser module contracts
-scene.js:  `createScene(el, {route, reducedMotion}) -> { setMode(mode), setKm(km, {animate}), drive(fromKm, toKm) -> Promise, flat() -> Promise, destroy() }`.
-           Modes: ART.md. Calls must be safe to interrupt. drive() takes at most 1.8 s.
+scene.js:  `createScene(el, {route, reducedMotion}) -> { setMode(mode), setMood(mood), setKm(km, {animate}), drive(fromKm, toKm) -> Promise, flat() -> Promise, wait() -> Promise, destroy() }`.
+           Modes and moods: ART.md. Calls must be safe to interrupt. drive() takes at most 1.8 s.
 share.js:  `shareText(state, url) -> string`, `share(state, url) -> Promise<"shared"|"copied"|"failed">`,
            `saveDaily(state)`, `localStats() -> {played, streakDays, bestKm, bestEndlessKm}` (localStorage, must survive it being blocked)
 sound.js:  `sound = { enabled, toggle(), play("pick"|"right"|"wrong"|"drive"|"arrive") }` made with WebAudio, OFF by default, remembered.

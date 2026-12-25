@@ -1,0 +1,37 @@
+# Where and how Padkos runs on Fly.io. README.md has the steps. If the name changes, change PUBLIC_URL with it.
+app = "padkos"
+primary_region = "lhr" # London. Fly closes Johannesburg in 2027 and takes no new games there
+kill_timeout = 10 # seconds, for requests that are still running
+swap_size_mb = 256 # for short peaks; the game needs about 120 MB
+
+[env]
+  PORT = "8080"
+  DB_PATH = "/data/padkos.sqlite"
+  PUBLIC_URL = "https://padkos.fly.dev"
+  HTTPS = "1"
+  TRUST_PROXY = "fly-client-ip" # Fly puts its own address last in X-Forwarded-For, so the usual 1 would see all players as one
+  # OWNER_NAME and OWNER_EMAIL, for the privacy page, are set with "fly secrets set": they don't belong in git.
+
+# The picks live here. It is one disk in one machine, so never scale to two: each would have its own picks.
+[mounts]
+  source = "padkos_data"
+  destination = "/data"
+  initial_size = "1gb"
+  snapshot_retention = 30 # days; Fly makes a copy every day. Also run tools/backup_picks.py
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off" # always awake, so nobody has to wait for it
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/health" # also fails when the picks can't be saved
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -25,6 +25,7 @@ function loadExtras() {
     import("./scene.js").then((m) => {
       scene = m.createScene($("scene"), { route: { stops: STOPS }, reducedMotion: stillQuery.matches });
       onScene("setKm", shownKm, { animate: false }); // it may arrive in the middle of a trip
+      onScene("setMood", mood);
       relayout(); // it has set the size of a game pixel
     }).catch((err) => console.warn("scene", err)),
     import("./sound.js").then((m) => { sound = m.sound; }).catch(() => {}),
@@ -42,6 +43,14 @@ function setMode(m, v = null) {
   onScene("setMode", m, { horizon, floor });
 }
 const aim = () => setMode(mode, parked);
+// The buyer's light, for the scene and for styles.css. Screens without a buyer have plain daylight.
+let mood = null;
+function setMood(next) {
+  if (next === mood) return;
+  mood = next;
+  if (mood) document.body.dataset.mood = mood; else delete document.body.dataset.mood;
+  onScene("setMood", mood);
+}
 const relayout = () => { fit(); aim(); };
 // Two frames later, because the scene decides in the first one how big a game pixel is on the new screen.
 let turning = 0;
@@ -76,11 +85,12 @@ let shownKm = 0;
 
 let layout = null;       // how the screen that is up sizes itself, if it does
 
-function mount(el, { cls, keymap = {}, focus = true, sizes = null }) {
+function mount(el, { cls, keymap = {}, focus = true, sizes = null, light = null }) {
   clearInterval(clockTimer);
   hideToast();
   for (const d of document.querySelectorAll("dialog[open]")) d.close();
   document.body.className = cls;
+  setMood(light);
   live.textContent = ""; // or the last answer would still be there to read
   layout = sizes;
   view.replaceChildren(el);
@@ -90,7 +100,7 @@ function mount(el, { cls, keymap = {}, focus = true, sizes = null }) {
   fit();
   if (focus) el.querySelector("h1, [tabindex]")?.focus({ preventScroll: true });
 }
-// Large text or a very small window: then the page scrolls, instead of only the table inside it.
+// Large text or a very small window: then the page scrolls.
 function fit() {
   document.body.classList.remove("tall");
   if (!layout) return;
@@ -100,6 +110,8 @@ function fit() {
   layout();
 }
 const ready = () => performance.now() >= readyAt;
+// The buttons that pick are right behind a window's Close button: the second tap of a double tap there may not answer either.
+document.addEventListener("click", (e) => { if (e.target.closest?.("dialog")) readyAt = performance.now() + GUARD; }, true);
 
 function hideToast() { clearTimeout(toastTimer); toastEl.classList.remove("show"); toastEl.textContent = ""; }
 function toast(text) {
@@ -246,7 +258,7 @@ function picking() {
   const v = ui.pickView({ state: s, onPick });
   const from = performance.now() + LOOK;
   const keymap = Object.fromEntries(Object.entries(v.keys).map(([k, fn]) => [k, () => { if (performance.now() >= from) fn(); }]));
-  mount(v.el, { cls: "picking", keymap, sizes: v.layout });
+  mount(v.el, { cls: "picking", keymap: { ...keymap, ...v.looks }, sizes: v.layout, light: ui.moodOf(s.pair.buyer) });
   setMode("pick", v);
   watch = stopwatch();
 }
@@ -281,7 +293,7 @@ function guessing() {
   };
   const before = ui.whereCars(view); // empty when the trip is resumed here
   const v = ui.guessView({ state: s, onGuess, few: statsNote?.players < FEW });
-  mount(v.el, { cls: "guessing", keymap: v.keys, sizes: v.layout });
+  mount(v.el, { cls: "guessing", keymap: v.keys, sizes: v.layout, light: ui.moodOf(s.pair.buyer) });
   setMode("pick", v);
   if (!stillQuery.matches) ui.rollCars(v.el, before);
 }
@@ -330,6 +342,7 @@ async function revealing(v, rev, after) {
   moved = true;
   shownKm = rev.km;
   v.clear();
+  setMood(null);
   setMode("drive");
   if (held) { onScene("wait"); return; } // something is on the road
   if (flat) { onScene("flat"); return; }

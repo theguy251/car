@@ -55,8 +55,10 @@ function addressKey(ip) {
 }
 
 function clientAddress(req, trustProxy) {
-  // The proxy adds the address it saw at the end; anything before that can be made up by the visitor.
-  const forwarded = trustProxy && req.headers['x-forwarded-for']?.split(',').at(-1).trim();
+  // Some hosts put the visitor's address in a header of their own. Otherwise the proxy adds the address it saw at
+  // the end of X-Forwarded-For; anything before that can be made up by the visitor.
+  const header = trustProxy === true ? 'x-forwarded-for' : trustProxy;
+  const forwarded = header && req.headers[header]?.split(',').at(-1).trim();
   return addressKey(forwarded || req.socket.remoteAddress || 'unknown');
 }
 
@@ -95,14 +97,17 @@ const isId = (value) => typeof value === 'string' && value.length > 0 && value.l
 /**
  * Builds the server without starting it. `now` and `random` can be replaced in tests.
  * publicUrl: the site's own address, without a slash at the end.
+ * trustProxy: true if there is exactly one proxy in front, or the name of the header (in lower case) in which the host
+ * puts the visitor's address. Only for a host that always sets that header itself, or visitors could make one up.
+ * owner: {name, email} of who is responsible for the players' data, for privacy.html.
  */
 export function createApp({
   dbPath, content, route, now = Date.now, random = Math.random, publicDir = PUBLIC_DIR, publicUrl = 'http://localhost:4173',
-  https = false, trustProxy = false, limits = {},
+  owner, https = false, trustProxy = false, limits = {},
 }) {
   const db = openDb(dbPath);
   const play = createPlay({ db, content, route, now, random });
-  const serveStatic = createStatic(publicDir, { publicUrl });
+  const serveStatic = createStatic(publicDir, { publicUrl, owner });
   const siteOrigin = new URL(publicUrl).origin;
   const limit = Object.fromEntries(Object.entries({ ...LIMITS, ...limits }).map(([name, l]) => [name, createLimiter(l, now)]));
 

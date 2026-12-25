@@ -5,9 +5,12 @@
 //   scene.setMode("attract" | "pick" | "guess" | "drive" | "end", {horizon, floor})   where the interface wants the horizon, and
 //                          where its buttons begin (the car stays above that), both in CSS px from the top
 //   scene.setKm(km, {animate})   scene.drive(from, to) -> Promise   scene.flat() -> Promise   scene.wait() -> Promise   scene.destroy()
+//   scene.setMood(null | "gold" | "goldsoft" | "dust" | "dusk")   the light, by what the buyer is after: null is plain daylight (so is
+//                          any name it doesn't know). It turns pixel by pixel in half a second, and stays until the next call.
 //
 // It puts --px (one game pixel) and --horizon (from the top) on :root, both in CSS px. Every call may interrupt the
-// one before, and every promise resolves. Nothing runs while the picture stands still.
+// one before, and every promise resolves. Nothing runs while the picture stands still; in a mood only its few loose pixels
+// (sparkles, dust, town lights) are drawn again, seven times a second.
 //
 // Lengths along the road are in half road widths: 1 unit is about 5 m. A STAGE is the road between two stopping places;
 // every stage starts straight and level, so wherever the car stops the picture is composed the same way.
@@ -109,6 +112,36 @@ function signSprite(name, km) {
   return { h: sizes[0].h, sizes };
 }
 
+// ---------------------------------------------------------------- the light
+// A mood is another palette for the finished picture, which is how the old consoles made an evening out of a day.
+// sky: its seven steps, from the top down. cloud, land: a ramp from dark to light. own: how much of its own colour the land
+// keeps, so that a red roof stays redder than a tree. air: what everything turns to towards the horizon, and thick: how far.
+// line: the yellow line, which stays yellow. bits: the loose pixels, many: how many on each half of a screen 480 pixels
+// wide, dots: their two colours. Nothing here knows left from right: both cars stand in the same light.
+//
+// While a mood is on, the alpha of a pixel says what the grade is looking at: 0-6 the steps of the sky, 7 a cloud,
+// 8-31 land, from close by to the horizon.
+const CLOUD = 7, LAND = 8, FAREST = 31, BEAT = 140, KNOWN = 1 << 14;
+const ramp = (s) => s.split(" ").map((c) => { const n = parseInt(c, 16); return (0xff000000 | ((n & 255) << 16) | (n & 0xff00) | (n >> 16)) >>> 0; });
+const MOODS = [null, // daylight
+  { name: "gold", sky: ramp("a0642f c28634 dea644 f0c25a fada84 ffe8a6 fff0c0"), cloud: ramp("b06a42 d8994e f4c873 ffe6a4 fff8dc"),
+    land: ramp("2a1520 3d202a 512b30 683c33 a1682f ce9433 e9b348 f7cc66 ffe08c ffedb2 fff6d4"), own: 0.2, air: ramp("eeb964"), thick: 0.34, line: ramp("ffdc4a"), bits: "sparkle", many: 12, dots: ramp("ffe08a fffbe6") },
+  { name: "goldsoft", sky: ramp("8cb1cd aec5d0 d3d6cb eee0bd f9e0a4 ffe49c ffe9ae"), cloud: ramp("d2b08c e8cd9c f8e4b6 fff5da fffcf0"),
+    land: ramp("2c1720 533632 8c6a40 c39e54 ecd18c fff3d0"), own: 0.5, air: ramp("f0d497"), thick: 0.28, line: ramp("ffd63c"), bits: "sparkle", many: 6, dots: ramp("ffe9a8 fffdf0") },
+  { name: "dust", sky: ramp("c1bcaa cdc3a8 dac9a6 e4d0a8 ebd7ae f0ddb5 f3e2bd"), cloud: ramp("d2c3a2 ddcfae e8dbbc f0e5cb f6eeda"),
+    land: ramp("43292a 7a5746 ac845c d2aa76 ecd09c f9e9c4"), own: 0.28, air: ramp("e8d0a4"), thick: 0.68, line: ramp("f2c23c"), bits: "dust", many: 12, dots: ramp("ead5a8 fbeed0") },
+  { name: "dusk", sky: ramp("2b4169 3f577d 69718c a5838a dc9a7a f4b96f fbd08c"), cloud: ramp("4b5274 77667f b47b7c e59a78 f7c08c"),
+    land: ramp("1b1622 2d2a3c 4a4757 716974 a5938f e6cfb8"), own: 0.34, air: ramp("5f5f7e"), thick: 0.5, line: ramp("eab540"), bits: "town", many: 12, dots: ramp("e0903c ffdc8c") },
+];
+const blend = (s, t) => { t = clamp(t, 0, 1) * (s.length - 1); const i = Math.min(t | 0, s.length - 2); return mix(s[i], s[i + 1], t - i); };
+/** What a colour turns into. */
+function tone(m, kind, c) {
+  if (kind < CLOUD) return m.sky[kind];
+  const light = (0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255)) / 255;
+  if (kind === CLOUD) return blend(m.cloud, (light - 0.68) / 0.32);
+  return mix((c | 0xff000000) >>> 0 === YELLOW ? m.line[0] : mix(blend(m.land, light), c, m.own), m.air[0], (m.thick * (kind - LAND)) / (FAREST - LAND));
+}
+
 // ---------------------------------------------------------------- the scene
 export function createScene(el, { route, reducedMotion = false } = {}) {
   const stops = route?.stops || STOPS;
@@ -117,7 +150,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
   el.append(canvas);
 
   // the picture
-  let px = 2, W = 0, H = 0, image, fb;
+  let px = 2, W = 0, H = 0, image, screen, fb;
   // the camera: F focal length, C its height, zc how far ahead the car is, hor the horizon on screen
   let F = 200, C = 1.6, zc = 2, yc = 0, hor = 0, horGoal = 0, wanted = null, floor = 0;
   // the trip
@@ -126,6 +159,9 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
   const hills = new Map(); // stage -> height, only for the hills that hide a change of land
   // the car
   let lean = 0, tilt = 0, jump = 0, brake = true, blink = false, sway = 0, puff = 0, wheel = null, carDrop = 0, herd = [];
+  // the light: which mood each of the 16 pixels of the BAYER pattern shows, and which one they are all turning to
+  const cells = new Uint8Array(16);
+  let mood = 0, due = 0, lit = false, world = null, kept = false, tag = -1, beat = 0, ticking = 0, panned = 0, base = 0;
   // running
   let raf = 0, last = 0, act = null, alive = true, nextLand = 0;
 
@@ -161,7 +197,10 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
   const landAt = (z) => { let i = borders.length - 1; while (i > 0 && borders[i].at > z) i--; return borders[i].r; };
 
   // ------------------------------------------------------------ drawing
-  const row = (y, x0, x1, c) => { x0 = Math.max(0, Math.round(x0)); x1 = Math.min(W, Math.round(x1)); if (x1 > x0) fb.fill(c, y * W + x0, y * W + x1); };
+  // In a mood the alpha of a pixel says what it is (see "the light"); in daylight the tag changes nothing.
+  const as = (kind) => { tag = lit ? 0xe0ffffff | (kind << 24) : -1; };
+  const awayAt = (z) => Math.min(FAREST, LAND + Math.round(25 * (1 - Math.exp(-z / 15))));
+  const row = (y, x0, x1, c) => { x0 = Math.max(0, Math.round(x0)); x1 = Math.min(W, Math.round(x1)); if (x1 > x0) fb.fill(c & tag, y * W + x0, y * W + x1); };
 
   function blit(s, x0, y0, { clip = H, flip = false, skew = 0, sink = 0, top = 0, walk = 0 } = {}) {
     x0 = Math.round(x0); y0 = Math.round(y0);
@@ -172,14 +211,14 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
         const c = s.px[y * s.w + (flip ? s.w - 1 - x : x)];
         if (!c) continue;
         const X = x0 + x + dx + (x * 2 < s.w ? legs : -legs), Y = y0 + y + (sink ? Math.round((1 - x / s.w) * sink) : 0);
-        if (X >= 0 && X < W && Y >= 0 && Y < clip) fb[Y * W + X] = c;
+        if (X >= 0 && X < W && Y >= 0 && Y < clip) fb[Y * W + X] = c & tag;
       }
     }
   }
   function shadow(x, y, w, h, clip = H) {
     for (let j = -h; j <= h; j++) {
       const Y = Math.round(y) + j, half = (w / 2) * Math.sqrt(1 - (j / (h + 0.5)) ** 2);
-      if (Y >= 0 && Y < clip) for (let X = Math.max(0, Math.round(x - half)); X < Math.min(W, x + half); X++) fb[Y * W + X] = shade(fb[Y * W + X]);
+      if (Y >= 0 && Y < clip) for (let X = Math.max(0, Math.round(x - half)); X < Math.min(W, x + half); X++) fb[Y * W + X] = shade(fb[Y * W + X]) & tag;
     }
   }
   /** A wide strip behind everything. Past its edges it is mirrored. `from` and `to` leave out part of its pixels. */
@@ -189,7 +228,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
       let u = (((x + mid) % two) + two) % two;
       if (u >= s.w) u = two - 1 - u;
       const c = s.px[y * s.w + (flip ? s.w - 1 - u : u)], grain = BAYER[(((y0 + y) & 3) << 2) | (x & 3)];
-      if (c && grain >= from && grain < to) fb[(y0 + y) * W + x] = c;
+      if (c && grain >= from && grain < to) fb[(y0 + y) * W + x] = c & tag;
     }
   }
   function drawSky(h) {
@@ -197,8 +236,9 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
     for (let i = 0, y = 0; i < steps; i++) {
       const c = (r) => mix(r.sky[0], r.sky[1], i / (steps - 1)), col = mix(c(sky), c(land), skyMix);
       const end = i === steps - 1 ? H : Math.round(h * (1 - (1 - (i + 1) / steps) ** 1.5));
-      if (y < end) fb.fill(col, y * W, end * W);
-      if (i && y > 1) for (let x = 0; x < W; x++) if (x & 1) fb[(y - 1) * W + x] = col; // one toothed row between two steps
+      as(i);
+      if (y < end) fb.fill(col & tag, y * W, end * W);
+      if (i && y > 1) for (let x = 0; x < W; x++) if (x & 1) fb[(y - 1) * W + x] = col & tag; // one toothed row between two steps
       y = end;
     }
   }
@@ -206,18 +246,23 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
   const marks = []; // things to draw, near to far
   function draw() {
     if (!W || !alive) return;
+    if (lit && world?.length !== screen.length) world = new Uint32Array(screen.length);
+    fb = lit ? world : screen;
     const head = headAt(pos), slope = upAt(pos + 3.5) - upAt(pos + 2.5), tip = Math.min(0, slope) * F * 0.5, h = Math.round(hor + (mode === "attract" ? Math.max(tip, -5) : tip)), pan = head * F * 0.55;
     zc = (F * C) / (yc - h); // downhill the camera looks down, and the horizon goes up; hardly on the start screen, where the title is above it
     drawSky(h);
+    as(CLOUD);
     const far = pic(land.id), up = clamp(slope, 0, 1) * 90, sunk = Math.round(up + rise);
     for (const r of skyMix < 1 ? [sky, land] : [land]) { // one sky dissolves into the other, pixel by pixel
       const cloud = pic(r.cloud), part = skyMix < 1 ? Math.round(skyMix * 16) : 16;
       if (cloud) strip(cloud, h - cloud.h - (r.cloudUp ?? 8) + Math.round(up / 2), pan * 0.4 + (r.cloudX || 0), r.cloudFlip, r === land ? 0 : part, r === land ? part : 16);
     }
+    as(FAREST);
+    panned = pan; base = h + sunk;
     if (far) {
       strip(far, h - far.h + 1 + sunk, pan);
       hazy(land, 0);
-      fb.fill(land.far, (h + 1) * W, Math.min(H, h + 40) * W); // from a hilltop the plain below shows too
+      fb.fill(land.far & tag, (h + 1) * W, Math.min(H, h + 40) * W); // from a hilltop the plain below shows too
     }
 
     collect();
@@ -246,11 +291,119 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
       const s = sized(m.s, size);
       const x = cx + (sideAt(pos + m.z) - x0 - head * m.z + m.x) * k, y = h + (cy - upAt(pos + m.z)) * k;
       if (x + s.w < 0 || x - s.w > W || y - s.h > H) continue;
+      as(awayAt(m.z));
       if (size > 5 && !m.bare) shadow(x, y, s.w * (m.wide || 0.8), Math.min(3, Math.round(size / 22)), m.clip);
       blit(s, x - s.w / 2, y - s.h + 1 - (m.up || 0) * k, { clip: m.clip, flip: m.flip, walk: m.walk });
     }
     if (car) drawCar();
+    kept = lit;
+    show();
+  }
+
+  // ------------------------------------------------------------ the light
+  // Every colour is worked out once and then looked up: a place has a few thousand of them, the screen has 144,000 pixels.
+  let keys = null, looks = null, known = 0;
+  function look(key) { // mood, kind and colour in 3, 5 and 24 bits
+    let i = Math.imul(key, 0x9e3779b1) >>> 18;
+    while (keys[i] !== key) {
+      if (!keys[i]) {
+        if (++known > KNOWN / 2) { keys.fill(0); known = 1; }
+        keys[i] = key;
+        looks[i] = tone(MOODS[key >>> 29], (key >> 24) & 31, key & 0xffffff);
+        break;
+      }
+      i = (i + 1) & (KNOWN - 1);
+    }
+    return looks[i];
+  }
+  /** From the world as it was drawn to the screen, in the light of the moment. The world itself is kept, for the next step. */
+  function grade() {
+    keys ||= new Int32Array(KNOWN); looks ||= new Int32Array(KNOWN);
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0, last = 0, out = 0; x < W; x++, i++) {
+      const c = world[i], m = cells[((y & 3) << 2) | (x & 3)];
+      if (!m) { screen[i] = c | 0xff000000; continue; }
+      const key = (c & 0x1fffffff) | (m << 29);
+      if (key !== last) out = look(last = key);
+      screen[i] = out;
+    }
+    loose = 0;
+    bits();
+  }
+  const show = () => { if (lit || kept) grade(); ctx.putImageData(image, 0, 0); };
+
+  // The loose pixels: sparkles, dust, town lights. Where they are follows from the beat alone. Each half of the screen has its
+  // own, just as many, and none of them crosses the middle, so neither car gets more of the glitter.
+  const TWINKLE = [0, 0, 1, 1, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 1, 0]; // a dot, a small cross, a bright one, and back, twice
+  const spots = new Int32Array(2048);
+  let loose = 0;
+  function dot(x, y, c, only = 0) {
+    const i = y * W + x;
+    if (x < 0 || x >= W || y < 0 || y >= H || loose === spots.length || (only && ((world[i] >>> 24) & 31) !== only)) return;
+    spots[loose++] = i;
+    screen[i] = c;
+  }
+  function bits() {
+    const h = Math.round(hor), half = W >> 1;
+    for (let k = 1; k < MOODS.length; k++) {
+      const m = MOODS[k], dim = m.dots[0], bright = m.dots[1], all = Math.round(m.many * clamp(W / 480, 0.6, 1.3)), many = Math.round((all * share(k)) / 16);
+      for (let i = 0; i < many; i++) for (let side = 0; side < 2; side++) {
+        const id = i * 2 + side;
+        if (m.bits === "town") { // lights along the foot of the mountains; they hide behind whatever stands in front
+          const u = ((i & 3) + 0.45) * 60 + (hash(id * 13 + 5) - 0.5) * 34, x = Math.round(half + (side ? u : -u) - panned), y = base - 2 - Math.floor(hash(id * 13 + 6) * (land.id === "joburg" ? 30 : 7));
+          dot(x, y, hash(id * 31 + (beat >> 2)) < 0.12 ? dim : bright, FAREST);
+          if (hash(i * 13 + 7) < 0.4) dot(x + 2, y, dim, FAREST); // some houses stand together
+          continue;
+        }
+        const span = m.bits === "dust" ? 26 : 24, now = beat + Math.floor((i / all) * span) + side * 5, t = now % span, seed = id * 97 + Math.floor(now / span) * 1009;
+        if (m.bits === "dust") {
+          const x = side * half + Math.floor(hash(seed) * (half - span * 2)) + t * 2, y = h + 3 + Math.floor(hash(seed + 1) ** 1.5 * (H - h) * 0.5) - (t >> 3);
+          const c = hash(seed + 2) < 0.5 ? dim : bright;
+          dot(x, y, c);
+          if (t > 2 && t < span - 3) dot(x + 1, y, c);
+          continue;
+        }
+        if (t >= TWINKLE.length) continue;
+        const x = side * half + 3 + Math.floor(hash(seed) * (half - 10)) + (t >> 2), y = 3 + Math.floor(hash(seed + 1) * (h + (H - h) * 0.4)) - Math.floor(t / 3);
+        dot(x, y, bright);
+        if (TWINKLE[t]) { const c = TWINKLE[t] > 1 ? bright : dim; dot(x - 1, y, c); dot(x + 1, y, c); dot(x, y - 1, c); dot(x, y + 1, c); }
+      }
+    }
+  }
+  /** One beat further. Only the loose pixels change: those of the last beat get back what was under them. */
+  function step() {
+    beat++;
+    if (raf || !kept) return; // the picture is being drawn anyway
+    while (loose) { const i = spots[--loose], m = cells[((((i / W) | 0) & 3) << 2) | (i % W & 3)]; screen[i] = m ? look((world[i] & 0x1fffffff) | (m << 29)) : world[i] | 0xff000000; }
+    bits();
     ctx.putImageData(image, 0, 0);
+  }
+
+  // Changing the light: the 16 pixels of the pattern turn one after the other, in the order of the dissolving skies. Each keeps
+  // the look it has until its turn comes, so a new mood halfway starts from the picture as it is.
+  const off = (m) => m !== mood, turning = () => cells.some(off), at16 = Array.from(BAYER, (_, r) => BAYER.indexOf(r));
+  const share = (k) => { let n = 0; for (let i = 0; i < 16; i++) n += cells[i] === k; return n; };
+  function turn(dt) {
+    let some = false;
+    for (due += dt; due > 0.03 && turning(); due -= 0.03) {
+      const back = !off(cells[at16[15]]); // changed our mind: the pattern goes back the way it came
+      cells[back ? at16.findLast((i) => off(cells[i])) : at16.find((i) => off(cells[i]))] = mood;
+      some = true;
+    }
+    lit = mood > 0 || cells.some(Boolean);
+    return some;
+  }
+  function setMood(name) {
+    const next = Math.max(0, MOODS.findIndex((m) => m && m.name === name));
+    if (!alive || next === mood) return;
+    mood = next;
+    due = 0;
+    if (reducedMotion || document.hidden) { turn(1); draw(); } else { lit = true; run(); }
+    beats();
+  }
+  /** The beat only goes while there is something to see. */
+  function beats() {
+    const on = alive && mood > 0 && !reducedMotion && !document.hidden;
+    if (on) ticking ||= setInterval(step, BEAT); else { clearInterval(ticking); ticking = 0; }
   }
 
   /** The ground further off takes on the colour of the land at the horizon. */
@@ -267,6 +420,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
   function groundLine(y, d, w, xc) {
     const r = landAt(d), band = Math.floor(d / BAND) & 1, away = w > F / 9 ? 0 : w > F / 16 ? 1 : w > F / 30 ? 2 : 3, tones = hazy(r, away), g = tones[band], tile = tileOf(r.tile), at = y * W;
     const l = Math.floor(xc - w), e = Math.ceil(xc + w);
+    as(awayAt(F / w));
     if (tile && w > 3) {
       const step = Math.max(1, 150 / w), lod = clamp(Math.round(Math.log2(step)), 0, 3), t = tile[lod], n = 128 >> lod, s = step / (1 << lod);
       const v = ((Math.floor((d * 150) / (1 << lod)) - y) & (n - 1)) * n, u0 = 4096 * n - xc * s + hash(Math.floor((d * 150) / 128)) * n;
@@ -277,9 +431,9 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
         const u = (x - xc) / w / 1.15, i = Math.floor(u);
         if (i !== cell) { cell = i; a = spot(i); b = spot(i + 1); }
         const c = t[v + ((u0 + x * s) & (n - 1))];
-        fb[at + x] = (a + (b - a) * smooth(u - i) + c * 0.05 > 0.6 ? g2 : g)[c];
+        fb[at + x] = (a + (b - a) * smooth(u - i) + c * 0.05 > 0.6 ? g2 : g)[c] & tag;
       }
-    } else fb.fill(g[(y + band) & 1 ? 1 : 2], at, at + W);
+    } else fb.fill(g[(y + band) & 1 ? 1 : 2] & tag, at, at + W);
     const rough = hash(Math.floor(d * 9)) * 0.07;
     row(y, xc - w * (1.09 + rough), xc - w, r.verge[band]);
     row(y, xc + w, xc + w * (1.09 + rough), r.verge[band]);
@@ -287,7 +441,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
     if (w < 3) return;
     if (tile && w > 40) { // the grain of the tar
       const c = r.grain[band], t = tile[0], v = ((Math.floor(d * 150) - y) & 127) * 128, s = Math.max(1, 150 / w), u0 = 4096 - xc * s;
-      for (let x = Math.max(0, l); x < Math.min(W, e); x++) if (!t[v + ((u0 + x * s) & 127)]) fb[at + x] = c;
+      for (let x = Math.max(0, l); x < Math.min(W, e); x++) if (!t[v + ((u0 + x * s) & 127)]) fb[at + x] = c & tag;
     }
     if (w > 26) { // where the wheels go the tar is worn smooth
       const c = r.tar[2 + band];
@@ -367,6 +521,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
     if (!s) return;
     const x = W / 2 + (F / zc) * (sideAt(pos + zc) - sideAt(pos) - headAt(pos) * zc - 0.445 + sway), y = yc + carDrop;
     if (y - s.h > H) return;
+    as(LAND);
     shadow(x, y - 1, s.w * 0.96, 3);
     const top = Math.round(y - s.h - jump), left = Math.round(x - s.w / 2);
     const lit = brake || blink ? lamps(s, brake, blink) : s;
@@ -400,7 +555,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
       canvas.width = W; canvas.height = H;
       canvas.style.width = `${W * px}px`; canvas.style.height = `${H * px}px`;
       image = ctx.createImageData(W, H);
-      fb = new Uint32Array(image.data.buffer);
+      screen = new Uint32Array(image.data.buffer);
     }
     document.documentElement.style.setProperty("--px", `${px}px`);
     aim(true);
@@ -432,6 +587,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
     if (mode === "attract" && !act && last && now - last < 31) { raf = requestAnimationFrame(tick); return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
+    const calm = kept && turning() && still(), turned = turn(dt); // calm: nothing moves, only the light changes
     if (hor !== horGoal) { // the camera tips in whole pixels
       const d = horGoal - hor;
       hor += Math.sign(d) * Math.min(Math.abs(d), Math.max(1, Math.ceil(Math.abs(d) * dt * 11)));
@@ -440,8 +596,9 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
     if (carDrop > 0) { carDrop += dt * 700; if (carDrop > H) carDrop = 0; }
     if (skyMix < 1) skyMix = Math.min(1, skyMix + dt * 2.5);
     if (act) act.step(now); else if (mode === "attract") cruise(dt);
-    draw();
-    if (still()) brakeNow(); else raf ||= requestAnimationFrame(tick);
+    if (!calm) draw(); else if (turned) show();
+    if (still()) brakeNow();
+    if (!still() || turning()) raf ||= requestAnimationFrame(tick);
   }
   function brakeNow() { if (!brake) { brake = true; draw(); } }
 
@@ -617,7 +774,7 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
     return Promise.resolve();
   }
 
-  const seen = () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; if (act) { finish(); draw(); } } else if (still()) draw(); else run(); };
+  const seen = () => { beats(); if (document.hidden) { turn(1); cancelAnimationFrame(raf); raf = 0; if (act) { finish(); draw(); } } else if (still()) draw(); else run(); };
   document.addEventListener("visibilitychange", seen);
   const watcher = new ResizeObserver(() => { resize(); draw(); });
   watcher.observe(el);
@@ -626,11 +783,12 @@ export function createScene(el, { route, reducedMotion = false } = {}) {
   run();
 
   return {
-    setMode, setKm, drive, flat, wait,
+    setMode, setKm, setMood, drive, flat, wait,
     destroy() {
       finish();
       alive = false;
       cancelAnimationFrame(raf);
+      beats();
       watcher.disconnect();
       document.removeEventListener("visibilitychange", seen);
       canvas.remove();

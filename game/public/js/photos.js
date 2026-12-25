@@ -1,5 +1,6 @@
-// Fills the lists on credits.html from /credits.json. Names and titles come from other people, so they only go in as text.
+// Fills the lists on photos.html from /credits.json. Names and titles come from other people, so they only go in as text.
 import { h } from "./views.js";
+import "./page.js";
 
 const link = (href, text) => {
   let ok = false;
@@ -26,10 +27,3 @@ async function load() {
   }
 }
 load();
-
-// The same world behind it, standing still.
-import("./scene.js").then((m) => {
-  const scene = m.createScene(document.getElementById("scene"), { reducedMotion: true });
-  scene.setKm(0, { animate: false });
-  scene.setMode("pick");
-}).catch(() => {});

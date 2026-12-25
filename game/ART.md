@@ -20,7 +20,7 @@ inside rounded cards, one flat mustard background, no typeface of its own. None 
 - Places: real photographs along the N1, cropped to the horizon band, about 24 colours. No drawn scenery,
   apart from the road itself, the ground bands, and the sky's flat steps of colour.
 - The player's car is a Citi Golf seen from behind, loaded for a trip.
-- Every photograph is credited, with its licence, on `credits.html`.
+- Every photograph is credited, with its licence, on `photos.html`, which `credits.html` links to.
 
 ## Type
 Jersey (OFL, self-hosted: fonts/jersey10.woff2, jersey20.woff2) and nothing else. Jersey 10 everywhere, Jersey 20 only for
@@ -30,13 +30,26 @@ and so on; nothing smaller. Sentence case; capitals only for the title and tiny 
 ## Colour
 Taken from the photographs: Karoo sky, tar, red soil, dry grass. Ink is a dark aubergine, never pure black.
 One loud colour, the yellow line on the side of a South African road, and only for what you can press or have
-just won. Daylight, always. No neon, no glow, no scanlines, no CRT effects, no purple gradients.
+just won. Daylight, unless the buyer brings another light (see below). No neon, no glow, no scanlines, no CRT effects,
+no purple gradients.
+
+## The buyer's light
+The buyer changes the light on the whole scene, from the moment the pair comes up until the road moves on:
+- `gold`, wants real luxury: golden hour, a few pixel sparkles, and a frame of old gold around the buyer's window. Old gold
+  is not the button yellow.
+- `goldsoft`, wants a premium make: the same, fainter.
+- `dust`, gravel and farm roads: dry, pale light and haze at the horizon.
+- `dusk`, e-hailing drivers: just after sunset, with a few lights in the distance.
+- Everyone else keeps plain daylight.
+
+The scene does this in its own pixels, not with a see-through layer, and changes over pixel by pixel. Windows, facts and
+buttons keep their colours, so they stay easy to read. Both cars always get exactly the same light: the picks train a model.
 
 ## The world behind everything
 The scene is one canvas that fills the whole screen; the interface sits on top of it. It publishes `--px` and `--horizon`
 (CSS pixels from the top) on `:root`. Modes: `attract` (start screen: driving by itself), `pick` (parked at the roadside, no
 player car, room for the two cars on the shoulder), `guess`, `drive`, `end` (arrived: the place shown well).
-Scene API: `createScene(el, {route, reducedMotion}) -> { setMode(mode), setKm(km, {animate}), drive(from, to) -> Promise,
+Scene API: `createScene(el, {route, reducedMotion}) -> { setMode(mode), setMood(mood), setKm(km, {animate}), drive(from, to) -> Promise,
 flat() -> Promise, wait() -> Promise, destroy() }`. wait(): a wrong guess on the daily trip, donkeys cross in front of the
 standing car. drive(), flat() and wait() take at most 1.8 s, everything can be interrupted, and every promise resolves.
 

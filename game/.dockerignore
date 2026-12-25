@@ -1,0 +1,7 @@
+# Only what the game needs to run leaves this computer. Above all not server/data: those are the picks.
+*
+!package.json
+!server/*.mjs
+!content/pairs.json
+!content/route.json
+!public

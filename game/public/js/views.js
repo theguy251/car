@@ -211,7 +211,7 @@ export function tooTall(root) {
     for (let at = e; at; at = at.offsetParent) y += at.offsetTop;
     low = Math.max(low, y);
   }
-  return low > innerHeight;
+  return low + 4 > innerHeight; // with the ink around the last button
 }
 
 /** Where the cars stand now, so that on the next screen they can roll from there to their new place. */
@@ -284,10 +284,9 @@ export function popup(title, kids, { button = "Close" } = {}) {
 
 export const howTo = () => popup("How to play", [
   h("ol.how", {},
-    h("li", {}, "A buyer needs a car. Say which of the two suits them better. Be honest: your pick never counts for or against you."),
-    h("li", {}, "Then guess the crowd. We name one of the two cars, not always the one you picked. Did more or fewer players choose it than the line says?"),
-    h("li", {}, "Guess right and you drive. The more you get right in a row, the further each answer takes you.")),
-  h("p", {}, `Seven right in a row is ${kmText(1930)}: Cape Town to Musina.`),
+    h("li", {}, "A buyer needs a car. Pick the one that suits them. Be honest: your pick never counts for points."),
+    h("li", {}, "Guess the crowd. We name one of the two cars. Would more or fewer players pick it than the line says?"),
+    h("li", {}, "Guess right and you drive, further for each one in a row. Seven gets you from Cape Town to Musina.")),
 ], { button: "Got it" });
 
 // ------------------------------------------------------------------ start
@@ -301,7 +300,7 @@ export function startView({ day, dateText, daily, late, endless, onDaily, onEndl
     h("div.dock", {},
       h("button.btn.main.mode", { type: "button", onclick: onDaily }, h("b", {}, dailyTitle), h("small", {}, late ? `Day ${day - 1}. Today’s trip comes after it.` : `Day ${day}, ${dateText}. 7 rounds.`)),
       h("button.btn.mode", { type: "button", onclick: onEndless }, h("b", {}, endless === "open" ? "Carry on with endless" : "Endless"), h("small", {}, "Until your third flat tyre.")),
-      h("p.small-print.o", {}, "Your picks help train a car recommender. We don’t ask your name.", h("span.so-far"), " ", h("a.link", { href: "/credits.html" }, "Credits"))));
+      h("p.small-print.o", {}, "Your picks help train a car recommender. We don’t ask your name.", h("span.so-far"), " ", h("a.link", { href: "/privacy.html" }, "Privacy"), " ", h("a.link", { href: "/credits.html" }, "Credits"))));
 }
 /** The title stands in the sky and the whole Golf has to fit between it and the buttons. */
 export function startHorizon(el) {
@@ -316,49 +315,79 @@ export const statsText = (s) => (s && s.picks > 0 ? ` So far: ${plural(s.picks, 
 
 // ------------------------------------------------------------------ pick
 const rand = (v) => (typeof v === "number" ? `R${num(v)}` : String(v ?? ""));
-const WANTS = { mainstream: ["any ", "normal", " make"], premium: ["wants a ", "premium", " make"], luxury: ["wants ", "real luxury", ""] };
-const ROADS = { City: "in the city", Highway: "on the highway", "Gravel/farm": "on gravel" };
+const ROADS = { City: "city ", Highway: "highway ", "Gravel/farm": "gravel " };
 const plugsIn = (car) => /electric|plug/i.test(car.fuelType || "");
 
+/** The light this buyer brings (ART.md). The scene paints it, and styles.css gives both cars the same. */
+export const moodOf = (b) => (b.luxury === "luxury" ? "gold" : b.luxury === "premium" ? "goldsoft" : b.area === "Gravel/farm" ? "dust" : b.use === "E-hailing" ? "dusk" : null);
+
 // Short phrases with the part that matters in ink. The words in between are only there to make it read well.
-function needs(b, cars) {
+// The buyer's window gets four at most, and only what is out of the ordinary. The last in the list is the first to go.
+function needs(b, cars, all = false) {
+  const wants = { premium: ["wants a ", "premium", " make"], luxury: ["wants ", "real luxury", ""] }[b.luxury];
+  const chargers = cars.some(plugsIn) && b.chargers && ["", b.chargers, " chargers nearby"];
   const say = [
     ["", rand(b.budget), " to spend"],
-    b.km_month && ["", kmText(b.km_month), ` a month${ROADS[b.area] ? ` ${ROADS[b.area]}` : ""}`],
-    ["", `${b.seats} seats`, ""],
-    b.hijacking && ["", b.hijacking, " hijacking risk"],
-    b.theft && b.theft !== b.hijacking && ["", b.theft, " theft risk"],
-    WANTS[b.luxury],
-    cars.some(plugsIn) && b.chargers && ["", b.chargers, " chargers nearby"],
-  ];
-  return say.filter(Boolean).map(([before, main, after]) => h("li", {}, before, h("b", {}, main), after));
+    b.km_month && ["", `${num(b.km_month)} ${ROADS[b.area] || ""}km`, " a month"],
+    (all || b.seats !== 5) && ["needs ", `${b.seats} seats`, ""],
+    wants || (all && ["any ", "normal", " make"]),
+    chargers,
+    b.hijacking && (all || b.hijacking === "high") && ["", b.hijacking, " hijacking risk"],
+    all && b.theft && ["", b.theft, " theft risk"],
+  ].filter(Boolean);
+  return h("ul.needs", {}, (all ? say : say.slice(0, 4)).map(([before, main, after]) => h("li", {}, before, h("b", {}, main), after)));
 }
 
 const known = (f) => f && f.value != null && f.value !== "" && !/^not (known|enough info)/i.test(f.value);
 
-// Contract order, with facts this buyer cares about most moved up. Nothing marks one car as the better one:
-// the picks are training data, so the screen may not lean either way.
-function sortFacts(facts, buyer, cars) {
-  const first = [];
-  if (buyer.seats >= 6) first.push("seats");
-  if (cars.some(plugsIn)) first.push("range");
-  if (/gravel|farm/i.test(buyer.area || "")) first.push("clearance", "drive");
-  if (buyer.luxury && buyer.luxury !== "mainstream") first.push("luxury");
-  if (buyer.hijacking === "high") first.push("hijack");
-  const rank = (k) => (k === "price" ? -2 : k === "fuel_month" ? -1 : first.includes(k) ? first.indexOf(k) : 20);
-  return facts.map((f, i) => [f, i]).sort((x, y) => rank(x[0].key) - rank(y[0].key) || x[1] - y[1]).map(([, i]) => i);
+// What matters most to whom, most important first. It depends on the buyer and on whether a car plugs in, never on which
+// car it favours: the picks are training data, so the screen may not lean either way.
+const ROUGH = ["clearance", "drive", "boot", "power", "torque", "service_plan", "warranty"];
+const MATTERS = {
+  Family: ["airbags", "boot", "service_plan", "warranty", "clearance"],
+  Commuting: ["service_plan", "warranty", "airbags", "boot", "popularity"],
+  "E-hailing": ["service_plan", "warranty", "boot", "popularity", "airbags"],
+  "Work/towing": ROUGH, Adventure: ROUGH,
+};
+function matters(buyer, cars) {
+  const use = [...(MATTERS[buyer.use] || [])];
+  if (buyer.hijacking === "high") use.splice(2, 0, "hijack");
+  return [...new Set([
+    ...(cars.some(plugsIn) ? ["runs", "range"] : []),
+    ...(buyer.seats >= 6 ? ["seats"] : []),
+    ...(moodOf(buyer)?.startsWith("gold") ? ["luxury"] : []),
+    ...(buyer.area === "Gravel/farm" ? ["clearance", "drive"] : []),
+    ...use,
+  ])];
 }
 
-// Short words for a narrow table. A label or value that isn't listed is shown as the server sent it.
-const LABELS = { "Fuel or electricity": "Fuel or charging", "Sales of the make": "Make sells", "Ground clearance": "Clearance" };
+/** Everything about the two cars: what differs in rows, most important to this buyer first, and what doesn't in words. */
+function compare(buyer, cars) {
+  const [left, right] = cars.map((c) => [...c.facts.flatMap((f) => (f.key === "fuel_month" ? [f, { key: "runs", label: "Runs on", value: c.fuelType }] : [f])), { key: "version", label: "Version", value: c.variant }]);
+  const order = matters(buyer, cars), rows = [], same = [], neither = [];
+  left.forEach((a, i) => {
+    const b = right[i], both = known(a) && known(b), at = order.indexOf(a.key);
+    if (!known(a) && !known(b)) neither.push(a.label.toLowerCase());
+    else if (a.value === b.value) same.push(SAME[a.key]?.(a.value) ?? `${a.label.toLowerCase()} ${a.value}`);
+    // price and fuel, then what is known for both cars, then for one of them, and the name of the version last
+    rows.push({ a, b, differs: a.value !== b.value && (known(a) || known(b)), rank: a.key === "price" ? -2 : a.key === "fuel_month" ? -1 : (a.key === "version" ? 200 : both ? 0 : 100) + (at < 0 ? 20 + i : at) });
+  });
+  rows.sort((x, y) => x.rank - y.rank);
+  return { rows: rows.filter((r) => r.differs), top: rows.filter((r) => r.rank < 0 || (r.differs && r.rank < 200)).slice(0, 5), same, neither };
+}
+
+// Short words for a narrow table. A label or value that isn't listed is shown as the server sent it. Units are in smaller
+// type than the figure, on both sides alike.
+const LABELS = { "Fuel or electricity": "Fuel/charging", "Sales of the make": "Make sells", "Ground clearance": "Clearance", "Range on battery": "Battery range" };
 const cell = (f) => {
   if (!known(f)) return ["Not known"];
   const [, main, note] = /^(.+?)(?: \(all of (.+)\))?$/.exec(f.value);
-  const word = f.label.toLowerCase();
   if (f.key === "luxury") return [f.value.replace("Mainstream", "Normal")];
   if (f.key === "hijack") return [main.replace(/^Some signs.*/, "Some signs")];
-  const short = main.toLowerCase().endsWith(` ${word}`) ? main.slice(0, -word.length - 1) : main.replace(/ wheels$/, "");
-  return [short, note ? h("small", {}, `all of ${note}`) : null]; // the whole group's sales
+  if (f.key === "version") return [main];
+  const word = f.label.toLowerCase(), short = main.toLowerCase().endsWith(` ${word}`) ? main.slice(0, -word.length - 1) : main.replace(/ wheels$/, "");
+  const [, figure, unit] = /^(R?\d[\d\s]*?)(?: ([a-z].*))?$/i.exec(short) || [];
+  return [figure ? h("b", {}, figure) : short, unit && [" ", h("small", {}, unit)], note && h("small.group", {}, `all of ${note}`)]; // the whole group's sales
 };
 
 // "The same on both" is read as a sentence, so it needs whole phrases.
@@ -368,32 +397,26 @@ const SAME = {
   service_plan: (v) => (/^\d/.test(v) ? `${v} service plan` : "no service plan"),
   warranty: (v) => `${v} of warranty`, drive: (v) => `${v.toLowerCase().replace("all four", "four").replace(" wheels", "-wheel")} drive`, luxury: (v) => `${v.toLowerCase().replace("mainstream", "normal")} make`,
   popularity: (v) => `make sells ${v}`, hijack: (v) => (/^often/i.test(v) ? "often targeted by hijackers" : "some signs of hijackers’ interest"),
-  range: (v) => (/^\d/.test(v) ? `${v} on battery` : "neither plugs in"), gearbox: (v) => `${v.toLowerCase()} gearbox`,
+  range: (v) => (/^\d/.test(v) ? `${v} on battery` : "neither plugs in"), runs: (v) => v.toLowerCase(), gearbox: (v) => `${v.toLowerCase()} gearbox`,
 };
 
-function factsTable(buyer, [l, r]) {
-  const rows = [], same = [], neither = [];
-  const row = (key, label, a, b, cls = "") => rows.push(h("tr" + cls, { role: "row" },
-    h("td" + (a[0] === "Not known" ? ".unknown" : ""), { role: "cell", headers: `car-1 fact-${key}` }, a), h("th", { role: "rowheader", scope: "row", id: `fact-${key}` }, label),
-    h("td" + (b[0] === "Not known" ? ".unknown" : ""), { role: "cell", headers: `car-2 fact-${key}` }, b)));
-  for (const i of sortFacts(l.facts, buyer, [l, r])) {
-    const a = l.facts[i], b = r.facts[i], label = LABELS[a.label] || a.label;
-    if (!known(a) && !known(b)) neither.push(a.label.toLowerCase());
-    else if (a.value === b.value) same.push(SAME[a.key]?.(a.value) ?? `${a.label.toLowerCase()} ${a.value}`);
-    else row(a.key, label, cell(a), cell(b));
-    if (a.key === "fuel_month" && l.fuelType !== r.fuelType) row("runs", "Runs on", [l.fuelType], [r.fuelType]);
-  }
-  if (l.fuelType === r.fuelType && l.fuelType) same.unshift(l.fuelType.toLowerCase());
-  if (l.variant || r.variant) row("version", "Version", [l.variant || "Not known"], [r.variant || "Not known"], ".version");
-  return [
-    h("table", { role: "table" },
-      h("colgroup", {}, h("col"), h("col.mid"), h("col")),
-      h("thead.sr", { role: "rowgroup" }, h("tr", { role: "row" }, h("th", { role: "columnheader", scope: "col", id: "car-1" }, l.name), h("td", { role: "cell" }), h("th", { role: "columnheader", scope: "col", id: "car-2" }, r.name))),
-      h("tbody", { role: "rowgroup" }, rows)),
-    same.length ? h("p.same", {}, h("b", {}, "The same on both: "), same.join(", ") + ".") : null,
-    neither.length ? h("p.same", {}, h("b", {}, "Not known for either: "), neither.join(", ") + ".") : null,
-  ];
+// `id` keeps the two tables apart: the one behind "All facts" is there at the same time as the short one.
+function factsTable(rows, [l, r], id) {
+  const value = (f, car) => h("td" + (known(f) ? "" : ".unknown"), { role: "cell", headers: `${id}-${car} ${id}-${f.key}` }, cell(f));
+  const head = (car, n) => h("th", { role: "columnheader", scope: "col", id: `${id}-${n}` }, car.name);
+  return h("div.table", {}, h("table", { role: "table" },
+    h("colgroup", {}, h("col"), h("col.mid"), h("col")),
+    h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, head(l, 1), h("td", { role: "cell" }), head(r, 2))),
+    h("tbody", { role: "rowgroup" }, rows.map(({ a, b }) => h("tr", { role: "row" },
+      value(a, 1), h("th", { role: "rowheader", scope: "row", id: `${id}-${a.key}` }, LABELS[a.label] || a.label), value(b, 2))))));
 }
+
+const allFacts = (buyer, cars, { rows, same, neither }) => popup("All facts", [
+  h("div.who", {}, h("p", {}, buyer.description), needs(buyer, cars, true)),
+  factsTable(rows, cars, "all"),
+  same.length ? h("p.same", {}, h("b", {}, "The same on both: "), same.join(", ") + ".") : null,
+  neither.length ? h("p.same", {}, h("b", {}, "Not known for either: "), neither.join(", ") + ".") : null,
+]);
 
 export function pickView({ state, onPick }) {
   const { buyer, cars } = state.pair;
@@ -409,43 +432,38 @@ export function pickView({ state, onPick }) {
     choice(r, "B"),
   ];
   const stage = carStage(cars, { arrive: true });
-  const scroll = h("div.scroll", {}, factsTable(buyer, cars));
-  const facts = h("section.win.facts", { "aria-label": "The two cars side by side" }, scroll, h("div.more-mark", { "aria-hidden": "true" }, sign("more")));
-  const look = () => {
-    const rest = scroll.scrollHeight - scroll.clientHeight;
-    facts.classList.toggle("has-more", rest - scroll.scrollTop > 6);
-    // only something that scrolls should be a stop for the Tab key
-    if (rest > 6) { scroll.tabIndex = 0; scroll.setAttribute("role", "group"); scroll.setAttribute("aria-label", "Facts, scrolls"); }
-    else for (const a of ["tabindex", "role", "aria-label"]) scroll.removeAttribute(a);
+  const facts = compare(buyer, cars);
+  const open = () => {
+    if (all.hasAttribute("aria-disabled")) return; // the pick is on its way
+    allFacts(buyer, cars, facts).addEventListener("close", () => all.focus({ preventScroll: true }));
   };
-  scroll.addEventListener("scroll", look, { passive: true });
-  new ResizeObserver(look).observe(scroll);
-
+  const all = h("button.btn.all", { type: "button", "aria-haspopup": "dialog", "aria-label": "All facts about the two cars and the buyer", onclick: open }, h("span", {}, "All facts"), h("kbd", { "aria-hidden": "true" }, "F"));
   const el = h("div.screen.pick", {},
     h("div.top", {},
       h("section.win.buyer", { "aria-label": "The buyer" },
         h("h1", { tabindex: "-1" }, buyer.description),
-        h("ul.needs", {}, needs(buyer, cars)),
+        needs(buyer, cars),
         h("p.question" + (state.round === 1 ? "" : ".again"), {}, state.round === 1 ? ["Which car suits them? ", h("span", {}, "Be honest, no points.")] : "Which car suits them better?")),
       stage),
-    facts,
+    h("section.win.facts", { "aria-label": "The two cars side by side" }, factsTable(facts.top, cars, "top"), all),
     h("div.bar.choose", { role: "group", "aria-label": "Your pick" }, buttons));
   return {
     el,
     keys: { ArrowLeft: () => onPick(l.key), a: () => onPick(l.key), ArrowRight: () => onPick(r.key), b: () => onPick(r.key), s: () => onPick("skip") },
+    looks: { f: open }, // keys that pick nothing
     horizon: () => horizonFor(stage),
-    /** The cars get twice the size where that leaves enough of the table. */
+    /** The cars get twice the size and the facts large type, as far as there is room for it. On the smallest phones the title goes down a size. */
     layout() {
-      const zoom = (n) => stage.style.setProperty("--zoom", n);
-      zoom(1);
-      if (stage.clientWidth < 344 * gamePx() + 16) return;
-      zoom(2);
-      const seen = scroll.clientHeight;
-      if (tooTall(stage.closest(".screen")) || (seen < 6.5 * (scroll.querySelector("tbody tr")?.offsetHeight || 26) && seen < scroll.scrollHeight - 4)) zoom(1);
+      const zooms = stage.clientWidth < 344 * gamePx() + 16 ? [1] : [2, 1];
+      for (const [zoom, size] of [...zooms.flatMap((z) => [[z, "roomy"], [z, ""]]), [1, "snug"]]) {
+        stage.style.setProperty("--zoom", zoom);
+        for (const c of ["roomy", "snug"]) el.classList.toggle(c, c === size);
+        if (!tooTall(el)) return;
+      }
     },
     /** Shows what was pressed. Resolves when the car has had its hop. */
     busy(value) {
-      hold(buttons, value, "choice");
+      hold([...buttons, all], value, "choice");
       stage.classList.remove("arrive");
       for (const c of stage.children) {
         c.classList.toggle("hop", c.dataset.key === value);
@@ -465,17 +483,16 @@ function hold(buttons, value, key) {
 }
 
 // ------------------------------------------------------------------ what a share is
-// Real crowd shares "chose". While few have played, the number is our model's, and every sentence says so.
+// Real crowd shares "picked". While few have played, the number is our model's, and every sentence says so.
 export function shareLine(rev) {
-  if (!rev.estimated) return `${rev.share}% of ${plural(rev.votes, "player")} chose the ${rev.askName}.`;
+  if (!rev.estimated) return `${rev.share}% of ${plural(rev.votes, "player")} picked the ${rev.askName}.`;
   if (!rev.votes) return `Our model expects ${rev.share} in 100 for the ${rev.askName}.`;
-  return `About ${rev.share} in 100 for the ${rev.askName}, an early estimate.`;
+  return `About ${rev.share} in 100 for the ${rev.askName}, estimated from our model plus ${plural(rev.votes, "player")} so far.`;
 }
-const besideShare = (rev, name) => (rev.estimated ? `in 100 ${rev.votes ? "or so" : "expected to"} choose the ${name}.` : `of ${plural(rev.votes, "player")} chose the ${name}.`);
+const besideShare = (rev, name) => (rev.estimated ? `in 100 would pick the ${name}.` : `of ${plural(rev.votes, "player")} picked the ${name}.`);
 export function sourceText(rev) {
   if (!rev.estimated) return "";
-  if (!rev.votes) return "Our model’s estimate, no other picks yet.";
-  return `Early estimate: our model and ${plural(rev.votes, "player")}.`;
+  return rev.votes ? `An estimate from our model plus ${plural(rev.votes, "player")} so far.` : "Our model’s estimate, no other picks yet.";
 }
 
 // ------------------------------------------------------------------ the car park
@@ -590,16 +607,12 @@ export function guessView({ state, onGuess, few }) {
   const pic = stage.querySelector(`[data-key="${ask.key}"] img`);
   pic?.addEventListener("load", () => lot.tint(readCar(pic).colour));
 
-  const big = h("b.num", { "aria-hidden": "true" }), heard = h("span.sr"), title = h("h2"), loud = h("b"), words = h("p"), foot = h("div.foot");
+  const big = h("b.num", { "aria-hidden": "true" }), heard = h("span.sr"), title = h("h2"), loud = h("b"), words = h("p"), foot = h("p.foot");
   const answer = h("div.answer", { hidden: true }, h("div.verdict", {}, title, loud), h("div.figure", {}, big, h("div", {}, heard, words)));
-  const worth = state.nextKm ? ["Right is worth ", h("b", {}, kmText(state.nextKm)), "."] : [];
+  const worth = h("b", {}, kmText(state.nextKm || 0));
   const question = h("div.question-box", {},
-    state.round === 1
-      ? h("h1", { tabindex: "-1" }, `Out of 100 players, would more or fewer than ${line} choose the ${asked}?`)
-      : h("h1", { tabindex: "-1" }, `Would more or fewer than ${line} in 100 choose the ${asked}?`),
-    h("p", {}, state.round === 1
-      ? `${few ? "Few have played yet, so our model estimates the answer." : "If few have played, our model estimates the answer."} `
-      : `The line is the last answer: ${line}. `, worth),
+    h("h1", { tabindex: "-1" }, `Would more or fewer than ${line} in 100 ${state.round === 1 ? "players " : ""}pick the ${asked}?`),
+    h("p", {}, "Worth ", worth, few ? ". Our model estimates the answer." : state.round === 1 ? ". Where few have picked, our model estimates." : " if you’re right."),
     h("p.sr", {}, `${buyer.description}. `, mine ? `You picked the ${mine.name}.` : "You couldn’t decide."));
   const quiz = h("section.win.quiz", { "aria-label": "The question" }, question, answer, foot);
   foot.hidden = true;
@@ -609,8 +622,8 @@ export function guessView({ state, onGuess, few }) {
   const bar = h("div.bar.guess-bar", { role: "group", "aria-label": "Your guess" }, buttons);
   const el = h("div.screen.guess", {}, quiz, lot.box, stage, bar);
 
-  const say = (rev) => { words.replaceChildren(h("span", {}, besideShare(rev, asked)), " ", h("span", {}, `The line was ${line}.`)); };
-  const notes = (...lines) => { foot.replaceChildren(...lines.filter(Boolean).map((t) => h("p", {}, t))); foot.hidden = !foot.childNodes.length; };
+  const say = (rev) => words.replaceChildren(...[besideShare(rev, asked), sourceText(rev)].filter(Boolean).map((t) => h("span", {}, t)));
+  const note = (text) => { foot.textContent = text; foot.hidden = !text; };
   let phase = "ask", tail = "", sized = "";
   const show = (n) => digits(big, n + tail);
 
@@ -620,12 +633,12 @@ export function guessView({ state, onGuess, few }) {
     const asking = quiz.offsetHeight;
     question.hidden = true; answer.hidden = false;
     title.textContent = "No, it’s higher"; loud.textContent = "Missed by 50"; show("50");
-    say({ estimated: true, votes: 0 });
-    notes("Early estimate: our model and 20 players.", "Your run of 2 ends. It was a good one.");
+    say({ estimated: true, votes: 20 });
+    note("Your run of 2 ends. It was a good one.");
     const most = Math.max(asking, quiz.offsetHeight);
     question.hidden = false; answer.hidden = true;
     title.textContent = loud.textContent = words.textContent = big.textContent = "";
-    notes();
+    note("");
     return most;
   }
 
@@ -662,7 +675,6 @@ export function guessView({ state, onGuess, few }) {
       tail = rev.estimated ? "" : "%";
       title.textContent = `You said ${rev.guess} than ${line}`;
       say(rev);
-      notes(sourceText(rev));
       show(0);
       question.hidden = true;
       answer.hidden = false;
@@ -693,12 +705,12 @@ export function guessView({ state, onGuess, few }) {
       quiz.classList.add("landed", rev.correct ? "good" : "bad");
       if (!rev.correct && !still) el.classList.add("jolt");
       lot.land(rev.correct, still);
-      notes(sourceText(rev), t.note);
+      note(t.note);
       const next = h("button.btn.main.big", { type: "button", onclick: onNext }, h("span", {}, nextLabel));
       bar.className = "bar";
       bar.replaceChildren(next);
       bar.removeAttribute("aria-label");
-      return { next, say: [`${t.title}. ${t.loud}.`, shareLine(rev), `The line was ${line}.`, sourceText(rev), t.note].filter(Boolean).join(" ") };
+      return { next, say: [`${t.title}. ${t.loud}.`, shareLine(rev), `The line was ${line}.`, t.note].filter(Boolean).join(" ") };
     },
     /** The cars pull off and the lot is left behind, so the road can move. */
     clear() { el.classList.add("gone"); },
@@ -708,14 +720,13 @@ export function guessView({ state, onGuess, few }) {
 function verdictText(rev, { mode, maxFlats, flats, past }) {
   if (rev.correct) {
     return { title: rev.share === rev.line ? "Dead on, that counts" : `Right, it’s ${rev.share > rev.line ? "higher" : "lower"}`,
-      loud: `+${kmText(rev.kmGained)}`, note: [past, rev.streak > 1 ? `${rev.streak} right in a row.` : ""].filter(Boolean).join(" ") };
+      loud: `+${kmText(rev.kmGained)}`, note: past || (rev.streak > 1 ? `${rev.streak} right in a row.` : "") };
   }
   const miss = Math.abs(rev.share - rev.line);
-  const run = rev.lostStreak > 1 ? `Your run of ${rev.lostStreak} ends. ` : "";
   const after = mode === "endless"
     ? flats >= maxFlats ? "That was the last tyre." : `Flat tyre, ${flats} of ${maxFlats}. The spare goes on.`
-    : miss <= 5 ? "So close it hurts." : run ? "It was a good one." : "No km, but the road’s still there.";
-  return { title: `No, it’s ${rev.share > rev.line ? "higher" : "lower"}`, loud: `Missed by ${miss}`, note: run + after };
+    : miss <= 5 ? "So close it hurts." : rev.lostStreak > 1 ? `Your run of ${rev.lostStreak} ends. It was a good one.` : "No km, but the road’s still there.";
+  return { title: `No, it’s ${rev.share > rev.line ? "higher" : "lower"}`, loud: `Missed by ${miss}`, note: after };
 }
 
 // ------------------------------------------------------------------ result

@@ -1,4 +1,5 @@
-// Starts Padkos. Settings (environment): PORT, HOST, DB_PATH, PUBLIC_URL, HTTPS=1, TRUST_PROXY=1.
+// Starts Padkos. Settings (environment): PORT, HOST, DB_PATH, PUBLIC_URL, HTTPS=1, OWNER_NAME, OWNER_EMAIL and TRUST_PROXY:
+// 1 behind exactly one proxy, or the header in which the host puts the visitor's address, such as fly-client-ip.
 import { mkdirSync, readFileSync, watchFile } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,13 +32,19 @@ try {
 }
 
 const siteUrl = publicUrl();
-if (siteUrl.startsWith('https:') && env.TRUST_PROXY !== '1') {
-  console.warn('PUBLIC_URL is https but TRUST_PROXY=1 is not set. Behind a proxy all visitors would share one rate limit.');
+const trustProxy = env.TRUST_PROXY === '1' || (env.TRUST_PROXY !== '0' && env.TRUST_PROXY?.toLowerCase());
+const owner = { name: env.OWNER_NAME?.trim(), email: env.OWNER_EMAIL?.trim() };
+if (siteUrl.startsWith('https:')) {
+  if (!trustProxy) console.warn('PUBLIC_URL is https but TRUST_PROXY is not set. Behind a proxy all visitors would share one rate limit.');
+  if (!owner.name || !owner.email?.includes('@')) {
+    console.error('Set OWNER_NAME and OWNER_EMAIL: a public site has to say on /privacy.html who keeps the picks and how to reach them.');
+    process.exit(1);
+  }
 }
 mkdirSync(dirname(dbPath), { recursive: true });
 const app = createApp({
   dbPath, content, route: readJson(file('../content/route.json')), publicUrl: siteUrl,
-  https: env.HTTPS === '1', trustProxy: env.TRUST_PROXY === '1',
+  https: env.HTTPS === '1', trustProxy, owner,
 });
 
 // New content goes live without a restart. A file that can't be read is ignored until it is fixed.
