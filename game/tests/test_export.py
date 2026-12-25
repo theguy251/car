@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 import pandas as pd
 
@@ -36,6 +37,61 @@ def answer(number, player="ann", **changes):
 def enough(player="ann"):
     """Seven honest answers to other pairs, so that the player counts."""
     return [answer(n, player) for n in range(100, 107)]
+
+
+class ForTraining(unittest.TestCase):
+    """data/game_totals.csv goes to a public place, so it must not say who picked or when."""
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        for name, value in [("TOTALS", self.folder / "totals.csv"), ("COPIES", self.folder)]:
+            patch = mock.patch.object(export, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def copy(self, name, answers):
+        with contextlib.closing(sqlite3.connect(self.folder / name)) as connection, connection:
+            connection.execute(TABLE)
+            connection.executemany(f"INSERT INTO picks VALUES ({', '.join('?' * 15)})",
+                                   [list(a.values()) for a in answers])
+
+    def train(self):
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertEqual(export.main(["--train"]), 0)
+        with open(export.TOTALS, newline="") as f:
+            return list(csv.DictReader(f)), printed.getvalue()
+
+    def test_totals_per_pair_whichever_side_a_car_was_on(self):
+        turned = answer(0, player="ben", car_a=CARS[500], car_b=CARS[0], choice="B")      # the same car as ann
+        self.copy("padkos-20261225-100000.sqlite",
+                  [answer(0), turned, answer(0, player="cat", choice="B"), *enough(), *enough("ben"), *enough("cat")])
+        rows, _ = self.train()
+        self.assertEqual(list(rows[0]), ["buyer_id", "car_a", "car_b", "a_picks", "b_picks"])
+        row = next(row for row in rows if {row["car_a"], row["car_b"]} == {CARS[0], CARS[500]})
+        chosen = {row["car_a"]: row["a_picks"], row["car_b"]: row["b_picks"]}
+        self.assertEqual(chosen, {CARS[0]: "2", CARS[500]: "1"})
+        self.assertLess(row["car_a"], row["car_b"])
+
+    def test_takes_the_newest_copy_and_warns_if_it_has_fewer_picks(self):
+        self.copy("padkos-20261225-100000.sqlite", enough() + enough("ben"))
+        _, printed = self.train()
+        self.assertNotIn("Careful", printed)
+        self.copy("padkos-20261226-100000.sqlite", enough())
+        rows, printed = self.train()
+        self.assertEqual(sum(int(row["a_picks"]) + int(row["b_picks"]) for row in rows), 7)
+        self.assertIn("Careful", printed)
+
+    def test_the_real_file_only_has_totals(self):
+        with open(prep.GAME_TOTALS, newline="") as f:
+            self.assertEqual(next(csv.reader(f)), export.TOTAL_COLUMNS)
+
+    def test_without_a_copy_it_says_what_to_do(self):
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed), self.assertRaises(SystemExit):
+            export.main(["--train"])
+        self.assertIn("backup_picks.py", printed.getvalue())
 
 
 class Export(unittest.TestCase):

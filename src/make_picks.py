@@ -55,6 +55,9 @@ PLAN_GAP = 30_000
 # With --electric and --luxury, both cars cost about the same: at most this share more or less
 SAME_PRICE = 0.1
 
+# How many electric cars to try before giving up on one that a petrol or diesel car is like
+TRIES = 20
+
 # With --luxury, the premium car is from a tier-2 make. Tier 3 (Porsche, Ferrari, AMG and the
 # rest) can't come up: not one of those 110 cars has an airbag count, so MUST_KNOW drops them all,
 # and only two cost less than the highest budget in buyers.csv
@@ -204,11 +207,14 @@ def choose_pair(choices, mixed_pairs=MIXED_PAIRS):
 
 def choose_electric_pair(choices):
     """An electric car and one that doesn't plug in. Both are the same kind of car and cost about the
-    same, so the pick is about electric or not, and less about everything else."""
-    electric = random_car(electric_cars(choices))
-    others = choices[~choices["fuel_type"].isin(PLUGS_IN)]
-    same_price = (others["price"] - electric["price"]).abs() <= SAME_PRICE * electric["price"]
-    alike = others[same_price & (others["body_type"] == electric["body_type"])]
+    same, so the pick is about electric or not, and less about everything else. If nothing is like the
+    electric car, try another one. For a buyer with few cars there may be none."""
+    electrics, others = electric_cars(choices), choices[~choices["fuel_type"].isin(PLUGS_IN)]
+    for _ in range(TRIES):
+        electric = random_car(electrics)
+        alike = alike_cars(electric, others)
+        if not alike.empty:
+            break
     pair = [electric, random_car(others if alike.empty else alike)]
     random.shuffle(pair)            # so the electric car isn't always car A
     return pair

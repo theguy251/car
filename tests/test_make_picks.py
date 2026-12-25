@@ -72,6 +72,15 @@ class BakkiesAndElectric(unittest.TestCase):
                 self.assertLessEqual(abs(electric["price"] - other["price"]), 0.1 * electric["price"])
         self.assertEqual(electric_is_a, {True, False})
 
+    def test_an_electric_car_that_nothing_matches_is_not_drawn_if_another_has_a_match(self):
+        electric = self.cars[self.cars["fuel_type"].eq("Electric") & self.cars["electric_range_km"].notna()]
+        alone = electric[electric["name"].eq("BYD Seal")].head(1)
+        other = electric[electric["body_type"].eq("Crossover") & (electric["price"] < 600_000)].head(1)
+        petrol = self.cars[self.cars["fuel_type"].eq("Petrol") & self.cars["body_type"].eq("Crossover")]
+        for _ in range(20):
+            pair = make_picks.choose_electric_pair(pd.concat([alone, other, petrol]))
+            self.assertEqual({car["body_type"] for car in pair}, {"Crossover"})
+
     def test_an_electric_car_that_nothing_matches_still_gets_a_petrol_car(self):
         dear = self.cars[self.cars["fuel_type"].eq("Electric") & (self.cars["price"] > 1_000_000)]
         cheap = self.cars[self.cars["fuel_type"].eq("Petrol") & (self.cars["price"] < 300_000)]

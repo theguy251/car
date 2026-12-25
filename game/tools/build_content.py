@@ -2,6 +2,10 @@
 
 Run:  python3 game/tools/build_content.py
       python3 game/tools/build_content.py --daily 14 --endless 26     a small file for testing
+      python3 game/tools/build_content.py --keep game/server/data/backups/<newest copy>
+--keep is for a game that is online: the pairs of today and yesterday in that copy stay in the game, so that
+the daily doesn't change while people are playing it.
+
 Reads ../data through the code in ../src, and changes nothing there. The same data and the same
 SEED always give the same file.
 
@@ -13,6 +17,7 @@ import hashlib
 import itertools
 import json
 import random
+import sqlite3
 import sys
 from collections import Counter
 from pathlib import Path
@@ -210,6 +215,16 @@ class Chooser:
                 return {"kind": kind, "buyer_id": buyer_id, "a": a, "b": b}
             self.failed[buyer_id, kind, sure] += 1
         raise ValueError(f"No pair left of the kind {kind} with a chance of {sure}")
+
+    def keep(self, pair):
+        """A pair that is already in the game, with today's figures and score. None if a car is gone."""
+        cars = self.cars.get(pair["buyer_id"], pd.DataFrame({"car_id": []})).set_index("car_id", drop=False)
+        ids = [pair["cars"][side]["id"] for side in "AB"]
+        if not set(ids) <= set(cars.index):
+            return None
+        a, b = (cars.loc[car_id] for car_id in ids)
+        self.seen.add((pair["buyer_id"], frozenset([a["name"], b["name"]])))
+        return {"kind": "kept", "buyer_id": pair["buyer_id"], "a": a, "b": b, "ask": pair["ask"]}
 
     def put_back(self, pairs):
         """The buyers and models count as unused again. The pairs themselves stay out of the game."""
@@ -425,11 +440,24 @@ def pair_card(pair, pool, buyer, buyer_text):
             "cars": {"A": car_card(a, *about_pair), "B": car_card(b, *about_pair)}}
 
 
-def build(daily, endless):
+def pairs_in_play(copy, content=OUTPUT):
+    """The pairs of the last two days that people have played. A daily can be finished the day after."""
+    connection = sqlite3.connect(f"{Path(copy).resolve().as_uri()}?mode=ro", uri=True)
+    try:
+        ids = {row[0] for row in connection.execute(
+            "SELECT pair_id FROM daily_pairs WHERE day >= (SELECT MAX(day) FROM daily_pairs) - 1")}
+    finally:
+        connection.close()
+    return [pair for pair in json.loads(content.read_text(encoding="utf-8"))["pairs"] if pair["id"] in ids]
+
+
+def build(daily, endless, in_play=()):
     """All pairs as they go into the file, and the chooser with what it used."""
     random.seed(SEED)
     chooser = Chooser()
-    pools = {"daily": daily_pairs(chooser, daily), "endless": endless_pairs(chooser, endless)}
+    kept = [pair for pair in map(chooser.keep, in_play) if pair]
+    # The new days have their own pairs, so the kept ones go to the endless game
+    pools = {"daily": daily_pairs(chooser, daily), "endless": endless_pairs(chooser, endless) + kept}
     buyers = {name: buyer_card(buyer) for name, buyer in chooser.rows.items()}
     cards = []
     for pool, pairs in pools.items():
@@ -447,15 +475,20 @@ def main():
     parser.add_argument("--daily", type=int, default=DAILY, help="a multiple of 7")
     parser.add_argument("--endless", type=int, default=ENDLESS)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--keep", type=Path, help="a copy of the online game's database")
     options = parser.parse_args()
     if options.daily % ROUNDS:
         parser.error("--daily must be a multiple of 7")
 
-    cards, chooser = build(options.daily, options.endless)
+    in_play = pairs_in_play(options.keep) if options.keep else []
+    cards, chooser = build(options.daily, options.endless, in_play)
     version = hashlib.sha256(to_json(cards).encode()).hexdigest()[:10]
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(to_json({"version": version, "pairs": cards}) + "\n", encoding="utf-8")
 
+    if options.keep:
+        still = {card["id"] for card in cards} & {pair["id"] for pair in in_play}
+        print(f"Kept {len(still)} of the {len(in_play)} pairs that people are playing now")
     unsure = np.mean([0.3 <= card["modelChanceA"] <= 0.7 for card in cards])
     print(f"Saved {len(cards)} pairs to {options.output}, version {version}")
     print(f"The model is unsure (30 to 70%) about {unsure:.0%}")

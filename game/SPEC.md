@@ -63,6 +63,9 @@ Both cars have the same facts, in the same order. Keys, in order: price, fuel_mo
 service_plan, warranty, drive, popularity, luxury, hijack; then only when relevant: range, gearbox, power, torque.
 Do not show reliability or resale (we lack permission to publish those sources). The labels are plain language.
 
+When the content is rebuilt, `build_content.py --keep <copy of the online database>` puts the pairs of the last two days in the endless
+pool, so that a daily that people have begun stays the same.
+
 ## API (JSON; errors are {error: code, message} with a fitting 4xx)
 The player is an anonymous random id in an HttpOnly, SameSite=Lax cookie. No names, e-mail or IPs are stored.
 - POST /api/session {mode: "daily"|"endless", fresh?: bool} -> State. Resumes an unfinished session of that mode.
@@ -91,6 +94,8 @@ Reads the sqlite file, writes a CSV with exactly the columns of ../data/picks.cs
 with picker = "G-" + first 8 characters of a hash of player_id and screen "game". Default output game/server/data/game_picks.csv,
 NEVER ../data/picks.csv. Leaves out skips, repeats of a pair by one player, picks under 1500 ms, and players who look
 like they aren't trying (documented, simple rules), and caps each player's number of picks. Prints how many were left out and why.
+With --train it writes ../data/game_totals.csv instead: buyer_id, car_a, car_b, a_picks, b_picks. That file is public, so it never says
+who picked or when. ../src/train.py learns from it, within limits.
 
 ## Tone and look
 Warm, dry South African road-trip humour, plain short English, never at a buyer's expense. "Bakkie", "padkos", "robot" are fine;

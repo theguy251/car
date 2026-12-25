@@ -1,7 +1,10 @@
 """Run with:  python3 -m unittest discover game/tests"""
+import contextlib
 import json
 import math
+import sqlite3
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -128,6 +131,15 @@ class Content(unittest.TestCase):
         self.assertEqual(len(set(ids)), len(ids))
         same = {(p["buyer_id"], frozenset(c["name"] for c in p["cars"].values())) for p in self.pairs}
         self.assertEqual(len(same), len(self.pairs))
+
+    def test_pairs_in_play_are_those_of_the_last_two_days(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with contextlib.closing(sqlite3.connect(Path(folder) / "copy.sqlite")) as db, db:
+                db.execute("CREATE TABLE daily_pairs (day INTEGER, position INTEGER, pair_id TEXT)")
+                db.executemany("INSERT INTO daily_pairs VALUES (?, ?, ?)",
+                               [(day, i, self.daily[7 * day + i]["id"]) for day in [2, 3, 4] for i in range(7)])
+            found = build.pairs_in_play(Path(folder) / "copy.sqlite")
+        self.assertEqual({pair["id"] for pair in found}, {pair["id"] for pair in self.daily[21:35]})
 
     def test_every_buyer_comes_up(self):
         self.assertEqual({pair["buyer_id"] for pair in self.pairs}, set(self.buyers.index))

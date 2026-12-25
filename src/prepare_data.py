@@ -58,6 +58,7 @@ OTHER_SPELLINGS = {
 # car_risk.py, and what fuel or electricity costs this buyer a month
 NEW_SCREEN = "luxury"
 GAME_SCREEN = "game"            # picks from the public game, see game/tools/export_picks.py
+GAME_TOTALS = DATA / "game_totals.csv"
 SHOWED_FUEL_COST = ["fuel cost", "brand facts", "range and power", NEW_SCREEN, GAME_SCREEN]
 SOURCED_LEVELS = ["sourced levels", *SHOWED_FUEL_COST]
 
@@ -325,6 +326,18 @@ def make_training_pairs(picks, cars, marks, buyers, provinces):
     pairs["theft_x_targeted_diff"] = theft_area * pairs["targeted_diff"]
     pairs["a_won"] = (picks["winner"] == "A").astype(int).to_numpy()
     return pairs
+
+
+def load_game_totals():
+    """How often each car of a pair was chosen in the public game. Empty if nobody exported it yet:
+    see game/tools/export_picks.py --train."""
+    if GAME_TOTALS.exists():
+        return pd.read_csv(GAME_TOTALS)
+    return pd.DataFrame(columns=["buyer_id", "car_a", "car_b", "a_picks", "b_picks"])
+
+
+def count_picks(totals):
+    return int(totals["a_picks"].sum() + totals["b_picks"].sum())
 
 
 def load_provinces():

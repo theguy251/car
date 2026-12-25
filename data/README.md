@@ -6,7 +6,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 |---|---|---|
 | provinces.csv | Population and reported carjackings per province | Yes |
 | spec_fills.csv | Figures missing from the Excel table, each with its source | Yes |
-| buyers.csv | 23 made-up buyers to judge cars for. `luxury` is 1 mainstream, 2 premium, 3 luxury, as `src/p1.py` asks it | Yes |
+| buyers.csv | 40 made-up buyers to judge cars for. b24 to b40 came on 25 December 2026, for the game. `luxury` is 1 mainstream, 2 premium, 3 luxury, as `src/p1.py` asks it | Yes |
 | picks.csv | Real picks saved by `src/make_picks.py` | Only by the script |
 | picks_trial.csv | The first 34 picks, made before `spec_fills.csv` filled the missing figures. Also in picks.csv, with the picker `CJ-trial` | No |
 | README.md | This file | Yes |
@@ -14,6 +14,7 @@ Everything here except the hand-kept files and the `market_` files is rebuilt by
 | marks.csv | The same cars scaled 0 to 1, where 1 is best | No |
 | practice_pairs.csv | Made-up picks with known weights (price 6, fuel 4) | No |
 | training_pairs.csv | Real picks, ready for the model | No |
+| game_totals.csv | How many players of the public game chose each car of a pair. No players or times. See [picks from the game](#picks-from-the-game) | No, made by `game/tools/export_picks.py --train` |
 | model.json | The trained pairs model: how many picks it learned from and its weights, as plain numbers so it works with any scikit-learn version. The weights are for differences between two cars, using the features in `src/features.py` | No, made by `src/train.py` |
 | brand_tier.csv | How luxurious each make is: 1 mainstream, 2 premium, 3 luxury, with a reason for every make above 1. `src/luxury.py` reads it. A make with no row fails the tests, so a new one has to be judged rather than counted as mainstream | Yes |
 | maker_sales.csv | Cars and bakkies each maker sells in South Africa a month. See [the make](#the-make-popularity-reliability-and-resale-value) | Yes |
@@ -90,9 +91,29 @@ How good it is, compared with the 9 features before 24 December 2026:
 - **Expect about 75% on new picks, not 78%.** About 90 ideas were tried on these same picks, so some of the gain is luck. When the computer chose the features again without the buyers it was tested on, it was right 74.9% of the time (before the five-study reliability score and the resale value went in, which hardly change it). That is for picks by EJ and CJ. For other people, expect less.
 - **EJ's test buyers** were not used to choose anything. They were looked at four times: with the new features (36 of 100, first choice for 12), after makes without a sales figure got a guess (37 and 12), after the likings went in (37 and 11), and with EJ's reliability and resale data (39 and 11). So the likings didn't help there. Their "before" is the app as it was, trained on 677 picks.
 - **Log-loss can go up while the model gets better.** It also depends on which buyers the picks are about. It went from 0.564 with 677 picks to 0.570 with 876, because half of the new picks were for commuters, the buyers it knew least, and because it was very sure and wrong about one buyer (b14, who goes fishing). On the same 876 picks, learning from the new ones raised the share it got right from 67.5% to 70.1%.
-- **After a merge, retrain.** A merge can put an old model.json back. `predict.py` and `p1.py` warn when the number of picks doesn't match.
+- **After a merge, retrain.** A merge can put an old model.json back. `predict.py` and `p1.py` warn when the number of picks doesn't match, also the picks from the game.
 - **What the picks can't tell yet:** only 1 of the 876 puts two bakkies against each other, so the order among bakkies is mostly guesswork. Only 33 have exactly one electric car. `make_picks.py --bakkies` and `--electric` collect these: two bakkies for the buyers who work or go camping, and an electric car against a petrol or diesel one of the same kind and about the same price, as often in places with few chargers as with many. Single and extended cabs come up only for b19, the farmer who needs 2 seats. The model has no feature for the kind of cab yet, so that has to be tested once there are enough of these picks. Only 4 of the 876 put a premium make against a mainstream one (the premium car lost all 4), and all 876 are for buyers whose luxury level is 1, so nothing can be learned about luxury yet. `make_picks.py --luxury` collects these: a tier-2 make against a mainstream one of the same kind and about the same price, with each luxury level getting about a third of the picks. Nine buyers can afford a premium car. Tier 3 can't come up: none of those 110 cars has an airbag count, 47 have no clearance either, and only two of them (both AMG A-Class) cost less than the highest budget, R1.5 million. Missing figures also thin tier 2 to 145 of 402 cars, and unevenly: Audi has none left (66 of 69 have no clearance), Lexus none (22 of 25 have no airbag count), Alfa Romeo none and Mercedes-Benz one (most have neither). So "premium" in these picks means 12 models from BMW, Land Rover, MINI, Volvo and Jeep. Clearance for Audi, airbags for Lexus and both for Mercedes-Benz would widen it most. Watch that the model doesn't just learn to like those five makes: the likings in `src/features.py` can soak up a luxury effect. `luxury_match` uses `brand_tier.csv`. How dear a car is for its body type (`src/luxury.py`) is not used: both cars in these pairs cost about the same.
 - **These new picks will push the log-loss up at first,** because they are about things the model hasn't learned yet. That doesn't mean it got worse: compare two models only on the same picks.
+
+## Picks from the game
+
+Since 25 December 2026 the model also learns from [Padkos](../game/README.md), the public game. Anyone can play it, so `src/train.py` limits what it can do:
+
+- One pair counts as at most 12 picks (`MOST_PER_PAIR`), and the whole game as at most 25% of the experts' picks (`MOST_GAME_SHARE`).
+- The score and C are judged on the experts' picks only. The game's picks are left out if they raise the log-loss by more than 0.005 (`SAME_LOSS`, a tie).
+- A buyer who is held out for the score is held out of the game's picks too.
+- The game doesn't show reliability and resale value, so its picks say nothing about those.
+
+| 25 December 2026, on the 1,032 picks by the experts, for buyers the model never saw | Right | Log-loss |
+|---|---|---|
+| Without the game | 75.8% | 0.493 |
+| With players who made at least 7 picks: 136 picks, 12 players (used now) | 76.3% | 0.491 |
+| With players who made at least 4 picks: 181 picks, 21 players | 75.8% | 0.494 |
+
+- **These differences are about 5 picks, so they may be luck.** What they do show is that the game's picks do no harm yet, and no clear good either. They count as 13% of the experts' now, so the limit doesn't bind yet: it does from about 260 picks, or later if many people judge the same pairs.
+- **Only players with at least 7 picks count** (`FEWEST_PICKS` in `game/tools/export_picks.py`). Counting from 4 was tried on 25 December 2026 and didn't help. The model agreed with 78% of the 45 picks by players with 4 to 6, so it is worth another try with more picks, and with 38% of the 34 picks by players with 1 to 3.
+- **The public chooses differently.** A model that never saw the buyer or the game got about 63% of the first 136 picks right. Partly that's because the game mostly shows pairs the model is unsure about.
+- **The 17 new buyers (b24 to b40)** cover what the picks lacked: e-hailing outside Soweto, buyers who want luxury outside the big cities, seven seats, solar panels, and Limpopo, North West and the Northern Cape. They have no picks by the experts yet, so the score says nothing about them. `make_picks.py` shows them too.
 
 ## Public chargers
 
@@ -160,7 +181,7 @@ What fuel costs only counts for commuters and e-hailing drivers: litres a month 
 
 Cars that plug in are scored on what their energy costs, turned into litres of petrol (`comparable_litres` in `src/monthly_cost.py`): an electric car of 15 kWh costs as much as one of about 2 litres. Other cars keep their own litres. This is done when ranking cars, and in training for picks whose screen showed the fuel cost (`fuel cost`). For older picks these figures stay blank, because the screen showed "not known" for them. Trained with them on all 677 older picks, the fuel weight fell to almost 0 and the error on new buyers did not go down.
 
-Every pick counts the same. EJ and CJ do not get equal weight as people: whoever makes more picks has more say.
+Every pick by the experts counts the same. EJ and CJ do not get equal weight as people: whoever makes more picks has more say. Picks from the public game count for less, see [picks from the game](#picks-from-the-game).
 
 ## Features tried on the picks
 

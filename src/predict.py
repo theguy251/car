@@ -16,6 +16,7 @@ from features import CAR_COL_MAP, FEATURE_COLS, MAKE_COLS, build_car_features
 from make_picks import NOT_PRIVATE, possible_cars
 from makers import RELIABILITY
 from monthly_cost import comparable_litres, fuel_area, load_cars, load_rates
+from prepare_data import count_picks, load_game_totals
 from risk import DATA, area_risk, risk_band
 
 MODEL_PATH = DATA / "model.json"
@@ -59,6 +60,10 @@ def load_weights():
     if model["trained_on_picks"] != picks:
         warnings.warn(f"data/model.json was trained on {model['trained_on_picks']} picks, but there are "
                       f"{picks} now. Run python3 src/prepare_data.py and then python3 src/train.py")
+    game_picks = count_picks(load_game_totals())
+    if model.get("game_picks_tested", 0) != game_picks:
+        warnings.warn(f"data/model.json was made with {model.get('game_picks_tested', 0)} picks from the game, "
+                      f"but there are {game_picks} now. Run python3 src/train.py")
     return pd.Series(model["weights"])
 
 

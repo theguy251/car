@@ -3,8 +3,14 @@
 Run:  python3 game/tools/export_picks.py
       python3 game/tools/export_picks.py --db other.sqlite --out other.csv
       python3 game/tools/export_picks.py --details details.csv     also the round, mode, time taken...
-Reads the database and never changes it. Writes game/server/data/game_picks.csv, and refuses to
-write in data/: whether these picks join the real ones is for a person to decide.
+      python3 game/tools/export_picks.py --train                   for src/train.py, see below
+Reads the database and never changes it. Writes game/server/data/game_picks.csv, one row per pick,
+and refuses to write that in data/.
+
+--train reads the newest copy that backup_picks.py made of the online game, and writes
+data/game_totals.csv: for each buyer and pair of cars, how many people chose each car. That file goes to
+GitHub, where anyone can read it, so it says nothing about who picked or when. The copy holds every pick
+since the start, so the file is replaced each time.
 
 What is left out, in this order:
   answered before    only a player's first answer to a pair counts. After it, skipped or not, the
@@ -19,11 +25,10 @@ What is left out, in this order:
   over the limit     a player's first 150 picks count, so one keen player can't outvote the rest
 
 These rules only catch careless players. A patient bot, which waits long enough and mixes its answers,
-CAN'T be caught here. So limit what the game can do to the model when training on this file:
+CAN'T be caught here. So src/train.py limits what the game can do to the model:
   - each pair gets the weight of at most 12 picks, however many people judged it
   - the whole game gets at most 25% of the weight of the experts' picks (data/picks.csv)
-  - choose C and measure the accuracy on the experts' picks only, never on the game's
-src/train.py doesn't do this yet: it counts every pick equally.
+  - C and the accuracy are judged on the experts' picks only, never on the game's
 """
 import argparse
 import csv
@@ -38,9 +43,12 @@ GAME = Path(__file__).resolve().parent.parent
 DATA = GAME.parent / "data"
 DB = GAME / "server" / "data" / "padkos.sqlite"
 OUTPUT = GAME / "server" / "data" / "game_picks.csv"
+COPIES = GAME / "server" / "data" / "backups"       # made by backup_picks.py
+TOTALS = DATA / "game_totals.csv"
 
 # The same as in src/make_picks.py
 COLUMNS = ["time", "picker", "buyer_id", "car_a", "car_b", "winner", "screen"]
+TOTAL_COLUMNS = ["buyer_id", "car_a", "car_b", "a_picks", "b_picks"]
 DETAILS = ["round", "mode", "first_shown", "ms", "content_version"]
 SCREEN = "game"
 SOUTH_AFRICA = timezone(timedelta(hours=2))
@@ -148,6 +156,29 @@ def to_row(pick):
             pick["car_b"], pick["choice"], SCREEN]
 
 
+def add_up(kept):
+    """How many people chose each car of a pair, without a trace of who or when. car_a comes first in the
+    alphabet, because a new version of the game may show the same two cars the other way round."""
+    pairs = defaultdict(Counter)
+    for pick in kept:
+        chosen = pick["car_a"] if pick["choice"] == "A" else pick["car_b"]
+        pairs[pick["buyer_id"], *sorted([pick["car_a"], pick["car_b"]])][chosen] += 1
+    return [[buyer, a, b, chosen[a], chosen[b]] for (buyer, a, b), chosen in sorted(pairs.items())]
+
+
+def newest_copy():
+    """backup_picks.py puts the date and time in the name, so the last name is the newest."""
+    return max(COPIES.glob("padkos-*.sqlite"), default=None)
+
+
+def picks_in(totals):
+    """How many picks an earlier data/game_totals.csv holds."""
+    if not totals.exists():
+        return 0
+    with open(totals, newline="", encoding="utf-8") as f:
+        return sum(int(row["a_picks"]) + int(row["b_picks"]) for row in csv.DictReader(f))
+
+
 def write_csv(path, columns, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -163,10 +194,18 @@ def is_project_data(path):
 
 def main(arguments=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--db", type=Path, default=DB)
+    parser.add_argument("--db", type=Path, help="default: the game on this computer, or with --train the "
+                                                "newest copy of the online one")
     parser.add_argument("--out", type=Path, default=OUTPUT)
     parser.add_argument("--details", type=Path, help="also write the same picks with " + ", ".join(DETAILS))
+    parser.add_argument("--train", action="store_true", help="write the totals that src/train.py learns from")
     options = parser.parse_args(arguments)
+    if options.train and (options.details or options.out != OUTPUT):
+        parser.error("--train always writes data/game_totals.csv, so leave out --out and --details")
+    if options.db is None:
+        options.db = newest_copy() if options.train else DB
+    if options.db is None:
+        parser.error("there is no copy of the online game yet. Run python3 game/tools/backup_picks.py first")
     if options.details and options.details.resolve() == options.out.resolve():
         parser.error("--details and --out can't be the same file")
     if any(is_project_data(path) for path in [options.out, options.details] if path):
@@ -178,7 +217,14 @@ def main(arguments=None):
         print(f"No picks in {options.db} yet, so nothing was written.")
         return 0
     kept, left_out = choose_picks(picks, *known_ids())
-    write_csv(options.out, COLUMNS, map(to_row, kept))
+    if options.train:
+        before = picks_in(TOTALS)
+        if len(kept) < before:
+            print(f"Careful: {len(kept)} picks, but the last file had {before}. Is {options.db} the right copy?")
+        options.out = TOTALS
+        write_csv(TOTALS, TOTAL_COLUMNS, add_up(kept))
+    else:
+        write_csv(options.out, COLUMNS, map(to_row, kept))
     if options.details:
         # An older database has no round, and then it stays blank
         write_csv(options.details, COLUMNS + DETAILS,
