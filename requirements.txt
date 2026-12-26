@@ -7,3 +7,4 @@ matplotlib
 statsmodels
 lightgbm
 pillow
+streamlit>=1.69

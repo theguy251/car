@@ -1,0 +1,91 @@
+/* The look of page.py. Colours come from South African road signs: guide-sign green for what you can press,
+   warning amber for what to watch out for. Everything else is ink on a cool near-white. */
+:root { --ink: #17231f; --quiet: #54655f; --line: #cfd9d5; --sheet: #ffffff; --green: #0b6b4f; --amber: #a85a00; }
+
+.stMain { overflow-anchor: none; }   /* or a new step doesn't start at the very top */
+.stMainBlockContainer { max-width: 760px; padding: 28px 20px 72px; }
+h1, h2, h3 { letter-spacing: 0 !important; text-wrap: balance; }
+.stMain h1 { font-size: 46px; line-height: 1.02; padding: 0 0 12px; }
+.stMain h2 { font-size: 34px; line-height: 1.08; padding: 0 0 12px; }
+.stMain p, .stMain li { text-wrap: pretty; }
+.lead { margin: 0; max-width: 60ch; line-height: 1.45; }
+.stMain [data-testid="stCaptionContainer"] { margin-top: -10px; opacity: 1; }
+.stMain [data-testid="stCaptionContainer"] p { color: var(--quiet); font-size: 16px; opacity: 1; }
+[data-testid="stWidgetLabel"] p { font-size: 18px; font-weight: 600; }
+
+/* A big thing to press looks like a guide sign: green, with a white line just inside the edge */
+.stButton button { min-height: 48px; }
+.stButton button[kind="tertiary"] p { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.stButton button[kind="primary"] { min-height: 56px; box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 5px #fff; }
+.stButton button[kind="primary"] p { font: 600 20px/1.35 "Barlow Semi Condensed", Barlow, sans-serif; }
+.stButton button[kind="primary"]:hover { background: #095a42; box-shadow: inset 0 0 0 3px #095a42, inset 0 0 0 5px #fff; }
+.stMain button:focus-visible, .stMain summary:focus-visible, .stMain a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.stMain [data-testid="stButtonGroup"] button[role="radio"] { min-height: 44px; padding-inline: 16px; border-radius: 4px; background: var(--sheet); }
+.stMain [data-testid="stButtonGroup"] button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.stMain [data-testid="stButtonGroup"] button[aria-checked="true"] p { color: #fff; }
+.stMain input { min-height: 48px; font-variant-numeric: tabular-nums; }
+
+/* Where you are: the dashes in the middle of the road */
+.where { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--quiet); }
+.road { display: flex; gap: 8px; }
+.road i { width: 32px; height: 5px; background: var(--line); }
+.road .done { background: var(--ink); }
+.missing { margin: 0; padding: 12px 16px; border-left: 5px solid var(--amber); background: var(--sheet); }
+
+/* Always a whole number of screen pixels for each pixel of the picture */
+.pic img { image-rendering: pixelated; width: calc(var(--w) * var(--scale) * 1px); }
+.stMain h2:focus { outline: none; }
+.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; overflow: hidden; border-bottom: 5px solid var(--ink); }
+.row .pic { flex: none; line-height: 0; }
+
+/* The cars */
+.cars { display: grid; gap: 20px; font-variant-numeric: tabular-nums; }
+.car { background: var(--sheet); border-top: 5px solid var(--ink); padding: 20px 20px 8px; }
+.car .pic { display: flex; flex-direction: column; gap: 6px; line-height: 0; margin-bottom: 16px; }
+.nopic { font-size: 15px; line-height: 1.3; color: var(--quiet); }
+.top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.car h3 { font: 700 28px/1.05 "Barlow Semi Condensed", Barlow, sans-serif; margin: 0; padding: 0; }
+.first h3 { font-size: 36px; }
+.place { color: var(--quiet); font-weight: 600; margin-right: 4px; }
+.version { margin: 4px 0 0; color: var(--quiet); }
+
+/* The grade sits in a round disc, like the licence disc on a windscreen */
+.disc { flex: none; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--sheet);
+  border: 2px solid var(--ink); outline: 2px dotted var(--quiet); outline-offset: 3px; margin: 5px; }
+.disc b { font: 700 30px/1 "Barlow Semi Condensed", Barlow, sans-serif; }
+
+.price { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.price b { font: 700 28px/1.1 "Barlow Semi Condensed", Barlow, sans-serif; }
+.reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 18px 0; }
+.reasons h4 { font: 600 17px/1.3 Barlow, sans-serif; margin: 0 0 4px; padding: 0; }
+.reasons div + div h4 { color: var(--amber); }
+.reasons ul { margin: 0; padding: 0; list-style: none; }
+.reasons li { margin: 0; padding: 2px 0; font-size: 17px; line-height: 1.35; }
+
+.car details { border-top: 1px solid var(--line); }
+.car summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 500; list-style: none; }
+.car summary::-webkit-details-marker { display: none; }
+.car summary::after { content: "+"; font: 600 24px/1 Barlow, sans-serif; color: var(--green); }
+.car details[open] summary::after { content: "\2212"; }
+.stMain dl { margin: 0 0 14px; padding: 0; }
+.stMain dt, .stMain dd { margin: 0; padding: 0; }
+.note { margin: 0 0 14px; color: var(--quiet); font-size: 16px; line-height: 1.35; }
+dl div { display: grid; grid-template-columns: minmax(130px, 2fr) 3fr; gap: 16px; padding: 6px 0; line-height: 1.35; }
+dt { color: var(--quiet); font-weight: 400; }
+.said { margin: 0; line-height: 1.35; }
+.said b { display: block; font-weight: 600; }
+.credits { margin-top: 24px; color: var(--quiet); font-size: 15px; line-height: 1.5; }
+.credits summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.credits ul { margin: 0; padding-left: 18px; }
+.credits a { color: inherit; }
+
+@media (max-width: 389px) { .first .pic img { --scale: 2 !important; } }
+@media (max-width: 560px) {
+  .stMainBlockContainer { padding: 20px 16px 56px; }
+  .stMain h1 { font-size: 38px; }
+  .stMain h2 { font-size: 30px; }
+  .car { margin-inline: -16px; padding-inline: 16px; }
+  .first h3 { font-size: 32px; }
+  .reasons { gap: 12px 16px; }
+  .reasons li { font-size: 16px; }
+}

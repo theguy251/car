@@ -17,7 +17,7 @@ CHOICES = {
     "area": ["City", "Highway", "Gravel/farm"],
     "use": ["Commuting", "Family", "Work/towing", "Adventure", "E-hailing"],
     "who_for": ["Self", "Student", "Child", "Family", "Business"],
-    "fuel": ["Petrol", "Diesel", "Hybrid", "No preference"],
+    "fuel": ["Petrol", "Diesel", "Hybrid", "Electric", "No preference"],
     "auto": ["Yes", "No"],
     "four_by_four": ["Yes", "No"],
     "bakkie": ["No preference", "Any bakkie", "Double cab", "Extended cab", "Single cab", "Not a bakkie"],

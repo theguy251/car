@@ -17,6 +17,7 @@ FUEL_TYPES = {
     "Petrol": ["Petrol"],
     "Diesel": ["Diesel", "Diesel mild hybrid"],
     "Hybrid": ["Hybrid", "Plug-in hybrid"],
+    "Electric": ["Electric"],
 }
 
 # The answers to the bakkie question that ask for one kind of cab
@@ -46,6 +47,27 @@ HIJACK_LEVELS = {
     "fewer signs": "nobody names it, though many are on the road. That doesn't make it safe",
     "not enough info": "nobody names it, but it may just be too rare to show up",
 }
+
+
+# page.py asks the same questions, so change them here
+QUESTIONS = [
+    {"id": "budget", "text": "What's your max budget (R)?", "type": "number"},
+    {"id": "area", "text": "Where do you mostly drive?", "type": "choice",
+    "options": ["City", "Highway", "Gravel/farm"]},
+    {"id": "seats", "text": "How many seats do you need?", "type": "number"},
+    {"id": "luxury", "text": "Luxury level (1-3)?", "type": "number"},
+    {"id": "use", "text": "Main use?", "type": "choice",
+    "options": ["Commuting", "Family", "Work/towing", "Adventure", "E-hailing"]},
+    {"id": "km_month", "text": "Roughly how many km per month?", "type": "number"},
+    {"id": "fuel", "text": "Fuel preference?", "type": "choice",
+    "options": [*FUEL_TYPES, "No preference"]},
+    {"id": "auto", "text": "Need an automatic?", "type": "choice", "options": ["Yes", "No"]},
+    {"id": "four_by_four", "text": "Need a 4x4 or all-wheel drive?", "type": "choice",
+    "options": ["Yes", "No"]},
+    {"id": "bakkie", "text": "Do you want a bakkie?", "type": "choice", "options": BAKKIES},
+    {"id": "province", "text": "Province?", "type": "choice",
+    "options": list(PROVINCES)},
+]
 
 
 def load_cars():
@@ -195,26 +217,6 @@ def ask_choice(text, options):
 
 def main():
     df = load_cars()
-
-    QUESTIONS = [
-        {"id": "budget", "text": "What's your max budget (R)?", "type": "number"},
-        {"id": "area", "text": "Where do you mostly drive?", "type": "choice",
-        "options": ["City", "Highway", "Gravel/farm"]},
-        {"id": "seats", "text": "How many seats do you need?", "type": "number"},
-        {"id": "luxury", "text": "Luxury level (1-3)?", "type": "number"},
-        {"id": "use", "text": "Main use?", "type": "choice",
-        "options": ["Commuting", "Family", "Work/towing", "Adventure", "E-hailing"]},
-        {"id": "km_month", "text": "Roughly how many km per month?", "type": "number"},
-        {"id": "fuel", "text": "Fuel preference?", "type": "choice",
-        "options": ["Petrol", "Diesel", "Hybrid", "No preference"]},
-        {"id": "auto", "text": "Need an automatic?", "type": "choice", "options": ["Yes", "No"]},
-        {"id": "four_by_four", "text": "Need a 4x4 or all-wheel drive?", "type": "choice",
-        "options": ["Yes", "No"]},
-        {"id": "bakkie", "text": "Do you want a bakkie?", "type": "choice", "options": BAKKIES},
-        {"id": "province", "text": "Province?", "type": "choice",
-        "options": list(PROVINCES)},
-    ]
-
     answers = {}
     for q in QUESTIONS:
         if q["type"] == "choice":

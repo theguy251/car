@@ -36,6 +36,18 @@ class Automatic(unittest.TestCase):
         self.assertEqual(set(self.cars["gearbox"]), {"automatic", "manual"})
 
 
+class Fuel(unittest.TestCase):
+    def test_each_choice_shows_only_that_fuel(self):
+        cars = p1.load_cars()
+        for choice, kinds in p1.FUEL_TYPES.items():
+            found = set(p1.score_car(cars, {**BUYER, "budget": 700000, "fuel": choice})["fuel_type"])
+            self.assertTrue(found and found <= set(kinds), choice)
+
+    def test_every_fuel_can_be_chosen(self):
+        known = {kind for kinds in p1.FUEL_TYPES.values() for kind in kinds}
+        self.assertEqual(set(p1.load_cars()["fuel_type"]), known)
+
+
 class DrivenWheelsAndBody(unittest.TestCase):
     def setUp(self):
         self.cars = p1.load_cars()
@@ -66,7 +78,7 @@ class DrivenWheelsAndBody(unittest.TestCase):
 class WholeConversation(unittest.TestCase):
     def test_from_the_first_question_to_the_list(self):
         # Budget, area, seats, luxury, use, km, fuel, automatic, 4x4, bakkie, province, big city
-        replies = ["R550 000", "1", "5", "1", "2", "1100", "4", "2", "2", "1", "4", "2"]
+        replies = ["R550 000", "1", "5", "1", "2", "1100", "5", "2", "2", "1", "4", "2"]
         text = io.StringIO()
         with mock.patch("builtins.input", side_effect=replies), contextlib.redirect_stdout(text):
             p1.main()

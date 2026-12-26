@@ -1,0 +1,52 @@
+# Settings and look of page.py. Streamlit reads this file from the folder that page.py is in.
+[server]
+address = "127.0.0.1"        # only this computer can open the page
+headless = true              # don't try to open a browser from Linux
+enableStaticServing = true   # serves the typeface in src/static
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"    # a visitor never sees code. The terminal still shows the full error
+
+[theme]
+base = "light"
+primaryColor = "#0b6b4f"
+backgroundColor = "#f4f7f6"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#17231f"
+borderColor = "#8b9c96"
+linkColor = "#0b6b4f"
+font = "Barlow, sans-serif"
+headingFont = "'Barlow Semi Condensed', Barlow, sans-serif"
+baseFontSize = 17
+baseRadius = "4px"
+buttonRadius = "4px"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-500.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-600.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Barlow Semi Condensed"
+url = "app/static/barlow-semi-condensed-600.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Barlow Semi Condensed"
+url = "app/static/barlow-semi-condensed-700.woff2"
+weight = 700
