@@ -4,7 +4,7 @@ import pandas as pd
 
 from charging import charging_access
 from luxury import brand_tier
-from makers import MAKER_SALES, RELIABILITY, RESALE, percent_kept
+from makers import MAKER_SALES, RELIABILITY, RESALE, UNPROVEN, percent_kept
 from risk import area_risk, body_risk
 
 # Short name -> column in cars_clean.csv and market_cars_clean.csv
@@ -24,7 +24,11 @@ CAR_COL_MAP = {
 # Limits found in the picks, because a straight line fits badly there:
 NEARLY_ALL = 0.9            # a car starts to lose points once it costs this share of the budget
 ENOUGH_PLAN_KM = 60_000     # a longer service plan than this earns nothing extra
-HIGH_MM = 210               # clearance only helps above this, except on gravel: there every mm counts
+HIGH_MM = 210               # clearance only helps above this, except on gravel: there it counts from 0 mm
+# The pickers never saw a boot above 705 litres, and only once a car above 250 mm on gravel. Without
+# these limits the model guesses there: a nine-seat van came first for a doctor because of its 1,890 litres
+ENOUGH_BOOT_LITRES = 600
+ENOUGH_MM = 250
 
 # One column for each make. Its weight is how much the pickers like the make beyond its figures
 MAKE_COLS = [f"likes_{make}" for make in MAKER_SALES.index]
@@ -52,6 +56,7 @@ FEATURE_COLS = [
     "commuter_x_maker_sales",
     "family_x_maker_sales",
     "reliability",
+    "unproven_make",
     "resale",
     "electric_x_no_chargers",
     "luxury_match",
@@ -89,6 +94,7 @@ def build_car_features(cars_df, buyer_df):
     is_suv = car["body_type"].str.contains("SUV|Crossover").astype(float) * (1 - is_bakkie)
     is_electric = (car["fuel_type"] == "Electric").astype(float)
     plan = car["service_plan"].clip(upper=ENOUGH_PLAN_KM)
+    clearance = car["clearance"].clip(upper=ENOUGH_MM)
 
     feats = pd.DataFrame()
     feats["budget_margin"] = (buyer["budget"] - car["price"]) / buyer["budget"]
@@ -98,9 +104,9 @@ def build_car_features(cars_df, buyer_df):
     feats["city_family_x_service_plan"] = city_family * plan
     feats["airbags"] = car["airbags"]
     feats["family_x_airbags"] = family * car["airbags"]
-    feats["boot"] = car["boot"]
-    feats["high_clearance"] = (car["clearance"] - HIGH_MM).clip(lower=0)
-    feats["gravel_x_clearance"] = gravel * car["clearance"]
+    feats["boot"] = car["boot"].clip(upper=ENOUGH_BOOT_LITRES)
+    feats["high_clearance"] = (clearance - HIGH_MM).clip(lower=0)
+    feats["gravel_x_clearance"] = gravel * clearance
     feats["is_bakkie"] = is_bakkie
     feats["work_x_bakkie"] = work * is_bakkie
     feats["adventure_x_bakkie"] = adventure * is_bakkie
@@ -113,6 +119,7 @@ def build_car_features(cars_df, buyer_df):
     feats["commuter_x_maker_sales"] = commuter * maker_sales
     feats["family_x_maker_sales"] = family * maker_sales
     feats["reliability"] = car["make"].map(RELIABILITY)
+    feats["unproven_make"] = car["make"].isin(UNPROVEN).astype(float)
     # Points above the average of the models we know. A model without a figure counts as average
     feats["resale"] = (percent_kept(car) - RESALE.mean()).fillna(0)
     feats["electric_x_no_chargers"] = is_electric * (1 - for_each_buyer(buyer, charging_access))

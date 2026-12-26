@@ -36,6 +36,7 @@ REASONS = [
      "popular make in South Africa", "make sells less than most here"),
     (MAKE_COLS, "a make our pickers like", "a make our pickers like less"),
     (["reliability"], "more reliable make than most", "less reliable make than most"),
+    (["unproven_make"], "make is well known here", "new or rare make without a reliability study"),
     (["resale"], "keeps its value better than most", "loses value faster than most"),
     (["electric_x_no_chargers"], "doesn't need public chargers", "CHARGERS"),      # see score_cars
     (["luxury_match"], "make is as luxurious as you want", "make is not as luxurious or plain as you want"),
@@ -130,8 +131,9 @@ def score_cars(cars, user):
     # the median of the cars this buyer can choose from. A blank then counts as typical, not as 0 mm
     typical = X.median()
     # For these, 0 is average already. If half of the cars were one model that keeps its value well,
-    # the median would make all the others look bad, also those whose resale value we don't know
-    typical[["resale", *MAKE_COLS]] = 0
+    # the median would make all the others look bad, also those whose resale value we don't know.
+    # In the same way, a well-known make earns nothing when most of the cars are from unproven ones
+    typical[["resale", "unproven_make", *MAKE_COLS]] = 0
     diff = X - typical
 
     # How much each feature adds to the score. Together they are exactly the score

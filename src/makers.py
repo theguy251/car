@@ -6,6 +6,7 @@ All of it can be blank, because nobody publishes a figure for every car. data/RE
 import pandas as pd
 
 from brand_data import CLEAR
+from luxury import TIERS
 from risk import DATA
 
 
@@ -27,6 +28,28 @@ STUDIES = pd.read_csv(DATA / "brand_reliability.csv").set_index("make")
 RELIABILITY = STUDIES["score"]
 # Percent of its price that a model keeps after 3 years. The figures are not for electric cars
 RESALE = pd.read_csv(DATA / "resale_values.csv").set_index(["make", "model"])["percent_kept_3_years"]
+
+# A make counts as new here if it came (back) in this year or later, and as rare if it sells fewer than
+# this many cars and bakkies a month
+NEW_SINCE = 2023
+RARE_BELOW = 400
+
+
+def find_unproven():
+    """The mainstream makes that no reliability study covers and that are also new or rare here.
+
+    A blank reliability counts as average, which is too kind to these. Isuzu, Mahindra and Haval have
+    no study either, but enough people here drive one to know what they are like."""
+    launches = pd.read_csv(DATA / "model_launch.csv")
+    makes = launches[launches["market_model"].isna()].set_index("market_make")["sa_launch_year"]
+    sales = MAKER_SALES["for_score"]
+    new = makes.reindex(sales.index) >= NEW_SINCE
+    mainstream = TIERS.reindex(sales.index) == 1
+    no_study = ~sales.index.isin(RELIABILITY.index)
+    return sales.index[no_study & mainstream & (new | (sales < RARE_BELOW))]
+
+
+UNPROVEN = find_unproven()
 
 
 def percent_kept(cars):
